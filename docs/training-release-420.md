@@ -22,7 +22,7 @@ python --version
 pwsh --version
 ```
 
-El checkout recursivo debe incluir `Content/LeagueSandbox-Default`, servido por el repositorio de datos de Guayamose, y `LeaguePackets`. La publicación final del código principal está en curso: comprueba que has obtenido la revisión indicada en el registro de entrega. Si se omitieron los submódulos al clonar, inicialízalos con:
+El checkout recursivo debe incluir `Content/LeagueSandbox-Default`, servido por el repositorio de datos de Guayamose, y `LeaguePackets`. Ambos repositorios están publicados; la etiqueta `v0.1.0` identifica esta entrega. Si se omitieron los submódulos al clonar, inicialízalos con:
 
 ```powershell
 git -c core.longpaths=true -c core.autocrlf=true submodule update --init --recursive
@@ -130,6 +130,8 @@ El resumen portable de la validación nueva se publica en [tools/TrainingValidat
 
 La tasa observada del grupo, incluyendo el ciclo de vida de los procesos, fue de 3,90 veces el tiempo real con un worker y 6,55 veces en agregado con dos workers, una relación de 1,68. El máximo de las muestras del working set agregado de los motores fue de 196,6 MiB con uno y 387,1 MiB con dos. Ese muestreo comienza después del reset y puede omitir picos del arranque; el JSON conserva también los picos del sistema operativo por proceso. Son medidas de esa ejecución breve en su máquina, sin modelo ni entrenamiento; no se extrapolan a otras máquinas o a partidas largas.
 
-Persistieron avisos de hooks no encontrados: 156 por episodio medido y 146 por prefijo, 1.228 en total incluyendo las líneas suprimidas por el límite del log. La ejecución breve pasó sus comprobaciones, con cero errores y excepciones del motor, pero esos avisos siguen siendo una limitación que debe conservarse en la lectura del resultado. La corrección posterior de los límites de ticks de la CLI pasó seis pruebas unitarias; la medición usa los 50 ticks predeterminados y no se repitió tras esa corrección. La publicación final del código principal y la verificación de un clon público están en curso.
+Persistieron avisos de hooks no encontrados: 156 por episodio medido y 146 por prefijo, 1.228 en total incluyendo las líneas suprimidas por el límite del log. La ejecución breve pasó sus comprobaciones, con cero errores y excepciones del motor, pero esos avisos siguen siendo una limitación que debe conservarse en la lectura del resultado. La corrección posterior de los límites de ticks de la CLI pasó seis pruebas unitarias; esa primera medición usa los 50 ticks predeterminados.
+
+La [verificación del clon público](baseline/public-clone-420.json) registra una segunda ejecución completa del harness después de la corrección. Se descargó la revisión `85f19f9c1d99e15172a0a2a5e2b8916d8eeaf155` y sus submódulos desde GitHub, sin cambios locales, y se compiló desde fuentes. Los hashes de motor y worker coinciden con los dos builds anteriores. Pasaron otros seis episodios y dos prefijos, con el mismo hash de observaciones del prefijo y ocho procesos cerrados con código 0. El commit posterior añade únicamente documentación y este registro. Las diferencias de rendimiento entre ambas ejecuciones reflejan también arranque y cachés; no son una mejora del motor.
 
 La [base histórica R5](baseline/runtime-r5.json) conserva la evidencia anterior y sus identidades. Su aceptación no equivale a la de un runtime recién compilado. El [estado de la base](../ENTORNO_BASELINE.md) mantiene separados ambos conjuntos de evidencia.

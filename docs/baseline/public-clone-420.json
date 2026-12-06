@@ -1,0 +1,114 @@
+{
+  "schemaVersion": 1,
+  "clientDate": "2026-12-06",
+  "status": "public_clone_built_and_bounded_validation_passed",
+  "repository": "https://github.com/Guayamose/plug-and-play-league-sandbox",
+  "verifiedSourceRevision": "85f19f9c1d99e15172a0a2a5e2b8916d8eeaf155",
+  "sourceWorkingTreeDirty": false,
+  "checkout": {
+    "fromGitHub": true,
+    "recursiveSubmodules": true,
+    "coreAutocrlf": true,
+    "coreLongpaths": true,
+    "defaultCommit": "ca966de6b249a626a62dbbf21892f3e790eaed7b",
+    "leaguePacketsCommit": "207baab80dc4cd203dd2d41ce9d98f1aae7a1544"
+  },
+  "sdkVersion": "6.0.428",
+  "buildTimestamp": "2026-12-06T00:00:00Z",
+  "engineSha256": "abfb30a03abf365752bda410f796a48765b5c94f7869aa489061b9179dee7d1b",
+  "workerSha256": "0b24985230083b19c93c4b8c110b11b3120df5813ac6c1ff4b80cfa82b0b1c6a",
+  "catalogSha256": "486dafb18048d882d81d4a7c1231b1bd0e35b5def689716fc985e17d2d9daa95",
+  "contentIdentity": {
+    "kind": "content-path-sha256-v1",
+    "fingerprintSha256": "ede06674083d8b4d2f62fae9977175a98b71a3050960ed02e1153d281a3ec101",
+    "fileCount": 6304
+  },
+  "byteComparison": {
+    "engineMatchesIndependentBuilds": true,
+    "workerMatchesIndependentBuilds": true,
+    "runtimeFilesVerified": 56,
+    "catalogNote": "Derived catalog differs because it records the new committed source revision and clean working tree."
+  },
+  "validation": {
+    "passed": true,
+    "measuredEpisodes": 6,
+    "prefixEpisodes": 2,
+    "checks": {
+      "same_seed_same_prefix_observations_and_actions": true,
+      "reset_uses_new_process": true,
+      "all_15_champions_on_both_teams": true,
+      "one_and_two_workers_same_workload": true,
+      "all_finite_episodes_passed": true,
+      "two_workers_owned_separate_python_processes": true
+    },
+    "environmentErrors": [],
+    "totalWallSeconds": 34.995016199999554,
+    "transcriptSha256": "6b0d29385c21a6870fdda2ebe1a24750badea9d2503bfd7142a11fe33393c09f",
+    "allOwnedEnginesReaped": true,
+    "processes": [
+      {
+        "pid": 1000,
+        "exitCode": 0,
+        "processExitedAfterClose": true
+      },
+      {
+        "pid": 10636,
+        "exitCode": 0,
+        "processExitedAfterClose": true
+      },
+      {
+        "pid": 28572,
+        "exitCode": 0,
+        "processExitedAfterClose": true
+      },
+      {
+        "pid": 28096,
+        "exitCode": 0,
+        "processExitedAfterClose": true
+      },
+      {
+        "pid": 32948,
+        "exitCode": 0,
+        "processExitedAfterClose": true
+      },
+      {
+        "pid": 30276,
+        "exitCode": 0,
+        "processExitedAfterClose": true
+      },
+      {
+        "pid": 15040,
+        "exitCode": 0,
+        "processExitedAfterClose": true
+      },
+      {
+        "pid": 31292,
+        "exitCode": 0,
+        "processExitedAfterClose": true
+      }
+    ],
+    "groups": [
+      {
+        "workers": 1,
+        "passed": true,
+        "wallSeconds": 15.844086199999765,
+        "ticksPerSecondIncludingLifecycle": 113.60705674524964,
+        "observedPeakAggregateEngineWorkingSetBytes": 204316672
+      },
+      {
+        "workers": 2,
+        "passed": true,
+        "wallSeconds": 10.23656149999988,
+        "ticksPerSecondIncludingLifecycle": 175.8402955914465,
+        "observedPeakAggregateEngineWorkingSetBytes": 393539584
+      }
+    ],
+    "evidenceSummarySha256": "c814306390451437fd058f9ea9e9d3b18da48d1e247e747674283f275775736e"
+  },
+  "limitations": [
+    "A second bounded run after downloading from GitHub; performance varies with startup and caches.",
+    "Engine errors and exceptions were zero; inherited missing-script warnings remain.",
+    "No model, reward, full-match replay or claim of complete Riot behavior.",
+    "This record is added after verification; subsequent documentation-only commit does not change compiled source."
+  ]
+}

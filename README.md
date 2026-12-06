@@ -6,7 +6,7 @@ Entorno de investigación de League of Legends 4.20 para experimentar con agente
 
 El alcance es de 15 campeones, diez actores y un catálogo aceptado de 74 objetos. La API Python ejecuta el motor real sin cliente gráfico y ofrece `reset`, `step`, `observe` y `close`, con observaciones individuales filtradas por la visión de cada actor. Cada reinicio crea un proceso independiente. No incluye modelo, algoritmo de aprendizaje ni función de recompensa.
 
-La entrega incorpora una compilación desde fuentes con SDK fijado, un manifiesto de identidades y una validación breve del runtime. La prueba nueva de seis episodios breves ha pasado; la publicación final del código principal está en curso. Los [resultados nuevos](docs/training-release-420.md#registro-de-resultados) y la [evidencia histórica R5](ENTORNO_BASELINE.md) se identifican por separado. No se afirma compatibilidad con todo el contenido de LoL ni estabilidad de partidas largas a partir de las pruebas breves.
+La entrega `v0.1.0` incorpora una compilación desde fuentes con SDK fijado, un manifiesto de identidades y una validación breve del runtime. Un clon público recursivo se ha compilado y ha pasado seis episodios breves y dos prefijos de repetición. Los [resultados nuevos](docs/training-release-420.md#registro-de-resultados) y la [evidencia histórica R5](ENTORNO_BASELINE.md) se identifican por separado. No se afirma compatibilidad con todo el contenido de LoL ni estabilidad de partidas largas a partir de las pruebas breves.
 
 ## Inicio rápido en Windows
 

@@ -1,0 +1,413 @@
+{
+  "schemaVersion": 1,
+  "passed": true,
+  "purpose": "finite_headless_validation_only",
+  "measurementCompletedAtUtc": "2026-12-06T19:03:15.657833+00:00",
+  "sourceEvidenceSummary": "artifacts/training-validation/summary.json",
+  "sourceEvidenceSummarySha256": "79cf938dcba4feadc06d964faf2a3d0f4175704ef56e710ef6ed0f13fb2cce81",
+  "noTrainingOrModelInference": true,
+  "performanceThreshold": null,
+  "platform": "Windows-11-10.0.26300-SP0",
+  "versions": {
+    "python": "3.15.2 (tags/v3.15.2:5e58eaa, Oct 25 2026, 17:27:03) [MSC v.1951 64 bit (AMD64)]",
+    "dotnet": "6.0.428",
+    "pwsh": "7.6.9"
+  },
+  "runtimeIdentity": {
+    "schemaVersion": 1,
+    "workerFile": "EnvironmentWorker.dll",
+    "workerSha256": "0b24985230083b19c93c4b8c110b11b3120df5813ac6c1ff4b80cfa82b0b1c6a",
+    "engineFile": "GameServerLib.dll",
+    "engineSha256": "abfb30a03abf365752bda410f796a48765b5c94f7869aa489061b9179dee7d1b",
+    "catalogFile": "supported-catalog-420.json",
+    "catalogSha256": "aa1d6f6546c6aee333d4178f119b703fc96d14410b6af7d6bf47d41190840a0d",
+    "sourceCatalogSha256": "a63f985f860cd50f6e4068ca5c4e2d57a745fe14e66906d8d86400aeee19e59d",
+    "contentIdentity": {
+      "kind": "content-path-sha256-v1",
+      "fingerprintSha256": "ede06674083d8b4d2f62fae9977175a98b71a3050960ed02e1153d281a3ec101",
+      "fileCount": 6304
+    }
+  },
+  "catalog": {
+    "catalogVersion": "league-sandbox-4.20-supported-items/v1",
+    "revision": 2,
+    "patch": "4.20.1",
+    "inventoryConstraintContract": "map11-shop-4.20-v1",
+    "constraintEnforcementOwner": "engine_shop",
+    "membershipEnforced": true,
+    "constraintsEnforced": true,
+    "runtimeIdentityVerified": true
+  },
+  "catalogItemCount": 74,
+  "workerMode": "diagnostic",
+  "workerContentValidated": false,
+  "profile": {
+    "map": 11,
+    "gameMode": "CLASSIC",
+    "dataPackage": "LeagueSandbox-Scripts",
+    "fixedStepMs": 50,
+    "episodeMaxMs": 30000,
+    "ticksPerStep": 50,
+    "MANACOSTS_ENABLED": true,
+    "COOLDOWNS_ENABLED": true,
+    "MINION_SPAWNS_ENABLED": true,
+    "CHEATS_ENABLED": false
+  },
+  "rosterSets": {
+    "A": [
+      "Garen",
+      "Amumu",
+      "Annie",
+      "Ashe",
+      "Leona"
+    ],
+    "B": [
+      "Malphite",
+      "Warwick",
+      "Brand",
+      "Ezreal",
+      "Janna"
+    ],
+    "C": [
+      "Darius",
+      "XinZhao",
+      "Veigar",
+      "Tristana",
+      "Blitzcrank"
+    ]
+  },
+  "rolesInRosterOrder": [
+    "top",
+    "jungle",
+    "mid",
+    "adc",
+    "support"
+  ],
+  "compositions": [
+    {
+      "blue": "A",
+      "purple": "B",
+      "seed": 420
+    },
+    {
+      "blue": "C",
+      "purple": "A",
+      "seed": 421
+    },
+    {
+      "blue": "B",
+      "purple": "C",
+      "seed": 422
+    }
+  ],
+  "measuredEpisodeCount": 6,
+  "prefixEpisodeCount": 2,
+  "totalMeasuredTicks": 3600,
+  "totalMeasuredApiSteps": 72,
+  "totalMeasuredSimulatedSeconds": 180.0,
+  "totalWallSecondsIncludingPrefixAndVersions": 49.50245840000025,
+  "checks": {
+    "same_seed_same_prefix_observations_and_actions": true,
+    "reset_uses_new_process": true,
+    "all_15_champions_on_both_teams": true,
+    "one_and_two_workers_same_workload": true,
+    "all_finite_episodes_passed": true,
+    "two_workers_owned_separate_python_processes": true
+  },
+  "episodeChecksPassed": 598,
+  "failedEpisodeChecks": [],
+  "environmentErrorCount": 0,
+  "engineErrorCounterTotals": {
+    "errors": 0,
+    "warnings": 1228,
+    "exceptions": 0,
+    "diagnosticLines": 1228,
+    "suppressedLines": 428
+  },
+  "warnings": {
+    "perMeasuredEpisode": 156,
+    "perPrefixEpisode": 146,
+    "suppressedPerMeasuredEpisode": 56,
+    "suppressedPerPrefixEpisode": 46,
+    "observedLogCategory": "Could not find script",
+    "observedScriptFamilies": [
+      "CharScripts.CharScriptSRUAP_Turret_Order1..5",
+      "CharScripts.CharScriptSRUAP_Turret_Chaos1..5",
+      "AIScripts. (empty name)",
+      "ItemPassives.ItemID_1500..1504"
+    ],
+    "note": "Warnings are preserved, not reclassified as errors or silently removed. Log text is capped by the engine; counters include suppressed lines."
+  },
+  "groups": [
+    {
+      "workers": 1,
+      "passed": true,
+      "pythonWorkerPids": [
+        16732
+      ],
+      "pythonWorkerExitCodes": [
+        0
+      ],
+      "wallSeconds": 23.065494500000568,
+      "ticks": 1800,
+      "steps": 36,
+      "simulatedSeconds": 90.0,
+      "ticksPerSecondIncludingLifecycle": 78.03864772983539,
+      "apiStepsPerSecondIncludingLifecycle": 1.5607729545967077,
+      "simulatedSecondsPerWallSecondIncludingLifecycle": 3.9019323864917697,
+      "observedPeakAggregateEngineWorkingSetBytes": 206123008,
+      "aggregateMemorySamples": 40,
+      "maxObservedLiveEngineProcesses": 1,
+      "perProcessPeakWorkingSetBytes": [
+        242020352,
+        248397824,
+        243130368
+      ],
+      "memoryApi": "GetProcessMemoryInfo",
+      "memoryReadErrors": [
+        null,
+        null,
+        null
+      ],
+      "actionsSubmitted": {
+        "upgrade": 30,
+        "buy": 30,
+        "move": 60,
+        "noop": 210,
+        "stop": 30
+      },
+      "actionsHandlerAccepted": {
+        "upgrade": 30,
+        "buy": 30,
+        "move": 60,
+        "noop": 210,
+        "stop": 30
+      },
+      "stepWallSecondsExcludingLifecycle": 4.038769499999944
+    },
+    {
+      "workers": 2,
+      "passed": true,
+      "pythonWorkerPids": [
+        6712,
+        30128
+      ],
+      "pythonWorkerExitCodes": [
+        0,
+        0
+      ],
+      "wallSeconds": 13.74342549999983,
+      "ticks": 1800,
+      "steps": 36,
+      "simulatedSeconds": 90.0,
+      "ticksPerSecondIncludingLifecycle": 130.97171443902556,
+      "apiStepsPerSecondIncludingLifecycle": 2.6194342887805115,
+      "simulatedSecondsPerWallSecondIncludingLifecycle": 6.548585721951278,
+      "observedPeakAggregateEngineWorkingSetBytes": 405872640,
+      "aggregateMemorySamples": 27,
+      "maxObservedLiveEngineProcesses": 2,
+      "perProcessPeakWorkingSetBytes": [
+        247885824,
+        246296576,
+        243941376
+      ],
+      "memoryApi": "GetProcessMemoryInfo",
+      "memoryReadErrors": [
+        null,
+        null,
+        null
+      ],
+      "actionsSubmitted": {
+        "upgrade": 30,
+        "buy": 30,
+        "move": 60,
+        "noop": 210,
+        "stop": 30
+      },
+      "actionsHandlerAccepted": {
+        "upgrade": 30,
+        "buy": 30,
+        "move": 60,
+        "noop": 210,
+        "stop": 30
+      },
+      "stepWallSecondsExcludingLifecycle": 3.637242400001014
+    }
+  ],
+  "measuredThroughputRatioTwoWorkersOverOneIncludingLifecycle": 1.6782929772494384,
+  "processes": [
+    {
+      "kind": "measured",
+      "seed": 420,
+      "pid": 30676,
+      "lastClosedPid": 30676,
+      "exitCode": 0,
+      "processExitedAfterClose": true,
+      "reaped": true,
+      "ticks": 600,
+      "steps": 12,
+      "finalStatus": {
+        "terminated": false,
+        "truncated": true,
+        "invalid": false,
+        "winner": null,
+        "gameTimeMs": 30000
+      }
+    },
+    {
+      "kind": "measured",
+      "seed": 421,
+      "pid": 6892,
+      "lastClosedPid": 6892,
+      "exitCode": 0,
+      "processExitedAfterClose": true,
+      "reaped": true,
+      "ticks": 600,
+      "steps": 12,
+      "finalStatus": {
+        "terminated": false,
+        "truncated": true,
+        "invalid": false,
+        "winner": null,
+        "gameTimeMs": 30000
+      }
+    },
+    {
+      "kind": "measured",
+      "seed": 422,
+      "pid": 31396,
+      "lastClosedPid": 31396,
+      "exitCode": 0,
+      "processExitedAfterClose": true,
+      "reaped": true,
+      "ticks": 600,
+      "steps": 12,
+      "finalStatus": {
+        "terminated": false,
+        "truncated": true,
+        "invalid": false,
+        "winner": null,
+        "gameTimeMs": 30000
+      }
+    },
+    {
+      "kind": "measured",
+      "seed": 420,
+      "pid": 9776,
+      "lastClosedPid": 9776,
+      "exitCode": 0,
+      "processExitedAfterClose": true,
+      "reaped": true,
+      "ticks": 600,
+      "steps": 12,
+      "finalStatus": {
+        "terminated": false,
+        "truncated": true,
+        "invalid": false,
+        "winner": null,
+        "gameTimeMs": 30000
+      }
+    },
+    {
+      "kind": "measured",
+      "seed": 421,
+      "pid": 13808,
+      "lastClosedPid": 13808,
+      "exitCode": 0,
+      "processExitedAfterClose": true,
+      "reaped": true,
+      "ticks": 600,
+      "steps": 12,
+      "finalStatus": {
+        "terminated": false,
+        "truncated": true,
+        "invalid": false,
+        "winner": null,
+        "gameTimeMs": 30000
+      }
+    },
+    {
+      "kind": "measured",
+      "seed": 422,
+      "pid": 30380,
+      "lastClosedPid": 30380,
+      "exitCode": 0,
+      "processExitedAfterClose": true,
+      "reaped": true,
+      "ticks": 600,
+      "steps": 12,
+      "finalStatus": {
+        "terminated": false,
+        "truncated": true,
+        "invalid": false,
+        "winner": null,
+        "gameTimeMs": 30000
+      }
+    },
+    {
+      "kind": "prefix",
+      "seed": 420,
+      "pid": 15180,
+      "lastClosedPid": 15180,
+      "exitCode": 0,
+      "processExitedAfterClose": true,
+      "reaped": true,
+      "ticks": 20,
+      "steps": 1,
+      "finalStatus": {
+        "terminated": false,
+        "truncated": false,
+        "invalid": false,
+        "winner": null,
+        "gameTimeMs": 1000
+      }
+    },
+    {
+      "kind": "prefix",
+      "seed": 420,
+      "pid": 14392,
+      "lastClosedPid": 14392,
+      "exitCode": 0,
+      "processExitedAfterClose": true,
+      "reaped": true,
+      "ticks": 20,
+      "steps": 1,
+      "finalStatus": {
+        "terminated": false,
+        "truncated": false,
+        "invalid": false,
+        "winner": null,
+        "gameTimeMs": 1000
+      }
+    }
+  ],
+  "reproducibilityPrefix": {
+    "seed": 420,
+    "ticksEach": 20,
+    "simulatedSecondsEach": 1,
+    "apiStepsEach": 1,
+    "transcriptSha256": "6b0d29385c21a6870fdda2ebe1a24750badea9d2503bfd7142a11fe33393c09f",
+    "sameHashBothRuns": true,
+    "freshProcessPids": [
+      15180,
+      14392
+    ],
+    "scope": "Exact same-seed started/stepped fog-filtered responses and echoed fixed test actions; no privileged telemetry"
+  },
+  "commands": {
+    "build": "pwsh -NoProfile -File tools/Release/Build-TrainingRuntime.ps1 -OutputDirectory artifacts/training-runtime",
+    "validate": "python tools/TrainingValidation/run_validation.py --dotnet dotnet --pwsh pwsh --runtime-dir artifacts/training-runtime --run-root artifacts/training-validation/runs --output artifacts/training-validation/summary.json",
+    "unitTests": "python -m unittest discover -s tools/TrainingValidation/tests -v"
+  },
+  "limitations": [
+    "Six measured 30-second episodes and two one-second prefixes; no full match, training, model inference, or proof of long-match stability.",
+    "Fixed diagnostic actions: upgrade, buy boots, move, stop, noop. This short run does not exercise combat; earlier release evidence is separate.",
+    "Group throughput includes Python startup, profile generation, reset, stepping and close; warm caches and a single local repetition can affect comparison.",
+    "Aggregate engine RSS is an observed sampled sum after reset returns and can miss startup peaks. Per-process OS peak RSS includes startup. Python/model/GPU memory is excluded.",
+    "Runtime ready remains diagnostic with contentValidated=false; pinned identity and strict catalog checks do not imply all gameplay is validated."
+  ],
+  "postRunCliGuardFix": {
+    "change": "Reject tick batches that leave fewer than six complete action calls (max 100/150/200 ticks for 30/45/60 seconds).",
+    "validation": "Six pure unit tests passed, including rejected and accepted CLI boundary cases; benchmark default remains 50 ticks and was not repeated."
+  }
+}

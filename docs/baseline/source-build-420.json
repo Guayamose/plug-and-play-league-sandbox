@@ -1,0 +1,41 @@
+{
+  "schemaVersion": 1,
+  "clientDate": "2026-12-06",
+  "scope": "Source build and bounded verification before public-clone verification",
+  "sdkVersion": "6.0.428",
+  "sourceGit": {
+    "revision": "2a470b7f736ab36c228155dd4a2d845d02c01811",
+    "workingTreeDirty": true
+  },
+  "buildTimestamp": "2026-12-06T00:00:00Z",
+  "engineSha256": "abfb30a03abf365752bda410f796a48765b5c94f7869aa489061b9179dee7d1b",
+  "workerSha256": "0b24985230083b19c93c4b8c110b11b3120df5813ac6c1ff4b80cfa82b0b1c6a",
+  "catalogSha256": "aa1d6f6546c6aee333d4178f119b703fc96d14410b6af7d6bf47d41190840a0d",
+  "contentIdentity": {
+    "kind": "content-path-sha256-v1",
+    "fingerprintSha256": "ede06674083d8b4d2f62fae9977175a98b71a3050960ed02e1153d281a3ec101",
+    "fileCount": 6304
+  },
+  "twoIndependentBuilds": {
+    "engineIdentical": true,
+    "workerIdentical": true,
+    "catalogIdentical": true,
+    "fileCountEach": 56
+  },
+  "checks": {
+    "coreTestsPassed": 223,
+    "coreTestsFailed": 0,
+    "apiContractTestsPassed": 23,
+    "apiContractTestsFailed": 0,
+    "realCliSteps": 20,
+    "realCliTicks": 40,
+    "realCliActorViews": 10,
+    "realCliProcessReaped": true
+  },
+  "runtimeValidation": "../../tools/TrainingValidation/release-validation-420.json",
+  "limitations": [
+    "Initial builds record a dirty working tree; subsequent public checkout verification is recorded separately.",
+    "R5 long-match evidence is historical and is not rerun by these finite checks.",
+    "Warnings about absent script hooks remain visible; no claim of complete Riot behavior."
+  ]
+}

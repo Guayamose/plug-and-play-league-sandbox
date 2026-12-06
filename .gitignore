@@ -312,3 +312,7 @@ GameServer/Settings/GameInfo.json
 GameServerConsole/Settings/GameInfo.json
 GameServerConsole/Settings/GameServerSettings.json
 MigrationBackup/
+
+# Release source scripts are tracked; generated outputs remain ignored.
+!tools/Release/
+!tools/Release/**

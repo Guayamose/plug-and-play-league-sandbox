@@ -1,17 +1,21 @@
-# Instalación y entrega headless 4.20
+<a id="instalación-y-entrega-headless-420"></a>
 
-Plug & Play League Sandbox — by Guayamose ofrece un runtime local de investigación para 15 campeones, diez actores y el catálogo aceptado de 74 objetos. Esta guía utiliza el motor real a través de una API Python síncrona. No requiere cliente gráfico, Gym ni bibliotecas de aprendizaje y no define modelo, política o recompensa.
+# Headless 4.20 installation and release
 
-## Instalar y obtener las fuentes en Windows
+Plug & Play League Sandbox — by Guayamose provides a local research runtime for 15 champions, ten actors and the accepted 74-item catalog. This guide uses the real engine through a synchronous Python API. It requires no graphical client, Gym or learning libraries and defines no model, policy or reward.
 
-Instala estas herramientas y vuelve a abrir la terminal para que sus ejecutables estén en `PATH`:
+<a id="instalar-y-obtener-las-fuentes-en-windows"></a>
 
-- Git para Windows.
-- .NET **SDK 6.0.428**, incluido su runtime. El repositorio fija esa versión con `global.json` y no permite sustituirla por un SDK posterior.
-- Python **3.9 o posterior**, disponible como `python`.
-- PowerShell **7**, disponible como `pwsh`. Ejecuta los comandos de esta guía dentro de esa terminal.
+## Install tools and obtain the source on Windows
 
-Clona en un directorio nuevo. Las opciones siguientes se aplican al comando y no cambian la configuración global de Git:
+Install these tools and reopen your terminal so their executables are available on `PATH`:
+
+- Git for Windows.
+- .NET **SDK 6.0.428**, including its runtime. The repository pins this version through `global.json` and does not allow a newer SDK to replace it.
+- Python **3.9 or later**, available as `python`.
+- PowerShell **7**, available as `pwsh`. Run this guide's commands in that terminal.
+
+Clone into a new directory. These options apply to the command and do not change global Git settings:
 
 ```powershell
 git -c core.longpaths=true -c core.autocrlf=true clone --recurse-submodules https://github.com/Guayamose/plug-and-play-league-sandbox.git
@@ -22,29 +26,31 @@ python --version
 pwsh --version
 ```
 
-El checkout recursivo debe incluir `Content/LeagueSandbox-Default`, servido por el repositorio de datos de Guayamose, y `LeaguePackets`. Ambos repositorios están publicados; la etiqueta `v0.1.0` identifica esta entrega. Si se omitieron los submódulos al clonar, inicialízalos con:
+The recursive checkout must include `Content/LeagueSandbox-Default`, served by Guayamose's data repository, and `LeaguePackets`. Both repositories are published; tag `v0.1.0` identifies this release. If you omitted the submodules when cloning, initialize them with:
 
 ```powershell
 git -c core.longpaths=true -c core.autocrlf=true submodule update --init --recursive
 ```
 
-El uso de `core.autocrlf=true` es necesario para reproducir los bytes históricos de Default, que no tiene atributos propios. No conviertas los finales de línea de Content. La identidad esperada es `content-path-sha256-v1`, 6.304 archivos, fingerprint SHA-256 `ede06674083d8b4d2f62fae9977175a98b71a3050960ed02e1153d281a3ec101`. Consulta la [política de extracción](validated-checkout-420.md).
+Using `core.autocrlf=true` is necessary to reproduce Default's historical bytes because it has no attributes of its own. Do not convert Content's line endings. The expected identity is `content-path-sha256-v1`, 6,304 files, SHA-256 fingerprint `ede06674083d8b4d2f62fae9977175a98b71a3050960ed02e1153d281a3ec101`. See the [checkout policy](validated-checkout-420.md).
 
-`dotnet --version`, ejecutado en la raíz, debe devolver `6.0.428`. Si utilizas un SDK portable, pasa su ruta a `-DotnetPath` al compilar y a `dotnet=` en la API o `--dotnet` en los ejemplos. `pwsh` admite igualmente una ruta explícita mediante `pwsh=` o `--pwsh`. No hace falta copiar las rutas locales de la evidencia R5.
+Run from the root, `dotnet --version` must return `6.0.428`. If you use a portable SDK, pass its path through `-DotnetPath` when building and `dotnet=` in the API or `--dotnet` in the examples. `pwsh` likewise accepts an explicit path through `pwsh=` or `--pwsh`. You do not need to copy the local paths from the R5 evidence.
 
-## Compilar un runtime ligado a las fuentes
+<a id="compilar-un-runtime-ligado-a-las-fuentes"></a>
 
-Desde la raíz, en PowerShell 7:
+## Build a runtime bound to its source
+
+From the repository root in PowerShell 7:
 
 ```powershell
 ./tools/Release/Build-TrainingRuntime.ps1 -DotnetPath (Get-Command dotnet).Source
 ```
 
-El resultado se escribe en `artifacts/training-runtime`. El destino debe ser nuevo: para conservar un resultado previo, selecciona otro con `-OutputDirectory artifacts/training-runtime-b`. El builder ejecuta `dotnet restore` y recompila el worker y sus referencias en Release. Necesita acceso a los paquetes NuGet o una caché que ya los contenga; `-PackageCache` permite seleccionar una caché existente. No se presupone una descarga sin caché ni funcionamiento sin conexión.
+The output is written to `artifacts/training-runtime`. The destination must be new: to retain an earlier result, choose another with `-OutputDirectory artifacts/training-runtime-b`. The builder runs `dotnet restore` and rebuilds the worker and its references in Release mode. It needs access to NuGet packages or a cache that already contains them; `-PackageCache` selects an existing cache. An empty-cache download or offline operation is not assumed.
 
-La compilación usa modo determinista, un mapa estable de rutas y la fecha fija `2026-12-06T00:00:00Z`. Comprueba Content, conserva `supported-catalog-420.source-r5.json` y crea un catálogo vinculado al hash del motor nuevo. `runtime-manifest.json` registra SDK, opciones, revisión Git, estado de cambios locales e identidades de los artefactos. Su estado inicial es `built_content_bound_pending_validation`: la evidencia R5 conservada sigue siendo histórica.
+The build uses deterministic mode, a stable source path map and the fixed timestamp `2026-12-06T00:00:00Z`. It checks Content, preserves `supported-catalog-420.source-r5.json` and creates a catalog bound to the new engine hash. `runtime-manifest.json` records the SDK, options, Git revision, working-tree state and artifact identities. Its initial status is `built_content_bound_pending_validation`: the retained R5 evidence remains historical.
 
-Para comprobar la reproducibilidad de los binarios, ejecuta dos builds sobre las mismas fuentes sin cambiarlas y compara los campos `engineSha256` y `workerSha256`:
+To check binary reproducibility, run two builds against unchanged source and compare `engineSha256` and `workerSha256`:
 
 ```powershell
 ./tools/Release/Build-TrainingRuntime.ps1 -DotnetPath (Get-Command dotnet).Source -OutputDirectory artifacts/repro-a
@@ -57,11 +63,13 @@ $buildB = Get-Content artifacts/repro-b/runtime-manifest.json -Raw | ConvertFrom
 }
 ```
 
-Ambos valores deben ser `True`. Esto compara los dos binarios, sin afirmar identidad de todos los archivos de salida o de toda la información del manifiesto. Más detalles en [tools/Release/README.md](../tools/Release/README.md).
+Both values must be `True`. This compares the two binaries without claiming that every output file or every manifest field is identical. See [tools/Release/README.md](../tools/Release/README.md) for details.
 
-## Usar reset, step y close desde Python
+<a id="usar-reset-step-y-close-desde-python"></a>
 
-Guarda este código como `example.py` en la raíz y ejecuta `python example.py`:
+## Use reset, step and close from Python
+
+Save this code as `example.py` in the root and run `python example.py`:
 
 ```python
 from tools.TrainingEnvironment import LocalEnvironment
@@ -72,7 +80,7 @@ env = LocalEnvironment(
 )
 try:
     response = env.reset(seed=420)
-    print("Actores:", len(response["observations"]))
+    print("Actors:", len(response["observations"]))
     for _ in range(10):
         if any(response[flag] for flag in ("terminated", "truncated", "invalid")):
             break
@@ -87,51 +95,55 @@ finally:
     env.close()
 ```
 
-La construcción de `LocalEnvironment` comprueba los artefactos sin iniciar un worker. `reset` genera el perfil, inicia un proceso nuevo y realiza las operaciones reales de inicialización y arranque. Otro `reset` cierra y recoge el proceso anterior; `close` es idempotente y actúa sobre el proceso que posee esa instancia. También se puede utilizar `with LocalEnvironment(...) as env:` para cerrar automáticamente.
+Constructing `LocalEnvironment` checks the artifacts without starting a worker. `reset` generates the profile, starts a new process and performs the real initialization and startup operations. Another `reset` closes and reaps the previous process; `close` is idempotent and acts on the process owned by that instance. You can also use `with LocalEnvironment(...) as env:` for automatic closure.
 
-El perfil predeterminado enfrenta Garen/Amumu/Annie/Ashe/Leona contra Malphite/Warwick/Brand/Ezreal/Janna. Se pueden pasar dos listas de cinco nombres mediante `blue_roster` y `purple_roster` en `reset`. Los 15 nombres aceptados y las restricciones de acciones se detallan en [la documentación de la API](../tools/TrainingEnvironment/README.md).
+The default profile matches Garen/Amumu/Annie/Ashe/Leona against Malphite/Warwick/Brand/Ezreal/Janna. You can pass two lists of five names through `blue_roster` and `purple_roster` in `reset`. The 15 accepted names and action constraints are detailed in the [API documentation](../tools/TrainingEnvironment/README.md).
 
-`step` acepta entre 1 y 200 ticks; cada tick equivale a 50 ms simulados. `observe` devuelve la observación actual sin avanzar. El límite predeterminado del episodio es de 3.600.000 ms, configurable entre 50 y 7.200.000 ms en múltiplos de 50. La velocidad de pared no controla el tiempo simulado. Maná, enfriamientos y súbditos están activos y las trampas desactivadas.
+`step` accepts 1 to 200 ticks; each tick represents 50 simulated milliseconds. `observe` returns the current observation without advancing. The default episode limit is 3,600,000 ms, configurable from 50 to 7,200,000 ms in multiples of 50. Wall-clock speed does not control simulated time. Mana costs, cooldowns and minions are enabled, and cheats are disabled.
 
-Las respuestas conservan diez vistas individuales filtradas por visión. No fusionan el conocimiento de los actores. `terminated` significa victoria o final del motor; `truncated`, límite de tiempo simulado; `invalid`, fallo que invalida el episodio. Una solicitud rechazada puede devolver `type="error"` sin invalidar el episodio. Los fallos de proceso, protocolo o timeout generan excepciones y recogen el proceso hijo.
+Responses retain ten individual views filtered by vision. They do not merge actors' knowledge. `terminated` means an engine victory or completed game; `truncated` means the simulated-time limit; `invalid` means a failure that invalidates the episode. A rejected request can return `type="error"` without invalidating the episode. Process, protocol or timeout failures raise exceptions and reap the child process.
 
-El arranque exige verificar el manifiesto, hashes, catálogo estricto e identidad de Content. Las etiquetas históricas `mode="diagnostic"` y `contentValidated=false` del handshake se conservan; no sustituyen a la comprobación `ready["itemCatalog"]["runtimeIdentityVerified"]`, que debe ser verdadera. No uses un directorio antiguo de binarios sin manifiesto como alternativa.
+Startup requires verification of the manifest, hashes, strict catalog and Content identity. The handshake retains its historical `mode="diagnostic"` and `contentValidated=false` labels; these do not replace the `ready["itemCatalog"]["runtimeIdentityVerified"]` check, which must be true. Do not substitute an old binary directory without a manifest.
 
-## Prueba breve y lectura de los resultados
+<a id="prueba-breve-y-lectura-de-los-resultados"></a>
 
-Primero puede comprobarse el transporte sin interfaz gráfica:
+## Run a short check and read the results
+
+First, you can check transport without a graphical interface:
 
 ```powershell
 python tools/TrainingEnvironment/run.py --runtime-dir artifacts/training-runtime --seed 420 --steps 10 --ticks 20
 ```
 
-Para ejecutar la validación del motor a través de la API:
+To validate the engine through the API:
 
 ```powershell
 python tools/TrainingValidation/run_validation.py --dotnet (Get-Command dotnet).Source --pwsh (Get-Command pwsh).Source --runtime-dir artifacts/training-runtime --run-root artifacts/training-validation/runs --output artifacts/training-validation/summary.json
 ```
 
-La carga predeterminada son seis episodios de 30 segundos simulados: tres composiciones con un worker y las mismas tres con dos procesos Python independientes, cada uno dueño de su worker. Las composiciones A/B, C/A y B/C cubren los 15 campeones en ambos equipos. Otro par de reinicios compara un prefijo de 20 ticks con la misma semilla. No se llega al nexo.
+The default workload is six episodes of 30 simulated seconds: three compositions with one worker, then the same three with two independent Python processes, each owning its own worker. Compositions A/B, C/A and B/C cover all 15 champions on both teams. Another pair of resets compares a 20-tick prefix with the same seed. No match reaches the Nexus.
 
-El resumen JSON guarda las versiones e identidades, acciones, ticks, estados, errores, PIDs y códigos de cierre. El código de salida 0 indica que pasaron las comprobaciones; 1 indica una comprobación fallida o un error de entorno. Conserva el resumen y los directorios de ejecución junto con el manifiesto del runtime que lo produjo.
+The JSON summary records versions and identities, actions, ticks, states, errors, PIDs and exit codes. Exit code 0 means the checks passed; 1 means a failed check or an environment error. Retain the summary and run directories alongside the manifest of the runtime that produced them.
 
-La tasa por episodio excluye `reset` y `close`; la tasa del grupo incluye arranque, reinicio, pasos y cierre. La memoria es una muestra de la suma del working set de los procesos de motor activos en Windows y puede ser nula si no se pudo consultar. No representa memoria de GPU, del modelo o de todo el entrenamiento. No hay un umbral de rendimiento inventado; estos episodios breves tampoco establecen estabilidad en partidas largas. Véase [TrainingValidation](../tools/TrainingValidation/README.md).
+Per-episode throughput excludes `reset` and `close`; group throughput includes startup, reset, stepping and closure. Memory is a sampled sum of the active engine processes' working sets on Windows and can be null when it could not be queried. It does not represent GPU, model or total training memory. There is no invented performance threshold; these short episodes also do not establish long-match stability. See [TrainingValidation](../tools/TrainingValidation/README.md).
 
-Las comprobaciones de contrato se ejecutan por separado y no prueban la corrección del motor o de Content:
+Contract checks run separately and do not prove engine or Content correctness:
 
 ```powershell
 python -m unittest discover -s tools/TrainingEnvironment/tests -v
 python -m unittest discover -s tools/TrainingValidation/tests -v
 ```
 
-## Registro de resultados
+<a id="registro-de-resultados"></a>
 
-El resumen portable de la validación nueva se publica en [tools/TrainingValidation/release-validation-420.json](../tools/TrainingValidation/release-validation-420.json). En la ejecución de entrega pasaron los seis episodios de 30 segundos simulados y la comparación de los dos prefijos. También pasaron 223 pruebas del núcleo, 23 de contrato de la API y seis unitarias del harness. El [registro de compilación](baseline/source-build-420.json) confirma dos builds independientes con hashes idénticos de motor, worker y catálogo e identifica la revisión con sus cambios locales. Estos conjuntos tienen alcances distintos y se mantienen separados de la evidencia histórica R5.
+## Results record
 
-La tasa observada del grupo, incluyendo el ciclo de vida de los procesos, fue de 3,90 veces el tiempo real con un worker y 6,55 veces en agregado con dos workers, una relación de 1,68. El máximo de las muestras del working set agregado de los motores fue de 196,6 MiB con uno y 387,1 MiB con dos. Ese muestreo comienza después del reset y puede omitir picos del arranque; el JSON conserva también los picos del sistema operativo por proceso. Son medidas de esa ejecución breve en su máquina, sin modelo ni entrenamiento; no se extrapolan a otras máquinas o a partidas largas.
+The portable summary of the new validation is published in [tools/TrainingValidation/release-validation-420.json](../tools/TrainingValidation/release-validation-420.json). The release run passed all six 30-second simulated episodes and the comparison of the two prefixes. All 223 core tests, 23 API contract tests and six harness unit tests also passed. The [source build record](baseline/source-build-420.json) confirms two independent builds with identical engine, worker and catalog hashes and identifies the revision and its local changes. These sets have distinct scopes and remain separate from the historical R5 evidence.
 
-Persistieron avisos de hooks no encontrados: 156 por episodio medido y 146 por prefijo, 1.228 en total incluyendo las líneas suprimidas por el límite del log. La ejecución breve pasó sus comprobaciones, con cero errores y excepciones del motor, pero esos avisos siguen siendo una limitación que debe conservarse en la lectura del resultado. La corrección posterior de los límites de ticks de la CLI pasó seis pruebas unitarias; esa primera medición usa los 50 ticks predeterminados.
+Observed group throughput, including process lifecycles, was 3.90 times real time with one worker and 6.55 times in aggregate with two workers, a ratio of 1.68. The maximum sampled aggregate engine working set was 196.6 MiB with one worker and 387.1 MiB with two. Sampling begins after reset and can miss startup peaks; the JSON also retains the operating system's per-process peaks. These measurements describe that short run on its machine, without a model or training; they are not extrapolated to other machines or long matches.
 
-La [verificación del clon público](baseline/public-clone-420.json) registra una segunda ejecución completa del harness después de la corrección. Se descargó la revisión `85f19f9c1d99e15172a0a2a5e2b8916d8eeaf155` y sus submódulos desde GitHub, sin cambios locales, y se compiló desde fuentes. Los hashes de motor y worker coinciden con los dos builds anteriores. Pasaron otros seis episodios y dos prefijos, con el mismo hash de observaciones del prefijo y ocho procesos cerrados con código 0. El commit posterior añade únicamente documentación y este registro. Las diferencias de rendimiento entre ambas ejecuciones reflejan también arranque y cachés; no son una mejora del motor.
+Missing-hook warnings persisted: 156 per measured episode and 146 per prefix, totaling 1,228 including lines suppressed by the log limit. The short run passed its checks with zero engine errors and exceptions, but those warnings remain a limitation when interpreting the result. The subsequent CLI tick-limit fix passed six unit tests; the first measurement uses the default 50 ticks.
 
-La [base histórica R5](baseline/runtime-r5.json) conserva la evidencia anterior y sus identidades. Su aceptación no equivale a la de un runtime recién compilado. El [estado de la base](../ENTORNO_BASELINE.md) mantiene separados ambos conjuntos de evidencia.
+The [public-clone verification](baseline/public-clone-420.json) records a second complete harness run after that fix. Revision `85f19f9c1d99e15172a0a2a5e2b8916d8eeaf155` and its submodules were downloaded from GitHub with no local changes, then built from source. The engine and worker hashes match the two earlier builds. Another six episodes and two prefixes passed, with the same prefix observation hash and eight processes closed with exit code 0. The subsequent commit adds only documentation and this record. Performance differences between the two runs also reflect startup and caches; they are not an engine improvement.
+
+The [historical R5 baseline](baseline/runtime-r5.json) retains the earlier evidence and its identities. Its acceptance is not equivalent to acceptance of a newly built runtime. The [baseline status](../ENTORNO_BASELINE.md) keeps both sets of evidence separate.

@@ -1,0 +1,182 @@
+{
+  "schemaVersion": 1,
+  "measuredFor": "Plug & Play League Sandbox by Guayamose v0.1.0",
+  "clientDate": "2026-12-06",
+  "originalRepository": "https://github.com/LeagueSandbox/GameServer",
+  "originalCommit": "b37c75483abf66048af7c914e7fab700efaa5e21",
+  "releaseCommit": "7930ef16b071d3933ce627105d27b9e9a997e436",
+  "releaseTag": "v0.1.0",
+  "method": {
+    "diff": "git diff --numstat --no-renames <originalCommit> <releaseCommit>",
+    "fileStatus": "git diff --name-status --no-renames <originalCommit> <releaseCommit>",
+    "physicalLines": "Count splitlines() of committed blobs from git ls-tree and git cat-file --batch; not working-tree or generated files.",
+    "gameSource": "Only .cs files under Content/LeagueSandbox-Scripts and the listed engine/server directories.",
+    "engineServerDirectories": [
+      "GameServerLib/",
+      "GameServerCore/",
+      "GameMaths/",
+      "QuadTree/",
+      "GameServerConsole/",
+      "GameServer/"
+    ],
+    "supportCodeSuffixes": [
+      ".cs",
+      ".cs.test",
+      ".py",
+      ".ps1",
+      ".psm1",
+      ".sh",
+      ".bat",
+      ".cmd"
+    ],
+    "comparisonFrozen": "Counts refer to the two exact commits, before these contribution documents were added."
+  },
+  "gameSource": {
+    "gameScriptsCSharp": {
+      "changedFiles": 191,
+      "addedLines": 9639,
+      "deletedLines": 1312,
+      "binaryFiles": 0,
+      "netLines": 8327,
+      "original": {
+        "files": 248,
+        "physicalLines": 16543
+      },
+      "release": {
+        "files": 383,
+        "physicalLines": 24870
+      },
+      "newFiles": 135,
+      "modifiedFiles": 56,
+      "removedFiles": 0,
+      "netGrowthPercent": 50.335489330834804
+    },
+    "engineServerCSharp": {
+      "changedFiles": 58,
+      "addedLines": 2759,
+      "deletedLines": 951,
+      "binaryFiles": 0,
+      "netLines": 1808,
+      "original": {
+        "files": 388,
+        "physicalLines": 39780
+      },
+      "release": {
+        "files": 396,
+        "physicalLines": 41588
+      },
+      "newFiles": 8,
+      "modifiedFiles": 50,
+      "removedFiles": 0,
+      "netGrowthPercent": 4.544997486173963
+    }
+  },
+  "gameSourceTotal": {
+    "changedFiles": 249,
+    "newFiles": 143,
+    "modifiedFiles": 106,
+    "removedFiles": 0,
+    "addedLines": 12398,
+    "deletedLines": 2263,
+    "netLines": 10135,
+    "originalPhysicalLines": 56323,
+    "releasePhysicalLines": 66458,
+    "netGrowthPercent": 17.994425012872185
+  },
+  "supportCodeTotal": {
+    "changedFiles": 145,
+    "addedLines": 20728,
+    "deletedLines": 1,
+    "netLines": 20727
+  },
+  "allRootRepositoryChanges": {
+    "changedFiles": 1143,
+    "addedLines": 325495,
+    "deletedLines": 2273,
+    "netLines": 323222
+  },
+  "rootDiffCategories": {
+    "otherFiles": {
+      "changedFiles": 105,
+      "addedLines": 25295,
+      "deletedLines": 9,
+      "binaryFiles": 0,
+      "netLines": 25286
+    },
+    "gameScriptsCSharp": {
+      "changedFiles": 191,
+      "addedLines": 9639,
+      "deletedLines": 1312,
+      "binaryFiles": 0,
+      "netLines": 8327
+    },
+    "markdownDocumentation": {
+      "changedFiles": 85,
+      "addedLines": 4513,
+      "deletedLines": 0,
+      "binaryFiles": 0,
+      "netLines": 4513
+    },
+    "engineServerCSharp": {
+      "changedFiles": 58,
+      "addedLines": 2759,
+      "deletedLines": 951,
+      "binaryFiles": 0,
+      "netLines": 1808
+    },
+    "otherTestsToolsUtilitiesCode": {
+      "changedFiles": 131,
+      "addedLines": 18985,
+      "deletedLines": 1,
+      "binaryFiles": 0,
+      "netLines": 18984
+    },
+    "jsonDataFixturesResults": {
+      "changedFiles": 559,
+      "addedLines": 262561,
+      "deletedLines": 0,
+      "binaryFiles": 0,
+      "netLines": 262561
+    },
+    "profilesAndBuildCode": {
+      "changedFiles": 4,
+      "addedLines": 236,
+      "deletedLines": 0,
+      "binaryFiles": 0,
+      "netLines": 236
+    },
+    "headlessWorkerCode": {
+      "changedFiles": 7,
+      "addedLines": 1120,
+      "deletedLines": 0,
+      "binaryFiles": 0,
+      "netLines": 1120
+    },
+    "pythonApiCode": {
+      "changedFiles": 3,
+      "addedLines": 387,
+      "deletedLines": 0,
+      "binaryFiles": 0,
+      "netLines": 387
+    }
+  },
+  "defaultSubmodule": {
+    "originalCommit": "a81a28558ea0aa4c543ae819f7ad3c4911a8bfe8",
+    "releaseCommit": "ca966de6b249a626a62dbbf21892f3e790eaed7b",
+    "changedJsonFiles": 2,
+    "addedLines": 2,
+    "deletedLines": 2,
+    "files": [
+      "Talents/4252/4252.json",
+      "Talents/4311/4311.json"
+    ],
+    "note": "Measured separately inside the submodule. Root totals include only its Git pointer as +1/-1."
+  },
+  "interpretation": [
+    "Physical source lines include blank lines and comments. Insertions also include rewritten or adapted code.",
+    "Code growth is not a percentage of game completeness, fidelity, test coverage, speed or original authorship.",
+    "Support code includes API, execution, tests, validation, build, manual-play source archives and other utilities.",
+    "JSON counts include data, reference fixtures and test results. They are not executable gameplay code.",
+    "Credits and component licenses remain in the repository; the changes include adaptations from public donor projects."
+  ]
+}

@@ -1,39 +1,51 @@
-# Base y entrega de Plug & Play League Sandbox
+<a id="base-y-entrega-de-plug--play-league-sandbox"></a>
 
-Proyecto de Guayamose basado en League Sandbox. Se conservan el historial, los créditos y las licencias originales. Los forks [Guayamose/plug-and-play-league-sandbox](https://github.com/Guayamose/plug-and-play-league-sandbox) y [Guayamose/plug-and-play-league-sandbox-data](https://github.com/Guayamose/plug-and-play-league-sandbox-data) son públicos. La entrega `v0.1.0` se ha verificado mediante clon recursivo, compilación desde fuentes y ejecución breve real.
+# Plug & Play League Sandbox baseline and release
 
-## Alcance fijado
+A project by Guayamose based on League Sandbox. The original history, credits and licenses are preserved. The [Guayamose/plug-and-play-league-sandbox](https://github.com/Guayamose/plug-and-play-league-sandbox) and [Guayamose/plug-and-play-league-sandbox-data](https://github.com/Guayamose/plug-and-play-league-sandbox-data) forks are public. Release `v0.1.0` has been verified through a recursive clone, a source build and a short run of the real engine.
 
-LoL 4.20: mapa 11 CLASSIC, diez actores y quince campeones: Garen, Malphite, Darius, Amumu, Warwick, XinZhao, Annie, Brand, Veigar, Ezreal, Ashe, Tristana, Leona, Janna y Blitzcrank. El catálogo aceptado es la revisión 2 de 74 objetos. Maná, enfriamientos y súbditos están activos; las trampas están desactivadas y el paso fijo es de 50 ms. Los kits y las reglas corresponden a sus versiones históricas; las incertidumbres están documentadas en las fichas del repositorio.
+<a id="alcance-fijado"></a>
 
-La API Python utiliza el worker sin cliente gráfico. No incluye un modelo entrenado, arquitectura, algoritmo de aprendizaje ni recompensa. El usuario define esos elementos en sus experimentos. Cada `reset` cierra el worker anterior y crea otro; `step` avanza explícitamente la simulación. Las observaciones de los diez actores conservan su propio filtro de visión.
+## Defined scope
 
-## Evidencia histórica R5
+LoL 4.20: map 11 CLASSIC, ten actors and fifteen champions: Garen, Malphite, Darius, Amumu, Warwick, XinZhao, Annie, Brand, Veigar, Ezreal, Ashe, Tristana, Leona, Janna and Blitzcrank. The accepted catalog is revision 2 with 74 items. Mana costs, cooldowns and minions are enabled; cheats are disabled and the fixed tick is 50 ms. Kits and rules follow their historical versions; uncertainties are documented in the repository's reference notes.
 
-La aceptación R5 documenta pruebas de los quince campeones, observaciones individuales filtradas por visión, acciones mediante los handlers del motor, una victoria legal por nexo y comprobaciones de repetición de semillas y aislamiento. La cápsula v2, de 9.435 archivos, fue restaurada y su runtime arrancó con catálogo estricto. Esa evidencia corresponde a los binarios e identidades históricos; no certifica por sí sola el runtime que se vuelva a compilar.
+The Python API uses the worker without a graphical client. It includes no trained model, architecture, learning algorithm or reward. Users define those elements in their experiments. Each `reset` closes the previous worker and creates another; `step` explicitly advances the simulation. Each of the ten actors' observations retains its own vision filter.
 
-Las pruebas completas se conservan localmente en el workspace de Codex, en `work/league-sandbox/critical/final-r5`, `critical/integrated/r5-accepted-aggregate` y `outputs/entorno-420-capsula-v2`. El resumen portable de identidad está en [docs/baseline/runtime-r5.json](docs/baseline/runtime-r5.json). Sus rutas locales describen la procedencia de las pruebas y no son requisitos de instalación. Los resultados pequeños incluidos junto a sus suites conservan su condición histórica; no sustituyen por sí solos a la aceptación integrada final.
+<a id="evidencia-histórica-r5"></a>
 
-## Trabajo de la entrega nueva
+## Historical R5 evidence
 
-1. Se ha compilado desde fuentes mediante `tools/Release/Build-TrainingRuntime.ps1`, con SDK 6.0.428, compilación determinista, fecha fija y manifiesto de hashes. Dos builds independientes produjeron hashes idénticos de motor, worker y catálogo. El builder comprueba la identidad de Content antes de compilar y conserva una copia del catálogo R5 original. El [registro de compilación](docs/baseline/source-build-420.json) identifica las primeras pruebas; el [clon público limpio](docs/baseline/public-clone-420.json) reprodujo los hashes del motor y worker y los 6.304 archivos de Content. Su catálogo derivado incorpora la nueva revisión de fuentes.
-2. Se ha incorporado `tools.TrainingEnvironment.LocalEnvironment`, una API Python de biblioteca estándar con `reset`, `step`, `observe` y `close`. Verifica manifiesto, catálogo, hashes y la identidad declarada por el worker real; conserva perfiles y logs de cada episodio.
-3. Se ha incorporado `tools/TrainingValidation/run_validation.py`, que usa esa API para seis episodios breves, ejecución con uno y dos workers, comparación de un prefijo de semilla y mediciones observadas de tiempo y memoria. Las pruebas de contrato de la API son independientes de esta ejecución del motor.
-4. Pasaron 223 pruebas del núcleo, 23 de contrato de la API, seis pruebas unitarias del harness y la validación real de seis episodios de 30 segundos, con dos prefijos adicionales de semilla. El clon público pasó de nuevo los seis episodios y los dos prefijos, y cerró sus ocho motores con código 0. El [registro de entrega](docs/training-release-420.md#registro-de-resultados) enlaza los resúmenes nuevos y sus mediciones. Los avisos de hooks ausentes permanecen documentados; la aceptación R5 no se atribuye al binario nuevo.
-5. Se publicaron ambos forks, con `main` como rama predeterminada y el commit corregido de Default accesible desde su URL pública. La etiqueta `v0.1.0` identifica la entrega; el registro del clon público indica la revisión exacta compilada antes de añadir la documentación final.
+The R5 acceptance record documents tests of all fifteen champions, individual observations filtered by vision, actions through the engine handlers, a legal Nexus victory, and seed repetition and isolation checks. The v2 capsule, containing 9,435 files, was restored and its runtime started with the strict catalog. That evidence belongs to the historical binaries and identities; it does not independently certify a newly compiled runtime.
 
-La guía reproducible de instalación, compilación y uso está en [docs/training-release-420.md](docs/training-release-420.md). Una compilación correcta prueba su vinculación a fuentes y Content; su manifiesto empieza con `built_content_bound_pending_validation`. La validación posterior establece únicamente el comportamiento que haya comprobado.
+The complete evidence is retained locally in the Codex workspace under `work/league-sandbox/critical/final-r5`, `critical/integrated/r5-accepted-aggregate` and `outputs/entorno-420-capsula-v2`. The portable identity summary is [docs/baseline/runtime-r5.json](docs/baseline/runtime-r5.json). Its local paths describe the evidence's provenance and are not installation requirements. Small results included alongside their suites remain historical; they do not independently replace the final integrated acceptance record.
 
-## Extracción y submódulos
+<a id="trabajo-de-la-entrega-nueva"></a>
 
-Content tiene una identidad por bytes de 6.304 archivos, con fingerprint SHA-256 `ede06674083d8b4d2f62fae9977175a98b71a3050960ed02e1153d281a3ec101`. Consulta [docs/validated-checkout-420.md](docs/validated-checkout-420.md): los saltos de línea forman parte de esa identidad. Usa `core.autocrlf=true` y `core.longpaths=true` al clonar recursivamente y al volver a materializar los submódulos. No ejecutes una conversión masiva de finales de línea sobre Content.
+## Work completed for the new release
 
-Default conserva las correcciones 4252 → 4 y 4311 → 1. Su commit está publicado en el repositorio de datos y la URL del submódulo apunta a ese fork. LeaguePackets permanece en su commit original. La comprobación de una extracción limpia se realiza en otra carpeta, sin sobrescribir el Content de referencia.
+1. The runtime was built from source using `tools/Release/Build-TrainingRuntime.ps1`, SDK 6.0.428, deterministic compilation, a fixed timestamp and a hash manifest. Two independent builds produced identical engine, worker and catalog hashes. The builder checks Content identity before compilation and preserves a copy of the original R5 catalog. The [source build record](docs/baseline/source-build-420.json) identifies the initial checks; the [clean public clone](docs/baseline/public-clone-420.json) reproduced the engine and worker hashes and all 6,304 Content files. Its derived catalog incorporates the new source revision.
+2. `tools.TrainingEnvironment.LocalEnvironment` provides a standard-library Python API with `reset`, `step`, `observe` and `close`. It verifies the manifest, catalog, hashes and the identity attested by the real worker, and retains each episode's profiles and logs.
+3. `tools/TrainingValidation/run_validation.py` uses that API for six short episodes, execution with one and two workers, a same-seed prefix comparison, and observed time and memory measurements. The API contract tests are separate from this engine execution.
+4. All 223 core tests, 23 API contract tests, six harness unit tests, and the real-engine validation of six 30-second episodes with two additional seed prefixes passed. The public clone passed another six episodes and two prefixes, and closed all eight engine processes with exit code 0. The [release results](docs/training-release-420.md#registro-de-resultados) link to the new summaries and measurements. Missing-hook warnings remain documented; R5 acceptance is not attributed to the new binary.
+5. Both forks were published with `main` as their default branch and the corrected Default commit reachable through its public URL. Tag `v0.1.0` identifies the release; the public-clone record gives the exact revision built before the final documentation was added.
 
-## Procedencia y límites
+The reproducible installation, build and usage guide is [docs/training-release-420.md](docs/training-release-420.md). A successful build establishes its binding to source and Content; its manifest initially reports `built_content_bound_pending_validation`. Subsequent validation establishes only the behavior it actually checks.
 
-Nombre visible: Plug & Play League Sandbox — by Guayamose. El fork mantiene la procedencia de LeagueSandbox/GameServer y las licencias por componente, incluida la [AGPL v3](LICENSE) de la raíz.
+<a id="extracción-y-submódulos"></a>
 
-Las fuentes del lanzador nativo se archivan en `tools/ManualPlay420/NativeLauncherSource`; las rutas absolutas se conservan fielmente y todavía requieren trabajo de portabilidad. El cliente Riot, SDK, paquetes, binarios, cachés y partidas locales permanecen fuera del código versionado. La VM antigua y sus diagnósticos se conservan localmente como históricos.
+## Checkout and submodules
 
-Las mediciones breves no establecen capacidad de entrenamiento, estabilidad indefinida, compatibilidad con todos los campeones y objetos ni fidelidad completa al juego original. El cliente gráfico de Riot no se distribuye aquí.
+Content has a byte identity covering 6,304 files, with SHA-256 fingerprint `ede06674083d8b4d2f62fae9977175a98b71a3050960ed02e1153d281a3ec101`. See [docs/validated-checkout-420.md](docs/validated-checkout-420.md): line endings are part of that identity. Use `core.autocrlf=true` and `core.longpaths=true` when cloning recursively and when materializing the submodules again. Do not apply a blanket line-ending conversion to Content.
+
+Default retains the corrections 4252 → 4 and 4311 → 1. Its commit is published in the data repository and the submodule URL points to that fork. LeaguePackets remains at its original commit. A clean checkout is verified in another directory without overwriting the reference Content.
+
+<a id="procedencia-y-límites"></a>
+
+## Provenance and limitations
+
+Display name: Plug & Play League Sandbox — by Guayamose. The fork preserves its LeagueSandbox/GameServer provenance and component licenses, including the root [AGPL v3](LICENSE).
+
+The native launcher's sources are archived in `tools/ManualPlay420/NativeLauncherSource`; their absolute paths are preserved faithfully and still need portability work. The Riot client, SDK, packages, binaries, caches and local matches remain outside versioned source. The old VM and its diagnostics are retained locally as historical material.
+
+Short measurements do not establish training capacity, indefinite stability, compatibility with all champions and items, or complete fidelity to the original game. The Riot graphical client is not distributed here.

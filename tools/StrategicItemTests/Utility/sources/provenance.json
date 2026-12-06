@@ -1,0 +1,21 @@
+{
+  "primary": {
+    "url": "https://ddragon.leagueoflegends.com/cdn/4.20.1/data/en_US/item.json",
+    "file": "riot-item-4.20.1-original.json",
+    "selection": "riot-items-4.20.1-selected.json",
+    "patch": "4.20.1"
+  },
+  "clientDonor": {
+    "repository": "https://github.com/Shadoukita/Chronobreak.git",
+    "commit": "6dcac298fb641547f69d4a9d8c5160165484e7a2",
+    "pathPrefix": "Content/GameClient/DATA/",
+    "license": "Donor files retained as historical evidence, not copied implementation.",
+    "files": ["Items/3190.ini", "Spells/IronStylus.ini", "Spells/ZhonyasHourglass.lua", "Spells/ZhonyasHourglass.ini", "Spells/ZhonyasRingShield.lua"]
+  },
+  "historicalLimits": {
+    "locketActiveRadius": "600 is provisional: Riot DataDragon says nearby; donor spell CastRadius700 is polluted with Nidalee/Takedown tooltip fields and cannot independently establish effective shield radius.",
+    "locketHigherRecipientLevel": "Implements the historical 4.10 change to max(caster,recipient)level. Original Riot4.10 URL is no longer retrievable in this run; DD4.20 does not spell out which level. Bounded behavior tested, not independently primary-certified.",
+    "legionStacking": "One Legion aura per recipient; special legacy interactions with a second aura holder and Aegis3105 are outside accepted catalog and unvalidated."
+  }
+}
+

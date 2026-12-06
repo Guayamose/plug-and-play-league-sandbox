@@ -1,0 +1,481 @@
+{
+  "schemaVersion": 1,
+  "patch": "4.20.1",
+  "status": "candidate",
+  "requiredNewItemIds": [
+    3078,
+    3153,
+    3143,
+    3065,
+    3157,
+    3190,
+    3165
+  ],
+  "claim": "Plans define test inputs only; catalog acceptance requires independently specified real-server proofs for every admitted ID.",
+  "plans": [
+    {
+      "role": "TOP_BRUISER",
+      "champions": [
+        "Garen",
+        "Darius"
+      ],
+      "start": [
+        1036,
+        2003,
+        3340
+      ],
+      "mid": [
+        3111,
+        3134,
+        1011,
+        1031,
+        2044
+      ],
+      "late": [
+        3111,
+        3142,
+        3035,
+        3153,
+        3143,
+        3065
+      ],
+      "counterbuilds": [
+        {
+          "name": "anti-magic",
+          "inventoryIds": [
+            3111,
+            3142,
+            3035,
+            3153,
+            3065,
+            3190
+          ],
+          "tacticalPurpose": "Replace Randuin with Locket when allied magic shielding matters.",
+          "goldBudget": 14950
+        }
+      ],
+      "purchaseTransitionNotes": "Replace Randuin with Locket when allied magic shielding matters.",
+      "startingGoldBudget": 475,
+      "startingGoldCost": 395,
+      "lategameGoldBudget": 15000
+    },
+    {
+      "role": "TOP_TANK",
+      "champions": [
+        "Malphite"
+      ],
+      "start": [
+        1028,
+        2003,
+        3340
+      ],
+      "mid": [
+        3111,
+        3067,
+        1031,
+        2044
+      ],
+      "late": [
+        3111,
+        3110,
+        3143,
+        3065,
+        3190,
+        3157
+      ],
+      "counterbuilds": [
+        {
+          "name": "armor-pressure",
+          "inventoryIds": [
+            3111,
+            3110,
+            3143,
+            3065,
+            3190,
+            3089
+          ],
+          "tacticalPurpose": "Rabadon exchanges stasis for AP scaling; both retain completed defenses.",
+          "goldBudget": 15350
+        }
+      ],
+      "purchaseTransitionNotes": "Rabadon exchanges stasis for AP scaling; both retain completed defenses.",
+      "startingGoldBudget": 475,
+      "startingGoldCost": 435,
+      "lategameGoldBudget": 15350
+    },
+    {
+      "role": "JUNGLE_TANK",
+      "champions": [
+        "Amumu"
+      ],
+      "start": [
+        1039,
+        2003,
+        3340
+      ],
+      "mid": [
+        3706,
+        1001,
+        3067,
+        2044
+      ],
+      "late": [
+        3709,
+        3111,
+        3110,
+        3143,
+        3065,
+        3190
+      ],
+      "counterbuilds": [
+        {
+          "name": "stasis-engage",
+          "inventoryIds": [
+            3709,
+            3111,
+            3110,
+            3157,
+            3065,
+            3190
+          ],
+          "tacticalPurpose": "Zhonya replaces Randuin for timed survival after engaging.",
+          "goldBudget": 14750
+        }
+      ],
+      "purchaseTransitionNotes": "Zhonya replaces Randuin for timed survival after engaging.",
+      "startingGoldBudget": 475,
+      "startingGoldCost": 435,
+      "lategameGoldBudget": 14300
+    },
+    {
+      "role": "JUNGLE_ONHIT",
+      "champions": [
+        "Warwick"
+      ],
+      "start": [
+        1039,
+        2003,
+        3340
+      ],
+      "mid": [
+        3706,
+        3006,
+        1042,
+        2044
+      ],
+      "late": [
+        3710,
+        3006,
+        3153,
+        3078,
+        3143,
+        3065
+      ],
+      "counterbuilds": [
+        {
+          "name": "magic-pressure",
+          "inventoryIds": [
+            3710,
+            3111,
+            3153,
+            3078,
+            3065,
+            3190
+          ],
+          "tacticalPurpose": "Mercury and Locket trade attack speed and armor for magic defense and ally shield.",
+          "goldBudget": 15903
+        }
+      ],
+      "purchaseTransitionNotes": "Mercury and Locket trade attack speed and armor for magic defense and ally shield.",
+      "startingGoldBudget": 475,
+      "startingGoldCost": 435,
+      "lategameGoldBudget": 15753
+    },
+    {
+      "role": "JUNGLE_FIGHTER",
+      "champions": [
+        "XinZhao"
+      ],
+      "start": [
+        1039,
+        2003,
+        3340
+      ],
+      "mid": [
+        3706,
+        1001,
+        3134,
+        2044
+      ],
+      "late": [
+        3707,
+        3111,
+        3153,
+        3078,
+        3143,
+        3065
+      ],
+      "counterbuilds": [
+        {
+          "name": "physical-pressure",
+          "inventoryIds": [
+            3707,
+            3111,
+            3153,
+            3078,
+            3143,
+            3110
+          ],
+          "tacticalPurpose": "Frozen Heart exchanges magic resistance for armor, mana and enemy attack-speed reduction.",
+          "goldBudget": 15653
+        }
+      ],
+      "purchaseTransitionNotes": "Frozen Heart exchanges magic resistance for armor, mana and enemy attack-speed reduction.",
+      "startingGoldBudget": 475,
+      "startingGoldCost": 435,
+      "lategameGoldBudget": 15953
+    },
+    {
+      "role": "MID_MAGE",
+      "champions": [
+        "Annie",
+        "Brand",
+        "Veigar"
+      ],
+      "start": [
+        1056,
+        2003,
+        3340
+      ],
+      "mid": [
+        3020,
+        1056,
+        3108,
+        1026,
+        2044
+      ],
+      "late": [
+        3020,
+        3089,
+        3135,
+        3165,
+        3157,
+        3065
+      ],
+      "counterbuilds": [
+        {
+          "name": "physical-pressure",
+          "inventoryIds": [
+            3020,
+            3089,
+            3135,
+            3165,
+            3157,
+            3110
+          ],
+          "tacticalPurpose": "Frozen Heart exchanges magic resistance/healing amplification for armor, mana and enemy attack-speed reduction.",
+          "goldBudget": 14545
+        },
+        {
+          "name": "team-shield",
+          "inventoryIds": [
+            3020,
+            3089,
+            3135,
+            3165,
+            3157,
+            3190
+          ],
+          "tacticalPurpose": "Locket exchanges personal magic sustain for nearby ally protection.",
+          "goldBudget": 14895
+        }
+      ],
+      "purchaseTransitionNotes": "Morellonomicon supplies the completed AP/mana-regeneration/CDR slot and conditional Grievous Wounds; Zhonya supplies timed stasis. Sell starting Doran before the final six slots.",
+      "startingGoldBudget": 475,
+      "startingGoldCost": 435,
+      "lategameGoldBudget": 14845
+    },
+    {
+      "role": "ADC_CRIT",
+      "champions": [
+        "Ashe",
+        "Tristana"
+      ],
+      "start": [
+        1055,
+        2003,
+        3340
+      ],
+      "mid": [
+        3006,
+        1038,
+        3086,
+        1053,
+        2044
+      ],
+      "late": [
+        3006,
+        3031,
+        3046,
+        3035,
+        3153,
+        3143
+      ],
+      "counterbuilds": [
+        {
+          "name": "magic-pressure",
+          "inventoryIds": [
+            3006,
+            3031,
+            3046,
+            3035,
+            3153,
+            3065
+          ],
+          "tacticalPurpose": "Spirit Visage exchanges armor/active slow for magic defense and amplified sustain.",
+          "goldBudget": 15850
+        }
+      ],
+      "purchaseTransitionNotes": "Spirit Visage exchanges armor/active slow for magic defense and amplified sustain.",
+      "startingGoldBudget": 475,
+      "startingGoldCost": 475,
+      "lategameGoldBudget": 15950
+    },
+    {
+      "role": "ADC_CASTER",
+      "champions": [
+        "Ezreal"
+      ],
+      "start": [
+        1055,
+        2003,
+        3340
+      ],
+      "mid": [
+        3158,
+        3057,
+        1053,
+        1037,
+        2044
+      ],
+      "late": [
+        3158,
+        3078,
+        3035,
+        3153,
+        3142,
+        3065
+      ],
+      "counterbuilds": [
+        {
+          "name": "physical-pressure",
+          "inventoryIds": [
+            3158,
+            3078,
+            3035,
+            3153,
+            3142,
+            3143
+          ],
+          "tacticalPurpose": "Randuin exchanges magic defense and healing amplification for armor and combat slow.",
+          "goldBudget": 15753
+        }
+      ],
+      "purchaseTransitionNotes": "Randuin exchanges magic defense and healing amplification for armor and combat slow.",
+      "startingGoldBudget": 475,
+      "startingGoldCost": 475,
+      "lategameGoldBudget": 15653
+    },
+    {
+      "role": "SUPPORT_FRONTLINE",
+      "champions": [
+        "Leona",
+        "Blitzcrank"
+      ],
+      "start": [
+        3302,
+        2003,
+        3340
+      ],
+      "mid": [
+        3097,
+        1001,
+        2049,
+        3067,
+        2043
+      ],
+      "late": [
+        3111,
+        2045,
+        3190,
+        3110,
+        3143,
+        3065
+      ],
+      "counterbuilds": [
+        {
+          "name": "stasis-engage",
+          "inventoryIds": [
+            3111,
+            2045,
+            3190,
+            3110,
+            3157,
+            3065
+          ],
+          "tacticalPurpose": "Sell Targon before completing final six slots. Face active remains excluded; Zhonya replaces Randuin for timed survival.",
+          "goldBudget": 14100
+        }
+      ],
+      "purchaseTransitionNotes": "Sell Targon before completing final six slots. Face active remains excluded; Zhonya replaces Randuin for timed survival.",
+      "startingGoldBudget": 475,
+      "startingGoldCost": 400,
+      "lategameGoldBudget": 13650
+    },
+    {
+      "role": "SUPPORT_ENCHANTER",
+      "champions": [
+        "Janna"
+      ],
+      "start": [
+        3301,
+        2003,
+        3340
+      ],
+      "mid": [
+        3096,
+        1001,
+        2049,
+        1004,
+        2043
+      ],
+      "late": [
+        3069,
+        3158,
+        2045,
+        3190,
+        3065,
+        3157
+      ],
+      "counterbuilds": [
+        {
+          "name": "physical-pressure",
+          "inventoryIds": [
+            3069,
+            3158,
+            2045,
+            3190,
+            3143,
+            3110
+          ],
+          "tacticalPurpose": "Armor and enemy attack-speed reduction exchange magic sustain/stasis; Talisman remains the support economy endpoint.",
+          "goldBudget": 12800
+        }
+      ],
+      "purchaseTransitionNotes": "Armor and enemy attack-speed reduction exchange magic sustain/stasis; Talisman remains the support economy endpoint.",
+      "startingGoldBudget": 475,
+      "startingGoldCost": 400,
+      "lategameGoldBudget": 13550
+    }
+  ]
+}

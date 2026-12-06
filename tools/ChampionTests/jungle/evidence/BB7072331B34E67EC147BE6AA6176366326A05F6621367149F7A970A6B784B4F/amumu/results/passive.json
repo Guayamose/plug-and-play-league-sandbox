@@ -1,0 +1,52 @@
+{
+  "champion": "Amumu",
+  "scenario": "passive",
+  "passed_all": true,
+  "checks": {
+    "attack_accepted_0": {
+      "passed": true,
+      "observed": "AmumuBasicAttack2"
+    },
+    "attack_impacted_1": {
+      "passed": true,
+      "observed": 1
+    },
+    "passive_tier1": {
+      "passed": true,
+      "observed": -15
+    },
+    "attack_accepted_3": {
+      "passed": true,
+      "observed": "AmumuBasicAttack2"
+    },
+    "attack_impacted_4": {
+      "passed": true,
+      "observed": 1
+    },
+    "passive_tier7_replaces": {
+      "passed": true,
+      "observed": -25
+    },
+    "attack_accepted_6": {
+      "passed": true,
+      "observed": "AmumuBasicAttack2"
+    },
+    "attack_impacted_7": {
+      "passed": true,
+      "observed": 1
+    },
+    "passive_tier13_replaces": {
+      "passed": true,
+      "observed": -35
+    },
+    "passive_expired": {
+      "passed": true,
+      "observed": 0
+    },
+    "no_script_runtime_errors": {
+      "passed": true,
+      "observed": []
+    }
+  },
+  "failures": []
+}

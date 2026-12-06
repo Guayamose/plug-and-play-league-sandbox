@@ -1,0 +1,51 @@
+{
+  "champion": "Amumu",
+  "scenario": "structures",
+  "passed_all": true,
+  "checks": {
+    "e_cast_near_turret": {
+      "passed": true,
+      "observed": true
+    },
+    "e_excludes_turret": {
+      "passed": true,
+      "observed": 1200
+    },
+    "w_cast_near_turret": {
+      "passed": true,
+      "observed": true
+    },
+    "w_excludes_turret": {
+      "passed": true,
+      "observed": 1200
+    },
+    "r_cast_near_turret": {
+      "passed": true,
+      "observed": true
+    },
+    "r_excludes_turret_damage_and_cc": {
+      "passed": true,
+      "observed": {
+        "CurrentHealth": 1200,
+        "Status": 536870942
+      }
+    },
+    "attack_accepted_6": {
+      "passed": true,
+      "observed": "AmumuBasicAttack2"
+    },
+    "attack_impacted_7": {
+      "passed": true,
+      "observed": 1
+    },
+    "passive_excludes_turret": {
+      "passed": true,
+      "observed": 100
+    },
+    "no_script_runtime_errors": {
+      "passed": true,
+      "observed": []
+    }
+  },
+  "failures": []
+}

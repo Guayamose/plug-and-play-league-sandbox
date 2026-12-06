@@ -1,0 +1,100 @@
+[
+  {
+    "id": 1039,
+    "name": "Hunter's Machete",
+    "group": "JungleItems",
+    "requiredSpell": "SummonerSmite",
+    "gold": {
+      "base": 400,
+      "purchasable": true,
+      "total": 400,
+      "sell": 160
+    },
+    "from": null,
+    "profile": "jungle-4.20-stalker",
+    "implemented": true,
+    "runtimeValidated": true,
+    "engineSha256": "0fb1e79f3b662b4ef74ed62b472b277e06d6cad64816df2053a4d31c0c8c67f7"
+  },
+  {
+    "id": 3706,
+    "name": "Stalker's Blade",
+    "group": "JungleItems",
+    "requiredSpell": "SummonerSmite",
+    "gold": {
+      "base": 350,
+      "purchasable": true,
+      "total": 750,
+      "sell": 525
+    },
+    "from": [
+      "1039"
+    ],
+    "profile": "jungle-4.20-stalker",
+    "implemented": true,
+    "runtimeValidated": true,
+    "engineSha256": "0fb1e79f3b662b4ef74ed62b472b277e06d6cad64816df2053a4d31c0c8c67f7"
+  },
+  {
+    "id": 3707,
+    "name": "Enchantment: Warrior",
+    "group": "JungleItems",
+    "requiredSpell": "SummonerSmite",
+    "gold": {
+      "base": 163,
+      "purchasable": true,
+      "total": 2250,
+      "sell": 1575
+    },
+    "from": [
+      "3706",
+      "3134"
+    ],
+    "profile": "jungle-4.20-stalker",
+    "implemented": true,
+    "runtimeValidated": true,
+    "engineSha256": "0fb1e79f3b662b4ef74ed62b472b277e06d6cad64816df2053a4d31c0c8c67f7"
+  },
+  {
+    "id": 3709,
+    "name": "Enchantment: Juggernaut",
+    "group": "JungleItems",
+    "requiredSpell": "SummonerSmite",
+    "gold": {
+      "base": 250,
+      "purchasable": true,
+      "total": 2250,
+      "sell": 1575
+    },
+    "from": [
+      "3706",
+      "3067",
+      "1028"
+    ],
+    "profile": "jungle-4.20-stalker",
+    "implemented": true,
+    "runtimeValidated": true,
+    "engineSha256": "0fb1e79f3b662b4ef74ed62b472b277e06d6cad64816df2053a4d31c0c8c67f7"
+  },
+  {
+    "id": 3710,
+    "name": "Enchantment: Devourer",
+    "group": "JungleItems",
+    "requiredSpell": "SummonerSmite",
+    "gold": {
+      "base": 600,
+      "purchasable": true,
+      "total": 2250,
+      "sell": 1575
+    },
+    "from": [
+      "3706",
+      "1042",
+      "1042"
+    ],
+    "profile": "jungle-4.20-stalker",
+    "implemented": true,
+    "runtimeValidated": true,
+    "engineSha256": "0fb1e79f3b662b4ef74ed62b472b277e06d6cad64816df2053a4d31c0c8c67f7"
+  }
+]

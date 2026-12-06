@@ -1,0 +1,93 @@
+{
+  "schemaVersion": 1,
+  "family": "strategic-tank-420",
+  "items": {
+    "3143": {
+      "checkNames": [
+        "shop_direct_total",
+        "independent_flat_item_stats",
+        "cadence_real_hits_2",
+        "cadence_real_hits_3",
+        "real_attack_cadence_reduced15percent",
+        "real_attack_5",
+        "basic_attack_triggers15percent",
+        "coldsteel_no_movement_slow",
+        "coldsteel_one_second_expires",
+        "spell_does_not_trigger",
+        "miss_does_not_trigger",
+        "duplicate_purchase",
+        "real_attack_12",
+        "duplicate_proc_unique",
+        "duplicate_buff_cleanup",
+        "active_real_cast",
+        "active_enemy35percent_ally_unchanged",
+        "active_does_not_reduce_attack_speed",
+        "active_60sec_ignores_championcdr",
+        "active_recast_cooldown_rejected",
+        "active_duplicate_shared_cooldown",
+        "active_scaled_duration_still_slow",
+        "active_scaled_duration_expires",
+        "active_outside_cast",
+        "outside500_unaffected",
+        "real_attack_25",
+        "first_sale_keeps_passive",
+        "frozenheart_cross_purchase",
+        "real_attack_28",
+        "crossfamily_15percent_slows_multiply",
+        "coldsteel_expiry_keeps_frozenheart",
+        "last_sale_gold_and_stats",
+        "real_attack_32",
+        "last_sale_removes_listener",
+        "recipe_consumption_combine800",
+        "wearer_actual_death",
+        "wearer_actual_respawn",
+        "real_attack_37",
+        "respawn_passive_single_application",
+        "no_script_errors"
+      ],
+      "scenario": "randuin",
+      "result": "randuin.json"
+    },
+    "3065": {
+      "diagnosticExcludedIds": [
+        3072
+      ],
+      "checkNames": [
+        "shop_direct_total",
+        "independent_flat_item_stats",
+        "base_regen100percent_and_cdr10",
+        "self_heal_amplified120",
+        "external_heal_not_amplified_before513",
+        "natural_regen_24_per_second",
+        "real_attack_6",
+        "native_lifesteal24",
+        "native_spellvamp24",
+        "grievous_wounds420_multiplicative60",
+        "health_potion_purchase",
+        "health_potion_real_cast",
+        "potion_regeneration_amplified174to180",
+        "second_copy_buy",
+        "duplicate_unique_heal_ordinary_cdr20",
+        "duplicate_ordinary_stats_stack",
+        "first_sale_retains_amp_and_cdr10",
+        "amplified_heal_clamped_maxhp",
+        "actual_death",
+        "actual_respawn_amp_survives",
+        "last_sale_gold_and_cleanup",
+        "recipe_consumption_combine700",
+        "kindlegem_cdr_not_double",
+        "no_script_errors"
+      ],
+      "scenario": "visage",
+      "diagnosticCheckNames": [
+        "bloodthirster_diagnostic_purchase",
+        "real_attack_24",
+        "bloodthirster_visage_injured_nativeheal43point2",
+        "real_attack_26",
+        "bloodthirster_visage_excess_shield33point2",
+        "bloodthirster_sale_preserves_visage"
+      ],
+      "result": "visage.json"
+    }
+  }
+}

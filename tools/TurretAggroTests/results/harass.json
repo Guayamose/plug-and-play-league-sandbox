@@ -1,0 +1,56 @@
+{
+  "case_name": "harass",
+  "checks": {
+    "attack_order_without_damage_does_not_draw_turret": {
+      "passed": true,
+      "observed": null
+    },
+    "zero_damage_does_not_draw_turret": {
+      "passed": true,
+      "observed": null
+    },
+    "actual_attack_dealt_damage": {
+      "passed": true,
+      "observed": null
+    },
+    "attack_damage_draws_turret_immediately": {
+      "passed": true,
+      "observed": null
+    },
+    "second_aggressor_does_not_steal_valid_champion_target": {
+      "passed": true,
+      "observed": null
+    },
+    "diver_exit_resets_to_minion": {
+      "passed": true,
+      "observed": null
+    },
+    "return_without_new_damage_keeps_minion": {
+      "passed": true,
+      "observed": null
+    },
+    "shielded_damage_still_draws_turret": {
+      "passed": true,
+      "observed": null
+    },
+    "untargetable_harasser_not_selected": {
+      "passed": true,
+      "observed": null
+    },
+    "no_runtime_script_errors": {
+      "passed": true,
+      "observed": []
+    },
+    "complete_script_compilation": {
+      "passed": true,
+      "observed": []
+    },
+    "real_ai_scripts_loaded": {
+      "passed": true,
+      "observed": "AIScripts.TurretAI"
+    }
+  },
+  "failures": [],
+  "passed_all": true,
+  "engine_sha256": "E63ED50F5F2C75997B5ADABB9A5D2EB6A428AD1FAD29C0816511D96F8602DE72"
+}

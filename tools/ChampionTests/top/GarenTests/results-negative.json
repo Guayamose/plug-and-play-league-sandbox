@@ -1,0 +1,29 @@
+{
+  "test": "negative",
+  "passed_all": true,
+  "checks": {
+    "unlearned_rejected": {
+      "passed": true,
+      "observed": {
+        "SpellLevel": 0
+      }
+    },
+    "r_ally_rejected": {
+      "passed": true,
+      "observed": {
+        "State": 0
+      }
+    },
+    "r_targetless_rejected": {
+      "passed": true,
+      "observed": {
+        "State": 0
+      }
+    },
+    "no_script_runtime_errors": {
+      "passed": true,
+      "observed": []
+    }
+  },
+  "failures": []
+}

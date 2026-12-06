@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using System.Linq;
 using System.Numerics;
+using GameServerCore.Enums;
 using LeagueSandbox.GameServer.GameObjects.AttackableUnits;
 using LeagueSandbox.GameServer.GameObjects.AttackableUnits.AI;
 using LeagueSandbox.GameServer.GameObjects.SpellNS.Missile;
@@ -24,6 +25,8 @@ namespace LeagueSandbox.GameServer.GameObjects.SpellNS.Sector
         /// Information about the creation of this sector.
         /// </summary>
         public CastInfo CastInfo { get; protected set; }
+        public bool IsAutoAttack { get; }
+        public bool IsCriticalAttack { get; }
         /// <summary>
         /// Spell which created this projectile.
         /// </summary>
@@ -56,6 +59,8 @@ namespace LeagueSandbox.GameServer.GameObjects.SpellNS.Sector
 
             Parameters = parameters;
             CastInfo = castInfo;
+            IsAutoAttack = castInfo.IsAutoAttack;
+            IsCriticalAttack = castInfo.Targets.Count > 0 && castInfo.Targets[0].HitResult == HitResult.HIT_Critical;
             SpellOrigin = originSpell;
             ObjectsHit = new List<GameObject>();
             HitCount = 0;
@@ -185,9 +190,9 @@ namespace LeagueSandbox.GameServer.GameObjects.SpellNS.Sector
                 SpellOrigin.ApplyEffects(unit, null, this);
             }
 
-            if (CastInfo.Owner is ObjAIBase ai && SpellOrigin.CastInfo.IsAutoAttack)
+            if (CastInfo.Owner is ObjAIBase ai && IsAutoAttack)
             {
-                ai.AutoAttackHit(unit);
+                ai.AutoAttackHit(unit, IsCriticalAttack);
             }
 
             ObjectsHit.Add(unit);

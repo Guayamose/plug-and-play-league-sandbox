@@ -11,7 +11,6 @@ namespace GameServerTests
 
 
         [TestMethod]
-        [DeploymentItem("Content", "Content")]
         public void TestItemContentCollection()
         {
             var collection = ItemContentCollection.LoadItemsFrom(path + "LeagueSandbox-Default/Items");

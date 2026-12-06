@@ -12,7 +12,7 @@ namespace LeagueSandbox.GameServer.GameObjects
     public class Region : GameObject
     {
         // Function Vars
-        private float _currentTime;
+        private double _currentTimeMilliseconds;
 
         public int Type { get; }
         public GameObject CollisionUnit { get; }
@@ -93,7 +93,7 @@ namespace LeagueSandbox.GameServer.GameObjects
             }
 
             HasCollision = PathfindingRadius > 0;
-            GrantVision = VisionRadius > 0;
+            GrantVision = VisionRadius > 0 || VisionTarget != null;
 
             RevealsStealth = revealStealth;
 
@@ -162,14 +162,14 @@ namespace LeagueSandbox.GameServer.GameObjects
         /// <param name="diff">Number of milliseconds since this tick occurred.</param>
         public override void Update(float diff)
         {
+            _currentTimeMilliseconds += diff;
             if (CollisionUnit != null)
             {
                 Position = CollisionUnit.Position;
             }
             if (Lifetime > 0)
             {
-                _currentTime += diff / 1000.0f;
-                if (_currentTime >= Lifetime)
+                if (_currentTimeMilliseconds >= Lifetime * 1000f)
                 {
                     SetToRemove();
                 }
@@ -181,7 +181,7 @@ namespace LeagueSandbox.GameServer.GameObjects
         /// </summary>
         public float GetTimeAlive()
         {
-            return _currentTime;
+            return (float)(_currentTimeMilliseconds / 1000.0);
         }
 
         /// <summary>

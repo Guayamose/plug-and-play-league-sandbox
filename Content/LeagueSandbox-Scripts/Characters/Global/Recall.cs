@@ -19,12 +19,15 @@ namespace Spells
         };
 
         Particle recallParticle;
+        bool empowered;
 
         public void OnSpellChannel(Spell spell)
         {
             var owner = spell.CastInfo.Owner;
-            recallParticle = AddParticleTarget(owner, owner, "TeleportHome", owner, 8.0f, flags: 0);
-            AddBuff("Recall", 7.9f, 1, spell, owner, owner);
+            empowered = owner.HasBuff("ExaltedWithBaronNashor");
+            var duration = System.Math.Max(0, (empowered ? 4f : 8f) - owner.Stats.RecallChannelReduction);
+            recallParticle = AddParticleTarget(owner, owner, "TeleportHome", owner, duration, flags: 0);
+            AddBuff("Recall", duration, 1, spell, owner, owner);
             owner.IconInfo.ChangeBorder("Recall", "recall");
         }
 
@@ -40,6 +43,13 @@ namespace Spells
         {
             var owner = spell.CastInfo.Owner as Champion;
             owner.Recall();
+            if (empowered)
+            {
+                owner.TakeHeal(owner, owner.Stats.HealthPoints.Total * .5f);
+                owner.Stats.CurrentMana = System.Math.Min(owner.Stats.ManaPoints.Total, owner.Stats.CurrentMana + owner.Stats.ManaPoints.Total * .5f);
+                AddBuff("BaronEmpoweredRecallSpeed", 8f, 1, spell, owner, owner);
+            }
+            RemoveBuff(owner, "Recall");
             AddParticleTarget(owner, owner, "TeleportArrive", owner, flags: 0);
             owner.IconInfo.ResetBorder();
         }

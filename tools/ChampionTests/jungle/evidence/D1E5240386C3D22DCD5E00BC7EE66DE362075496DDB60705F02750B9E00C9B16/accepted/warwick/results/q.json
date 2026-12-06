@@ -1,0 +1,128 @@
+{
+  "passed_all": true,
+  "checks": {
+    "q_rank1_damage_heal_cost": {
+      "passed": true,
+      "observed": {
+        "accepted": true,
+        "damage": 900,
+        "heal": 720,
+        "mana": 70,
+        "expected": 900
+      }
+    },
+    "q_rank1_cooldown": {
+      "passed": true,
+      "observed": {
+        "State": 2,
+        "CurrentCooldown": 9.900002
+      }
+    },
+    "q_rank1_blocks_repeat": {
+      "passed": true,
+      "observed": 9.900002
+    },
+    "q_rank2_damage_heal_cost": {
+      "passed": true,
+      "observed": {
+        "accepted": true,
+        "damage": 1100,
+        "heal": 880,
+        "mana": 80,
+        "expected": 1100
+      }
+    },
+    "q_rank2_cooldown": {
+      "passed": true,
+      "observed": {
+        "State": 2,
+        "CurrentCooldown": 8.900002
+      }
+    },
+    "q_rank2_blocks_repeat": {
+      "passed": true,
+      "observed": 8.900002
+    },
+    "q_rank3_damage_heal_cost": {
+      "passed": true,
+      "observed": {
+        "accepted": true,
+        "damage": 1300,
+        "heal": 1040,
+        "mana": 90,
+        "expected": 1300
+      }
+    },
+    "q_rank3_cooldown": {
+      "passed": true,
+      "observed": {
+        "State": 2,
+        "CurrentCooldown": 7.8999996
+      }
+    },
+    "q_rank3_blocks_repeat": {
+      "passed": true,
+      "observed": 7.8999996
+    },
+    "q_rank4_damage_heal_cost": {
+      "passed": true,
+      "observed": {
+        "accepted": true,
+        "damage": 1500,
+        "heal": 1200,
+        "mana": 100,
+        "expected": 1500
+      }
+    },
+    "q_rank4_cooldown": {
+      "passed": true,
+      "observed": {
+        "State": 2,
+        "CurrentCooldown": 6.8999996
+      }
+    },
+    "q_rank4_blocks_repeat": {
+      "passed": true,
+      "observed": 6.8999996
+    },
+    "q_rank5_damage_heal_cost": {
+      "passed": true,
+      "observed": {
+        "accepted": true,
+        "damage": 1700,
+        "heal": 1360,
+        "mana": 110,
+        "expected": 1700
+      }
+    },
+    "q_rank5_cooldown": {
+      "passed": true,
+      "observed": {
+        "State": 2,
+        "CurrentCooldown": 5.8999996
+      }
+    },
+    "q_rank5_blocks_repeat": {
+      "passed": true,
+      "observed": 5.8999996
+    },
+    "monster_fixture_exists": {
+      "passed": true,
+      "observed": {
+        "exists": true
+      }
+    },
+    "q_monster_flat_only": {
+      "passed": true,
+      "observed": {
+        "accepted": true,
+        "damage": 375
+      }
+    },
+    "no_script_runtime_errors": {
+      "passed": true,
+      "observed": []
+    }
+  },
+  "failed": []
+}

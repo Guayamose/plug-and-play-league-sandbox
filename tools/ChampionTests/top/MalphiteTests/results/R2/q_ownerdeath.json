@@ -1,0 +1,47 @@
+{
+  "champion": "Malphite",
+  "testCase": "q_ownerdeath",
+  "requestedCase": "q_ownerdeath",
+  "rank": 1,
+  "ultimateRank": 1,
+  "passed_all": true,
+  "failures": [],
+  "checks": {
+    "q_ownerdeath_cast": {
+      "passed": true,
+      "observed": {}
+    },
+    "q_missile_in_flight_before_death": {
+      "passed": true,
+      "observed": {
+        "inFlight": true,
+        "wait": 250,
+        "damageBeforeDeath": 0
+      }
+    },
+    "q_hits_after_owner_death": {
+      "passed": true,
+      "observed": {
+        "IsDead": true,
+        "damage": 130,
+        "slow": true
+      }
+    },
+    "q_dead_owner_has_no_haste": {
+      "passed": true,
+      "observed": {
+        "flatSpeed": 0
+      }
+    },
+    "q_afterdeath_slow_expires": {
+      "passed": true,
+      "observed": {
+        "slow": false
+      }
+    },
+    "no_script_runtime_errors": {
+      "passed": true,
+      "observed": []
+    }
+  }
+}

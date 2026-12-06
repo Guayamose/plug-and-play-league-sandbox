@@ -13,12 +13,14 @@ namespace ItemPassives
         public void OnActivate(ObjAIBase owner)
         {
             ApiEventManager.OnKillUnit.AddListener(this, owner, TargetExecute, false);
-            StatsModifier.ManaRegeneration.BaseBonus += 0.6f;
-            owner.AddStatModifier(StatsModifier);
         }
         public void TargetExecute (DeathData deathData)
         {
-            deathData.Killer.Stats.CurrentMana += 4;
+            if (deathData.Killer is ObjAIBase killer)
+            {
+                var copies = killer.Inventory.GetAllItems().FindAll(x => x.ItemData.ItemId == 1056).Count;
+                killer.Stats.CurrentMana = System.Math.Min(killer.Stats.ManaPoints.Total, killer.Stats.CurrentMana + 4 * copies);
+            }
         }
         public void OnDeactivate(ObjAIBase owner)
         {

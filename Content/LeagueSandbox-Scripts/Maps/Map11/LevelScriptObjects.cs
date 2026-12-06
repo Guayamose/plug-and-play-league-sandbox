@@ -153,12 +153,10 @@ namespace MapScripts.Map11
                     if (DeadInhibitors[team][inhibitor] <= 0)
                     {
                         inhibitor.Stats.CurrentHealth = inhibitor.Stats.HealthPoints.Total;
+                        inhibitor.SetState(DampenerState.RespawningState);
                         inhibitor.NotifyState();
                         DeadInhibitors[inhibitor.Team].Remove(inhibitor);
-                    }
-                    else if (DeadInhibitors[team][inhibitor] <= 15.0f * 1000)
-                    {
-                        inhibitor.SetState(DampenerState.RespawningState);
+                        AllInhibitorsAreDead[inhibitor.Team] = false;
                     }
                     else if (!inhibitor.RespawnAnimationAnnounced && DeadInhibitors[team][inhibitor] <= 10.0f * 1000)
                     {
@@ -195,6 +193,15 @@ namespace MapScripts.Map11
             {
                 AllInhibitorsAreDead[inhibitor.Team] = true;
             }
+        }
+
+        public static bool ShouldSpawnSuperMinions(Inhibitor inhibitor)
+        {
+            // Preserve the existing map's 15-second pre-respawn cutoff without
+            // reviving the building (and its nexus protection) early. Historical
+            // fidelity of this cutoff must be validated separately.
+            return DeadInhibitors[inhibitor.Team].TryGetValue(inhibitor, out var remaining)
+                && remaining > 15.0f * 1000;
         }
 
         static float timeCheck = 10.0f * 1000;

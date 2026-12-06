@@ -1,0 +1,57 @@
+{
+  "champion": "Janna",
+  "testCase": "q_geometry_full",
+  "runtime": {
+    "GameServerLib": {
+      "path": "C:\\Users\\Rafa Pradillo\\Desktop\\lol_bots\\GameServer\\tools\\ChampionTests\\support\\JannaTests\\bin\\Release\\net6.0\\GameServerLib.dll",
+      "sha256": "E63ED50F5F2C75997B5ADABB9A5D2EB6A428AD1FAD29C0816511D96F8602DE72"
+    },
+    "GameServerCore": {
+      "path": "C:\\Users\\Rafa Pradillo\\Desktop\\lol_bots\\GameServer\\tools\\ChampionTests\\support\\JannaTests\\bin\\Release\\net6.0\\GameServerCore.dll",
+      "sha256": "E638A4F6E8DD3E1790607940506563C0BF2A4410CD527B870ACB23A7DE35DDBC"
+    },
+    "JannaTests": {
+      "path": "C:\\Users\\Rafa Pradillo\\Desktop\\lol_bots\\GameServer\\tools\\ChampionTests\\support\\JannaTests\\bin\\Release\\net6.0\\JannaTests.dll",
+      "sha256": "0A9C993A540CF9108B5FD6A822AAB6E730A5B0B5F739285B9CFA235016F81675"
+    }
+  },
+  "passed_all": true,
+  "failures": [],
+  "checks": {
+    "q_geometry_initial_cast": {
+      "passed": true,
+      "observed": {}
+    },
+    "q_historical_destination": {
+      "passed": true,
+      "observed": {
+        "Destination": {
+          "X": 8760,
+          "Y": 7000
+        },
+        "expectedRange": 1760
+      }
+    },
+    "q_historical_speed900": {
+      "passed": true,
+      "observed": {
+        "speed": 900,
+        "groundProjectedDistanceIn250ms": 224.375,
+        "expectedFlatTerrain": 225
+      }
+    },
+    "q_linewidth150_collision_translation": {
+      "passed": true,
+      "observed": {
+        "insideOffset130Damage": 170,
+        "outsideOffset210Damage": 0,
+        "CollisionRadius": 150,
+        "targetRadius": 30
+      }
+    },
+    "no_script_runtime_errors": {
+      "passed": true,
+      "observed": []
+    }
+  }
+}

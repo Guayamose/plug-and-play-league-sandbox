@@ -1,0 +1,56 @@
+{
+  "schema_version": 1,
+  "patch": "4.20.1",
+  "selected_champions": [
+    "Garen",
+    "Malphite",
+    "Darius",
+    "Amumu",
+    "Warwick",
+    "XinZhao",
+    "Annie",
+    "Brand",
+    "Veigar",
+    "Ezreal",
+    "Ashe",
+    "Tristana",
+    "Leona",
+    "Janna",
+    "Blitzcrank"
+  ],
+  "sources": [
+    {
+      "path": "sources/champion-4.20.1.json",
+      "title": "Official Riot Games Data Dragon champion JSON 4.20.1",
+      "url": "https://ddragon.leagueoflegends.com/cdn/4.20.1/data/en_US/champion.json",
+      "retrieved_utc": "2026-12-02T15:35:13.4209315Z",
+      "sha256": "945d02dd6c9ac7f3e0c127df9de7f7359f50324154da0738e115a816d4fce4d7"
+    },
+    {
+      "path": "sources/patch-4.20-official-20141121.html",
+      "title": "Riot Games Patch 4.20 Notes",
+      "url": "http://na.leagueoflegends.com/en/news/game-updates/patch/patch-420-notes",
+      "archive_url": "https://web.archive.org/web/20141121185809/http://na.leagueoflegends.com:80/en/news/game-updates/patch/patch-420-notes",
+      "archive_timestamp": "20141121185809",
+      "sha256": "93223ce32f018a7f2ccadffb4eada5ace4d03f5f5c0af8a8f6ee615f45335471",
+      "cache_provenance": "Copied unchanged from pre-existing shared-content/patch-4.20-official-20141121.html; hash agrees with tools/SharedContentTests/scope-overrides-420.json primarySource."
+    }
+  ],
+  "growth_formula": {
+    "increment": "growth * (0.65 + 0.035 * newLevel), for newLevel >= 2",
+    "closed_form": "base + growth * (7*level^2 + 267*level - 274)/400",
+    "checkpoints": {
+      "1": 0,
+      "6": 3.95,
+      "11": 8.775,
+      "18": 17
+    },
+    "attack_speed": "0.625 / (1 + attackspeedoffset) * (1 + attackspeedperlevel/100 * growthFactor)",
+    "regeneration": "Data Dragon hpregen/mpregen and growth are per five seconds; runtime is per second, so divide reference by five."
+  },
+  "precision_policy": {
+    "regeneration_per_second_absolute_tolerance": 0.0011,
+    "reason": "Legacy DDragon regeneration values lose sub-0.005 precision per five seconds. Content keeps the finer precision. This is a reporting precision allowance, not a runtime correction.",
+    "runtime_overrides": []
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "champion": "Malphite",
+  "testCase": "q",
+  "requestedCase": "q",
+  "rank": 1,
+  "ultimateRank": 1,
+  "passed_all": true,
+  "failures": [],
+  "checks": {
+    "q_cast": {
+      "passed": true,
+      "observed": {
+        "SpellName": "SeismicShard"
+      }
+    },
+    "q_damage_cost_cd": {
+      "passed": true,
+      "observed": {
+        "damage": 130,
+        "cost": 70,
+        "state": "STATE_COOLDOWN"
+      }
+    },
+    "q_steals_speed": {
+      "passed": true,
+      "observed": {
+        "speed": 325,
+        "targetSpeed": 279.5,
+        "ownerSpeed": 335,
+        "boost": 380.5
+      }
+    },
+    "q_cooldown_reject": {
+      "passed": true,
+      "observed": {
+        "state": "STATE_COOLDOWN"
+      }
+    },
+    "q_speed_expires": {
+      "passed": true,
+      "observed": {
+        "targetSpeed": 325,
+        "ownerSpeed": 335
+      }
+    },
+    "no_script_runtime_errors": {
+      "passed": true,
+      "observed": []
+    }
+  }
+}

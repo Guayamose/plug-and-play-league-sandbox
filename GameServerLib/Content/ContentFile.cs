@@ -81,7 +81,27 @@ namespace LeagueSandbox.GameServer.Content
 
         public int GetInt(string section, string name, int defaultValue = 0)
         {
-            return (int)GetFloat(section, name, defaultValue);
+            var obj = GetObject(section, name);
+            if (int.TryParse(obj, NumberStyles.Integer, CultureInfo.InvariantCulture, out var signed))
+            {
+                return signed;
+            }
+            // Spell flags are stored as unsigned 32-bit decimal masks in some data files.
+            // Preserve their bit pattern when the engine's enum uses a signed Int32.
+            if (uint.TryParse(obj, NumberStyles.Integer, CultureInfo.InvariantCulture, out var unsigned))
+            {
+                return unchecked((int)unsigned);
+            }
+            // Legacy content also writes integer fields as "1.0" or scientific notation.
+            // Decimal avoids Single's 24-bit precision loss; truncate fractions as before,
+            // but reject values outside the supported signed/unsigned 32-bit range.
+            if (decimal.TryParse(obj, NumberStyles.Float | NumberStyles.AllowThousands, CultureInfo.InvariantCulture, out var number))
+            {
+                number = decimal.Truncate(number);
+                if (number >= int.MinValue && number <= int.MaxValue) return (int)number;
+                if (number >= 0 && number <= uint.MaxValue) return unchecked((int)(uint)number);
+            }
+            return defaultValue;
         }
 
         public bool GetBool(string section, string name, bool defaultValue = false)

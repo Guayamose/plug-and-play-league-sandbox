@@ -35,11 +35,19 @@ namespace LeagueSandbox.GameServer
         /// <param name="serverPort">Launch argument representing the port the server will be hosted on.</param>
         /// <param name="configJson">Launch argument representing the configuration file that houses all information about the game such as players, champions, map, etc.</param>
         /// <param name="blowfishKey">Singular blowfish key which the GameServer will run on. *NOTE*: Will be depricated once per-peer blowfish keys are implemented.</param>
-        public GameServerLauncher(ushort serverPort, string configJson)
+        public GameServerLauncher(ushort serverPort, string configJson) : this(serverPort, configJson, (int?)null)
+        {
+        }
+
+        public GameServerLauncher(ushort serverPort, string configJson, int seed) : this(serverPort, configJson, (int?)seed)
+        {
+        }
+
+        private GameServerLauncher(ushort serverPort, string configJson, int? seed)
         {
             ConfigJson = configJson;
             ServerPort = serverPort;
-            game = new Game();
+            game = seed.HasValue ? new Game(seed.Value) : new Game();
 
             _server = new Server(game, serverPort, configJson);
 

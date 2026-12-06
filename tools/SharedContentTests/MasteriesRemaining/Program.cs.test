@@ -1,0 +1,188 @@
+using System.Numerics;
+using System.Text.Json;
+using System.Text.Json.Nodes;
+using GameServerCore.Enums;
+using GameServerCore.Scripting.CSharp;
+using GameServerLib.GameObjects.AttackableUnits;
+using LeagueSandbox.GameServer;
+using LeagueSandbox.GameServer.API;
+using LeagueSandbox.GameServer.GameObjects;
+using LeagueSandbox.GameServer.GameObjects.AttackableUnits;
+using LeagueSandbox.GameServer.GameObjects.AttackableUnits.AI;
+using LeagueSandbox.GameServer.GameObjects.SpellNS;
+using LeagueSandbox.GameServer.GameObjects.StatsNS;
+using LeagueSandbox.GameServer.Scripting.CSharp;
+using LeagueSandbox.GameServer.Logging;
+using LeagueSandbox.GameServer.Inventory;
+using log4net;
+using log4net.Repository.Hierarchy;
+
+if (args.Length < 2) return 2;
+var checks = new Dictionary<string, object>(); var failures = new List<string>();
+var errors = new ErrorCounter();
+void Check(string name, bool ok, object value) { checks[name] = new { passed = ok, observed = value }; if (!ok) failures.Add(name); Console.WriteLine($"MASTERY {name}: {(ok ? "PASS" : "FAIL")} {JsonSerializer.Serialize(value)}"); }
+bool Near(float a, float b) => Math.Abs(a - b) < .025f;
+try
+{
+    _ = LoggerProvider.GetLogger(); errors.ActivateOptions();
+    foreach (var repository in LogManager.GetAllRepositories()) if (repository is Hierarchy h) { h.Root.AddAppender(errors); h.Configured = true; }
+    var config = JsonNode.Parse(File.ReadAllText(args[0]), documentOptions: new JsonDocumentOptions { CommentHandling = JsonCommentHandling.Skip })!.AsObject();
+    var template = config["players"]![0]!.ToJsonString(); var players = new JsonArray();
+    foreach (var (id, model, team) in new[] { (1,"Ezreal","BLUE"), (2,"Ashe","BLUE"), (3,"Garen","PURPLE"), (4,"Garen","BLUE"), (5,"Ezreal","PURPLE"), (6,"Ezreal","BLUE"), (7,"Ezreal","BLUE"), (8,"Ezreal","PURPLE"), (9,"Ezreal","PURPLE"), (10,"Ezreal","PURPLE") })
+    {
+        var p = JsonNode.Parse(template)!; p["playerId"] = id; p["name"] = "Mastery" + id; p["champion"] = model; p["team"] = team;
+        p["runes"] = new JsonObject(); p["talents"] = new JsonObject(); p["summoner1"] = "SummonerHeal"; p["summoner2"] = "SummonerFlash"; players.Add(p);
+    }
+    config["players"] = players;
+    Directory.CreateDirectory(Path.GetDirectoryName(Path.GetFullPath(args[1]))!);
+    File.WriteAllText(args[1] + ".profile.json", config.ToJsonString(new JsonSerializerOptions { WriteIndented = true }));
+    var launcher = new GameServerLauncher(args.Length > 2 ? ushort.Parse(args[2]) : (ushort)55163, config.ToJsonString(), 420);
+    var game = launcher.game; game.Start();
+    var champions = game.PlayerManager.GetPlayers().OrderBy(p => p.ClientId).Select(p => p.Champion).ToArray();
+    var a = champions[0]; var b = champions[1]; var enemy = champions[2]; var melee = champions[3]; var enemy2=champions[4];
+    var origin = game.Map.NavigationGrid.GetClosestTerrainExit(new Vector2(7000,7000),100);
+    var active = new List<ITalentScript>();
+    ITalentScript Use(int id, Champion owner, byte rank = 1)
+    {
+        var script = CSharpScriptEngine.CreateObjectStatic<ITalentScript>("Talents", "Talent_" + id) ?? throw new Exception("Missing mastery " + id);
+        script.OnActivate(owner, rank); active.Add(script); return script;
+    }
+    void Reset()
+    {
+        foreach (var script in active) ApiEventManager.RemoveAllListenersForOwner(script); active.Clear();
+        foreach (var c in champions)
+        {
+            foreach (var buff in c.GetBuffs().ToArray()) buff.DeactivateBuff();
+            c.ClearShields(); c.Stats.IsInvulnerable = false;
+            foreach (var stat in new[] { c.Stats.Armor,c.Stats.MagicResist,c.Stats.HealthRegeneration,c.Stats.ManaRegeneration,c.Stats.CooldownReduction,c.Stats.Tenacity,c.Stats.LifeSteal,c.Stats.SpellVamp }) { stat.BaseValue = 0; stat.BaseBonus = 0; stat.FlatBonus = 0; stat.PercentBonus = 0; stat.PercentBaseBonus = 0; }
+            c.Stats.HealthPoints.BaseValue = 100000; c.Stats.CurrentHealth = 50000; c.Stats.ManaPoints.BaseValue = 1000; c.Stats.CurrentMana = 500;
+            c.Stats.LowHealthSelfHealingBonus = c.Stats.RecallChannelReduction = c.Stats.TrinketCastRangeBonus = c.Stats.SummonerCooldownReduction = c.Stats.ItemCooldownReduction = c.Stats.MultiplicativeSpeedBonus = 0;
+            c.Stats.Gold = 0; c.Stats.Experience = 0; c.Stats.Level = 1;
+            c.TeleportTo(origin.X + (c == enemy ? 100 : c == a || c == b || c == melee ? 0 : 3000),origin.Y); c.StopMovement();
+        }
+    }
+    float Hit(AttackableUnit target, AttackableUnit source, float amount = 100, DamageSource kind = DamageSource.DAMAGE_SOURCE_SPELL, DamageType type = DamageType.DAMAGE_TYPE_PHYSICAL, bool attack = false, bool critical = false)
+    {
+        var before = target.Stats.CurrentHealth;
+        target.TakeDamage(source,amount,type,kind,critical);
+        return before - target.Stats.CurrentHealth;
+    }
+    void Advance(float milliseconds) => game.Update(milliseconds);
+    void Refresh(Champion c) => ApiEventManager.OnUpdateStats.Publish(c, 0);
+    Spell Make(string name, byte slot, Champion? c = null) { var s = new Spell(game, c ?? a, name, slot); s.SetLevel(1); return s; }
+    Reset(); Use(4121,a); Hit(enemy,a);
+    Check("expose_allied_and_self_next_hit", Near(Hit(enemy,b),101) && Near(Hit(enemy,a,100,DamageSource.DAMAGE_SOURCE_ATTACK,attack:true),101), enemy.Stats.CurrentHealth);
+    Use(4121,b); Hit(enemy,b); Check("expose_multiple_casters_does_not_stack",Near(Hit(enemy,a,100,DamageSource.DAMAGE_SOURCE_ATTACK,attack:true),101),enemy.Stats.CurrentHealth);
+    Advance(3001); Check("expose_expiry",Near(Hit(enemy,b,100,DamageSource.DAMAGE_SOURCE_ATTACK,attack:true),100),enemy.Stats.CurrentHealth);
+    Reset(); Use(4131,a); Use(4141,a);
+    Hit(enemy,a,0,DamageSource.DAMAGE_SOURCE_ATTACK,attack:true); Check("weaving_zero_attack_no_stack",Near(Hit(enemy,a),100),enemy.Stats.CurrentHealth);
+    // The previous spell grants one Blade Weaving stack, never a Spell Weaving stack.
+    Check("blade_spell_empowers_next_auto",Near(Hit(enemy,a,100,DamageSource.DAMAGE_SOURCE_ATTACK,attack:true),101),enemy.Stats.CurrentHealth);
+    Check("spell_auto_empowers_next_spell",Near(Hit(enemy,a),101),enemy.Stats.CurrentHealth);
+    for(int i=0;i<5;i++) Hit(enemy,a,100,DamageSource.DAMAGE_SOURCE_ATTACK,attack:true);
+    Check("weaving_stack_cap_three",Near(Hit(enemy,a),103),enemy.Stats.CurrentHealth);
+    Advance(5000); Check("weaving_expires_exact_boundary",Near(Hit(enemy,a,100,DamageSource.DAMAGE_SOURCE_ATTACK,attack:true),100),enemy.Stats.CurrentHealth);
+    Reset(); Use(4144,a); a.Stats.CurrentHealth = 10000; a.Stats.CurrentMana = 0;
+    ApiEventManager.OnAssist.Publish(a,new DeathData { Unit = enemy, Killer = b });
+    Check("dangerous_game_assist_missing_resources",Near(a.Stats.CurrentHealth,14500)&&Near(a.Stats.CurrentMana,50),new { a.Stats.CurrentHealth,a.Stats.CurrentMana });
+    var monster = new Monster(game,"MasteryWolf","SRU_Murkwolf",origin,Vector3.Zero,null!); monster.Stats.HealthPoints.BaseValue = 10000; monster.Stats.CurrentHealth = 10000; monster.Stats.Armor.BaseValue = 0;
+    var lane = new Minion(game,null!,origin,"Blue_Minion_Basic","MasteryLane",team:TeamId.TEAM_NEUTRAL);
+    Reset(); Use(4214,a,2); Check("tough_skin_neutral_only",Near(Hit(a,monster),98)&&Near(Hit(a,lane),100)&&Near(Hit(a,enemy),100),a.Stats.CurrentHealth);
+    Reset(); Use(4224,a); monster.Stats.CurrentHealth = 10000;
+    Hit(a,monster,100,DamageSource.DAMAGE_SOURCE_SPELL); Advance(2000); Check("bladed_armor_spell_not_basic_no_proc",Near(monster.Stats.CurrentHealth,10000),monster.Stats.CurrentHealth);
+    Hit(a,monster,100,DamageSource.DAMAGE_SOURCE_ATTACK,attack:true); Advance(500); Hit(a,monster,100,DamageSource.DAMAGE_SOURCE_ATTACK,attack:true); Advance(2500);
+    Check("bladed_armor_refresh_keeps_two_ticks_coarse",Near(monster.Stats.CurrentHealth,9801),monster.Stats.CurrentHealth);
+    Reset(); Use(4231,a); var exhaust = ApiFunctionManager.AddBuff("SummonerExhaustDebuff",2,1,null,enemy,a);
+    Check("oppression_impaired_attacker",Near(Hit(a,enemy),58.2f),a.Stats.CurrentHealth); // Exhaust also reduces source damage40%.
+    exhaust.DeactivateBuff(); Check("oppression_unimpaired_negative",Near(Hit(a,enemy),100),a.Stats.CurrentHealth);
+    Reset(); a.Stats.HealthPoints.BaseValue=1000; a.Stats.CurrentHealth=500; Use(4241,a,3); Refresh(a);
+    Check("perseverance_rank_three",Near(a.Stats.HealthRegeneration.Total,1),a.Stats.HealthRegeneration.Total);
+    a.Stats.CurrentHealth=750; for(int i=0;i<5;i++) Refresh(a); Check("perseverance_recomputes_no_feedback",Near(a.Stats.HealthRegeneration.Total,.5f),a.Stats.HealthRegeneration.Total);
+    Reset(); Use(4243,a); Check("reinforced_critical_only",Near(Hit(a,enemy,100,DamageSource.DAMAGE_SOURCE_ATTACK,attack:true,critical:true),90)&&Near(Hit(a,enemy,100,DamageSource.DAMAGE_SOURCE_ATTACK,attack:true),100),a.Stats.CurrentHealth);
+    Reset(); Use(4244,a); Check("evasive_magic_aoe_only",Near(Hit(a,enemy,100,DamageSource.DAMAGE_SOURCE_SPELLAOE,DamageType.DAMAGE_TYPE_MAGICAL),96)&&Near(Hit(a,enemy,100,DamageSource.DAMAGE_SOURCE_SPELL,DamageType.DAMAGE_TYPE_MAGICAL),100)&&Near(Hit(a,enemy,100,DamageSource.DAMAGE_SOURCE_SPELLAOE),100),a.Stats.CurrentHealth);
+    Reset(); Use(4251,a); a.Stats.HealthPoints.BaseValue=1000; a.Stats.CurrentHealth=200; a.TakeHeal(a,10);
+    Check("second_wind_self_heal_below_threshold",Near(a.Stats.CurrentHealth,211),a.Stats.CurrentHealth);
+    a.TakeHeal(b,10); Check("second_wind_external_heal_not_amplified",Near(a.Stats.CurrentHealth,221),a.Stats.CurrentHealth);
+    a.Stats.CurrentHealth=250; a.TakeHeal(a,10); Check("second_wind_exact_threshold_negative",Near(a.Stats.CurrentHealth,260),a.Stats.CurrentHealth);
+    a.Stats.CurrentHealth=200; a.Stats.HealthRegeneration.FlatBonus=10; a.Stats.Update(500); Check("second_wind_regeneration",Near(a.Stats.CurrentHealth,205.5f),a.Stats.CurrentHealth);
+    a.Stats.CurrentHealth=200; a.Stats.LifeSteal.FlatBonus=.1f; Hit(enemy,a,100,DamageSource.DAMAGE_SOURCE_ATTACK,attack:true); Check("second_wind_lifesteal",Near(a.Stats.CurrentHealth,211),a.Stats.CurrentHealth);
+    Reset(); enemy.SetVisibleByTeam(a.Team,true); Use(4252,a,4); Refresh(a);
+    Check("guardian_rank_four_near_visible",Near(a.Stats.Armor.Total,4)&&Near(a.Stats.MagicResist.Total,2),new {armor=a.Stats.Armor.Total,mr=a.Stats.MagicResist.Total});
+    enemy.TeleportTo(origin.X+701,origin.Y); Refresh(a); Check("guardian_outside_range_removes_stats",Near(a.Stats.Armor.Total,0),a.Stats.Armor.Total);
+    enemy.TeleportTo(origin.X+100,origin.Y); enemy.SetVisibleByTeam(a.Team,false); Refresh(a); Check("guardian_invisible_negative",Near(a.Stats.Armor.Total,0),a.Stats.Armor.Total);
+    Reset(); Use(4253,a); Check("runic_blessing_start_shield",Near(a.GetShieldAmount(),50),a.GetShieldAmount());
+    Hit(a,enemy,30); Check("runic_blessing_absorbs",Near(a.GetShieldAmount(),20),a.GetShieldAmount());
+    ApiEventManager.OnResurrect.Publish(a); Check("runic_blessing_respawn_replaces_not_stacks",Near(a.GetShieldAmount(),50),a.GetShieldAmount());
+    Reset(); Use(4262,a); var stun = ApiFunctionManager.AddBuff("Stun",10,1,Make("SummonerFlash",4,enemy),a,enemy); Check("tenacious_duration",Near(stun.Duration,8.5f),stun.Duration); stun.DeactivateBuff();
+    a.Stats.Tenacity.FlatBonus=.35f; var courage=ApiFunctionManager.AddBuff("GarenW",5,1,Make("GarenW",1,melee),a,melee);
+    stun=ApiFunctionManager.AddBuff("Stun",10,1,Make("SummonerFlash",4,enemy),a,enemy);
+    Check("tenacity_item_mastery_garen_multiplicative",Near(stun.Duration,10*.65f*.85f*.7f),stun.Duration); stun.DeactivateBuff(); courage.DeactivateBuff();
+    Reset(); Use(4311,a); var recall=a.Spells[13]; recall.Channel(); Check("phasewalker_normal_recall",Near(recall.CurrentChannelDuration,7),recall.CurrentChannelDuration); recall.StopChanneling(ChannelingStopCondition.Cancel,ChannelingStopSource.Unknown);
+    var baron=ApiFunctionManager.AddBuff("ExaltedWithBaronNashor",240,1,null,a,a); recall.Channel(); Check("phasewalker_baron_recall",Near(recall.CurrentChannelDuration,3),recall.CurrentChannelDuration); recall.StopChanneling(ChannelingStopCondition.Cancel,ChannelingStopSource.Unknown); baron.DeactivateBuff();
+    Reset(); var trinket=Make("SummonerFlash",12); var regular=Make("SummonerFlash",4); var baseRange=trinket.GetCurrentCastRange(); Use(4314,a);
+    Check("scout_only_trinket_slot",Near(trinket.GetCurrentCastRange(),baseRange*1.15f)&&Near(regular.GetCurrentCastRange(),baseRange),new {baseRange,after=trinket.GetCurrentCastRange()});
+    Reset(); Use(4322,a,3); Use(4353,a,3); var ability=Make("EzrealMysticShot",0); var summoner=Make("SummonerFlash",4); var item=Make("SummonerFlash",6);
+    var cdr = new StatsModifier(); cdr.CooldownReduction.FlatBonus=.25f; a.AddStatModifier(cdr);
+    Check("cooldown_categories_separate",Near(ability.GetCooldown(),ability.SpellData.Cooldown[1]*.7f)&&Near(summoner.GetCooldown(),summoner.SpellData.Cooldown[1]*.9f)&&Near(item.GetCooldown(),item.SpellData.Cooldown[1]*.9f),new {ability=ability.GetCooldown(),summoner=summoner.GetCooldown(),item=item.GetCooldown()});
+    var cap = new StatsModifier(); cap.CooldownReduction.FlatBonus=.5f; a.AddStatModifier(cap); Check("ability_cdr_cap_40_percent",Near(ability.GetCooldown(),ability.SpellData.Cooldown[1]*.6f),ability.GetCooldown());
+    ability.SetCooldown(10); ability.LowerCooldown(1); Check("lower_cooldown_no_double_reduction",Near(ability.CurrentCooldown,5),ability.CurrentCooldown);
+    var replication=new ReplicationHero(a); var wireCdr=BitConverter.UInt32BitsToSingle(replication.Values[1,21].Value); Check("cdr_wire_negative_and_capped",Near(wireCdr,-.4f),wireCdr);
+    Reset(); Use(4353,a,3); Use(4113,a,4);
+    var cdrRune=Enumerable.Range(5000,1000).Select(id=>game.ItemManager.SafeGetItemType(id)).First(i=>i!=null&&i.CooldownReduction.FlatBonus>0);
+    var runePage=new RuneCollection(); runePage.Add(cdrRune.RuneColor=="Red"?1:cdrRune.RuneColor=="Yellow"?10:cdrRune.RuneColor=="Blue"?19:28,cdrRune.ItemId); runePage.Initialize(a,game.ItemManager);
+    a.Inventory.AddItem(game.ItemManager.GetItemType(3067),a); ability=Make("EzrealMysticShot",0); var mixed=.2f+cdrRune.CooldownReduction.FlatBonus;
+    Check("cdr_real_rune_masteries_item_positive_sum",Near(a.Stats.CooldownReduction.Total,mixed)&&Near(ability.GetCooldown(),ability.SpellData.Cooldown[1]*(1-mixed)),new{rune=cdrRune.ItemId,runeBonus=cdrRune.CooldownReduction.FlatBonus,total=a.Stats.CooldownReduction.Total,cooldown=ability.GetCooldown()});
+    a.Inventory.AddItem(game.ItemManager.GetItemType(3165),a); Check("cdr_real_mixed_sources_cap",Near(ability.GetCooldown(),ability.SpellData.Cooldown[1]*.6f),new{total=a.Stats.CooldownReduction.Total,cooldown=ability.GetCooldown()});
+    a.Inventory.RemoveItem((byte)0,a); a.Inventory.RemoveItem((byte)1,a); ApiEventManager.RemoveAllListenersForOwner(runePage);
+    Reset(); Use(4323,a); Check("strength_of_spirit_fractional_mana",Near(a.Stats.HealthRegeneration.Total,1000f/1500),a.Stats.HealthRegeneration.Total); a.Stats.ManaPoints.BaseValue=1500; Refresh(a); Check("strength_of_spirit_mana_change",Near(a.Stats.HealthRegeneration.Total,1),a.Stats.HealthRegeneration.Total);
+    Reset(); Use(4324,a); Use(4334,a); var fountain=game.Map.MapScript.GetFountainPosition(a.Team); a.TeleportTo(fountain.X,fountain.Y); a.Stats.Gold=100;
+    var bought=a.Shop.HandleItemBuyRequest(2003); var biscuit=a.Inventory.GetItem(0);
+    Check("culinary_purchase_conversion_preserves_price",bought && biscuit?.ItemData.ItemId==2010 && Near(a.Stats.Gold,65),new{bought,item=biscuit?.ItemData.ItemId,gold=a.Stats.Gold});
+    var beforeDirect=a.Stats.Gold; var direct=a.Shop.HandleItemBuyRequest(2010); Check("biscuit_not_directly_purchasable",!direct&&Near(a.Stats.Gold,beforeDirect),new{direct,a.Stats.Gold});
+    a.Shop.HandleItemBuyRequest(2003);
+    var potionSpell=Make("ItemMiniRegenPotion",6); var hp=a.Stats.CurrentHealth; var mana=a.Stats.CurrentMana; potionSpell.Script.OnSpellPreCast(a,potionSpell,a,a.Position,a.Position); var potion=a.GetBuffWithName("RegenerationPotion");
+    Check("alchemist_potion_duration",potion!=null&&Near(potion.Duration,16.5f),potion?.Duration??0); Check("culinary_immediate_resources",Near(a.Stats.CurrentHealth-hp,20)&&Near(a.Stats.CurrentMana-mana,10),new {health=a.Stats.CurrentHealth-hp,mana=a.Stats.CurrentMana-mana});
+    Check("biscuit_consumes_one_stack",a.Inventory.GetItem(0)?.StackCount==1,a.Inventory.GetItem(0)?.StackCount??0);
+    potionSpell.Script.OnSpellPreCast(a,potionSpell,a,a.Position,a.Position);
+    Check("queued_biscuit_consumes_and_restores_once",a.Inventory.GetItem(0)==null&&Near(a.Stats.CurrentHealth-hp,40)&&Near(a.Stats.CurrentMana-mana,20)&&potion?.StackCount==2,new{health=a.Stats.CurrentHealth-hp,mana=a.Stats.CurrentMana-mana,stacks=potion?.StackCount}); potion?.DeactivateBuff();
+    a.Inventory.AddItem(game.ItemManager.GetItemType(2009),a); var oldHp=a.Stats.CurrentHealth; var oldMana=a.Stats.CurrentMana; potionSpell=Make("ItemMiniRegenPotion",6); potionSpell.Script.OnSpellPreCast(a,potionSpell,a,a.Position,a.Position); var originalBiscuit=a.GetBuffWithName("BiscuitRejuvenation420");
+    Check("legacy_biscuit_distinct_effect_duration",originalBiscuit!=null&&Near(originalBiscuit.Duration,11)&&Near(a.Stats.CurrentHealth,oldHp)&&Near(a.Stats.CurrentMana,oldMana)&&Near(a.Stats.HealthRegeneration.Total,8)&&Near(a.Stats.ManaRegeneration.Total,5),new{duration=originalBiscuit?.Duration,healthRegen=a.Stats.HealthRegeneration.Total,manaRegen=a.Stats.ManaRegeneration.Total});
+    Reset(); Use(4332,a); var blue=ApiFunctionManager.AddBuff("CrestoftheAncientGolem",120,1,null,a,a); Check("runic_affinity_neutral_buff_extended",Near(blue.Duration,144),blue.Duration); var hand=ApiFunctionManager.AddBuff("ExaltedWithBaronNashor",240,1,null,a,a); Check("runic_affinity_baron_excluded",Near(hand.Duration,240),hand.Duration);
+    Reset(); Use(4341,a); var laneEnemy = new Minion(game,null!,origin,"Red_Minion_Basic","MasteryLaneEnemy",team:TeamId.TEAM_PURPLE); typeof(Minion).GetProperty("IsLaneMinion")!.SetValue(laneEnemy,true);
+    ApiEventManager.OnKillUnit.Publish(b,new DeathData {Unit=laneEnemy,Killer=b}); Check("scavenger_ally_last_hit",Near(a.Stats.Gold,1),a.Stats.Gold);
+    ApiEventManager.OnKillUnit.Publish(a,new DeathData {Unit=laneEnemy,Killer=a}); laneEnemy.TeleportTo(origin.X+1101,origin.Y); ApiEventManager.OnKillUnit.Publish(b,new DeathData {Unit=laneEnemy,Killer=b}); Check("scavenger_own_or_far_negative",Near(a.Stats.Gold,1),a.Stats.Gold);
+    Reset(); b.Stats.Level=2; Use(4344,a,2); Advance(9999); Check("inspiration_before_ten_seconds",Near(a.Stats.Experience,0),a.Stats.Experience); Advance(1); Refresh(a); Check("inspiration_rank_two_ten_seconds",Near(a.Stats.Experience,10),a.Stats.Experience); b.Stats.Level=1; Advance(10000); Check("inspiration_equal_level_negative",Near(a.Stats.Experience,10),a.Stats.Experience);
+    Reset(); Use(4352,a); Use(4352,b); Hit(enemy,a,100,DamageSource.DAMAGE_SOURCE_ATTACK,attack:true); Hit(enemy,a,100,DamageSource.DAMAGE_SOURCE_ATTACK,attack:true); Hit(enemy,b,100,DamageSource.DAMAGE_SOURCE_ATTACK,attack:true);
+    Check("bandit_per_caster_target_cooldown",Near(a.Stats.Gold,3)&&Near(b.Stats.Gold,3),new{a=a.Stats.Gold,b=b.Stats.Gold}); Hit(enemy2,a,100,DamageSource.DAMAGE_SOURCE_ATTACK,attack:true); Check("bandit_independent_target",Near(a.Stats.Gold,6),a.Stats.Gold); Advance(5000); Hit(enemy,a,100,DamageSource.DAMAGE_SOURCE_ATTACK,attack:true); Check("bandit_exact_five_second_boundary",Near(a.Stats.Gold,9),a.Stats.Gold);
+    Use(4352,melee); ApiEventManager.OnAssist.Publish(melee,new DeathData{Unit=enemy,Killer=a}); Check("bandit_melee_assist",Near(melee.Stats.Gold,15),melee.Stats.Gold);
+    Reset(); Use(4362,a); Check("wanderer_initial_ooc",Near(a.Stats.MultiplicativeSpeedBonus,.05f),a.Stats.MultiplicativeSpeedBonus); Hit(enemy,a,0); Check("wanderer_zero_damage_keeps_bonus",Near(a.Stats.MultiplicativeSpeedBonus,.05f),a.Stats.MultiplicativeSpeedBonus); Hit(enemy,a); Check("wanderer_damage_removes_immediately",Near(a.Stats.MultiplicativeSpeedBonus,0),a.Stats.MultiplicativeSpeedBonus); Advance(4999); Refresh(a); Check("wanderer_before_five_seconds",Near(a.Stats.MultiplicativeSpeedBonus,0),a.Stats.MultiplicativeSpeedBonus); Advance(1); Refresh(a); Check("wanderer_exact_five_seconds",Near(a.Stats.MultiplicativeSpeedBonus,.05f),a.Stats.MultiplicativeSpeedBonus);
+    for(byte rank=1;rank<=3;rank++)
+    {
+        Reset(); Use(4322,a,rank); Use(4353,a,rank);
+        Check("cooldown_rank_"+rank,Near(a.Stats.SummonerCooldownReduction,new[]{.04f,.07f,.1f}[rank-1])&&Near(a.Stats.ItemCooldownReduction,new[]{.04f,.07f,.1f}[rank-1])&&Near(a.Stats.CooldownReduction.Total,new[]{.02f,.035f,.05f}[rank-1]),new{a.Stats.SummonerCooldownReduction,a.Stats.ItemCooldownReduction,cdr=a.Stats.CooldownReduction.Total});
+        Reset(); a.Stats.HealthPoints.BaseValue=1000; a.Stats.CurrentHealth=500; Use(4241,a,rank); Check("perseverance_rank_"+rank,Near(a.Stats.HealthRegeneration.Total,new[]{.35f,.675f,1f}[rank-1]),a.Stats.HealthRegeneration.Total);
+    }
+    Reset(); var actualPage=new TalentInventory(); actualPage.Add("4252",4); actualPage.Add("4311",3); actualPage.Initialize(a);
+    foreach(var actualTalent in actualPage.Talents.Values) active.Add(actualTalent.Script);
+    enemy.SetVisibleByTeam(a.Team,true); Refresh(a);
+    Check("official_mastery_ranks_through_inventory",actualPage.Talents["4252"].Rank==4&&actualPage.Talents["4311"].Rank==1&&Near(a.Stats.Armor.Total,4)&&Near(a.Stats.RecallChannelReduction,1),new{guardianRank=actualPage.Talents["4252"].Rank,phasewalkerRank=actualPage.Talents["4311"].Rank,armor=a.Stats.Armor.Total,recall=a.Stats.RecallChannelReduction});
+    Reset(); Use(4131,a); Hit(enemy,a,100,DamageSource.DAMAGE_SOURCE_ATTACK,attack:true); a.TakeDamage(enemy,200000,DamageType.DAMAGE_TYPE_TRUE,DamageSource.DAMAGE_SOURCE_SPELL,false); a.Update(1); a.Respawn(); Check("weaving_death_clears_stacks",Near(Hit(enemy,a),100),enemy.Stats.CurrentHealth);
+    Reset(); Use(4144,a); a.Stats.CurrentHealth=10000; a.Stats.CurrentMana=0;
+    Hit(enemy,a,200000,DamageSource.DAMAGE_SOURCE_SPELL,DamageType.DAMAGE_TYPE_TRUE); enemy.Update(1);
+    Check("dangerous_game_actual_kill_lifecycle",Near(a.Stats.CurrentHealth,14500)&&Near(a.Stats.CurrentMana,50),new{a.Stats.CurrentHealth,a.Stats.CurrentMana}); enemy.Respawn();
+    Reset(); Use(4253,a); Hit(a,enemy,200000,DamageSource.DAMAGE_SOURCE_SPELL,DamageType.DAMAGE_TYPE_TRUE); a.Update(1); a.Respawn();
+    Check("runic_blessing_actual_death_respawn",Near(a.GetShieldAmount(),50),a.GetShieldAmount());
+    game.Stop();
+}
+catch(Exception ex) { failures.Add("exception"); checks["exception"] = ex.ToString(); Console.Error.WriteLine(ex); }
+Check("no_script_errors",errors.Messages.Count==0,errors.Messages);
+File.WriteAllText(args[1],JsonSerializer.Serialize(new {checks,failures,passed=failures.Count==0,engineSha256=Convert.ToHexString(System.Security.Cryptography.SHA256.HashData(File.ReadAllBytes(typeof(Game).Assembly.Location))),seed=420},new JsonSerializerOptions{WriteIndented=true}));
+return failures.Count==0?0:1;
+
+sealed class ErrorCounter : log4net.Appender.AppenderSkeleton
+{
+    public List<string> Messages { get; } = new();
+    protected override void Append(log4net.Core.LoggingEvent entry) { if(entry.Level>=log4net.Core.Level.Error) Messages.Add(entry.RenderedMessage+" "+entry.GetExceptionString()); }
+}
+
+

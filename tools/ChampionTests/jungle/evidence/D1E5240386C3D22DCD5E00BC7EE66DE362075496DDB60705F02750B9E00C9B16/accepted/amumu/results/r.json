@@ -1,0 +1,36 @@
+{
+  "champion": "Amumu",
+  "scenario": "r",
+  "passed_all": true,
+  "checks": {
+    "r_cast": {
+      "passed": true,
+      "observed": true
+    },
+    "r_damage": {
+      "passed": true,
+      "observed": 230
+    },
+    "r_cost": {
+      "passed": true,
+      "observed": 100
+    },
+    "r_root_disarm_allows_cast": {
+      "passed": true,
+      "observed": 541065374
+    },
+    "r_expiry_keeps_other_stun": {
+      "passed": true,
+      "observed": 603979806
+    },
+    "r_and_stun_expire": {
+      "passed": true,
+      "observed": 536870942
+    },
+    "no_script_runtime_errors": {
+      "passed": true,
+      "observed": []
+    }
+  },
+  "failures": []
+}

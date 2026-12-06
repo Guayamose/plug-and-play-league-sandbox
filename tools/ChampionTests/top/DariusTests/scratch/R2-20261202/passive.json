@@ -1,0 +1,48 @@
+{
+  "passive_on_impact": {
+    "passed": true,
+    "observed": {
+      "stacks": 1,
+      "speedBonus": 0.05
+    }
+  },
+  "passive_magic_total": {
+    "passed": true,
+    "observed": {
+      "expectedTotal": 27,
+      "cadenceHistoricalEvidence": "unresolved",
+      "ticks": [
+        {
+          "elapsed": 1250,
+          "Damage": 6.75
+        },
+        {
+          "elapsed": 2500,
+          "Damage": 6.75
+        },
+        {
+          "elapsed": 3750,
+          "Damage": 6.75
+        },
+        {
+          "elapsed": 5000,
+          "Damage": 6.75
+        }
+      ]
+    }
+  },
+  "passive_expiry": {
+    "passed": true,
+    "observed": {
+      "stacks": 0,
+      "speedBonus": 0
+    }
+  },
+  "case": "passive",
+  "no_script_runtime_errors": {
+    "passed": true,
+    "observed": []
+  },
+  "failed_checks": [],
+  "passed_all": true
+}

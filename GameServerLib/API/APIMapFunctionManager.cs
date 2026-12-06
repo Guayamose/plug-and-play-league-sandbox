@@ -16,7 +16,7 @@ using log4net;
 using System.Collections.Generic;
 using System.Numerics;
 using System.Text;
-using System.Timers;
+using LeagueSandbox.GameServer.Scripting.CSharp;
 
 namespace LeagueSandbox.GameServer.API
 {
@@ -339,6 +339,14 @@ namespace LeagueSandbox.GameServer.API
         /// <param name="deathData">DeathData of what triggered the End of the Game, such as necus death</param>
         public static void EndGame(TeamId losingTeam, Vector3 finalCameraPosition, float endGameTimer = 5000.0f, bool moveCamera = true, float cameraTimer = 3.0f, bool disableUI = true, GameServerLib.GameObjects.AttackableUnits.DeathData deathData = null)
         {
+            if (float.IsNaN(endGameTimer) || float.IsInfinity(endGameTimer) || endGameTimer < 0)
+            {
+                throw new System.ArgumentOutOfRangeException(nameof(endGameTimer), "End-game delay must be finite, non-negative milliseconds.");
+            }
+            if (!_game.TryEndMatch(losingTeam))
+            {
+                return;
+            }
             //TODO: check if mapScripts should handle this directly
 
             if (deathData != null)
@@ -364,15 +372,15 @@ namespace LeagueSandbox.GameServer.API
                 }
             }
 
-            //The way we handle the end of a game has to be reworked
-            var timer = new Timer(endGameTimer) { AutoReset = false };
-            timer.Elapsed += (a, b) =>
+            // Public delay is milliseconds; script timers consume seconds. Capture
+            // this instance so a later API context change cannot end a different game.
+            var game = _game;
+            game.AddGameScriptTimer(new GameScriptTimer(endGameTimer / 1000f, () =>
             {
-                _game.Stop();
-                _game.PacketNotifier.NotifyS2C_EndGame(losingTeam);
-                _game.SetGameToExit();
-            };
-            timer.Start();
+                game.Stop();
+                game.PacketNotifier.NotifyS2C_EndGame(losingTeam);
+                game.SetGameToExit();
+            }));
         }
 
         public static void AddTurretItems(BaseTurret turret, int[] items)

@@ -1,0 +1,65 @@
+{
+  "schemaVersion": 1,
+  "repository": "https://github.com/Shadoukita/Chronobreak",
+  "revision": "6dcac298fb641547f69d4a9d8c5160165484e7a2",
+  "purpose": "Original client asset identities/preload associations for Baron public combat cues; not a recovered original server scheduling implementation.",
+  "files": [
+    {
+      "path": "Content/GameClient/DATA/Characters/SRU_Baron/Spells/BaronActionScript.preload",
+      "sha256": "072053f993bc68b4ced6f959ab110f7b8e998e415fd211ef51bca2a96ba1d61c",
+      "url": "https://github.com/Shadoukita/Chronobreak/blob/6dcac298fb641547f69d4a9d8c5160165484e7a2/Content/GameClient/DATA/Characters/SRU_Baron/Spells/BaronActionScript.preload"
+    },
+    {
+      "path": "Content/GameClient/DATA/Characters/SRU_Baron/Spells/BaronSpellCast2.preload",
+      "sha256": "5a0104a15ab0d1b588da8401c5cea0830abe215b0deba82cb4ffb92b47673b2b",
+      "url": "https://github.com/Shadoukita/Chronobreak/blob/6dcac298fb641547f69d4a9d8c5160165484e7a2/Content/GameClient/DATA/Characters/SRU_Baron/Spells/BaronSpellCast2.preload"
+    },
+    {
+      "path": "Content/GameClient/DATA/Characters/SRU_Baron/Spells/BaronSpellCast3.preload",
+      "sha256": "db4362c051c06fd5e6687e58d29302911146ba6c23a7cbde8e02fda55edba449",
+      "url": "https://github.com/Shadoukita/Chronobreak/blob/6dcac298fb641547f69d4a9d8c5160165484e7a2/Content/GameClient/DATA/Characters/SRU_Baron/Spells/BaronSpellCast3.preload"
+    },
+    {
+      "path": "Content/GameClient/DATA/Characters/SRU_Baron/Spells/BaronSpellCast4.preload",
+      "sha256": "8c137e274ba9104afd6f196fea0f5e20199bbf266b688753d22592f0528b60e6",
+      "url": "https://github.com/Shadoukita/Chronobreak/blob/6dcac298fb641547f69d4a9d8c5160165484e7a2/Content/GameClient/DATA/Characters/SRU_Baron/Spells/BaronSpellCast4.preload"
+    },
+    {
+      "path": "Content/GameClient/DATA/Characters/SRU_Baron/Spells/BaronAcidBall.preload",
+      "sha256": "f86b30279e2b8b9399aa93655f65134162e33f87fb38affb16999df7e3dccb41",
+      "url": "https://github.com/Shadoukita/Chronobreak/blob/6dcac298fb641547f69d4a9d8c5160165484e7a2/Content/GameClient/DATA/Characters/SRU_Baron/Spells/BaronAcidBall.preload"
+    },
+    {
+      "path": "Content/GameClient/DATA/Particles/SRU_Baron_Tail_Target.troy",
+      "sha256": "0d789826eebfb78e66e2c6df8968ea66f05f25db151ab4f93bd3c3c5e84a7e0c",
+      "url": "https://github.com/Shadoukita/Chronobreak/blob/6dcac298fb641547f69d4a9d8c5160165484e7a2/Content/GameClient/DATA/Particles/SRU_Baron_Tail_Target.troy"
+    },
+    {
+      "path": "Content/GameClient/DATA/Particles/SRU_Baron_DeathBreath_Warn.troy",
+      "sha256": "1e0cfccf5f956419b5813738c8dfed421c47e853373f7e6210f13745990e4722",
+      "url": "https://github.com/Shadoukita/Chronobreak/blob/6dcac298fb641547f69d4a9d8c5160165484e7a2/Content/GameClient/DATA/Particles/SRU_Baron_DeathBreath_Warn.troy"
+    },
+    {
+      "path": "Content/GameClient/DATA/Particles/SRU_Baron_AcidBall_Indicator.troy",
+      "sha256": "8e417aa6b3695442434cee4b7d0f2b10d4dba673701fd1ccbdf281df371ff853",
+      "url": "https://github.com/Shadoukita/Chronobreak/blob/6dcac298fb641547f69d4a9d8c5160165484e7a2/Content/GameClient/DATA/Particles/SRU_Baron_AcidBall_Indicator.troy"
+    },
+    {
+      "path": "Content/GameClient/DATA/Particles/SRU_Baron_AcidBall_Pool.troy",
+      "sha256": "da7205e416d6c696aa637621bb586b8b17bf3128e5b8c89d3cd9e6d66b0e2b0e",
+      "url": "https://github.com/Shadoukita/Chronobreak/blob/6dcac298fb641547f69d4a9d8c5160165484e7a2/Content/GameClient/DATA/Particles/SRU_Baron_AcidBall_Pool.troy"
+    }
+  ],
+  "mapping": {
+    "tentacle": "sru_baron_tail_target.troy",
+    "acid_shot": "sru_baron_deathbreath_warn.troy",
+    "pool_warning": "sru_baron_acidball_indicator.troy",
+    "active_pool": "sru_baron_acidball_pool.troy"
+  },
+  "limitations": [
+    "Warning lifetime follows the already implemented 750ms simulation windup, not certified original server timing.",
+    "Unbound particles expose only their current public position/orientation through the existing worker projection; no pending timer or hidden cast destination is added.",
+    "Team-specific copies preserve per-observer sight/terrain/near-sight filtering for a neutral caster and prevent duplicate observations.",
+    "Active pool visual lasts 3.05s, matching the existing twelve 250ms refreshes plus last 300ms slow duration."
+  ]
+}

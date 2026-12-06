@@ -1,0 +1,24 @@
+{
+  "passive_sources_isolated": {
+    "passed": true,
+    "observed": {
+      "accepted": true,
+      "firstStacks": 2,
+      "secondStacks": 1
+    }
+  },
+  "passive_dispel_cleans_sources": {
+    "passed": true,
+    "observed": {
+      "firstStacks": 0,
+      "secondStacks": 0
+    }
+  },
+  "case": "isolation",
+  "no_script_runtime_errors": {
+    "passed": true,
+    "observed": []
+  },
+  "failed_checks": [],
+  "passed_all": true
+}

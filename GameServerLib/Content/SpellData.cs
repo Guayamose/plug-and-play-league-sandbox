@@ -3,6 +3,7 @@ using GameServerCore.Enums;
 using LeagueSandbox.GameServer.GameObjects.AttackableUnits;
 using LeagueSandbox.GameServer.GameObjects.AttackableUnits.AI;
 using LeagueSandbox.GameServer.GameObjects.AttackableUnits.Buildings.AnimatedBuildings;
+using LeagueSandbox.GameServer.GameObjects.AttackableUnits.Buildings;
 
 namespace LeagueSandbox.GameServer.Content
 {
@@ -182,6 +183,29 @@ namespace LeagueSandbox.GameServer.Content
         //x1,x2,x3,x4,x5
 
         /// <summary>
+        /// Creates mutable data owned by one spell instance. Cached package data
+        /// remains a template; charging/recast scripts may change this copy.
+        /// All current reference-valued mutable members are primitive arrays.
+        /// </summary>
+        public SpellData Clone()
+        {
+            var copy = (SpellData)MemberwiseClone();
+            copy.AmmoRechargeTime = (float[])AmmoRechargeTime.Clone();
+            copy.AmmoUsed = (int[])AmmoUsed.Clone();
+            copy.CastRadius = (float[])CastRadius.Clone();
+            copy.CastRadiusSecondary = (float[])CastRadiusSecondary.Clone();
+            copy.CastRange = (float[])CastRange.Clone();
+            copy.CastRangeGrowthDuration = (float[])CastRangeGrowthDuration.Clone();
+            copy.CastRangeGrowthMax = (float[])CastRangeGrowthMax.Clone();
+            copy.ChannelDuration = (float[])ChannelDuration.Clone();
+            copy.Cooldown = (float[])Cooldown.Clone();
+            copy.LocationTargettingLength = (float[])LocationTargettingLength.Clone();
+            copy.LocationTargettingWidth = (float[])LocationTargettingWidth.Clone();
+            copy.ManaCost = (float[])ManaCost.Clone();
+            return copy;
+        }
+
+        /// <summary>
         /// Determines whether or not the target unit should be affected by the spell which has this SpellData.
         /// </summary>
         /// <param name="attacker">AI which cast the spell.</param>
@@ -190,101 +214,79 @@ namespace LeagueSandbox.GameServer.Content
         /// <returns>True/False.</returns>
         public bool IsValidTarget(ObjAIBase attacker, AttackableUnit target, SpellDataFlags overrideFlags = 0)
         {
+            return IsValidTarget(attacker, target, overrideFlags, false);
+        }
 
-            bool overrideTargetable = false;
-            if (target.CharData.IsUseable && Flags.HasFlag(SpellDataFlags.AffectUseable))
-            {
-                //TODO: Verify if we need a check for CharData.UsableByEnemy here too.
-                overrideTargetable = true;
-            }
-
-            if (!target.Status.HasFlag(StatusFlags.Targetable) && !overrideTargetable)
+        public bool IsValidTarget(ObjAIBase attacker, AttackableUnit target, SpellDataFlags overrideFlags, bool isAutoAttack)
+        {
+            if (attacker == null || target == null)
             {
                 return false;
             }
-
-            var useFlags = Flags;
-
-            if (overrideFlags > 0)
+            if (isAutoAttack)
             {
-                useFlags = overrideFlags;
+                // Basic-attack spell files are not reliable ability target masks:
+                // e.g. MalphiteBasicAttack2 has only Enemies|Buildings. An actual
+                // attack uses attack rules, not that incomplete ability category.
+                return target.Team != attacker.Team && !target.IsDead
+                    && target.GetIsTargetableToTeam(attacker.Team)
+                    && (target is Champion || target is Minion || target is BaseTurret || target is ObjBuilding);
             }
-
-            if (target.IsDead && !useFlags.HasFlag(SpellDataFlags.AffectDead))
+            // IgnoreClones occupies the sign bit; a nonzero override is valid
+            // even when its signed enum value is negative.
+            var useFlags = overrideFlags != 0 ? overrideFlags : Flags;
+            bool usable = target.CharData.IsUseable && useFlags.HasFlag(SpellDataFlags.AffectUseable);
+            if (!usable && !useFlags.HasFlag(SpellDataFlags.AffectUntargetable)
+                && (!target.Status.HasFlag(StatusFlags.Targetable) || !target.GetIsTargetableToTeam(attacker.Team)))
             {
                 return false;
             }
-
-            if (target.Team == attacker.Team && !useFlags.HasFlag(SpellDataFlags.AffectFriends))
+            if ((target == attacker && useFlags.HasFlag(SpellDataFlags.NotAffectSelf))
+                || (target.IsDead && !useFlags.HasFlag(SpellDataFlags.AffectDead)))
             {
                 return false;
             }
-
-            if (target.Team != attacker.Team && target.Team != TeamId.TEAM_NEUTRAL && !useFlags.HasFlag(SpellDataFlags.AffectEnemies))
+            var side = target.Team == TeamId.TEAM_NEUTRAL ? SpellDataFlags.AffectNeutral
+                : target.Team == attacker.Team ? SpellDataFlags.AffectFriends : SpellDataFlags.AffectEnemies;
+            if (!useFlags.HasFlag(side))
             {
                 return false;
             }
-
-            bool valid = true;
-
-            // Assuming all of the team-based checks passed, we move onto unit-based checks.
-            if (valid)
+            if (useFlags.HasFlag(SpellDataFlags.AffectBarracksOnly) && !(target is Inhibitor))
             {
-                if (Flags.HasFlag(SpellDataFlags.AffectAllUnitTypes))
+                return false;
+            }
+            if (target is Minion minion)
+            {
+                // Ignore flags only exclude categories; their absence never
+                // grants permission to affect a minion in the first place.
+                if ((target.Team == attacker.Team && useFlags.HasFlag(SpellDataFlags.IgnoreAllyMinion))
+                    || (target.Team != attacker.Team && target.Team != TeamId.TEAM_NEUTRAL && useFlags.HasFlag(SpellDataFlags.IgnoreEnemyMinion))
+                    || ((minion is LaneMinion || minion.IsLaneMinion) && useFlags.HasFlag(SpellDataFlags.IgnoreLaneMinion))
+                    || (minion is Pet clone && clone.IsClone && useFlags.HasFlag(SpellDataFlags.IgnoreClones)))
                 {
-                    valid = true;
+                    return false;
                 }
-                else
+                // Wards inherit Minion, but ordinary damage spells do not gain
+                // ward targeting from AffectMinions. Real basic attacks are the
+                // explicit exception, including their targeted missile impacts.
+                if (minion.IsWard)
                 {
-                    switch (target)
-                    {
-                        // TODO: Verify all
-                        // Order is important
-                        case LaneMinion _ when useFlags.HasFlag(SpellDataFlags.AffectMinions)
-                                        && !useFlags.HasFlag(SpellDataFlags.IgnoreLaneMinion):
-                            valid = true;
-                            break;
-                        case Minion m when (!(m is Pet) && useFlags.HasFlag(SpellDataFlags.AffectNotPet))
-                                    || (m is Pet && useFlags.HasFlag(SpellDataFlags.AffectUseable))
-                                    || (m.IsWard && useFlags.HasFlag(SpellDataFlags.AffectWards))
-                                    || (!(m is Pet pet && pet.IsClone) && useFlags.HasFlag(SpellDataFlags.IgnoreClones))
-                                    || (target.Team == attacker.Team && !useFlags.HasFlag(SpellDataFlags.IgnoreAllyMinion))
-                                    || (target.Team != attacker.Team && target.Team != TeamId.TEAM_NEUTRAL && !useFlags.HasFlag(SpellDataFlags.IgnoreEnemyMinion))
-                                    || useFlags.HasFlag(SpellDataFlags.AffectMinions):
-                            if (!(target is LaneMinion))
-                            {
-                                valid = true;
-                                break;
-                            }
-                            // already got checked in LaneMinion
-                            valid = false;
-                            break;
-                        case BaseTurret _ when useFlags.HasFlag(SpellDataFlags.AffectTurrets):
-                            valid = true;
-                            break;
-                        case Inhibitor _ when useFlags.HasFlag(SpellDataFlags.AffectBuildings):
-                            valid = true;
-                            break;
-                        case Nexus _ when useFlags.HasFlag(SpellDataFlags.AffectBuildings):
-                            valid = true;
-                            break;
-                        case Champion _ when useFlags.HasFlag(SpellDataFlags.AffectHeroes):
-                            valid = true;
-                            break;
-                        default:
-                            valid = false;
-                            break;
-                    }
-
-                    // TODO: Verify if placing this here is okay.
-                    if (target.Team == TeamId.TEAM_NEUTRAL && !useFlags.HasFlag(SpellDataFlags.AffectNeutral))
-                    {
-                        valid = false;
-                    }
+                    return useFlags.HasFlag(SpellDataFlags.AffectWards);
                 }
+                if (usable) return true;
+                if (minion is Pet pet)
+                    return useFlags.HasFlag(SpellDataFlags.AffectMinions)
+                        || (pet.IsClone && useFlags.HasFlag(SpellDataFlags.AffectHeroes));
+                return useFlags.HasFlag(SpellDataFlags.AffectMinions)
+                    || (!(minion is LaneMinion) && !minion.IsLaneMinion && useFlags.HasFlag(SpellDataFlags.AffectNotPet));
             }
-
-            return valid;
+            if (usable) return true;
+            if (target is Champion) return useFlags.HasFlag(SpellDataFlags.AffectHeroes);
+            if (target is BaseTurret) return useFlags.HasFlag(SpellDataFlags.AffectTurrets);
+            if (target is Inhibitor) return useFlags.HasFlag(SpellDataFlags.AffectBuildings) || useFlags.HasFlag(SpellDataFlags.AffectBarracksOnly);
+            if (target is Nexus) return useFlags.HasFlag(SpellDataFlags.AffectBuildings);
+            return false;
         }
 
         public float GetCastTime()

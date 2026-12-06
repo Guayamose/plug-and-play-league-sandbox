@@ -1,0 +1,18 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType><TargetFramework>net6.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings><Nullable>enable</Nullable>
+    <ValidatedRuntimeDir Condition="'$(ValidatedRuntimeDir)'==''">$(MSBuildThisFileDirectory)..\EnvironmentWorker\bin\Release\net6.0</ValidatedRuntimeDir>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="GameServerLib"><HintPath>$(ValidatedRuntimeDir)\GameServerLib.dll</HintPath></Reference>
+    <Reference Include="GameServerCore"><HintPath>$(ValidatedRuntimeDir)\GameServerCore.dll</HintPath></Reference>
+    <Reference Include="LeaguePackets"><HintPath>$(ValidatedRuntimeDir)\LeaguePackets.dll</HintPath></Reference>
+    <Reference Include="log4net"><HintPath>$(ValidatedRuntimeDir)\log4net.dll</HintPath></Reference>
+    <Compile Include="../EnvironmentWorker/ItemCatalog.cs" Link="Catalog/ItemCatalog.cs" />
+    <Compile Include="../EnvironmentWorker/ContentIdentity.cs" Link="Catalog/ContentIdentity.cs" />
+  </ItemGroup>
+  <ItemGroup><None Include="App.config" CopyToOutputDirectory="PreserveNewest" /></ItemGroup>
+  <ItemGroup><Compile Remove="LowIntegrity/**/*.cs" /></ItemGroup>
+  <ItemGroup><Compile Remove="NativeLauncherSource/**/*.cs" /></ItemGroup>
+</Project>

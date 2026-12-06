@@ -1,0 +1,7 @@
+[
+  "passive", "q", "q_full", "q_cooldown", "q_cooldown_cdr", "q_geometry", "q_geometry_full", "q_packet", "q_ward", "multi_q",
+  "w", "w_rank5", "e", "e_rank5", "r", "r_rank3", "r_cancel",
+  "r_cc_cancel", "r_structures", "multi", "death", "negative_ally_w",
+  "negative_enemy_e", "negative_range", "negative_mana", "negative_unlearned",
+  "negative_dead", "negative_e_minion", "negative_e_ward"
+]

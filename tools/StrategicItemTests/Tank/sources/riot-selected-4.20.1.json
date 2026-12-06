@@ -1,0 +1,86 @@
+{
+  "source": "https://ddragon.leagueoflegends.com/cdn/4.20.1/data/en_US/item.json",
+  "data": {
+    "3143": {
+      "name": "Randuin's Omen",
+      "description": "<stats>+500 Health<br>+70 Armor</stats><br><br><unique>UNIQUE Passive - Cold Steel:</unique> When hit by basic attacks, reduces the attacker's Attack Speed by 15%.<br><active>UNIQUE Active:</active> Slows the Movement Speed of nearby enemy units by 35% for 2 seconds (+1 second per 200 Armor and +1 second per 200 Magic Resist) (60 second cooldown).<br><br><i>(Unique Passives with the same name don't stack.)</i>",
+      "colloq": ";",
+      "plaintext": "Greatly increases defenses, activate to slow nearby enemies",
+      "from": [
+        "3082",
+        "1011"
+      ],
+      "into": [],
+      "image": {
+        "full": "3143.png",
+        "sprite": "item1.png",
+        "group": "item",
+        "x": 384,
+        "y": 96,
+        "w": 48,
+        "h": 48
+      },
+      "gold": {
+        "base": 800,
+        "purchasable": true,
+        "total": 2850,
+        "sell": 1995
+      },
+      "tags": [
+        "Health",
+        "Armor",
+        "Slow",
+        "Active"
+      ],
+      "stats": {
+        "FlatHPPoolMod": 500.0,
+        "FlatArmorMod": 70.0
+      },
+      "depth": 3
+    },
+    "3065": {
+      "name": "Spirit Visage",
+      "description": "<stats>+400 Health<br>+55 Magic Resist<br>+100% Base Health Regen<br>+10% Cooldown Reduction</stats><br><br><unique>UNIQUE Passive:</unique> Increases self-healing, Health Regen, Lifesteal, and Spell Vamp effects by 20%.",
+      "colloq": ";sv",
+      "plaintext": "Increases Health and healing effects",
+      "from": [
+        "3211",
+        "3067"
+      ],
+      "into": [],
+      "image": {
+        "full": "3065.png",
+        "sprite": "item0.png",
+        "group": "item",
+        "x": 336,
+        "y": 336,
+        "w": 48,
+        "h": 48
+      },
+      "gold": {
+        "base": 700,
+        "purchasable": true,
+        "total": 2750,
+        "sell": 1925
+      },
+      "tags": [
+        "Health",
+        "SpellBlock",
+        "HealthRegen",
+        "CooldownReduction"
+      ],
+      "stats": {
+        "FlatHPPoolMod": 400.0,
+        "FlatSpellBlockMod": 55.0
+      },
+      "effect": {
+        "Effect1Amount": "-0.1",
+        "Effect2Amount": "0.2",
+        "Effect3Amount": "0.5",
+        "Effect4Amount": "0.015"
+      },
+      "depth": 3
+    }
+  },
+  "version": "4.20.1"
+}

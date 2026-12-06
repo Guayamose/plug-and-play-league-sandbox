@@ -36,6 +36,18 @@ namespace GameServerLib.GameObjects
 
         public override bool IsAffectedByFoW => true;
 
+        // A camp is a logical/minimap marker. Registering its zero-radius point
+        // as a physical object repels monsters that cross their spawn anchor.
+        public override void OnAdded()
+        {
+            _game.ObjectManager.AddVisionProvider(this, Team);
+        }
+
+        public override void OnRemoved()
+        {
+            _game.ObjectManager.RemoveVisionProvider(this, Team);
+        }
+
         public MonsterCamp(
             Game game, Vector3 position, byte groupNumber, TeamId teamSideOfTheMap,
             string campTypeIcon, float respawnTimer, bool doPlayVO = true, byte revealEvent = 74,

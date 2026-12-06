@@ -45,6 +45,7 @@ namespace LeagueSandbox.GameServer.Content.Navigation
         /// Array of all cells contained in this Navigation Grid.
         /// </summary>
         public NavigationGridCell[] Cells { get; private set; }
+        private int[] _brushComponents;
         /// <summary>
         /// Array of region tags where each index represents a cell's index.
         /// </summary>
@@ -394,7 +395,7 @@ namespace LeagueSandbox.GameServer.Content.Navigation
         public NavigationGridCell GetCell(short x, short y)
         {
             long index = y * CellCountX + x;
-            if (x < 0 || x > CellCountX || y < 0 || y > CellCountY || index >= Cells.Length)
+            if (x < 0 || x >= CellCountX || y < 0 || y >= CellCountY || index >= Cells.Length)
             {
                 return null;
             }
@@ -540,7 +541,7 @@ namespace LeagueSandbox.GameServer.Content.Navigation
         public bool IsVisible(Vector2 coords, bool translate = true)
         {
             NavigationGridCell cell = GetCell(coords, translate);
-            return IsVisible(cell); //TODO: implement bush logic here
+            return IsVisible(cell);
         }
 
         bool IsVisible(NavigationGridCell cell)
@@ -651,22 +652,25 @@ namespace LeagueSandbox.GameServer.Content.Navigation
         /// <returns>True = Reached destination. True = Failed.</returns>
         public bool CastRay(Vector2 origin, Vector2 destination, bool checkWalkable = false, bool checkVisible = false, bool translate = true)
         {
-            // Out of bounds
-            if (origin.X < MinGridPosition.X || origin.X >= MaxGridPosition.X || origin.Y < MinGridPosition.Z || origin.Y >= MaxGridPosition.Z)
-            {
-                return true;
-            }
-
             if(translate)
             {
                 origin = TranslateToNavGrid(origin);
                 destination = TranslateToNavGrid(destination);
             }
 
+            // Validate in the coordinate space used by the ray, including both ends.
+            // NaN coordinates must never turn into a valid cell at the map origin.
+            if (!float.IsFinite(origin.X) || !float.IsFinite(origin.Y)
+                || !float.IsFinite(destination.X) || !float.IsFinite(destination.Y)
+                || origin.X < 0 || origin.X >= CellCountX || origin.Y < 0 || origin.Y >= CellCountY
+                || destination.X < 0 || destination.X >= CellCountX || destination.Y < 0 || destination.Y >= CellCountY)
+                return true;
+
             var cells = GetAllCellsInLine(origin, destination).GetEnumerator();
 
-            bool prevPosHadBush = HasFlag(origin, NavigationGridCellFlags.HAS_GRASS, false);
             bool destinationHasGrass = HasFlag(destination, NavigationGridCellFlags.HAS_GRASS, false);
+            // Brush hides units inside it. It does not hide open ground behind it.
+            if (checkVisible && destinationHasGrass && !ShareBrush(origin, destination)) return true;
 
             bool hasNext;
             while (hasNext = cells.MoveNext())
@@ -689,23 +693,49 @@ namespace LeagueSandbox.GameServer.Content.Navigation
                         break;
                     }
 
-                    bool isGrass = cell.HasFlag(NavigationGridCellFlags.HAS_GRASS);
+                }
+            }
 
-                    // If you are outside of a bush
-                    if (!prevPosHadBush && isGrass)
-                    {
-                        break;
-                    }
+            return hasNext;
+        }
 
-                    // If you are in a different bush
-                    if (prevPosHadBush && destinationHasGrass && !isGrass)
+        // Static nav-grid grass is grouped by edge-connected cells. Terrain ray
+        // blocking is still checked separately, including within the same brush.
+        private bool ShareBrush(Vector2 first, Vector2 second)
+        {
+            if (_brushComponents == null)
+            {
+                _brushComponents = new int[Cells.Length];
+                var width = (int)CellCountX;
+                var queue = new Queue<int>();
+                var component = 0;
+                for (var index = 0; index < Cells.Length; index++)
+                {
+                    if (_brushComponents[index] != 0 || !(Cells[index]?.HasFlag(NavigationGridCellFlags.HAS_GRASS) ?? false)) continue;
+                    _brushComponents[index] = ++component;
+                    queue.Enqueue(index);
+                    while (queue.Count > 0)
                     {
-                        break;
+                        var current = queue.Dequeue();
+                        var x = current % width;
+                        var y = current / width;
+                        void Include(int nx, int ny)
+                        {
+                            if (nx < 0 || nx >= width || ny < 0 || ny >= CellCountY) return;
+                            var neighbor = ny * width + nx;
+                            if (_brushComponents[neighbor] == 0 && (Cells[neighbor]?.HasFlag(NavigationGridCellFlags.HAS_GRASS) ?? false))
+                            {
+                                _brushComponents[neighbor] = component;
+                                queue.Enqueue(neighbor);
+                            }
+                        }
+                        Include(x - 1, y); Include(x + 1, y); Include(x, y - 1); Include(x, y + 1);
                     }
                 }
             }
-            
-            return hasNext;
+            var firstIndex = (int)first.Y * (int)CellCountX + (int)first.X;
+            var secondIndex = (int)second.Y * (int)CellCountX + (int)second.X;
+            return _brushComponents[firstIndex] != 0 && _brushComponents[firstIndex] == _brushComponents[secondIndex];
         }
 
         // https://playtechs.blogspot.com/2007/03/raytracing-on-grid.html
@@ -862,6 +892,11 @@ namespace LeagueSandbox.GameServer.Content.Navigation
         /// <returns>True/False.</returns>
         public bool IsAnythingBetween(GameObject a, GameObject b, bool checkVision = false)
         {
+            // Sight tests the actual positions. Collision-radius offsets can move
+            // an endpoint out of a brush and reveal a unit whose center is hidden.
+            if (checkVision) return CastRay(a.Position, b.Position, checkVisible: true);
+            if (Vector2.DistanceSquared(a.Position, b.Position) == 0)
+                return CastRay(a.Position, b.Position, checkWalkable: true);
             var d = Vector2.Normalize(b.Position - a.Position);
 
             Vector2 origin = a.Position + d * a.PathfindingRadius;

@@ -1,0 +1,583 @@
+{
+  "schemaVersion": 1,
+  "patch": "4.20.1",
+  "sourceUrls": [
+    "https://ddragon.leagueoflegends.com/cdn/4.20.1/data/en_US/mastery.json",
+    "https://ddragon.leagueoflegends.com/cdn/4.20.1/data/en_US/rune.json"
+  ],
+  "masteries": {
+    "4111": {
+      "name": "Double-Edged Sword",
+      "maxRank": 1,
+      "tree": "Offense",
+      "tier": 0,
+      "prerequisite": "0"
+    },
+    "4112": {
+      "name": "Fury",
+      "maxRank": 4,
+      "tree": "Offense",
+      "tier": 0,
+      "prerequisite": "0"
+    },
+    "4113": {
+      "name": "Sorcery",
+      "maxRank": 4,
+      "tree": "Offense",
+      "tier": 0,
+      "prerequisite": "0"
+    },
+    "4114": {
+      "name": "Butcher",
+      "maxRank": 1,
+      "tree": "Offense",
+      "tier": 0,
+      "prerequisite": "0"
+    },
+    "4121": {
+      "name": "Expose Weakness",
+      "maxRank": 1,
+      "tree": "Offense",
+      "tier": 1,
+      "prerequisite": "0"
+    },
+    "4122": {
+      "name": "Brute Force",
+      "maxRank": 3,
+      "tree": "Offense",
+      "tier": 1,
+      "prerequisite": "0"
+    },
+    "4123": {
+      "name": "Mental Force",
+      "maxRank": 3,
+      "tree": "Offense",
+      "tier": 1,
+      "prerequisite": "0"
+    },
+    "4124": {
+      "name": "Feast",
+      "maxRank": 1,
+      "tree": "Offense",
+      "tier": 1,
+      "prerequisite": "4114"
+    },
+    "4131": {
+      "name": "Spell Weaving",
+      "maxRank": 1,
+      "tree": "Offense",
+      "tier": 2,
+      "prerequisite": "0"
+    },
+    "4132": {
+      "name": "Martial Mastery",
+      "maxRank": 1,
+      "tree": "Offense",
+      "tier": 2,
+      "prerequisite": "4122"
+    },
+    "4133": {
+      "name": "Arcane Mastery",
+      "maxRank": 1,
+      "tree": "Offense",
+      "tier": 2,
+      "prerequisite": "4123"
+    },
+    "4134": {
+      "name": "Executioner",
+      "maxRank": 3,
+      "tree": "Offense",
+      "tier": 2,
+      "prerequisite": "0"
+    },
+    "4141": {
+      "name": "Blade Weaving",
+      "maxRank": 1,
+      "tree": "Offense",
+      "tier": 3,
+      "prerequisite": "4131"
+    },
+    "4142": {
+      "name": "Warlord",
+      "maxRank": 3,
+      "tree": "Offense",
+      "tier": 3,
+      "prerequisite": "0"
+    },
+    "4143": {
+      "name": "Archmage",
+      "maxRank": 3,
+      "tree": "Offense",
+      "tier": 3,
+      "prerequisite": "0"
+    },
+    "4144": {
+      "name": "Dangerous Game",
+      "maxRank": 1,
+      "tree": "Offense",
+      "tier": 3,
+      "prerequisite": "4134"
+    },
+    "4151": {
+      "name": "Frenzy",
+      "maxRank": 1,
+      "tree": "Offense",
+      "tier": 4,
+      "prerequisite": "0"
+    },
+    "4152": {
+      "name": "Devastating Strikes",
+      "maxRank": 3,
+      "tree": "Offense",
+      "tier": 4,
+      "prerequisite": "0"
+    },
+    "4154": {
+      "name": "Arcane Blade",
+      "maxRank": 1,
+      "tree": "Offense",
+      "tier": 4,
+      "prerequisite": "0"
+    },
+    "4162": {
+      "name": "Havoc",
+      "maxRank": 1,
+      "tree": "Offense",
+      "tier": 5,
+      "prerequisite": "0"
+    },
+    "4211": {
+      "name": "Block",
+      "maxRank": 2,
+      "tree": "Defense",
+      "tier": 0,
+      "prerequisite": "0"
+    },
+    "4212": {
+      "name": "Recovery",
+      "maxRank": 2,
+      "tree": "Defense",
+      "tier": 0,
+      "prerequisite": "0"
+    },
+    "4213": {
+      "name": "Enchanted Armor",
+      "maxRank": 2,
+      "tree": "Defense",
+      "tier": 0,
+      "prerequisite": "0"
+    },
+    "4214": {
+      "name": "Tough Skin",
+      "maxRank": 2,
+      "tree": "Defense",
+      "tier": 0,
+      "prerequisite": "0"
+    },
+    "4221": {
+      "name": "Unyielding",
+      "maxRank": 1,
+      "tree": "Defense",
+      "tier": 1,
+      "prerequisite": "4211"
+    },
+    "4222": {
+      "name": "Veteran's Scars",
+      "maxRank": 3,
+      "tree": "Defense",
+      "tier": 1,
+      "prerequisite": "0"
+    },
+    "4224": {
+      "name": "Bladed Armor",
+      "maxRank": 1,
+      "tree": "Defense",
+      "tier": 1,
+      "prerequisite": "4214"
+    },
+    "4231": {
+      "name": "Oppression",
+      "maxRank": 1,
+      "tree": "Defense",
+      "tier": 2,
+      "prerequisite": "0"
+    },
+    "4232": {
+      "name": "Juggernaut",
+      "maxRank": 1,
+      "tree": "Defense",
+      "tier": 2,
+      "prerequisite": "4222"
+    },
+    "4233": {
+      "name": "Hardiness",
+      "maxRank": 3,
+      "tree": "Defense",
+      "tier": 2,
+      "prerequisite": "0"
+    },
+    "4234": {
+      "name": "Resistance",
+      "maxRank": 3,
+      "tree": "Defense",
+      "tier": 2,
+      "prerequisite": "0"
+    },
+    "4241": {
+      "name": "Perseverance ",
+      "maxRank": 3,
+      "tree": "Defense",
+      "tier": 3,
+      "prerequisite": "0"
+    },
+    "4242": {
+      "name": "Swiftness",
+      "maxRank": 1,
+      "tree": "Defense",
+      "tier": 3,
+      "prerequisite": "0"
+    },
+    "4243": {
+      "name": "Reinforced Armor",
+      "maxRank": 1,
+      "tree": "Defense",
+      "tier": 3,
+      "prerequisite": "4233"
+    },
+    "4244": {
+      "name": "Evasive",
+      "maxRank": 1,
+      "tree": "Defense",
+      "tier": 3,
+      "prerequisite": "4234"
+    },
+    "4251": {
+      "name": "Second Wind",
+      "maxRank": 1,
+      "tree": "Defense",
+      "tier": 4,
+      "prerequisite": "4241"
+    },
+    "4252": {
+      "name": "Legendary Guardian",
+      "maxRank": 4,
+      "tree": "Defense",
+      "tier": 4,
+      "prerequisite": "0"
+    },
+    "4253": {
+      "name": "Runic Blessing",
+      "maxRank": 1,
+      "tree": "Defense",
+      "tier": 4,
+      "prerequisite": "0"
+    },
+    "4262": {
+      "name": "Tenacious",
+      "maxRank": 1,
+      "tree": "Defense",
+      "tier": 5,
+      "prerequisite": "0"
+    },
+    "4311": {
+      "name": "Phasewalker",
+      "maxRank": 1,
+      "tree": "Utility",
+      "tier": 0,
+      "prerequisite": "0"
+    },
+    "4312": {
+      "name": "Fleet of Foot",
+      "maxRank": 3,
+      "tree": "Utility",
+      "tier": 0,
+      "prerequisite": "0"
+    },
+    "4313": {
+      "name": "Meditation",
+      "maxRank": 3,
+      "tree": "Utility",
+      "tier": 0,
+      "prerequisite": "0"
+    },
+    "4314": {
+      "name": "Scout",
+      "maxRank": 1,
+      "tree": "Utility",
+      "tier": 0,
+      "prerequisite": "0"
+    },
+    "4322": {
+      "name": "Summoner's Insight",
+      "maxRank": 3,
+      "tree": "Utility",
+      "tier": 1,
+      "prerequisite": "0"
+    },
+    "4323": {
+      "name": "Strength of Spirit",
+      "maxRank": 1,
+      "tree": "Utility",
+      "tier": 1,
+      "prerequisite": "4313"
+    },
+    "4324": {
+      "name": "Alchemist",
+      "maxRank": 1,
+      "tree": "Utility",
+      "tier": 1,
+      "prerequisite": "0"
+    },
+    "4331": {
+      "name": "Greed",
+      "maxRank": 3,
+      "tree": "Utility",
+      "tier": 2,
+      "prerequisite": "0"
+    },
+    "4332": {
+      "name": "Runic Affinity",
+      "maxRank": 1,
+      "tree": "Utility",
+      "tier": 2,
+      "prerequisite": "0"
+    },
+    "4333": {
+      "name": "Vampirism",
+      "maxRank": 3,
+      "tree": "Utility",
+      "tier": 2,
+      "prerequisite": "0"
+    },
+    "4334": {
+      "name": "Culinary Master",
+      "maxRank": 1,
+      "tree": "Utility",
+      "tier": 2,
+      "prerequisite": "4324"
+    },
+    "4341": {
+      "name": "Scavenger",
+      "maxRank": 1,
+      "tree": "Utility",
+      "tier": 3,
+      "prerequisite": "4331"
+    },
+    "4342": {
+      "name": "Wealth",
+      "maxRank": 1,
+      "tree": "Utility",
+      "tier": 3,
+      "prerequisite": "0"
+    },
+    "4343": {
+      "name": "Expanded Mind",
+      "maxRank": 3,
+      "tree": "Utility",
+      "tier": 3,
+      "prerequisite": "0"
+    },
+    "4344": {
+      "name": "Inspiration",
+      "maxRank": 2,
+      "tree": "Utility",
+      "tier": 3,
+      "prerequisite": "0"
+    },
+    "4352": {
+      "name": "Bandit",
+      "maxRank": 1,
+      "tree": "Utility",
+      "tier": 4,
+      "prerequisite": "4342"
+    },
+    "4353": {
+      "name": "Intelligence",
+      "maxRank": 3,
+      "tree": "Utility",
+      "tier": 4,
+      "prerequisite": "0"
+    },
+    "4362": {
+      "name": "Wanderer",
+      "maxRank": 1,
+      "tree": "Utility",
+      "tier": 5,
+      "prerequisite": "0"
+    }
+  },
+  "runes": {
+    "5245": {
+      "name": "Greater Mark of Attack Damage",
+      "description": "+0.95 attack damage",
+      "image": {
+        "full": "r_1_3.png",
+        "sprite": "rune0.png",
+        "group": "rune",
+        "x": 192,
+        "y": 144,
+        "w": 48,
+        "h": 48
+      },
+      "rune": {
+        "isrune": true,
+        "tier": "3",
+        "type": "red"
+      },
+      "stats": {
+        "FlatPhysicalDamageMod": 0.945
+      },
+      "tags": [
+        "physicalAttack",
+        "flat",
+        "mark"
+      ],
+      "colloq": null,
+      "plaintext": null
+    },
+    "5317": {
+      "name": "Greater Seal of Armor",
+      "description": "+1 armor",
+      "image": {
+        "full": "y_1_3.png",
+        "sprite": "rune0.png",
+        "group": "rune",
+        "x": 96,
+        "y": 192,
+        "w": 48,
+        "h": 48
+      },
+      "rune": {
+        "isrune": true,
+        "tier": "3",
+        "type": "yellow"
+      },
+      "stats": {
+        "FlatArmorMod": 1.0
+      },
+      "tags": [
+        "defense",
+        "flat",
+        "seal"
+      ],
+      "colloq": null,
+      "plaintext": null
+    },
+    "5289": {
+      "name": "Greater Glyph of Magic Resist",
+      "description": "+1.34 magic resist",
+      "image": {
+        "full": "b_3_3.png",
+        "sprite": "rune0.png",
+        "group": "rune",
+        "x": 0,
+        "y": 192,
+        "w": 48,
+        "h": 48
+      },
+      "rune": {
+        "isrune": true,
+        "tier": "3",
+        "type": "blue"
+      },
+      "stats": {
+        "FlatSpellBlockMod": 1.34
+      },
+      "tags": [
+        "defense",
+        "flat",
+        "glyph"
+      ],
+      "colloq": null,
+      "plaintext": null
+    },
+    "5335": {
+      "name": "Greater Quintessence of Attack Damage",
+      "description": "+2.25 attack damage",
+      "image": {
+        "full": "bl_1_3.png",
+        "sprite": "rune0.png",
+        "group": "rune",
+        "x": 288,
+        "y": 192,
+        "w": 48,
+        "h": 48
+      },
+      "rune": {
+        "isrune": true,
+        "tier": "3",
+        "type": "black"
+      },
+      "stats": {
+        "FlatPhysicalDamageMod": 2.25
+      },
+      "tags": [
+        "physicalAttack",
+        "flat",
+        "quintessence"
+      ],
+      "colloq": null,
+      "plaintext": null
+    },
+    "5273": {
+      "name": "Greater Mark of Magic Penetration",
+      "description": "+0.87 magic penetration",
+      "image": {
+        "full": "r_1_3.png",
+        "sprite": "rune0.png",
+        "group": "rune",
+        "x": 192,
+        "y": 144,
+        "w": 48,
+        "h": 48
+      },
+      "rune": {
+        "isrune": true,
+        "tier": "3",
+        "type": "red"
+      },
+      "stats": {
+        "rFlatMagicPenetrationMod": 0.87
+      },
+      "tags": [
+        "magic",
+        "flat",
+        "mark"
+      ],
+      "colloq": null,
+      "plaintext": null
+    },
+    "5357": {
+      "name": "Greater Quintessence of Ability Power",
+      "description": "+4.95 ability power",
+      "image": {
+        "full": "bl_3_3.png",
+        "sprite": "rune0.png",
+        "group": "rune",
+        "x": 384,
+        "y": 192,
+        "w": 48,
+        "h": 48
+      },
+      "rune": {
+        "isrune": true,
+        "tier": "3",
+        "type": "black"
+      },
+      "stats": {
+        "FlatMagicDamageMod": 4.95
+      },
+      "tags": [
+        "magic",
+        "flat",
+        "quintessence"
+      ],
+      "colloq": null,
+      "plaintext": null
+    }
+  },
+  "sourceSha256": {
+    "runes": "401709ebcf97161da7feddf52241bb0f1954c08558f03ab8efe174536e023e59",
+    "masteries": "33b54ac6ad84d24d669ca8cd8b76f28835a00b199d75416d3db5d5dc7a10cb4a"
+  }
+}

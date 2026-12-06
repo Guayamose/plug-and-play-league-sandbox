@@ -1,0 +1,53 @@
+{
+  "r_first_kill_cost_no_refund": {
+    "passed": true,
+    "observed": {
+      "rank": 1,
+      "first": true,
+      "IsDead": true,
+      "CurrentMana": 0
+    }
+  },
+  "r_recast_requires_100_mana": {
+    "passed": true,
+    "observed": {
+      "rank": 1,
+      "accepted": false,
+      "IsDead": false,
+      "CurrentMana": 99
+    }
+  },
+  "r_recast_kill_cost_no_refund": {
+    "passed": true,
+    "observed": {
+      "rank": 1,
+      "recast": true,
+      "IsDead": true,
+      "CurrentMana": 0,
+      "CurrentCooldown": 0
+    }
+  },
+  "r_recast_refreshes_20_second_window": {
+    "passed": true,
+    "observed": {
+      "rank": 1,
+      "buff": true
+    }
+  },
+  "r_all_ranks_temporary_reset": {
+    "passed": true,
+    "observed": {
+      "rank": 1,
+      "buff": false,
+      "CurrentCooldown": 119.37496,
+      "historicalCooldownAnchor": "unresolved"
+    }
+  },
+  "case": "resetmana1",
+  "no_script_runtime_errors": {
+    "passed": true,
+    "observed": []
+  },
+  "failed_checks": [],
+  "passed_all": true
+}

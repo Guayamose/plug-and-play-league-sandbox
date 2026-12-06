@@ -1,0 +1,32 @@
+{
+  "date": "2026-12-02",
+  "target": "LoL4.20.0.315 / DDragon4.20.1",
+  "sources": [
+    {
+      "sha256": "88229B569CEC682A67AB7A5AF646D6E8E9BACDE28E5AAF5579223A71991429B7",
+      "id": "riot-annie-4.20.1",
+      "path": "tools\\ChampionTests\\mid\\references\\Annie.4.20.1.json",
+      "url": "https://ddragon.leagueoflegends.com/cdn/4.20.1/data/en_US/champion/Annie.json",
+      "facts": "R cooldown120/100/80; Tibbers duration45 seconds. Rank1 cast remains a120s cooldown while Guide is active."
+    },
+    {
+      "id": "local-R",
+      "path": "Content\\LeagueSandbox-Default\\Spells\\InfernalGuardian\\InfernalGuardian.json",
+      "facts": "R rank cooldown120/100/80 and mana100.",
+      "sha256": "7E3B955C7547AE08DA04144616B905CC8080316D0DF8D56C9DC223D9136A17F7"
+    },
+    {
+      "id": "local-Guide",
+      "path": "Content\\LeagueSandbox-Default\\Spells\\InfernalGuardianGuide\\InfernalGuardianGuide.json",
+      "facts": "Guide rank1/2/3 zero cost and zero cooldown; internal helper is distinct from canonical player slot3.",
+      "sha256": "55661C7EDA53D7398A7C49E03978D967659453202E39ACBF95C7EE533E80FF97"
+    },
+    {
+      "id": "local-character",
+      "path": "Content\\LeagueSandbox-Default\\Stats\\Annie\\Annie.json",
+      "facts": "Annie ultimate progression uses the canonical slot3 requirements at levels6/11/16.",
+      "sha256": "A350C85B841459DEA0045CCD6D108B77C13D7892A91BE2FE53252275575E48C6"
+    }
+  ],
+  "oracle": "Literal120 seconds initial rank1 R cooldown; literal45s pet lifetime; levels6/11/16 and ranks1/2/3. Remaining cooldown equals120 minus observed elapsed world time, not the new ranks full cooldown."
+}

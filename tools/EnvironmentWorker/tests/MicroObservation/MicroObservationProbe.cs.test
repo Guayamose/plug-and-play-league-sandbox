@@ -1,0 +1,133 @@
+using System.Collections;
+using System.Numerics;
+using System.Reflection;
+using System.Security.Cryptography;
+using System.Text.Json;
+using System.Text.Json.Nodes;
+using GameServerCore.Enums;
+using GameServerCore.Packets.PacketDefinitions.Requests;
+using GameServerLib.GameObjects;
+using LeagueSandbox.GameServer;
+using LeagueSandbox.GameServer.API;
+using LeagueSandbox.GameServer.GameObjects;
+using LeagueSandbox.GameServer.GameObjects.AttackableUnits.AI;
+using LeagueSandbox.GameServer.GameObjects.SpellNS;
+
+if (args.Length != 4) throw new ArgumentException("config resultPath port candidateWorkerDll");
+var originalOut = Console.Out; Console.SetOut(Console.Error);
+var options = new JsonSerializerOptions { PropertyNamingPolicy = JsonNamingPolicy.CamelCase, WriteIndented = true };
+var checks = new Dictionary<string, bool>(); var evidence = new Dictionary<string, object?>();
+var config = JsonNode.Parse(File.ReadAllText(args[0]))!;
+var playerTemplate = config["players"]![0]!.ToJsonString(); var roster = new JsonArray();
+foreach (var (model, n) in new[] { ("Annie", 0), ("Ashe", 1), ("Garen", 2), ("Darius", 3) }) {
+    var p = JsonNode.Parse(playerTemplate)!; p["champion"] = model; p["playerId"] = n + 1; p["name"] = "Micro" + n;
+    p["team"] = n < 2 ? "BLUE" : "PURPLE"; roster.Add(p);
+}
+config["players"] = roster;
+var effective = args[1] + ".profile.json"; File.WriteAllText(effective, config.ToJsonString());
+var assembly = Assembly.LoadFrom(Path.GetFullPath(args[3])); var workerType = assembly.GetType("Worker", true)!;
+var protocol = new StringWriter(); var worker = Activator.CreateInstance(workerType, protocol)!;
+Game Engine() => (Game)workerType.GetField("game", BindingFlags.Instance | BindingFlags.NonPublic)!.GetValue(worker)!;
+Champion Actor(int n) => Engine().PlayerManager.GetPlayers()[n].Champion;
+JsonElement View(int n) => JsonSerializer.SerializeToElement(workerType.GetMethod("Observe", BindingFlags.Instance | BindingFlags.NonPublic)!.Invoke(worker, new object[] { Engine().PlayerManager.GetPlayers()[n] }), options);
+void Check(string name, bool pass) => checks[name] = pass;
+void Step(int ticks) { for (var n = 0; n < ticks; n++) Engine().Update(50); }
+JsonElement Self(int n) => View(n).GetProperty("self");
+JsonElement Visible(int observer, int unit) => View(observer).GetProperty("visibleUnits").EnumerateArray().Single(u => u.GetProperty("netId").GetUInt32() == Actor(unit).NetId);
+bool HasBuff(JsonElement owner, string name, int? stacks = null) => owner.GetProperty("buffs").EnumerateArray().Any(b => b.GetProperty("name").GetString() == name && (!stacks.HasValue || b.GetProperty("stacks").GetInt32() == stacks));
+void Cast(int actor, byte slot, Vector2 position) => Engine().RequestHandler.OnMessage(actor, new CastSpellRequest(slot, slot is 4 or 5, false, position, position, 0));
+void Attack(int actor, int target) {
+    var from = Actor(actor).Position; var to = Actor(target).Position; var middle = Engine().Map.NavigationGrid.MiddleOfMap;
+    Engine().RequestHandler.OnMessage(actor, new MovementRequest(OrderType.AttackTo, to, Actor(target).NetId, 0, false, new() { (from - middle) / 2, (to - middle) / 2 }));
+}
+void HoldAll() { foreach (var p in Engine().PlayerManager.GetPlayers()) { p.Champion.SetTargetUnit(null, true); p.Champion.UpdateMoveOrder(OrderType.Hold, false); p.Champion.CancelAutoAttack(true, true); } }
+var commands = new[] { "{\"op\":\"init\",\"id\":1}", "{\"op\":\"start\",\"id\":2}", "{\"op\":\"observe\",\"id\":3,\"clientIds\":[0,1,2,3]}", "{\"op\":\"close\",\"id\":4}" };
+var offset = commands.Take(2).Sum(s => s.Length + 1);
+Console.SetIn(new MicroReader(string.Join("\n", commands) + "\n", offset, () => {
+    try {
+        var game = Engine(); Check("real_initialized_started_worker", game.IsInitialized && game.IsRunning);
+        foreach (var p in game.PlayerManager.GetPlayers()) p.Champion.PauseAI(true);
+        HoldAll(); Actor(0).TeleportTo(7000, 7000); Actor(1).TeleportTo(7050, 7200); Actor(2).TeleportTo(7100, 7000); Actor(3).TeleportTo(7150, 7200);
+        Actor(0).Spells[2].SetLevel(1); Actor(0).Spells[1].SetLevel(1); Actor(1).Spells[0].SetLevel(1);
+        Step(1); Cast(0, 2, Actor(0).Position); Step(1);
+        Check("real_annie_e_produces_public_own_pyromania_counter", HasBuff(Self(0), "Pyromania", 1));
+        Cast(1, 0, Actor(1).Position); Step(1);
+        Check("real_ashe_q_toggle_exposed", Self(1).GetProperty("spells").EnumerateArray().Single(s => s.GetProperty("slot").GetInt32() == 0).GetProperty("toggle").GetBoolean());
+        var passive = Actor(3).CharScript;
+        for (var n = 0; n < 2; n++) passive.GetType().GetMethod("ApplyHemorrhage")!.Invoke(passive, new object[] { Actor(0), Actor(3).Spells[0] });
+        Check("native_public_enemy_darius_debuff_stacks_exposed", HasBuff(Visible(2, 0), "DariusHemo", 2));
+        var hidden = ApiFunctionManager.AddBuff("Blind", 5, 1, null, Actor(0), Actor(0));
+        var internalBuff = ApiFunctionManager.AddBuff("MicroInternalControl", 5, 1, null, Actor(0), Actor(0));
+        Check("hidden_noninternal_buff_precondition", hidden.IsHidden && hidden.BuffType != BuffType.INTERNAL);
+        Check("internal_buff_precondition", internalBuff.BuffType == BuffType.INTERNAL);
+        Check("hidden_and_internal_buffs_redacted_from_self", !HasBuff(Self(0), "Blind") && !HasBuff(Self(0), "MicroInternalControl"));
+        Check("hidden_and_internal_buffs_redacted_from_visible_enemy", !HasBuff(Visible(2, 0), "Blind") && !HasBuff(Visible(2, 0), "MicroInternalControl"));
+        hidden.DeactivateBuff(); internalBuff.DeactivateBuff();
+        var expired = ApiFunctionManager.AddBuff("GarenQHaste", 1, 1, null, Actor(0), Actor(0)); expired.DeactivateBuff();
+        Check("deactivated_public_buff_not_serialized", !HasBuff(Self(0), "GarenQHaste"));
+        Attack(1, 2); Attack(2, 0); Step(1);
+        var ownAttack = Self(1).GetProperty("combat"); var enemyAttack = Visible(0, 2).GetProperty("cast");
+        Check("actual_own_autoattack_windup_exposed", ownAttack.GetProperty("isAttacking").GetBoolean() && ownAttack.GetProperty("attack").GetProperty("windupRemainingSeconds").GetSingle() > 0);
+        Check("actual_own_current_attack_target_exposed", ownAttack.GetProperty("targetNetId").GetUInt32() == Actor(2).NetId);
+        Check("actual_visible_enemy_melee_windup_exposed", enemyAttack.ValueKind == JsonValueKind.Object && enemyAttack.GetProperty("isAutoAttack").GetBoolean() && enemyAttack.GetProperty("windupRemainingSeconds").GetSingle() > 0);
+        var health = Actor(0).Stats.CurrentHealth; Step(10);
+        Check("actual_enemy_attack_completes_and_changes_health", Actor(0).Stats.CurrentHealth < health);
+        HoldAll(); Cast(0, 1, Actor(2).Position);
+        Check("actual_own_nonattack_cast_windup_exposed", Self(0).GetProperty("combat").GetProperty("cast").GetProperty("windupRemainingSeconds").GetSingle() > 0);
+        var cue = Visible(2, 0).GetProperty("cast");
+        Check("actual_visible_enemy_spell_cast_cue_exposed", cue.ValueKind == JsonValueKind.Object && !cue.GetProperty("isAutoAttack").GetBoolean());
+        Check("enemy_cast_cue_excludes_cd_rank_and_endpoints", !cue.TryGetProperty("cooldown", out _) && !cue.TryGetProperty("rank", out _) && !cue.TryGetProperty("targetPosition", out _) && !cue.TryGetProperty("targetPositionEnd", out _));
+        Step(10); HoldAll(); Cast(0, 13, Actor(0).Position); Step(12);
+        var channel = Self(0).GetProperty("combat").GetProperty("channel");
+        Check("actual_recall_channel_state_exposed", channel.ValueKind == JsonValueKind.Object && channel.GetProperty("channelRemainingSeconds").GetSingle() > 0);
+        Actor(0).StopChanneling(ChannelingStopCondition.Cancel, ChannelingStopSource.Move); HoldAll();
+        Attack(2, 0); Step(1);
+        Actor(3).TeleportTo(12500, 12500); Actor(1).TargetUnit = Actor(3);
+        Check("controlled_target_is_hidden", !game.ObjectManager.PlayerHasVisionOn(Actor(0), Actor(3)));
+        Check("own_hidden_attack_target_identity_redacted", Self(1).GetProperty("combat").GetProperty("targetNetId").ValueKind == JsonValueKind.Null);
+        var targets = Actor(2).AutoAttackSpell.CastInfo.Targets;
+        Actor(2).AutoAttackSpell.CastInfo.Targets = new() { new CastTarget(Actor(3), HitResult.HIT_Normal) };
+        Check("visible_enemy_hidden_cast_target_identity_redacted", Visible(0, 2).GetProperty("cast").GetProperty("targetNetId").ValueKind == JsonValueKind.Null);
+        Actor(2).AutoAttackSpell.CastInfo.Targets = null!;
+        Check("null_native_cast_target_list_safe_and_redacted", Visible(0, 2).GetProperty("cast").GetProperty("targetNetId").ValueKind == JsonValueKind.Null);
+        Actor(2).AutoAttackSpell.CastInfo.Targets = targets;
+        Actor(2).TeleportTo(12500, 13000);
+        Check("hidden_enemy_cast_cue_and_buffs_absent", View(0).GetProperty("visibleUnits").EnumerateArray().All(u => u.GetProperty("netId").GetUInt32() != Actor(2).NetId));
+        HoldAll();
+        foreach (var p in game.PlayerManager.GetPlayers()) p.Champion.SetPosition(game.Map.MapScript.GetFountainPosition(p.Team));
+        var neutral = game.Map.MapScript.GetType().Assembly.GetType("MapScripts.Map11.NeutralMinionSpawn", true)!;
+        var camps = ((IDictionary)neutral.GetField("MonsterCamps")!.GetValue(null)!).Keys.Cast<MonsterCamp>();
+        var camp = camps.Single(c => c.CampIndex == 12); neutral.GetMethod("SpawnCamp")!.Invoke(null, new object[] { camp });
+        var baron = camp.Monsters.Single(m => m.Model == "SRU_Baron");
+        var front = Vector2.Normalize(new Vector2(-271.065f, -363.462f)); var target = baron.Position + front * 500;
+        foreach (var n in new[] { 0, 2 }) { Actor(n).SetPosition(target + new Vector2(0, n * 25)); Actor(n).Stats.HealthPoints.BaseValue = 100000; Actor(n).Stats.CurrentHealth = 100000; }
+        baron.TakeDamage(Actor(0), 1, DamageType.DAMAGE_TYPE_TRUE, DamageSource.DAMAGE_SOURCE_SPELL, false);
+        baron.PauseAI(true); baron.SetTargetUnit(null); baron.CharScript.OnUpdate(0);
+        for (var n = 0; n < 4; n++) baron.AutoAttackHit(Actor(0), false);
+        bool Tail(int n) => View(n).GetProperty("visibleParticles").EnumerateArray().Any(p => p.GetProperty("name").GetString() == "sru_baron_tail_target.troy");
+        Check("actual_baron_ground_warning_in_worker_observation_blue", Tail(0));
+        Check("actual_baron_ground_warning_in_worker_observation_purple", Tail(2));
+        evidence["baronVisibleObservation"] = View(0);
+        Actor(2).SetPosition(game.Map.MapScript.GetFountainPosition(Actor(2).Team));
+        Check("actual_baron_warning_hidden_by_fog_in_worker", !Tail(2));
+        Actor(1).SetPosition(target); Actor(0).SetPosition(game.Map.MapScript.GetFountainPosition(Actor(0).Team)); Actor(0).SetStatus(StatusFlags.NearSighted, true);
+        Check("actual_baron_warning_hidden_by_nearsight_in_worker", !Tail(0));
+        Actor(0).SetStatus(StatusFlags.NearSighted, false);
+        Check("public_buff_schema_has_no_source_identity_or_script_data", Self(0).GetProperty("buffs").EnumerateArray().All(b => !b.TryGetProperty("sourceUnit", out _) && !b.TryGetProperty("script", out _) && !b.TryGetProperty("casterNetId", out _)));
+        evidence["nativeCue"] = cue; evidence["ownAttack"] = ownAttack; evidence["ownChannel"] = channel;
+    } catch (Exception error) { checks["exception"] = false; evidence["exception"] = error.ToString(); }
+}));
+var code = (int)workerType.GetMethod("Run")!.Invoke(worker, new object[] { new[] { "--config", effective, "--seed", "420", "--port", args[2], "--episode-max-ms", "60000" } })!;
+var responses = protocol.ToString().Split('\n', StringSplitOptions.RemoveEmptyEntries).Select(line => JsonDocument.Parse(line).RootElement.Clone()).ToArray();
+Check("actual_protocol_observation_includes_micro_schema", responses.Any(r => r.TryGetProperty("observations", out var views) && views.EnumerateArray().All(v => v.GetProperty("self").TryGetProperty("combat", out _) && v.GetProperty("self").TryGetProperty("buffs", out _))));
+Check("no_engine_errors_or_invalid_episode", responses.Where(r => r.TryGetProperty("status", out _)).All(r => !r.GetProperty("status").GetProperty("invalid").GetBoolean() && r.GetProperty("status").GetProperty("errorStats").GetProperty("errors").GetInt32() == 0));
+Check("clean_worker_exit", code == 0);
+var passed = checks.Values.All(x => x); string Hash(string path) => Convert.ToHexString(SHA256.HashData(File.ReadAllBytes(path)));
+File.WriteAllText(args[1], JsonSerializer.Serialize(new { passed, checks, evidence, responses, workerPath = assembly.Location, workerSha256 = Hash(assembly.Location), engineSha256 = Hash(typeof(Game).Assembly.Location), scope = "Actual worker Observe/protocol, native casts/attacks/recall, loaded buff scripts and Baron special-hit triggers. Controlled placement/metadata/privacy interventions do not add policy actions." }, options));
+originalOut.WriteLine(JsonSerializer.Serialize(new { passed, checks, evidence = evidence.Where(x => x.Key == "exception") })); return passed ? 0 : 1;
+
+sealed class MicroReader : TextReader {
+    readonly string input; readonly int at; readonly Action action; int offset; bool done;
+    public MicroReader(string input, int at, Action action) { this.input = input; this.at = at; this.action = action; }
+    public override int Read() { if (!done && offset == at) { done = true; action(); } return offset < input.Length ? input[offset++] : -1; }
+}

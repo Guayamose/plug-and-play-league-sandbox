@@ -1,0 +1,20 @@
+{
+  "originalPrimary": {
+    "path": "C:\\Users\\Rafa Pradillo\\Documents\\Codex\\2026-11-19\\una\\work\\league-sandbox\\shared-content\\item-4.20.1.json",
+    "sha256": "676c7ec03d389de78f40f8a769804b59636e5245386ce200da5310e72ae259c1"
+  },
+  "snapshots": [
+    {
+      "file": "3165-bundled.json",
+      "sha256": "ec534cae7466adb13e8f6c01cfb16cf475daf0b4c2ed3008a4c406715b48d620"
+    },
+    {
+      "file": "3165-rejected-old-client.lua",
+      "sha256": "705836ca0d6650c1470f79b114514da885d1267ef28634a01ac9da50ef638c32"
+    },
+    {
+      "file": "riot-3165-4.20.1.json",
+      "sha256": "18ca566ec8a598fa8ce9c042ff4babe4a34306fd9c0b2ed8cc02724a3a6477fd"
+    }
+  ]
+}

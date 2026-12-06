@@ -1,0 +1,128 @@
+using System.Numerics;
+using System.Reflection;
+using System.Security.Cryptography;
+using System.Text.Json;
+using GameServerCore.Enums;
+using LeagueSandbox.GameServer;
+using LeagueSandbox.GameServer.GameObjects;
+using LeagueSandbox.GameServer.GameObjects.AttackableUnits.AI;
+
+if (args.Length != 3) throw new ArgumentException("brandAndThreeActorsConfig resultPath port");
+var originalOut = Console.Out;
+Console.SetOut(Console.Error);
+var workerType = Assembly.Load("EnvironmentWorker").GetType("Worker", true)!;
+var protocol = new StringWriter();
+var worker = Activator.CreateInstance(workerType, protocol)!;
+var checks = new Dictionary<string, bool>();
+var evidence = new Dictionary<string, object?>();
+Game Engine() => (Game)workerType.GetField("game", BindingFlags.Instance | BindingFlags.NonPublic)!.GetValue(worker)!;
+Champion Actor(int n) => Engine().PlayerManager.GetPlayers()[n].Champion;
+var controlled = new Dictionary<string, Particle>();
+uint telegraphId = 0;
+float beforeHealth = 0;
+var commands = new[] {
+    "{\"op\":\"init\",\"id\":1,\"clientIds\":[0,1,2]}",
+    "{\"op\":\"start\",\"id\":2,\"clientIds\":[0,1,2]}",
+    "{\"op\":\"step\",\"id\":3,\"ticks\":7,\"clientIds\":[0,1,2],\"actions\":[{\"clientId\":0,\"type\":\"cast\",\"slot\":1,\"position\":{\"x\":7500,\"y\":7000}}]}",
+    "{\"op\":\"step\",\"id\":4,\"ticks\":20,\"clientIds\":[0,1,2]}",
+    "{\"op\":\"observe\",\"id\":5,\"clientIds\":[0,1,2]}",
+    "{\"op\":\"observe\",\"id\":6,\"clientIds\":[0,1,2]}",
+    "{\"op\":\"close\",\"id\":7}"
+};
+int Offset(int n) => commands.Take(n).Sum(s => s.Length + 1);
+var interventions = new Dictionary<int, Action> {
+    [Offset(2)] = () => {
+        checks["real_worker_initialized_started"] = Engine().IsInitialized && Engine().IsRunning;
+        foreach (var player in Engine().PlayerManager.GetPlayers()) {
+            player.Champion.PauseAI(true); player.Champion.UpdateMoveOrder(OrderType.Hold, true);
+        }
+        Actor(0).TeleportTo(7000, 7000); Actor(1).TeleportTo(7100, 7000);
+        Actor(2).TeleportTo(7500, 7000); Actor(3).TeleportTo(12000, 12000);
+        Actor(0).Spells[1].SetLevel(1);
+        checks["real_brand_w_script_loaded"] = Actor(0).Model == "Brand" && !Actor(0).Spells[1].HasEmptyScript;
+        beforeHealth = Actor(2).Stats.CurrentHealth;
+    },
+    [Offset(3)] = () => {
+        var charges = Engine().ObjectManager.GetObjects().Values.OfType<Particle>().Where(p => p.Name == "BrandPOF_charge.troy" && !p.IsToRemove()).ToArray();
+        checks["real_brand_w_telegraph_exists_before_damage"] = charges.Length == 1 && Actor(2).Stats.CurrentHealth >= beforeHealth;
+        if (charges.Length == 1) telegraphId = charges[0].NetId;
+    },
+    [Offset(4)] = () => {
+        checks["real_brand_w_damage_resolved_by_engine"] = Actor(2).Stats.CurrentHealth < beforeHealth;
+        checks["real_brand_w_telegraph_removed_after_expiry"] = telegraphId != 0 && Engine().ObjectManager.GetObjectById(telegraphId) == null;
+        var game = Engine();
+        Actor(2).TeleportTo(12000, 12000); Actor(3).TeleportTo(12500, 12500);
+        controlled["privateOwner"] = new Particle(game, Actor(0), null, new Vector2(7000, 7000), "ProbePrivateOwner", lifetime: -1, teamOnly: TeamId.TEAM_BLUE, unitOnly: Actor(0));
+        controlled["teamOnly"] = new Particle(game, Actor(0), null, new Vector2(7000, 7000), "ProbeTeamOnly", lifetime: -1, teamOnly: TeamId.TEAM_BLUE);
+        controlled["visibleHiddenCaster"] = new Particle(game, Actor(2), null, new Vector2(7100, 7000), "ProbeVisibleHiddenCaster", scale: 1.5f, lifetime: -1);
+        controlled["hiddenBind"] = new Particle(game, Actor(2), Actor(3), new Vector2(7100, 7000), "ProbeHiddenBind", lifetime: -1);
+        controlled["visibleBind"] = new Particle(game, Actor(0), Actor(1), new Vector2(7000, 7000), "ProbeVisibleBind", lifetime: -1);
+        // Move only the visible attachment: the projection should follow its
+        // current visible coordinates, not its old particle spawn coordinate.
+        Actor(1).TeleportTo(7200, 7000);
+        Actor(1).FaceDirection(new Vector3(0, 0, 1));
+        // A private particle is explicitly visible to its owner even when its
+        // attachment is hidden. It must not infer the hidden attachment's state.
+        controlled["privateHiddenBind"] = new Particle(game, Actor(0), Actor(3), new Vector2(7100, 7000), "ProbePrivateHiddenBind", lifetime: -1, unitOnly: Actor(0));
+        var oldPosition = controlled["privateHiddenBind"].Position;
+        Actor(3).TeleportTo(13000, 13000);
+        evidence["privateHiddenBindStoredPosition"] = new { x = oldPosition.X, y = oldPosition.Y };
+        evidence["controlledIds"] = controlled.ToDictionary(k => k.Key, k => k.Value.NetId);
+        checks["controlled_hidden_attachment_really_hidden"] = !game.ObjectManager.PlayerHasVisionOn(Actor(0), Actor(3));
+        checks["controlled_hidden_caster_really_hidden"] = !game.ObjectManager.PlayerHasVisionOn(Actor(0), Actor(2));
+    },
+    [Offset(5)] = () => controlled["privateOwner"].SetToRemove()
+};
+Console.SetIn(new VisibleParticlesReader(string.Join("\n", commands) + "\n", interventions));
+var code = (int)workerType.GetMethod("Run")!.Invoke(worker, new object[] { new[] {
+    "--config", args[0], "--seed", "420", "--port", args[2], "--episode-max-ms", "10000"
+} })!;
+var responses = protocol.ToString().Split('\n', StringSplitOptions.RemoveEmptyEntries).Select(s => JsonDocument.Parse(s).RootElement.Clone()).ToArray();
+JsonElement Response(int id) => responses!.Single(r => r.TryGetProperty("id", out var n) && n.GetInt32() == id);
+JsonElement[] Particles(int id, int actor) => Response(id).GetProperty("observations").EnumerateArray().Single(o => o.GetProperty("clientId").GetInt32() == actor).GetProperty("visibleParticles").EnumerateArray().ToArray();
+JsonElement? Find(int id, int actor, uint netId) => Particles(id, actor).Where(p => p.GetProperty("netId").GetUInt32() == netId).Select(p => (JsonElement?)p).FirstOrDefault();
+uint Id(string key) => controlled[key].NetId;
+checks["protocol_brand_w_cast_dispatched_and_accepted"] = Response(3).GetProperty("actions")[0].GetProperty("handlerAccepted").GetBoolean();
+checks["real_brand_w_telegraph_observed_by_caster_and_enemy"] = Find(3, 0, telegraphId).HasValue && Find(3, 2, telegraphId).HasValue;
+checks["real_brand_w_telegraph_disappears_from_observation"] = !Find(4, 0, telegraphId).HasValue && !Find(4, 2, telegraphId).HasValue;
+checks["private_particle_visible_only_to_owner"] = Find(5, 0, Id("privateOwner")).HasValue && !Find(5, 1, Id("privateOwner")).HasValue && !Find(5, 2, Id("privateOwner")).HasValue;
+checks["team_particle_not_shared_to_enemy"] = Find(5, 0, Id("teamOnly")).HasValue && Find(5, 1, Id("teamOnly")).HasValue && !Find(5, 2, Id("teamOnly")).HasValue;
+var hiddenCaster = Find(5, 0, Id("visibleHiddenCaster"));
+checks["visible_particle_does_not_reveal_hidden_caster"] = hiddenCaster.HasValue && hiddenCaster.Value.GetProperty("casterNetId").ValueKind == JsonValueKind.Null;
+checks["particle_name_scale_and_position_exposed"] = hiddenCaster.HasValue && hiddenCaster.Value.GetProperty("name").GetString() == "ProbeVisibleHiddenCaster.troy"
+    && hiddenCaster.Value.GetProperty("scale").GetSingle() == 1.5f && hiddenCaster.Value.GetProperty("position").GetProperty("x").GetSingle() == 7100;
+checks["hidden_attachment_particle_omitted"] = !Find(5, 0, Id("hiddenBind")).HasValue;
+var attached = Find(5, 0, Id("visibleBind"));
+checks["visible_attachment_uses_current_position_and_direction"] = attached.HasValue && attached.Value.GetProperty("bindNetId").GetUInt32() == Actor(1).NetId
+    && attached.Value.GetProperty("position").GetProperty("x").GetSingle() == 7200 && attached.Value.GetProperty("direction").GetProperty("z").GetSingle() == 1;
+var privateHidden = Find(5, 0, Id("privateHiddenBind"));
+checks["private_hidden_attachment_does_not_reveal_bind_id_or_current_position"] = privateHidden.HasValue
+    && privateHidden.Value.GetProperty("bindNetId").ValueKind == JsonValueKind.Null
+    && privateHidden.Value.GetProperty("position").GetProperty("x").GetSingle() == controlled["privateHiddenBind"].Position.X
+    && privateHidden.Value.GetProperty("position").GetProperty("x").GetSingle() != Actor(3).Position.X;
+checks["marked_removed_particle_omitted_immediately"] = !Find(6, 0, Id("privateOwner")).HasValue;
+var allowedFields = new HashSet<string> { "netId", "name", "position", "scale", "direction", "casterNetId", "bindNetId" };
+checks["particle_schema_has_no_endpoints_hidden_state_or_lifetime"] = Enumerable.Range(3, 4).SelectMany(id => new[] { 0, 1, 2 }.SelectMany(actor => Particles(id, actor)))
+    .All(p => p.EnumerateObject().Select(v => v.Name).ToHashSet().SetEquals(allowedFields));
+checks["no_engine_errors_or_invalid_episode"] = responses.Where(r => r.TryGetProperty("status", out _)).All(r => !r.GetProperty("status").GetProperty("invalid").GetBoolean()
+    && r.GetProperty("status").GetProperty("errorStats").GetProperty("errors").GetInt32() == 0);
+checks["clean_worker_close"] = code == 0;
+string Hash(string path) => Convert.ToHexString(SHA256.HashData(File.ReadAllBytes(path)));
+var assemblyPaths = new[] { typeof(Game).Assembly.Location, workerType.Assembly.Location };
+var passed = checks.Values.All(b => b);
+File.WriteAllText(args[1], JsonSerializer.Serialize(new { passed, checks, evidence, responses, assemblies = assemblyPaths.Select(path => new { path, sha256 = Hash(path) }),
+    limitation = "Structured public particle snapshots from existing per-player visibility. Actual Brand W protocol cast and engine telegraph expiry/damage; controlled private/team/bind fixtures for privacy. No server sector geometry, hidden endpoints or full client rendering parity." }, new JsonSerializerOptions { WriteIndented = true }));
+originalOut.WriteLine(JsonSerializer.Serialize(new { passed, checks }));
+return passed ? 0 : 1;
+
+sealed class VisibleParticlesReader : TextReader
+{
+    readonly string input;
+    readonly Dictionary<int, Action> interventions;
+    int offset;
+    public VisibleParticlesReader(string input, Dictionary<int, Action> interventions) { this.input = input; this.interventions = interventions; }
+    public override int Read() {
+        if (interventions.Remove(offset, out var intervene)) intervene();
+        return offset < input.Length ? input[offset++] : -1;
+    }
+}

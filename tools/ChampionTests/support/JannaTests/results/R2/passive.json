@@ -1,0 +1,53 @@
+{
+  "champion": "Janna",
+  "testCase": "passive",
+  "runtime": {
+    "GameServerLib": {
+      "path": "C:\\Users\\Rafa Pradillo\\Desktop\\lol_bots\\GameServer\\tools\\ChampionTests\\support\\JannaTests\\bin\\Release\\net6.0\\GameServerLib.dll",
+      "sha256": "E63ED50F5F2C75997B5ADABB9A5D2EB6A428AD1FAD29C0816511D96F8602DE72"
+    },
+    "GameServerCore": {
+      "path": "C:\\Users\\Rafa Pradillo\\Desktop\\lol_bots\\GameServer\\tools\\ChampionTests\\support\\JannaTests\\bin\\Release\\net6.0\\GameServerCore.dll",
+      "sha256": "E638A4F6E8DD3E1790607940506563C0BF2A4410CD527B870ACB23A7DE35DDBC"
+    },
+    "JannaTests": {
+      "path": "C:\\Users\\Rafa Pradillo\\Desktop\\lol_bots\\GameServer\\tools\\ChampionTests\\support\\JannaTests\\bin\\Release\\net6.0\\JannaTests.dll",
+      "sha256": "0A9C993A540CF9108B5FD6A822AAB6E730A5B0B5F739285B9CFA235016F81675"
+    }
+  },
+  "passed_all": true,
+  "failures": [],
+  "checks": {
+    "tailwind_nearby_five_percent_nonstacking": {
+      "passed": true,
+      "observed": {
+        "bonus": 0.05,
+        "speed": 351.74997
+      }
+    },
+    "tailwind_inside_1000": {
+      "passed": true,
+      "observed": {
+        "bonus": 0.05,
+        "distance": 950
+      }
+    },
+    "tailwind_outside_1000_expires": {
+      "passed": true,
+      "observed": {
+        "bonus": 0,
+        "distance": 1100
+      }
+    },
+    "tailwind_not_global": {
+      "passed": true,
+      "observed": {
+        "bonus": 0
+      }
+    },
+    "no_script_runtime_errors": {
+      "passed": true,
+      "observed": []
+    }
+  }
+}

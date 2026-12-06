@@ -1,0 +1,170 @@
+{
+  "schema": 1,
+  "project": "Plug & Play League Sandbox",
+  "author": "Guayamose",
+  "upstream": "https://github.com/LeagueSandbox/GameServer",
+  "scope": {
+    "gameDataPatch": "4.20.1",
+    "protocolVersion": "4.20.0.315",
+    "map": 11,
+    "mode": "CLASSIC",
+    "champions": [
+      "Garen",
+      "Malphite",
+      "Darius",
+      "Amumu",
+      "Warwick",
+      "XinZhao",
+      "Annie",
+      "Brand",
+      "Veigar",
+      "Ezreal",
+      "Ashe",
+      "Tristana",
+      "Leona",
+      "Janna",
+      "Blitzcrank"
+    ],
+    "maxActors": 10,
+    "acceptedItemCount": 74,
+    "catalogRevision": 2,
+    "legalLoadoutPages": [
+      "physical",
+      "magic",
+      "tank",
+      "utility"
+    ],
+    "algorithmsAndRewards": "The user supplies algorithms, architectures and rewards. This delivery prepares the environment.",
+    "cloudUsed": false
+  },
+  "runtime": {
+    "engineSha256": "3ae91aec584b9572aeae43bfc5fc8de091c05a6253afd9cb8dc8ac012b9711ab",
+    "workerSha256": "75511a166967cf319c087b6fde28ed1ae9619d07a3e91c444151f88773ec7733",
+    "catalogSha256": "a63f985f860cd50f6e4068ca5c4e2d57a745fe14e66906d8d86400aeee19e59d",
+    "contentFingerprintSha256": "ede06674083d8b4d2f62fae9977175a98b71a3050960ed02e1153d281a3ec101",
+    "contentFiles": 6304,
+    "contentIdentityPath": "C:/Users/Rafa Pradillo/Documents/Codex/2026-11-19/una/work/league-sandbox/critical/final-r5/content-identity.json",
+    "workerPath": "C:/Users/Rafa Pradillo/Desktop/lol_bots/GameServer/tools/EnvironmentWorker/bin/Release/net6.0/EnvironmentWorker.dll",
+    "fixedStepMs": 50,
+    "defaultEpisodeMaxMs": 3600000,
+    "configurableEpisodeMaxMs": [
+      50,
+      7200000
+    ],
+    "reset": "Close and reap the process, then create a fresh worker. Use distinct UDP ports for concurrent episodes.",
+    "sdkPath": "C:/Users/Rafa Pradillo/Documents/Codex/2026-11-19/una/work/league-sandbox/dotnet-sdk/dotnet.exe"
+  },
+  "validation": {
+    "engine": {
+      "passed": 223,
+      "failed": 0,
+      "proof": "C:/Users/Rafa Pradillo/Documents/Codex/2026-11-19/una/work/league-sandbox/critical/core/core-R4.trx",
+      "note": "The final R5 worker uses this exact unchanged core binary."
+    },
+    "champions": {
+      "passed": 1980,
+      "worlds": 170,
+      "proof": "C:/Users/Rafa Pradillo/Documents/Codex/2026-11-19/una/work/league-sandbox/critical/final-r5/champion-acceptance-index.json"
+    },
+    "smite": {
+      "passed": 166,
+      "proof": "C:/Users/Rafa Pradillo/Documents/Codex/2026-11-19/una/work/league-sandbox/critical/final-r5/smite-camps/final-summary.json"
+    },
+    "jungleAggro": {
+      "passed": 99,
+      "proof": "C:/Users/Rafa Pradillo/Documents/Codex/2026-11-19/una/work/league-sandbox/critical/final-r5/jungle-aggro/acceptance-summary.json"
+    },
+    "turretLane": {
+      "passed": 95,
+      "proof": "C:/Users/Rafa Pradillo/Documents/Codex/2026-11-19/una/work/league-sandbox/critical/final-r5/turret-lane/acceptance.json"
+    },
+    "epics": {
+      "passed": 95,
+      "includesBaronCueChecks": 21,
+      "proof": "C:/Users/Rafa Pradillo/Documents/Codex/2026-11-19/una/work/league-sandbox/critical/final-r5/epic/summary.json"
+    },
+    "strategicItemsAndLegacy": {
+      "passed": 364,
+      "acceptedScopeChecks": 358,
+      "excluded3072DiagnosticChecks": 6,
+      "proof": "C:/Users/Rafa Pradillo/Documents/Codex/2026-11-19/una/work/league-sandbox/critical/final-r5/items-new-and-legacy/complete-summary.json"
+    },
+    "worker": {
+      "passed": 233,
+      "groups": {
+        "jsonl": 98,
+        "activeActors": 12,
+        "terminal": 16,
+        "publicMicroPrivacy": 30,
+        "visibleEffects": 51,
+        "acceptedCatalogDelivery": 26
+      },
+      "proof": "C:/Users/Rafa Pradillo/Documents/Codex/2026-11-19/una/work/league-sandbox/critical/final-r5/worker/acceptance-summary.json"
+    },
+    "actualLauncher": {
+      "passed": 10,
+      "customEpisodeMaxMs": 4200000,
+      "proof": "C:/Users/Rafa Pradillo/Documents/Codex/2026-11-19/una/work/league-sandbox/critical/final-r5/launcher-custom-limit-result.json"
+    },
+    "realShopBuilds": {
+      "passed": 522,
+      "scope": "Three profiles, all15 champions on both sides; controlled shopping tests are separate from earned resources in the continuous match.",
+      "proof": "C:\\Users\\Rafa Pradillo\\Documents\\Codex\\2026-11-19\\una\\work\\league-sandbox\\critical\\final-r5\\catalog-delivery-acceptance.json"
+    },
+    "integrated": {
+      "passed": true,
+      "corpusCriteria": 14,
+      "fullMatchGates": 18,
+      "proof": "C:/Users/Rafa Pradillo/Documents/Codex/2026-11-19/una/work/league-sandbox/critical/integrated/r5-accepted-aggregate/acceptance.json",
+      "sealedManifest": "C:/Users/Rafa Pradillo/Documents/Codex/2026-11-19/una/work/league-sandbox/critical/integrated/r5-final-evidence-manifest.json",
+      "completeMatches": 1,
+      "diagnosticStoppedEpisodes": 2,
+      "matchTimeMs": 998750,
+      "winner": 100,
+      "dragonDeathMs": 513000,
+      "resolvedPvpNearObjectiveEvents": 8,
+      "errors": 0,
+      "exceptions": 0,
+      "seedPrefixSeconds": 585,
+      "isolationChecks": 15,
+      "targetedInteractionChecks": 9,
+      "resourcesOrTimersEdited": false,
+      "privilegedStateUsedForDecisions": false,
+      "catalogBinding": "C:/Users/Rafa Pradillo/Documents/Codex/2026-11-19/una/work/league-sandbox/critical/integrated/r5-catalog-posthoc-binding.json",
+      "workerWhitelistActiveDuringCorpus": false,
+      "catalogBindingNote": "The corpus ran raw workers with a restricted purchase plan. All199 buy requests and2812 recorded inventories were audited against the final74-ID catalog and identical build plan. Strict whitelist enforcement is proved separately by worker and real launcher tests."
+    },
+    "fullContentStableAcrossFinalRuns": true,
+    "catalogFull5v5FlagMeaning": "catalog.validation.full5v5Ready=false describes item-family evidence alone. Global bounded readiness also requires the independent integrated acceptance and exact runtime identities.",
+    "catalogIdentityBinding": {
+      "passed": 13,
+      "proof": "C:\\Users\\Rafa Pradillo\\Documents\\Codex\\2026-11-19\\una\\work\\league-sandbox\\critical\\final-r5\\catalog-delivery-acceptance.json"
+    },
+    "catalogFamilies": {
+      "base": 324,
+      "vision": 207,
+      "jungle": 429,
+      "support": 113,
+      "supportExcludedDiagnostics": 25,
+      "proof": "C:\\Users\\Rafa Pradillo\\Documents\\Codex\\2026-11-19\\una\\work\\league-sandbox\\critical\\final-r5\\catalog-delivery-acceptance.json"
+    },
+    "restoredRuntime": {
+      "passed": 16,
+      "scope": "Copied runtime; strict catalog; relocated Content; init/start/one50ms batch with ten views/close.",
+      "proof": "C:\\Users\\Rafa Pradillo\\Documents\\Codex\\2026-11-19\\una\\work\\league-sandbox\\critical\\delivery-v2\\restored-runtime-launch-proof.json"
+    }
+  },
+  "limitations": [
+    "Historical LoL4.20 reconstruction scoped to15 champions and74 purchase IDs; complete Riot parity is not claimed.",
+    "Exact unpublished timings, geometry and sequencing remain bounded historical assumptions documented in the champion, jungle, epic and item fiches.",
+    "The completed legal match killed Dragon and ended before Baron spawned; Baron combat and cues have separate focused acceptance.",
+    "Only one selected episode completed naturally; two others were explicitly stopped after the representative corpus criteria were satisfied.",
+    "Known optional turret-character, empty-AI and internal turret-item missing-script WARNs remain visible in diagnostic counters; zero ERROR/exception is not a zero-warning claim.",
+    "500ms regeneration sampling and floating-point timer boundaries retain documented quantization; tested shop refunds preserve fractional gold.",
+    "3072 Bloodthirster,3401 Face of the Mountain and3092 Frost Queen remain outside the accepted purchase catalog.",
+    "Determinism is established for the tested585-second response prefix on this runtime, not universally across machines or revisions.",
+    "Privileged audit data is separate from policy observations and is analysed after episodes. Training algorithms and rewards are supplied by the user."
+  ],
+  "sourceBuildVerified": false,
+  "publicationPerformed": false
+}

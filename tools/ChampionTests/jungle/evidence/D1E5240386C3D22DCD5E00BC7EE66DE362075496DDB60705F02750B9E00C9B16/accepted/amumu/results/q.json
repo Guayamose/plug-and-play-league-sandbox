@@ -1,0 +1,52 @@
+{
+  "champion": "Amumu",
+  "scenario": "q",
+  "passed_all": true,
+  "checks": {
+    "q_cast": {
+      "passed": true,
+      "observed": "BandageToss"
+    },
+    "q_cost": {
+      "passed": true,
+      "observed": {
+        "before": 10000,
+        "after": 9920
+      }
+    },
+    "q_damage": {
+      "passed": true,
+      "observed": {
+        "dealt": 150,
+        "expected": 150
+      }
+    },
+    "q_stun": {
+      "passed": true,
+      "observed": {
+        "Status": 603979806,
+        "move": false
+      }
+    },
+    "q_dash": {
+      "passed": true,
+      "observed": {
+        "owner": "\u003C7199, 7000\u003E",
+        "target": "\u003C7260, 7000\u003E"
+      }
+    },
+    "q_cooldown": {
+      "passed": true,
+      "observed": 15.650005
+    },
+    "q_stun_expired": {
+      "passed": true,
+      "observed": 536870942
+    },
+    "no_script_runtime_errors": {
+      "passed": true,
+      "observed": []
+    }
+  },
+  "failures": []
+}

@@ -1,0 +1,110 @@
+{
+  "mana_flag": {
+    "passed": true,
+    "observed": "EnableCooldowns, EnableManaCosts, EnableLaneMinions"
+  },
+  "cooldown_flag": {
+    "passed": true,
+    "observed": "EnableCooldowns, EnableManaCosts, EnableLaneMinions"
+  },
+  "minion_flag": {
+    "passed": true,
+    "observed": "EnableCooldowns, EnableManaCosts, EnableLaneMinions"
+  },
+  "cast_accepted": {
+    "passed": true,
+    "observed": {
+      "level": 1,
+      "spell": "EzrealMysticShot",
+      "state": "STATE_CASTING"
+    }
+  },
+  "mana_consumed": {
+    "passed": true,
+    "observed": {
+      "initialMana": 310.6,
+      "manaAfterCast": 282.6,
+      "expectedCost": 28
+    }
+  },
+  "cooldown_starts": {
+    "passed": true,
+    "observed": {
+      "state": "STATE_COOLDOWN",
+      "cooldown": 6,
+      "expectedSeconds": 6
+    }
+  },
+  "cast_blocked_during_cooldown": {
+    "passed": true,
+    "observed": {
+      "state": "STATE_COOLDOWN",
+      "remaining": 6
+    }
+  },
+  "cooldown_expires": {
+    "passed": true,
+    "observed": {
+      "state": "STATE_READY",
+      "remaining": -4.74602E-06,
+      "elapsedMs": 6000,
+      "gameTime": 6300
+    }
+  },
+  "cast_blocked_without_mana": {
+    "passed": true,
+    "observed": {
+      "mana": 0,
+      "cost": 28
+    }
+  },
+  "cast_allowed_after_cooldown": {
+    "passed": true,
+    "observed": {
+      "State": 1,
+      "CurrentMana": 282.6
+    }
+  },
+  "fixed_game_time_steps": {
+    "passed": true,
+    "observed": 6300
+  },
+  "lane_minions_spawn": {
+    "passed": true,
+    "observed": {
+      "before": 0,
+      "after": 18,
+      "byTeam": {
+        "TEAM_PURPLE": 9,
+        "TEAM_BLUE": 9
+      },
+      "gameTime": 92000
+    }
+  },
+  "first_wave_all_lanes": {
+    "passed": true,
+    "observed": {
+      "total": 36,
+      "byBarracks": {
+        "__P_Chaos_Spawn_Barracks__R01": 6,
+        "__P_Chaos_Spawn_Barracks__C01": 6,
+        "__P_Chaos_Spawn_Barracks__L01": 6,
+        "__P_Order_Spawn_Barracks__R01": 6,
+        "__P_Order_Spawn_Barracks__C01": 6,
+        "__P_Order_Spawn_Barracks__L01": 6
+      },
+      "correctTeams": true,
+      "gameTime": 95000
+    }
+  },
+  "lane_minions_move": {
+    "passed": true,
+    "observed": {
+      "moved": 36,
+      "expected": 36,
+      "gameTime": 96000
+    }
+  },
+  "failed_checks": [],
+  "passed_all": true
+}

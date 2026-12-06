@@ -1,0 +1,53 @@
+{
+  "reviewed_on": "2026-12-02",
+  "champion": "Malphite",
+  "target": "4.20.0.315 / Data Dragon 4.20.1",
+  "sources": [
+    {
+      "id": "riot-ddragon-4.20.1",
+      "file": "Malphite-4.20.1.json",
+      "url": "https://ddragon.leagueoflegends.com/cdn/4.20.1/data/en_US/champion/Malphite.json",
+      "sha256": "18AE64D104A772E5227CC13F44A47D340444299846553F18F6D7036A751522D2",
+      "facts": { "w_cleave_percent_ad": [30, 38, 46, 54, 62], "w_active_percent_ad_and_armor": [20, 25, 30, 35, 40], "w_duration_seconds": 6, "r_range": 1000, "r_damage": [200, 300, 400], "r_ap_ratio": 1, "r_knockup_seconds": 1.5 },
+      "limitation": "No W geometry, R landing radius, dash speed or precise immunity set."
+    },
+    {
+      "id": "client-r",
+      "file": "Content/LeagueSandbox-Default/Spells/UFSlash/UFSlash.json",
+      "sha256": "869348FE1D6A6995F24B1509C9BD2A5533788D073EF401C72F8B6D3D818D4584",
+      "facts": { "Values.SpellData.CastRadius": 270, "Values.SpellData.CastRange": 1000 },
+      "limitation": "CastRadius is client cast/display data, not proof of the server impact query."
+    },
+    {
+      "id": "chronobreak-cleave",
+      "revision": "6dcac298fb641547f69d4a9d8c5160165484e7a2",
+      "file": "Content/CBProject-Converted/Spells/MalphiteCleave.cs",
+      "sha256": "F612ADF0B0D990AA3C11A67B20BF3A76234931E5C050509B4726D4CC87AAF43F",
+      "facts": { "query_radius_from_primary": 325, "strict_distance_from_attacker": 200, "additional_predicate": "IsInFront(owner, unit)", "converted_predicate_implementation": "dot(facing, targetPosition-ownerPosition) > 0", "excludes_primary": true },
+      "converted_predicate_file": "GameServerLib/Scripting/CSharp/Converted/Functions.CS.cs",
+      "converted_predicate_sha256": "027ACC24A1E717349FC484ECC1ED404D9C1EF54997231341569ED7B0694ABB8E",
+      "older_original_lua_sha256": "8A349C07A5B826A5CCEB2FAFF0B4D8FAE47A9EF30929A865F659D1C6FAB64617",
+      "older_original_lua_location": "brokenwings-memiczny@ea2c203afb329360c8ea81b084aab55fca6b48af Content/GameClient/DATA/Spells/MalphiteCleave.lua",
+      "limitation": "Season-one server logic; not a 4.20 server script. The converted engine uses a frontal half-plane, but that conversion is not independent proof of the original engine's angular threshold."
+    },
+    {
+      "id": "chronobreak-r",
+      "revision": "6dcac298fb641547f69d4a9d8c5160165484e7a2",
+      "file": "Content/CBProject-Converted/Spells/UFSlash.cs",
+      "sha256": "D7B8B4000E9822D78A762AE92259E09CAF1CD0720A5B701E48535F435E2A206E",
+      "facts": { "server_impact_query_radius": 300, "dash_speed": "current movement speed + 1000" },
+      "older_original_lua_sha256": "32E9425977C69393D939CB89B9E77A0169AD9170432BCD925F9A07AA2B4892F3",
+      "limitation": "Season-one server logic contradicts client CastRadius270. Neither establishes the exact 4.20 server radius."
+    },
+    {
+      "id": "chronobreak-marker",
+      "revision": "6dcac298fb641547f69d4a9d8c5160165484e7a2",
+      "file": "Content/CBProject-Converted/Spells/UnstoppableForceMarker.cs",
+      "sha256": "4D9307B47A06F7E69687D778CAEA2E58F297F2AE206234BBE84DF762C0CB90E8",
+      "facts": { "rejected_buff_types": ["SNARE", "CHARM", "SLOW", "FEAR", "SLEEP", "STUN", "TAUNT", "SUPPRESSION"], "additional_rejection": "maxStack == 76" },
+      "limitation": "This set is not identical to the current engine All immunity. In particular it is not primary evidence for silence immunity or for every 4.20 displacement interaction."
+    }
+  ],
+  "decision": "No W/R geometry or immunity change: evidence is insufficient to choose a historical replacement. Existing geometry/immunity tests describe the current implementation only.",
+  "unresolved": ["W exact cleave geometry and angular threshold", "R landing radius270 versus300", "R exact 4.20 dash speed", "R immunity categories and overlapping CC", "R presentation height"]
+}

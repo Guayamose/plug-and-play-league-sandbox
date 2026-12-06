@@ -1,0 +1,91 @@
+{
+  "passed_all": true,
+  "failures": [],
+  "checks": {
+    "q_cast": {
+      "passed": true,
+      "observed": {
+        "rank": 1
+      }
+    },
+    "q_cost": {
+      "passed": true,
+      "observed": {
+        "delta": 30
+      }
+    },
+    "q_first_damage_totalAD_scaling": {
+      "passed": true,
+      "observed": {
+        "first": 159,
+        "expected": 159
+      }
+    },
+    "q_cooldown_reduction_no_double_CDR": {
+      "passed": true,
+      "observed": {
+        "cdDelta": 1.0000069
+      }
+    },
+    "w_does_not_heal_first_hit": {
+      "passed": true,
+      "observed": 9000
+    },
+    "q_bonus_cannot_crit": {
+      "passed": true,
+      "observed": 279
+    },
+    "q_third_damage": {
+      "passed": true,
+      "observed": 159
+    },
+    "q_consumed_and_knockup": {
+      "passed": true,
+      "observed": {
+        "combo": false,
+        "knockup": true
+      }
+    },
+    "w_third_hit_heal": {
+      "passed": true,
+      "observed": 9096
+    },
+    "knockup_expired": {
+      "passed": true,
+      "observed": {
+        "Status": 536870942
+      }
+    },
+    "q_fourth_attack_normal": {
+      "passed": true,
+      "observed": 120
+    },
+    "w_active_cast": {
+      "passed": true,
+      "observed": {
+        "speed": 1.75
+      }
+    },
+    "w_active_rank_value": {
+      "passed": true,
+      "observed": {
+        "actual": 0.4
+      }
+    },
+    "w_AS_adds_to_growth_and_items": {
+      "passed": true,
+      "observed": {
+        "speed": 1.75,
+        "actual": 2.15
+      }
+    },
+    "w_active_expires": {
+      "passed": true,
+      "observed": 1.75
+    },
+    "no_script_runtime_errors": {
+      "passed": true,
+      "observed": []
+    }
+  }
+}

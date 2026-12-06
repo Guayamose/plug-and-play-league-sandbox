@@ -1,0 +1,35 @@
+{
+  "passed_all": false,
+  "checks": {
+    "q_ally_rejected_without_cost": {
+      "passed": true,
+      "observed": {
+        "accepted": false,
+        "damage": 0,
+        "manaCost": 0
+      }
+    },
+    "r_ally_rejected_without_cost": {
+      "passed": true,
+      "observed": {
+        "accepted": false,
+        "damage": 0,
+        "manaCost": 0
+      }
+    },
+    "q_zero_mana_rejected": {
+      "passed": true,
+      "observed": 0
+    },
+    "no_script_runtime_errors": {
+      "passed": false,
+      "observed": [
+        "Script compilation error in script C:/Users/Rafa Pradillo/Desktop/lol_bots/GameServer/Content/LeagueSandbox-Scripts\\Characters\\Ezreal\\CharScriptEzreal.cs: CS1501\nNo overload for method \u0027RemoveBuff\u0027 takes 2 arguments on Line 16 pos 55 to Line 16 pos 65 ",
+        "Script compilation error in script C:/Users/Rafa Pradillo/Desktop/lol_bots/GameServer/Content/LeagueSandbox-Scripts\\Characters\\Garen\\CharScriptGaren.cs: CS0246\nThe type or namespace name \u0027Monster\u0027 could not be found (are you missing a using directive or an assembly reference?) on Line 24 pos 85 to Line 24 pos 92 "
+      ]
+    }
+  },
+  "failed": [
+    "no_script_runtime_errors"
+  ]
+}

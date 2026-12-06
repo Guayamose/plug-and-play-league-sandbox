@@ -1,4 +1,4 @@
-﻿using GameServerCore.Enums;
+using GameServerCore.Enums;
 using static LeagueSandbox.GameServer.API.ApiFunctionManager;
 using LeagueSandbox.GameServer.Scripting.CSharp;
 using System.Numerics;
@@ -11,87 +11,84 @@ namespace AIScripts
 {
     public class TurretAI : IAIScript
     {
-        public AIScriptMetaData AIScriptMetaData { get; set; } = new AIScriptMetaData();
+        public AIScriptMetaData AIScriptMetaData { get; set; } = new AIScriptMetaData
+        {
+            HandlesCallsForHelp = true
+        };
         BaseTurret baseTurret;
 
         public void OnActivate(ObjAIBase owner)
         {
             baseTurret = owner as BaseTurret;
         }
+
         public void OnUpdate(float diff)
         {
-            if (!baseTurret.IsAttacking)
-            {
-                CheckForTargets();
-            }
-
-            // Lose focus of the unit target if the target is out of range
-            if (baseTurret.TargetUnit != null && Vector2.DistanceSquared(baseTurret.Position, baseTurret.TargetUnit.Position) > baseTurret.Stats.Range.Total * baseTurret.Stats.Range.Total)
-            {
-                baseTurret.SetTargetUnit(null, true);
-            }
+            if (baseTurret == null || baseTurret.IsDead) return;
+            CheckForTargets();
         }
 
-        /// <summary>
-        /// Simple target scanning function.
-        /// </summary>
-        /// TODO: Verify if this needs a rewrite or additions to account for special cases.
+        bool IsValidTarget(AttackableUnit unit)
+        {
+            return unit != null && !unit.IsDead && unit.Team != baseTurret.Team
+                && unit.GetIsTargetableToTeam(baseTurret.Team)
+                && unit.IsVisibleByTeam(baseTurret.Team)
+                && !UnitIsProtectionActive(unit)
+                && Vector2.DistanceSquared(baseTurret.Position, unit.Position)
+                    <= baseTurret.Stats.Range.Total * baseTurret.Stats.Range.Total;
+        }
+
+        // The core issues this callback only after harmful damage has resolved,
+        // attributing owned pet damage to its champion. Attack orders and casts
+        // alone cannot interrupt an existing turret target.
+        public void OnCallForHelp(AttackableUnit attacker, AttackableUnit victim)
+        {
+            if (baseTurret == null || baseTurret.IsDead || !(victim is Champion)
+                || victim.Team != baseTurret.Team || !(attacker is Champion)
+                || !IsValidTarget(attacker)) return;
+            if (baseTurret.TargetUnit is Champion && IsValidTarget(baseTurret.TargetUnit)) return;
+            baseTurret.SetTargetUnit(attacker, true);
+        }
+
+        static int TargetPriority(AttackableUnit unit)
+        {
+            if (unit is LaneMinion lane)
+            {
+                switch (lane.MinionSpawnType)
+                {
+                    case MinionSpawnType.MINION_TYPE_CANNON:
+                    case MinionSpawnType.MINION_TYPE_SUPER: return 1;
+                    case MinionSpawnType.MINION_TYPE_MELEE: return 2;
+                    case MinionSpawnType.MINION_TYPE_CASTER: return 3;
+                }
+            }
+            if (unit is Minion minion && !minion.IsWard) return 0;
+            if (unit is Champion) return 4;
+            return int.MaxValue;
+        }
+
         public void CheckForTargets()
         {
-            var units = GetUnitsInRange(baseTurret.Position, baseTurret.Stats.Range.Total, true);
-            AttackableUnit nextTarget = null;
-            var nextTargetPriority = ClassifyUnit.DEFAULT;
-
-            foreach (var u in units)
+            // A valid target remains selected through windup/cooldown and the
+            // arrival of closer units. Only champion protection can interrupt it.
+            if (IsValidTarget(baseTurret.TargetUnit)) return;
+            if (baseTurret.TargetUnit != null)
             {
-                if (u.IsDead || u.Team == baseTurret.Team || !u.Status.HasFlag(StatusFlags.Targetable))
-                {
-                    continue;
-                }
-
-                // Note: this method means that if there are two champions within turret range,
-                // The player to have been added to the game first will always be targeted before the others
-                if (baseTurret.TargetUnit == null)
-                {
-                    var priority = baseTurret.ClassifyTarget(u);
-                    if (priority < nextTargetPriority)
-                    {
-                        nextTarget = u;
-                        nextTargetPriority = priority;
-                    }
-                }
-                else
-                {
-                    // Is the current target a champion? If it is, don't do anything
-                    if (baseTurret.TargetUnit is Champion)
-                    {
-                        continue;
-                    }
-                    // Find the next champion in range targeting an enemy champion who is also in range
-                    if (!(u is Champion enemyChamp) || enemyChamp.TargetUnit == null)
-                    {
-                        continue;
-                    }
-                    if (!(enemyChamp.TargetUnit is Champion enemyChampTarget) ||
-                        Vector2.DistanceSquared(enemyChamp.Position, enemyChampTarget.Position) > enemyChamp.Stats.Range.Total * enemyChamp.Stats.Range.Total ||
-                        Vector2.DistanceSquared(baseTurret.Position, enemyChampTarget.Position) > baseTurret.Stats.Range.Total * baseTurret.Stats.Range.Total)
-                    {
-                        continue;
-                    }
-
-                    nextTarget = enemyChamp; // No priority required
-                    break;
-                }
+                baseTurret.CancelAutoAttack(false, true);
+                baseTurret.SetTargetUnit(null, true);
             }
-
-            if (nextTarget == null)
-            {
-                return;
-            }
-
-            baseTurret.SetTargetUnit(nextTarget, true);
+            var nextTarget = GetUnitsInRange(baseTurret.Position, baseTurret.Stats.Range.Total, true)
+                .Where(IsValidTarget)
+                .Where(unit => TargetPriority(unit) != int.MaxValue)
+                .OrderBy(TargetPriority)
+                .ThenBy(unit => Vector2.DistanceSquared(baseTurret.Position, unit.Position))
+                // Geometry resolves exact-distance ties without favoring client
+                // IDs, NetIDs, or ObjectManager insertion order.
+                .ThenBy(unit => unit.Position.X)
+                .ThenBy(unit => unit.Position.Y)
+                .ThenBy(unit => unit.Model, System.StringComparer.Ordinal)
+                .FirstOrDefault();
+            if (nextTarget != null) baseTurret.SetTargetUnit(nextTarget, true);
         }
-
-
     }
 }

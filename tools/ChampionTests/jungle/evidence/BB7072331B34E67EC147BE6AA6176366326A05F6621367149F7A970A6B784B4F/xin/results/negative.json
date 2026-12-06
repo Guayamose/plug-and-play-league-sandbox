@@ -1,0 +1,69 @@
+{
+  "passed_all": true,
+  "failures": [],
+  "checks": {
+    "untrained_q_rejected": {
+      "passed": true,
+      "observed": {
+        "rank": 0
+      }
+    },
+    "q_without_mana_rejected": {
+      "passed": true,
+      "observed": 0
+    },
+    "e_ally_rejected": {
+      "passed": true,
+      "observed": {
+        "State": 0
+      }
+    },
+    "e_null_rejected": {
+      "passed": true,
+      "observed": {
+        "State": 0
+      }
+    },
+    "q_on_cooldown_rejected": {
+      "passed": true,
+      "observed": {
+        "CurrentCooldown": 8.950001
+      }
+    },
+    "silenced_w_rejected": {
+      "passed": true,
+      "observed": {
+        "Status": 545259550
+      }
+    },
+    "cancelled_attack_does_not_consume_Q": {
+      "passed": true,
+      "observed": {
+        "CurrentHealth": 10000
+      }
+    },
+    "e_dead_target_rejected": {
+      "passed": true,
+      "observed": {
+        "IsDead": true
+      }
+    },
+    "death_cleans_empowerment": {
+      "passed": true,
+      "observed": {
+        "IsDead": true,
+        "combo": false
+      }
+    },
+    "dead_caster_rejected": {
+      "passed": true,
+      "observed": {
+        "IsDead": true
+      }
+    },
+    "no_script_runtime_errors": {
+      "passed": true,
+      "observed": []
+    }
+  }
+}

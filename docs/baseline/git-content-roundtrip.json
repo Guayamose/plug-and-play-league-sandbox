@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "checkedUtc": "2026-12-06T18:51:29.8497061Z",
+  "verification": "Git index materialization, not a clean source build",
+  "passed": true,
+  "sourceContentFiles": 6304,
+  "restoredContentFiles": 6304,
+  "sourceFingerprint": "ede06674083d8b4d2f62fae9977175a98b71a3050960ed02e1153d281a3ec101",
+  "restoredFingerprint": "ede06674083d8b4d2f62fae9977175a98b71a3050960ed02e1153d281a3ec101",
+  "gitOptions": [
+    "core.autocrlf=true",
+    "core.longpaths=true"
+  ],
+  "defaultSubmoduleCommit": "ca966de6b249a626a62dbbf21892f3e790eaed7b",
+  "manualHostCompileGuardVerified": true,
+  "manualHostBuildErrors": 0,
+  "manualHostBuildWarnings": 0,
+  "sourceBuildOfWholeEnvironmentVerified": false
+}

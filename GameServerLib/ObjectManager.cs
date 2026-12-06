@@ -182,12 +182,7 @@ namespace LeagueSandbox.GameServer
             TeamId team = clientInfo.Team;
             Champion champion = clientInfo.Champion;
 
-            bool nearSighted = champion.Status.HasFlag(StatusFlags.NearSighted);
-            bool shouldBeVisibleForPlayer = !obj.IsAffectedByFoW || (
-                nearSighted ?
-                    UnitHasVisionOn(champion, obj) :
-                    obj.IsVisibleByTeam(champion.Team)
-            );
+            bool shouldBeVisibleForPlayer = !obj.IsAffectedByFoW || PlayerHasVisionOn(champion, obj);
 
             obj.Sync(cid, team, shouldBeVisibleForPlayer, forceSpawn);
         }
@@ -283,73 +278,69 @@ namespace LeagueSandbox.GameServer
         /// <returns>true/false; networked or not.</returns>
         public bool TeamHasVisionOn(TeamId team, GameObject o)
         {
-            if (o != null)
-            {
-                if(!o.IsAffectedByFoW)
-                {
-                    return true;
-                }
-
-                foreach (var p in _visionProviders[team])
-                {
-                    if (UnitHasVisionOn(p, o))
-                    {
-                        return true;
-                    }
-                }
-            }
+            if (o == null || o.IsToRemove()) return false;
+            // Private effects are resolved per player, never through shared team sight.
+            if (o is Particle privateParticle && privateParticle.SpecificUnit != null) return false;
+            if (o is Minion privateMinion && privateMinion.VisibilityOwner != null) return false;
+            if (o is Particle particle && particle.SpecificTeam != TeamId.TEAM_NEUTRAL
+                && particle.SpecificTeam != team) return false;
+            if (!(o is AttackableUnit) && !o.IsAffectedByFoW) return true;
+            if ((team == TeamId.TEAM_BLUE || team == TeamId.TEAM_PURPLE) && o.Team == team) return true;
+            if (!_visionProviders.TryGetValue(team, out var providers)) return false;
+            foreach (var provider in providers)
+                if (UnitHasVisionOn(provider, o)) return true;
             return false;
         }
 
-        bool UnitHasVisionOn(GameObject observer, GameObject tested)
+        /// <summary>
+        /// Visibility for one champion, including restricted effects and loss of shared
+        /// sight while nearsighted. Use this for observations and action target checks.
+        /// </summary>
+        public bool PlayerHasVisionOn(Champion observer, GameObject tested)
         {
-            if(!tested.IsAffectedByFoW)
-            {
-                return true;
-            }
+            if (observer == null || tested == null || tested.IsToRemove()) return false;
+            if (tested is Particle particle && particle.SpecificUnit != null)
+                return particle.SpecificUnit == observer
+                    && (particle.SpecificTeam == TeamId.TEAM_NEUTRAL || particle.SpecificTeam == observer.Team);
+            if (tested is Minion minion && minion.VisibilityOwner != null)
+                return minion.VisibilityOwner == observer;
+            if (observer == tested) return true;
+            return observer.Status.HasFlag(StatusFlags.NearSighted)
+                ? UnitHasVisionOn(observer, tested, sharedTeamVisibility: false)
+                : TeamHasVisionOn(observer.Team, tested);
+        }
 
-            if(observer is Region region)
-            {
-                if(region.VisionTarget != null && region.VisionTarget != tested)
-                {
-                    return false;
-                }
-            }
-            else if(tested is Particle particle)
-            {
-                // Default behaviour
-                if(particle.SpecificTeam == TeamId.TEAM_NEUTRAL)
-                {
-                    if(
-                        // Globally visible to all teams
-                        particle.Team == TeamId.TEAM_NEUTRAL
-                        // Globally visible to team of creator
-                        || tested.Team == observer.Team
-                    ){
-                        return true;
-                    }
-                    // Can become visible for other teams
-                }
-                // Only visible to specific team
-                else if(particle.SpecificTeam != observer.Team)
-                {
-                    return false;
-                }
-            }
-            else if(tested.Team == observer.Team)
-            {
-                return true;
-            }
+        public bool UnitHasVisionOn(GameObject observer, GameObject tested, bool sharedTeamVisibility = true)
+        {
+            if (observer == null || tested == null || observer.IsToRemove() || tested.IsToRemove()) return false;
+            if (!(tested is AttackableUnit) && !tested.IsAffectedByFoW) return true;
 
-            if(
-                !(observer is AttackableUnit u && u.IsDead)
-                && Vector2.DistanceSquared(observer.Position, tested.Position) < observer.VisionRadius * observer.VisionRadius
-                && !_game.Map.NavigationGrid.IsAnythingBetween(observer, tested, true)
-            ){
-                return true;
+            if (tested is Particle particle)
+            {
+                if (particle.SpecificUnit != null && particle.SpecificUnit != observer) return false;
+                if (particle.SpecificTeam != TeamId.TEAM_NEUTRAL && particle.SpecificTeam != observer.Team) return false;
+                if (particle.SpecificTeam == TeamId.TEAM_NEUTRAL
+                    && (particle.Team == TeamId.TEAM_NEUTRAL || particle.Team == observer.Team)) return true;
+                // An attached enemy effect must not expose its hidden unit.
+                if (particle.BindObject != null && particle.BindObject != tested)
+                    return UnitHasVisionOn(observer, particle.BindObject, sharedTeamVisibility);
             }
+            if (tested is Minion minion && minion.VisibilityOwner != null && minion.VisibilityOwner != observer) return false;
+            if (sharedTeamVisibility && tested.Team == observer.Team) return true;
+            if (observer is AttackableUnit unit && unit.IsDead) return false;
 
-            return false;
+            var region = observer as Region;
+            if (region != null)
+            {
+                if (!region.GrantVision || (region.VisionTarget != null && region.VisionTarget != tested)) return false;
+                if (region.CollisionUnit != null && (region.CollisionUnit.IsToRemove()
+                    || region.CollisionUnit is AttackableUnit attachedUnit && attachedUnit.IsDead)) return false;
+            }
+            if (tested is AttackableUnit target && target.Team != observer.Team
+                && target.Status.HasFlag(StatusFlags.Stealthed) && !(region?.RevealsStealth ?? false)) return false;
+            if (observer.VisionRadius <= 0 && region?.VisionTarget != tested) return false;
+            if (Vector2.DistanceSquared(observer.Position, tested.Position) > observer.VisionRadius * observer.VisionRadius) return false;
+            return !_game.Map.NavigationGrid.IsAnythingBetween(observer, tested, true);
         }
 
         /// <summary>
@@ -361,7 +352,8 @@ namespace LeagueSandbox.GameServer
         {
             //lock (_visionLock)
             {
-                _visionProviders[team].Add(obj);
+                if (obj != null && _visionProviders.TryGetValue(team, out var providers) && !providers.Contains(obj))
+                    providers.Add(obj);
             }
         }
 
@@ -374,7 +366,7 @@ namespace LeagueSandbox.GameServer
         {
             //lock (_visionLock)
             {
-                _visionProviders[team].Remove(obj);
+                if (_visionProviders.TryGetValue(team, out var providers)) providers.RemoveAll(p => p == obj);
             }
         }
 

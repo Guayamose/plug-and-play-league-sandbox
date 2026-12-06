@@ -1,0 +1,52 @@
+{
+  "test": "e4",
+  "passed_all": true,
+  "checks": {
+    "e_cast": {
+      "passed": true,
+      "observed": {
+        "er": 4
+      }
+    },
+    "e_disarm_cancel_locked": {
+      "passed": true,
+      "observed": {
+        "canAttack": false,
+        "CurrentCooldown": 0.6000004
+      }
+    },
+    "e_six_ticks_damage": {
+      "passed": true,
+      "observed": {
+        "actual": 585,
+        "expected": 585
+      }
+    },
+    "e_radius": {
+      "passed": true,
+      "observed": {
+        "farHp": 10000,
+        "current": 10000
+      }
+    },
+    "e_restore_and_cd": {
+      "passed": true,
+      "observed": {
+        "SpellName": "GarenE",
+        "CurrentCooldown": 9.475008
+      }
+    },
+    "e_no_late_ticks": {
+      "passed": true,
+      "observed": {
+        "after": 9415,
+        "current": 9415
+      }
+    },
+    "no_script_runtime_errors": {
+      "passed": true,
+      "observed": []
+    }
+  },
+  "failures": []
+}

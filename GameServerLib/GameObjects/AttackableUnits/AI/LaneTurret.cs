@@ -36,12 +36,16 @@ namespace LeagueSandbox.GameServer.GameObjects.AttackableUnits.AI
         //TODO: Decide wether we want MapScrits to handle this with Events or leave this here
         public override void Die(DeathData data)
         {
+            if (DeathProcessed) return;
             float localGold = CharData.LocalGoldGivenOnDeath;
             float globalGold = CharData.GlobalGoldGivenOnDeath;
             float globalEXP = CharData.GlobalExpGivenOnDeath;
 
             //TODO: change this to assists
             var championsInRange = _game.ObjectManager.GetChampionsInRange(Position, Stats.Range.Total * 1.5f, true);
+            // Only champions eligible for the local reward participate in its
+            // split. Nearby defenders must not reduce the attacking team's gold.
+            championsInRange.RemoveAll(champion => champion.Team == Team);
 
             if (localGold > 0 && championsInRange.Count > 0)
             {

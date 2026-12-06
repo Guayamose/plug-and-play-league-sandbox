@@ -6,6 +6,7 @@ using GameServerCore.Enums;
 using GameServerCore.Scripting.CSharp;
 using GameServerLib.GameObjects.AttackableUnits;
 using LeagueSandbox.GameServer.API;
+using LeagueSandbox.GameServer.Content;
 using LeagueSandbox.GameServer.Inventory;
 using LeagueSandbox.GameServer.Scripting.CSharp;
 using System.Activities.Presentation.View;
@@ -28,7 +29,7 @@ namespace LeagueSandbox.GameServer.GameObjects.AttackableUnits.AI
         private bool _skipNextAutoAttack;
         private Spell _castingSpell;
         private Spell _lastAutoAttack;
-        private Random _random = new Random();
+        private readonly Random _random;
         protected ItemManager _itemManager;
         protected AIState _aiState = AIState.AI_IDLE;
         protected bool _aiPaused;
@@ -92,6 +93,7 @@ namespace LeagueSandbox.GameServer.GameObjects.AttackableUnits.AI
             Vector2 position = new Vector2(), int visionRadius = 0, int skinId = 0, uint netId = 0, TeamId team = TeamId.TEAM_NEUTRAL, Stats stats = null, string aiScript = "") :
             base(game, model, collisionRadius, position, visionRadius, netId, team, stats)
         {
+            _random = game.Random;
             _itemManager = game.ItemManager;
 
             Name = name;
@@ -264,8 +266,15 @@ namespace LeagueSandbox.GameServer.GameObjects.AttackableUnits.AI
         /// </summary>
         public virtual void AutoAttackHit(AttackableUnit target)
         {
+            AutoAttackHit(target, IsNextAutoCrit);
+        }
+
+        /// <summary>Resolves an attack using the critical result captured by its cast.</summary>
+        public virtual void AutoAttackHit(AttackableUnit target, bool isCrit)
+        {
+            if (target == null || target.IsDead) return;
             var damage = Stats.AttackDamage.Total;
-            if (IsNextAutoCrit)
+            if (isCrit)
             {
                 damage *= Stats.CriticalDamage.Total;
             }
@@ -279,9 +288,8 @@ namespace LeagueSandbox.GameServer.GameObjects.AttackableUnits.AI
                 PostMitigationDamage = target.Stats.GetPostMitigationDamage(damage, DamageType.DAMAGE_TYPE_PHYSICAL, this),
                 DamageSource = DamageSource.DAMAGE_SOURCE_ATTACK,
                 DamageType = DamageType.DAMAGE_TYPE_PHYSICAL,
+                DamageResultType = isCrit ? DamageResultType.RESULT_CRITICAL : DamageResultType.RESULT_NORMAL,
             };
-
-            ApiEventManager.OnHitUnit.Publish(this, damageData);
 
             // TODO: Verify if we should use MissChance instead.
             if (HasBuffType(BuffType.BLIND))
@@ -292,11 +300,19 @@ namespace LeagueSandbox.GameServer.GameObjects.AttackableUnits.AI
                 return;
             }
 
-            target.TakeDamage(damageData, IsNextAutoCrit);
+            var originalDamage = damageData.Damage;
+            var originalType = damageData.DamageType;
+            ApiEventManager.OnHitUnit.Publish(this, damageData);
+            if (damageData.Damage != originalDamage || damageData.DamageType != originalType)
+            {
+                damageData.PostMitigationDamage = target.Stats.GetPostMitigationDamage(damageData.Damage, damageData.DamageType, this);
+            }
+            target.TakeDamage(damageData, isCrit);
         }
 
         public override bool CanMove()
         {
+            if (Status.HasFlag(StatusFlags.Stasis)) return false;
             return (!IsDead
                 && MovementParameters != null)
                 || (Status.HasFlag(StatusFlags.CanMove) && Status.HasFlag(StatusFlags.CanMoveEver)
@@ -325,7 +341,7 @@ namespace LeagueSandbox.GameServer.GameObjects.AttackableUnits.AI
         public bool CanAttack()
         {
             // TODO: Verify if all cases are accounted for.
-            return Status.HasFlag(StatusFlags.CanAttack)
+            return !IsDead && !Status.HasFlag(StatusFlags.Stasis) && Status.HasFlag(StatusFlags.CanAttack)
                 && !Status.HasFlag(StatusFlags.Charmed)
                 && !Status.HasFlag(StatusFlags.Disarmed)
                 && !Status.HasFlag(StatusFlags.Feared)
@@ -344,26 +360,38 @@ namespace LeagueSandbox.GameServer.GameObjects.AttackableUnits.AI
         /// <param name="spell">Spell to check.</param>
         public bool CanCast(Spell spell = null)
         {
-            // TODO: Verify if all cases are accounted for.
+            bool disabledCast = spell != null && spell.SpellData.CanCastWhileDisabled;
+            bool instantDisabledCast = disabledCast && spell.SpellData.Flags.HasFlag(SpellDataFlags.InstantCast);
             return ApiEventManager.OnCanCast.Publish(this, spell)
-                && Status.HasFlag(StatusFlags.CanCast)
-                && !Status.HasFlag(StatusFlags.Charmed)
-                && !Status.HasFlag(StatusFlags.Feared)
-                // TODO: Verify what pacified is
-                && !Status.HasFlag(StatusFlags.Pacified)
-                && !Status.HasFlag(StatusFlags.Silenced)
-                && !Status.HasFlag(StatusFlags.Sleep)
-                && !Status.HasFlag(StatusFlags.Stunned)
+                && (!IsDead || (spell != null && (!spell.SpellData.IsDisabledWhileDead || spell.SpellData.CanOnlyCastWhileDead)))
+                && (spell == null || !spell.SpellData.CanOnlyCastWhileDead || IsDead)
+                && !Status.HasFlag(StatusFlags.Stasis)
                 && !Status.HasFlag(StatusFlags.Suppressed)
-                && !Status.HasFlag(StatusFlags.Taunted)
-                && _castingSpell == null
-                && (ChannelSpell == null || (ChannelSpell != null && !ChannelSpell.SpellData.CantCancelWhileChanneling))
-                && (!IsAttacking || (IsAttacking && !AutoAttackSpell.SpellData.CantCancelWhileWindingUp));
+                && (disabledCast || (Status.HasFlag(StatusFlags.CanCast)
+                    && !Status.HasFlag(StatusFlags.Charmed)
+                    && !Status.HasFlag(StatusFlags.Feared)
+                    && !Status.HasFlag(StatusFlags.Pacified)
+                    && !Status.HasFlag(StatusFlags.Silenced)
+                    && !Status.HasFlag(StatusFlags.Sleep)
+                    && !Status.HasFlag(StatusFlags.Stunned)
+                    && !Status.HasFlag(StatusFlags.Taunted)))
+                && (_castingSpell == null || instantDisabledCast)
+                && (ChannelSpell == null || !ChannelSpell.SpellData.CantCancelWhileChanneling
+                    || (instantDisabledCast && spell.SpellData.DoesntBreakChannels))
+                && (!IsAttacking || !AutoAttackSpell.SpellData.CantCancelWhileWindingUp || instantDisabledCast);
         }
 
         public bool CanLevelUpSpell(Spell s)
         {
-            return CharData.SpellsUpLevels[s.CastInfo.SpellSlot][s.CastInfo.SpellLevel] <= Stats.Level;
+            if (s?.CastInfo == null || CharData?.SpellsUpLevels == null || CharData.MaxLevels == null)
+                return false;
+            var slot = s.CastInfo.SpellSlot;
+            var rank = s.CastInfo.SpellLevel;
+            return slot < (byte)SpellSlotType.SummonerSpellSlots
+                && slot < CharData.SpellsUpLevels.Length && slot < CharData.MaxLevels.Length
+                && CharData.SpellsUpLevels[slot] != null
+                && rank < CharData.MaxLevels[slot] && rank < CharData.SpellsUpLevels[slot].Length
+                && CharData.SpellsUpLevels[slot][rank] <= Stats.Level;
         }
 
         public virtual bool LevelUp(bool force = true)
@@ -829,28 +857,34 @@ namespace LeagueSandbox.GameServer.GameObjects.AttackableUnits.AI
 
             if (name != Spells[slot].SpellName)
             {
-                // Use any existing spells before making a new one.
+                // Controllable spellbook slots own their instances. Reusing an
+                // extra-slot helper (e.g. Annie's Tibbers guide) aliases its
+                // internal slot/rank and updates the same object twice per tick.
+                var independentSlot = slot < (byte)SpellSlotType.RuneSlots;
                 bool exists = false;
-                foreach (var spell in Spells.Values)
+                if (!independentSlot)
                 {
-                    if (spell.SpellName == name)
+                    foreach (var spell in Spells.Values)
                     {
-                        toReturn = spell;
-                        exists = true;
-                        break;
+                        if (spell.SpellName == name)
+                        {
+                            toReturn = spell;
+                            exists = true;
+                            break;
+                        }
                     }
                 }
 
                 if (!exists)
                 {
-                    toReturn = new Spell(_game, this, name, slot);
-
+                    var level = Spells[slot].CastInfo.SpellLevel;
                     if (Spells[slot] != null)
                     {
                         Spells[slot].Deactivate();
+                        ApiEventManager.RemoveAllListenersForOwner(Spells[slot].Script);
                     }
-
-                    toReturn.SetLevel(Spells[slot].CastInfo.SpellLevel);
+                    toReturn = new Spell(_game, this, name, slot);
+                    toReturn.SetLevel(level);
                 }
                 else
                 {
@@ -858,8 +892,8 @@ namespace LeagueSandbox.GameServer.GameObjects.AttackableUnits.AI
                 }
 
                 Spells[slot] = toReturn;
-                Stats.SetSpellEnabled(slot, enabled);
             }
+            Stats.SetSpellEnabled(slot, enabled);
 
             if (this is Champion champion)
             {
@@ -1125,31 +1159,36 @@ namespace LeagueSandbox.GameServer.GameObjects.AttackableUnits.AI
             base.TakeDamage(damageData, damageText, sourceScript);
 
             var attacker = damageData.Attacker;
-            var objects = _game.ObjectManager.GetObjects();
-            foreach (var it in objects)
+            if ((damageData.HealthDamage <= 0 && damageData.AbsorbedDamage <= 0)
+                || attacker == null || attacker.Team == Team) return;
+
+            var callsForHelp = GlobalData.CallForHelpVariables;
+            // Snapshot recipients: callbacks may add or remove objects.
+            foreach (var u in _game.ObjectManager.GetObjects().Values.OfType<ObjAIBase>().ToArray())
             {
-                if (it.Value is ObjAIBase u)
+                if (u == this || u.IsDead || u.Team != Team || u.AIScript == null
+                    || !u.AIScript.AIScriptMetaData.HandlesCallsForHelp) continue;
+                // Patch 4.20 lane minions react to attacks, not ordinary spell or DOT damage.
+                if (u is LaneMinion && damageData.DamageSource != DamageSource.DAMAGE_SOURCE_ATTACK) continue;
+
+                // Turrets attribute controlled-pet aggression to its champion owner.
+                // Lane responders retain the actual attacker for their priority classes.
+                var aggressor = u is BaseTurret && attacker is Pet pet && pet.Owner is Champion owner
+                    ? owner : attacker;
+                if (aggressor.Team == Team) continue;
+                var buffer = u is BaseTurret ? callsForHelp.TurretRadius
+                    : u.IsMelee ? callsForHelp.MeleeRadius : callsForHelp.RangedRadius;
+                var attackerRadius = Math.Max(0, u.Stats.Range.Total + buffer);
+                var victimRadius = Math.Max(0, callsForHelp.Radius);
+                if (Vector2.DistanceSquared(u.Position, Position) > victimRadius * victimRadius
+                    || Vector2.DistanceSquared(u.Position, aggressor.Position) > attackerRadius * attackerRadius) continue;
+                try
                 {
-                    float acquisitionRange = Stats.AcquisitionRange.Total;
-                    float acquisitionRangeSquared = acquisitionRange * acquisitionRange;
-                    if (
-                        u != this
-                        && !u.IsDead
-                        && u.Team == Team
-                        && u.AIScript.AIScriptMetaData.HandlesCallsForHelp
-                        && Vector2.DistanceSquared(u.Position, Position) <= acquisitionRangeSquared
-                        && Vector2.DistanceSquared(u.Position, attacker.Position) <= acquisitionRangeSquared
-                    )
-                    {
-                        try
-                        {
-                            u.AIScript.OnCallForHelp(attacker, this);
-                        }
-                        catch (Exception e)
-                        {
-                            _logger.Error(null, e);
-                        }
-                    }
+                    u.AIScript.OnCallForHelp(aggressor, this);
+                }
+                catch (Exception e)
+                {
+                    _logger.Error(null, e);
                 }
             }
         }
@@ -1348,8 +1387,7 @@ namespace LeagueSandbox.GameServer.GameObjects.AttackableUnits.AI
 
             if ((MoveOrder == OrderType.OrderNone
                 || MoveOrder == OrderType.Stop
-                || MoveOrder == OrderType.PetHardStop)
-                && !IsPathEnded())
+                || MoveOrder == OrderType.PetHardStop))
             {
                 StopMovement();
                 SetTargetUnit(null, true);

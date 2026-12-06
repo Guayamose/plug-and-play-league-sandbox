@@ -1,0 +1,48 @@
+{
+  "date": "2026-12-02",
+  "runtime": "R3 Release",
+  "engine_sha256": "78B4965EBB50DA0EA6535BA7B476849A2553E6122F00583C9205813E1D3A7993",
+  "passed_all": true,
+  "world_count": 2,
+  "check_count": 28,
+  "script_errors": 0,
+  "build": "Release BuildProjectReferences=false; zero warnings/errors; no shared build",
+  "fixture": "Controlled level6 through normal AddExperience, empty pages/items, normal stats; direct rank1 learning, paused AI/position preparation, enemy second-phase cooldown reset. Not a complete match.",
+  "claims": [
+    "Real JannaQ damages Malphite during R but knockup is rejected; same spell knocks up stationary control and postdash Malphite.",
+    "Real LeonaR center damages Malphite during R but stun is rejected; same impact stuns stationary control and postdash R stuns Malphite.",
+    "Both R dashes reach original destination, cost100, and release scoped immunity."
+  ],
+  "gameplay_changes": "None. Existing scoped immunity works.",
+  "content_hashes_recorded_after_run": {
+    "Content\\LeagueSandbox-Scripts\\Characters\\Janna\\Q.cs": "B06461434B2CE2C2842593F1974293372DB5E3B2C4CB7509751BFE3E24A56FAE",
+    "Content\\LeagueSandbox-Scripts\\Characters\\Leona\\R.cs": "C841D465A90378A3DF4A6D07D6BA98E2574FB62CF2C63C701AA84840BC0C9DEC",
+    "Content\\LeagueSandbox-Scripts\\Characters\\Malphite\\R.cs": "4EF4633D6016675ACB40DD579767F6CD74A9BB010F0D75D353A84B0DC98F0216",
+    "Content\\LeagueSandbox-Scripts\\Buffs\\Leona\\LeonaCrowdControl.cs": "AFF212348854519FB39EC0114F2854E4A84F1FD067A6286D388AEA839420AF28",
+    "Content\\LeagueSandbox-Scripts\\Buffs\\Janna\\JannaBuffs.cs": "C586B911193773BE166098DB5EE2D220CD387F44CBA61EDE55FDECFD6B7899A1"
+  },
+  "harness_source_sha256": "037B2362C929749BD571E6BEB689981AC49ED8107799552B765FDC21F7D16E65",
+  "harness_dll_sha256": "FD8127DBE29C96D317A475E49E506B80B34D4AC5CD7A6789855CC745BE809F22",
+  "historical_limit": "Official4.20 Malphite tooltip describes the charge/landing but does not state every immunity. The narrow cross-kit runtime behaviors are now established; exact complete historical immunity set remains open.",
+  "initial_fixture_diagnostics": "C:\\Users\\Rafa Pradillo\\Documents\\Codex\\2026-11-19\\una\\work\\league-sandbox\\kit-fidelity-R3-unstoppable\\initial-fixture-diagnostics",
+  "cases": [
+    {
+      "scenario": "janna",
+      "passed_all": true,
+      "checks": 14,
+      "result": "C:\\Users\\Rafa Pradillo\\Documents\\Codex\\2026-11-19\\una\\work\\league-sandbox\\kit-fidelity-R3-unstoppable\\janna.json",
+      "result_sha256": "DAAD077076627ED76F4DAF3C9EA3FE8BC4A53790F10A29184C346364AA806105",
+      "log": "C:\\Users\\Rafa Pradillo\\Documents\\Codex\\2026-11-19\\una\\work\\league-sandbox\\kit-fidelity-R3-unstoppable\\janna.log",
+      "log_sha256": "20E3FDC01AAFAFE476CAD5A9103EA897427C1DF3C8A0F1ED9EA9202A4DE57DB6"
+    },
+    {
+      "scenario": "leona",
+      "passed_all": true,
+      "checks": 14,
+      "result": "C:\\Users\\Rafa Pradillo\\Documents\\Codex\\2026-11-19\\una\\work\\league-sandbox\\kit-fidelity-R3-unstoppable\\leona.json",
+      "result_sha256": "82D6AF15E40C849D7E2D8D16F9BB959F5F529B59797BB629EDB8547DEA1FBFA1",
+      "log": "C:\\Users\\Rafa Pradillo\\Documents\\Codex\\2026-11-19\\una\\work\\league-sandbox\\kit-fidelity-R3-unstoppable\\leona.log",
+      "log_sha256": "317040D998C968AD0CC4A30D10D5AD772461D799228373DDD6CA171812FC790D"
+    }
+  ]
+}

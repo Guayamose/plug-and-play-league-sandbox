@@ -1,0 +1,24 @@
+{
+  "champion": "Amumu",
+  "scenario": "death",
+  "passed_all": true,
+  "checks": {
+    "w_on": {
+      "passed": true,
+      "observed": true
+    },
+    "death_stops_w": {
+      "passed": true,
+      "observed": {
+        "IsDead": true,
+        "Toggle": false,
+        "CurrentHealth": 9896
+      }
+    },
+    "no_script_runtime_errors": {
+      "passed": true,
+      "observed": []
+    }
+  },
+  "failures": []
+}

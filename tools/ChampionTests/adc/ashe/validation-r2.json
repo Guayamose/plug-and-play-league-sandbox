@@ -1,0 +1,15 @@
+{
+  "date": "2026-12-02",
+  "component": "Ashe",
+  "passedAll": true,
+  "cases": 27,
+  "checks": 212,
+  "engineSha256": "E63ED50F5F2C75997B5ADABB9A5D2EB6A428AD1FAD29C0816511D96F8602DE72",
+  "harnessSha256": "65CE53B6AF6DA9B2C655E0B988BC167208D48C896D64DF451E90923CF09D29F7",
+  "championScriptsStable": true,
+  "scriptLogErrors": 0,
+  "scope": "Component snapshot: champion-owned scripts pinned; unrelated Content may change during root coordinated work.",
+  "summaryPath": "C:\\Users\\Rafa Pradillo\\Documents\\Codex\\2026-11-19\\una\\work\\league-sandbox\\kit-fidelity-R2-20261202\\ashe\\summary.json",
+  "summarySha256": "97B875988DA2F9370F5889FCC87A79BDEAEA66A13CEF586C31982F732E449AFE",
+  "historicalLimits": "Riot3.10 original establishes4/5/6/7/8 rate sequence; Riot3.8 establishes100stackthreshold/initialcriticalfraction. Exact3s idle/1,5,9,13,17breakpoints/postcritreset and WQrank0 remain provisional. Endpointtests verify4/8persecond only."
+}

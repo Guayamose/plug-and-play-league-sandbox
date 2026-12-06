@@ -8,7 +8,7 @@ using LeagueSandbox.GameServer.Scripting.CSharp;
 
 namespace Buffs
 {
-    class EzrealWBuff : IBuffGameScript
+    public class EzrealWBuff : IBuffGameScript
     {
         public BuffScriptMetaData BuffMetaData { get; set; } = new BuffScriptMetaData
         {
@@ -20,7 +20,8 @@ namespace Buffs
 
         public void OnActivate(AttackableUnit unit, Buff buff, Spell ownerSpell)
         {
-            StatsModifier.AttackSpeed.PercentBonus = StatsModifier.AttackSpeed.PercentBonus + (0.15f + 0.05f * ownerSpell.CastInfo.SpellLevel);
+            var level = (buff.ParentScript as Spells.EzrealMissileCast)?.Level ?? ownerSpell.CastInfo.SpellLevel;
+            StatsModifier.AttackSpeed.PercentBonus = 0.15f + 0.05f * level;
 
             unit.AddStatModifier(StatsModifier);
         }

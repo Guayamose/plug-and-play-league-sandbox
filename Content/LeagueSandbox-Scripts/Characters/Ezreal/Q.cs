@@ -1,128 +1,58 @@
+// Adapted from LeagueSandbox/Jorge Q.cs, commit74f9720dd1873385ecf3cf56cfaedad516b180f7.
+// Numbers: pinned data and Riot Data Dragon4.20.1. See docs/champions/adc.md.
 using GameServerCore.Enums;
 using GameServerCore.Scripting.CSharp;
+using GameServerLib.GameObjects.AttackableUnits;
 using LeagueSandbox.GameServer.API;
-using LeagueSandbox.GameServer.Scripting.CSharp;
-using System.Numerics;
-using static LeagueSandbox.GameServer.API.ApiFunctionManager;
-using static GameServerCore.Content.HashFunctions;
 using LeagueSandbox.GameServer.GameObjects.AttackableUnits;
-using LeagueSandbox.GameServer.GameObjects.AttackableUnits.AI;
 using LeagueSandbox.GameServer.GameObjects.SpellNS;
 using LeagueSandbox.GameServer.GameObjects.SpellNS.Missile;
 using LeagueSandbox.GameServer.GameObjects.SpellNS.Sector;
-
+using LeagueSandbox.GameServer.Scripting.CSharp;
+using static LeagueSandbox.GameServer.API.ApiFunctionManager;
 namespace Spells
 {
     public class EzrealMysticShot : ISpellScript
     {
-        public SpellScriptMetadata ScriptMetadata { get; private set; } = new SpellScriptMetadata()
-        {
-            TriggersSpellCasts = true,
-            IsDamagingSpell = true
-        };
-
-        private ObjAIBase _owner;
-        private Spell _spell;
-        private float _bonusAd = 0;
-
-        public void OnActivate(ObjAIBase owner, Spell spell)
-        {
-            _owner = owner;
-            _spell = spell;
-            ApiEventManager.OnUpdateStats.AddListener(this, owner, OnStatsUpdate, false);
-        }
-
-        public void OnSpellCast(Spell spell)
-        {
-            var owner = spell.CastInfo.Owner;
-            AddParticleTarget(owner, owner, "ezreal_bow", owner, bone: "L_HAND");
-        }
-
+        public SpellScriptMetadata ScriptMetadata { get; } = new SpellScriptMetadata { TriggersSpellCasts = true, IsDamagingSpell = true };
         public void OnSpellPostCast(Spell spell)
         {
-            var owner = spell.CastInfo.Owner as Champion;
-            var targetPos = new Vector2(spell.CastInfo.TargetPosition.X, spell.CastInfo.TargetPosition.Z);
-            var distance = Vector2.Distance(owner.Position, targetPos);
-            FaceDirection(targetPos, owner);
-
-            if (distance > 1200.0)
-            {
-                targetPos = GetPointFromUnit(owner, 1150.0f);
-            }
-
-            if (owner.SkinID == 5)
-            {
-                SpellCast(owner, 3, SpellSlotType.ExtraSlots, targetPos, targetPos, false, Vector2.Zero);
-            }
-            else
-            {
-                SpellCast(owner, 0, SpellSlotType.ExtraSlots, targetPos, targetPos, false, Vector2.Zero);
-            }
-        }
-
-        private void OnStatsUpdate(AttackableUnit _unit, float diff)
-        {
-            float bonusAd = _owner.Stats.AttackDamage.Total * _spell.SpellData.AttackDamageCoefficient;
-            if(_bonusAd != bonusAd)
-            {
-                _bonusAd = bonusAd;
-                SetSpellToolTipVar(_owner, 2, bonusAd, SpellbookType.SPELLBOOK_CHAMPION, 0, SpellSlotType.SpellSlots);
-            }
+            var end = EzrealKit.End(spell, 1150);
+            var extra = spell.CastInfo.Owner.SkinID == 5 ? 3 : 0;
+            spell.CastInfo.Owner.Spells[(short)((int)SpellSlotType.ExtraSlots + extra)]
+                .Script.ScriptMetadata.MissileParameters.OverrideEndPosition = end;
+            SpellCast(spell.CastInfo.Owner, extra,
+                SpellSlotType.ExtraSlots, end, end, true, spell.CastInfo.Owner.Position,
+                overrideForceLevel: spell.CastInfo.SpellLevel);
         }
     }
-
-    public class EzrealMysticShotPulseMissile: EzrealMysticShotMissile
+    public class EzrealMysticShotPulseMissile : EzrealMysticShotMissile { }
+    public class EzrealMysticShotMissile : EzrealMissileScript
     {
-    }
-
-    public class EzrealMysticShotMissile : ISpellScript
-    {
-        public SpellScriptMetadata ScriptMetadata { get; private set; } = new SpellScriptMetadata()
+        public override SpellScriptMetadata ScriptMetadata { get; } = new SpellScriptMetadata
         {
-            MissileParameters = new MissileParameters
-            {
-                Type = MissileType.Circle
-            },
-            IsDamagingSpell = true
-            // TODO
+            IsDamagingSpell = true, MissileParameters = new MissileParameters { Type = MissileType.Circle }
         };
-
-        //Vector2 direction;
-
-        public void OnActivate(ObjAIBase owner, Spell spell)
+        protected override void Hit(Spell spell, AttackableUnit target, SpellMissile missile, SpellSector sector)
         {
-            ApiEventManager.OnSpellHit.AddListener(this, spell, TargetExecute, false);
-        }
-
-        public void TargetExecute(Spell spell, AttackableUnit target, SpellMissile missile, SpellSector sector)
-        {
-            var owner = spell.CastInfo.Owner;
-            var ad = owner.Stats.AttackDamage.Total * spell.SpellData.AttackDamageCoefficient;
-            var ap = owner.Stats.AbilityPower.Total * spell.SpellData.MagicDamageCoefficient;
-            var damage = 15 + spell.CastInfo.SpellLevel * 20 + ad + ap;
-            
-            IEventSource source; // The hash of the current script name does not match the replays.
-            //                      But this is not a problem as long as the parent skill name hash matches.
-            //IEventSource source = new EventSource(spell.ScriptNameHash, HashString("EzrealMysticShot"));
-            if (owner.SkinID == 5)
-            {
-                source = new AbilityInfo(266740993, HashString("EzrealMysticShot"));
-            }
-            else
-            {
-                source = new AbilityInfo(3693728257, HashString("EzrealMysticShot"));
-            }
-            target.TakeDamage(owner, damage, DamageType.DAMAGE_TYPE_PHYSICAL, DamageSource.DAMAGE_SOURCE_ATTACK, false, source);
-
-            for (byte i = 0; i < 4; i++)
-            {
-                owner.Spells[i].LowerCooldown(1);
-            }
-
-            AddParticleTarget(owner, target, "Ezreal_mysticshot_tar", target);
+            if (missile == null || missile.IsToRemove() || !EzrealKit.Enemy(Owner, target)
+                || !Casts.TryGetValue(missile, out var cast) || cast.Level < 1 || cast.Level > 5 || !cast.Hit.Add(target.NetId)) return;
+            // Remove first, before re-entrant on-hit effects.
             missile.SetToRemove();
-
-            // SpellBuffAdd EzrealRisingSpellForce
+            var primary = Owner.Spells[0].SpellData;
+            var damage = 15 + 20 * cast.Level + cast.AttackDamage * primary.AttackDamageCoefficient
+                + cast.AbilityPower * primary.MagicDamageCoefficient;
+            var data = new DamageData
+            {
+                Attacker = Owner, Target = target, Damage = damage, IsAutoAttack = true,
+                DamageType = DamageType.DAMAGE_TYPE_PHYSICAL, DamageSource = DamageSource.DAMAGE_SOURCE_ATTACK,
+                PostMitigationDamage = target.Stats.GetPostMitigationDamage(damage, DamageType.DAMAGE_TYPE_PHYSICAL, Owner)
+            };
+            ApiEventManager.OnHitUnit.Publish(Owner, data);
+            data.PostMitigationDamage = target.Stats.GetPostMitigationDamage(data.Damage, data.DamageType, Owner);
+            target.TakeDamage(data, false, spell);
+            for (short slot = 0; slot < 4; slot++) Owner.Spells[slot].LowerCooldown(1);
+            EzrealKit.Passive(spell);
         }
     }
 }

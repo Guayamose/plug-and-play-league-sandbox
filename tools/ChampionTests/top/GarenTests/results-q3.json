@@ -1,0 +1,51 @@
+{
+  "test": "q3",
+  "passed_all": true,
+  "checks": {
+    "q_cast": {
+      "passed": true,
+      "observed": {
+        "rank": 3
+      }
+    },
+    "q_buff_haste": {
+      "passed": true,
+      "observed": {
+        "speed": 345,
+        "current": 465.75
+      }
+    },
+    "q_launched_attack_damage": {
+      "passed": true,
+      "observed": {
+        "actual": 220,
+        "expected": 220,
+        "until": 375
+      }
+    },
+    "q_consumed_silence": {
+      "passed": true,
+      "observed": {
+        "buff": false,
+        "silence": true
+      }
+    },
+    "q_cooldown_reject": {
+      "passed": true,
+      "observed": {
+        "CurrentCooldown": 7.224997
+      }
+    },
+    "q_effects_expire": {
+      "passed": true,
+      "observed": {
+        "speed": 345
+      }
+    },
+    "no_script_runtime_errors": {
+      "passed": true,
+      "observed": []
+    }
+  },
+  "failures": []
+}

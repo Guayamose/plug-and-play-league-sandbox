@@ -1,0 +1,11 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType><TargetFramework>net6.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings><Nullable>enable</Nullable>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+    <DefineConstants>$(DefineConstants);SCENARIO_LAYOUT</DefineConstants>
+  </PropertyGroup>
+  <ItemGroup><Compile Include="../ReadOnlyAudit/Program.cs" Link="Program.cs" /></ItemGroup>
+  <!-- Test fixture: the only mutation is explicit once-only champion placement
+       before start. All learning/casting/attacking/resources/timers stay legal. -->
+</Project>

@@ -37,5 +37,9 @@ namespace GameServerLib.GameObjects.AttackableUnits
         /// Unit that will receive the damage.
         /// </summary>
         public AttackableUnit Target { get; set; }
+        /// <summary>Post-mitigation damage absorbed by shields in this application.</summary>
+        public float AbsorbedDamage { get; set; }
+        /// <summary>Actual health removed, capped by the health available before this hit.</summary>
+        public float HealthDamage { get; set; }
     }
 }

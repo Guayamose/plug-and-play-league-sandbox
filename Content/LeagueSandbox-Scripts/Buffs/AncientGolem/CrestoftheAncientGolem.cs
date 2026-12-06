@@ -16,7 +16,8 @@ namespace Buffs
     {
         public BuffScriptMetaData BuffMetaData { get; set; } = new BuffScriptMetaData
         {
-            BuffType = BuffType.COMBAT_ENCHANCER
+            BuffType = BuffType.COMBAT_ENCHANCER,
+            BuffAddType = BuffAddType.REPLACE_EXISTING
         };
 
         public StatsModifier StatsModifier { get; private set; } = new StatsModifier();
@@ -31,7 +32,7 @@ namespace Buffs
             {
                 particle = AddParticleTarget(unit, unit, "NeutralMonster_buf_blue_defense", unit, buff.Duration);
                 // TODO: Separate Mana and PAR stat mods (energy is modified differently from Mana, same with other types)
-                StatsModifier.ManaRegeneration.FlatBonus += 5 + unit.Stats.ManaPoints.Total * 0.05f;
+                StatsModifier.ManaRegeneration.FlatBonus += 5 + unit.Stats.ManaPoints.Total * 0.005f;
                 StatsModifier.CooldownReduction.FlatBonus += 0.1f;
                 unit.AddStatModifier(StatsModifier);
             }
@@ -48,38 +49,15 @@ namespace Buffs
         public void OnDeath(DeathData deathData)
         {
             var unit = deathData.Unit as ObjAIBase;
-            var killer = deathData.Killer as Champion;
+            var killer = MapScripts.Map11.ObjectiveRewards.GetKillerChampion(deathData.Killer);
 
             if (unit != null && killer != null && !killer.IsDead)
             {
                 thisBuff.DeactivateBuff();
 
-                // Talent ID 4332 (Runic Affinity)
-                var duration = 150f;
-                if (HasBuff(deathData.Killer, "MonsterBuffs"))
-                {
-                    duration *= 1.2f;
-                }
-
-                AddBuff("CrestoftheAncientGolem", duration, 1, null, killer, unit);
-            }
-            else if (killer == null)
-            {
-                if (deathData.Killer is Pet pet)
-                {
-                    var petOwner = pet.Owner;
-
-                    if (petOwner != null && petOwner is Champion petChamp && !petChamp.IsDead)
-                    {
-                        var duration = 150f;
-                        if (HasBuff(deathData.Killer, "MonsterBuffs"))
-                        {
-                            duration *= 1.2f;
-                        }
-
-                        AddBuff("CrestoftheAncientGolem", duration, 1, null, killer, unit);
-                    }
-                }
+                // Runic Affinity is applied once by the receiving champion's
+                // OnAllowAddBuff hook, including a champion-to-champion transfer.
+                AddBuff("CrestoftheAncientGolem", 120f, 1, null, killer, unit);
             }
         }
 
@@ -91,7 +69,11 @@ namespace Buffs
 
         public void OnUpdate(float diff)
         {
-
+            if (thisBuff.TargetUnit is Champion champion) {
+                var regen = 5 + champion.Stats.ManaPoints.Total * .005f;
+                if (StatsModifier.ManaRegeneration.FlatBonus == regen) return;
+                champion.RemoveStatModifier(StatsModifier); StatsModifier.ManaRegeneration.FlatBonus = regen; champion.AddStatModifier(StatsModifier);
+            }
         }
     }
 }

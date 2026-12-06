@@ -1,0 +1,131 @@
+{
+  "version": "4.20.1",
+  "data": {
+    "3072": {
+      "name": "The Bloodthirster",
+      "description": "<stats>+80 Attack Damage</stats><br><br><passive>UNIQUE Passive:</passive> +20% Life Steal<br><passive>UNIQUE Passive:</passive> Your basic attacks can now overheal you. Excess life is stored as a shield that can block 50-350 damage, based on champion level.<br><br>This shield decays slowly if you haven't dealt or taken damage in the last 25 seconds.",
+      "colloq": ";bt",
+      "plaintext": "Grants Attack Damage, Life Steal and Life Steal now overheals",
+      "from": [
+        "1053",
+        "1038"
+      ],
+      "into": [],
+      "image": {
+        "full": "3072.png",
+        "sprite": "item0.png",
+        "group": "item",
+        "x": 144,
+        "y": 384,
+        "w": 48,
+        "h": 48
+      },
+      "gold": {
+        "base": 1150,
+        "purchasable": true,
+        "total": 3500,
+        "sell": 2450
+      },
+      "tags": [
+        "Damage",
+        "LifeSteal"
+      ],
+      "maps": {
+        "10": false,
+        "12": false
+      },
+      "stats": {
+        "FlatPhysicalDamageMod": 80.0
+      },
+      "effect": {
+        "Effect1Amount": "50",
+        "Effect2Amount": "350",
+        "Effect3Amount": "25",
+        "Effect4Amount": "0.1",
+        "Effect5Amount": "0.2"
+      },
+      "depth": 3
+    },
+    "3046": {
+      "name": "Phantom Dancer",
+      "description": "<stats>+50% Attack Speed<br>+30% Critical Strike Chance<br>+5% Movement Speed</stats><br><br><unique>UNIQUE Passive:</unique> Champion can move through units.",
+      "colloq": ";pd",
+      "plaintext": "Champion attacks faster and can move through units",
+      "from": [
+        "1018",
+        "3086",
+        "1042"
+      ],
+      "into": [],
+      "image": {
+        "full": "3046.png",
+        "sprite": "item0.png",
+        "group": "item",
+        "x": 0,
+        "y": 336,
+        "w": 48,
+        "h": 48
+      },
+      "gold": {
+        "base": 520,
+        "purchasable": true,
+        "total": 2800,
+        "sell": 1960
+      },
+      "tags": [
+        "CriticalStrike",
+        "AttackSpeed",
+        "NonbootsMovement"
+      ],
+      "stats": {
+        "PercentMovementSpeedMod": 0.05,
+        "PercentAttackSpeedMod": 0.5,
+        "FlatCritChanceMod": 0.3
+      },
+      "depth": 3
+    },
+    "3057": {
+      "name": "Sheen",
+      "description": "<stats>+200 Mana<br>+25 Ability Power</stats><br><br><unique>UNIQUE Passive - Spellblade:</unique> After using an ability, the next basic attack deals bonus physical damage equal to 100% base Attack Damage on hit (1.5 second cooldown).<br><br><i>(Unique Passives with the same name don't stack.)</i>",
+      "colloq": ";",
+      "plaintext": "Grants a bonus to next attack after spell cast",
+      "from": [
+        "1027",
+        "1052"
+      ],
+      "into": [
+        "3078",
+        "3100",
+        "3025"
+      ],
+      "image": {
+        "full": "3057.png",
+        "sprite": "item0.png",
+        "group": "item",
+        "x": 240,
+        "y": 336,
+        "w": 48,
+        "h": 48
+      },
+      "gold": {
+        "base": 365,
+        "purchasable": true,
+        "total": 1200,
+        "sell": 840
+      },
+      "tags": [
+        "SpellDamage",
+        "Mana"
+      ],
+      "stats": {
+        "FlatMPPoolMod": 200.0,
+        "FlatMagicDamageMod": 25.0
+      },
+      "effect": {
+        "Effect1Amount": "1.5",
+        "Effect2Amount": "1"
+      },
+      "depth": 2
+    }
+  }
+}

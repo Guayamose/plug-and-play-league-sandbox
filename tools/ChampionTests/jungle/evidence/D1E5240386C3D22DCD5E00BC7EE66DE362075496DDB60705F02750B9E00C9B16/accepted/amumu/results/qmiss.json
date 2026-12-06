@@ -1,0 +1,23 @@
+{
+  "champion": "Amumu",
+  "scenario": "qmiss",
+  "passed_all": true,
+  "checks": {
+    "q_cast": {
+      "passed": true,
+      "observed": true
+    },
+    "q_miss_no_damage_or_dash": {
+      "passed": true,
+      "observed": {
+        "health": 10000,
+        "distance": 0
+      }
+    },
+    "no_script_runtime_errors": {
+      "passed": true,
+      "observed": []
+    }
+  },
+  "failures": []
+}

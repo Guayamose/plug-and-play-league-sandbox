@@ -1,4 +1,4 @@
-﻿using GameServerCore.Enums;
+using GameServerCore.Enums;
 using static LeagueSandbox.GameServer.API.ApiFunctionManager;
 using LeagueSandbox.GameServer.Scripting.CSharp;
 using System.Numerics;
@@ -24,9 +24,8 @@ namespace AIScripts
         Dictionary<uint, float> temporaryIgnored = new Dictionary<uint, float>();
         public Dictionary<AttackableUnit, int> unitsAttackingAllies { get; } = new Dictionary<AttackableUnit, int>();
         float timeSinceLastAttack = 0f;
-        int targetUnitPriority = (int) ClassifyUnit.DEFAULT;
         float localTime = 0f;
-        bool callsForHelpMayBeCleared = false;
+        readonly Dictionary<AttackableUnit, float> callExpiry = new Dictionary<AttackableUnit, float>();
         bool followsWaypoints = true;
 
         private bool hadTarget = false;
@@ -91,29 +90,25 @@ namespace AIScripts
                     minionActionTimer = 0;
                 }
 
-                if(callsForHelpMayBeCleared)
-                {
-                    callsForHelpMayBeCleared = false;
-                    unitsAttackingAllies.Clear();
-                }
             }
         }
 
-        public void OnCallForHelp(AttackableUnit attacker, AttackableUnit victium)
+        public void OnCallForHelp(AttackableUnit attacker, AttackableUnit victim)
         {
-            if(unitsAttackingAllies != null)
-            {
-                int priority = Math.Min(
-                    unitsAttackingAllies.GetValueOrDefault(attacker, (int)ClassifyUnit.DEFAULT),
-                    (int)LaneMinion.ClassifyTarget(attacker, victium)
-                );
-                unitsAttackingAllies[attacker] = priority;
-            }
+            if (attacker == null || victim == null || LaneMinion == null
+                || victim.Team != LaneMinion.Team || !IsValidTarget(attacker)) return;
+            int priority = (int)LaneMinion.ClassifyTarget(attacker, victim);
+            unitsAttackingAllies[attacker] = Math.Min(
+                unitsAttackingAllies.GetValueOrDefault(attacker, (int)ClassifyUnit.DEFAULT), priority);
+            // Preserve a call briefly after the damage event, rather than losing
+            // its priority after a single AI update. Content values are seconds.
+            callExpiry[attacker] = localTime + 1000f *
+                LeagueSandbox.GameServer.Content.GlobalData.CallForHelpVariables.Stick;
         }
 
         bool UnitInRange(AttackableUnit u, float range)
         {
-            return Vector2.DistanceSquared(LaneMinion.Position, u.Position) < (range * range);
+            return Vector2.DistanceSquared(LaneMinion.Position, u.Position) <= (range * range);
         }
 
         bool IsValidTarget(AttackableUnit u)
@@ -124,7 +119,7 @@ namespace AIScripts
                 && u.Team != LaneMinion.Team
                 && UnitInRange(u, LaneMinion.Stats.AcquisitionRange.Total)
                 && u.IsVisibleByTeam(LaneMinion.Team)
-                && u.Status.HasFlag(StatusFlags.Targetable)
+                && u.GetIsTargetableToTeam(LaneMinion.Team)
                 && !UnitIsProtectionActive(u)
             );
         }
@@ -150,21 +145,24 @@ namespace AIScripts
 
         bool FoundNewTarget(bool handleOnlyCallsForHelp = false)
         {
-            callsForHelpMayBeCleared = true;
-
+            foreach (var unit in callExpiry.Where(pair => pair.Value <= localTime || !IsValidTarget(pair.Key))
+                .Select(pair => pair.Key).ToList())
+            {
+                callExpiry.Remove(unit);
+                unitsAttackingAllies.Remove(unit);
+            }
+            targetIsStillValid = IsValidTarget(LaneMinion.TargetUnit);
             AttackableUnit currentTarget = null;
             AttackableUnit nextTarget = currentTarget;
             int nextTargetPriority = (int)ClassifyUnit.DEFAULT;
             float acquisitionRange = LaneMinion.Stats.AcquisitionRange.Total;
             float nextTargetDistanceSquared = acquisitionRange * acquisitionRange;
-            int nextTargetAttackers = 0;
             if(targetIsStillValid)
             {
                 currentTarget = LaneMinion.TargetUnit;
                 nextTarget = currentTarget;
-                nextTargetPriority = targetUnitPriority;
+                nextTargetPriority = unitsAttackingAllies.GetValueOrDefault(currentTarget, (int)LaneMinion.ClassifyTarget(currentTarget));
                 nextTargetDistanceSquared = Vector2.DistanceSquared(LaneMinion.Position, nextTarget.Position);
-                nextTargetAttackers = 0; //LaneMinion.IsMelee ? CountUnitsAttackingUnit(nextTarget) : 0; // First Wave Behaviour is unfinished
             }
             
             FilterTemporaryIgnoredList();
@@ -182,7 +180,10 @@ namespace AIScripts
             {
                 nearestObjects = EnumerateUnitsInRange(LaneMinion.Position, acquisitionRange, true);
             }
-            foreach (var it in nearestObjects)
+            // 4.20 has no first-wave fire distribution (introduced in 5.23, documented in 5.24).
+            // Use distance for equal priorities, with geometry as an exact tie.
+            foreach (var it in nearestObjects.OrderBy(u => Vector2.DistanceSquared(LaneMinion.Position, u.Position))
+                .ThenBy(u => u.Position.X).ThenBy(u => u.Position.Y).ThenBy(u => u.Model, StringComparer.Ordinal))
             {
                 if (it is AttackableUnit u && IsValidTarget(u) && !temporaryIgnored.ContainsKey(u.NetId))
                 {
@@ -191,25 +192,13 @@ namespace AIScripts
                         : (int)LaneMinion.ClassifyTarget(u)
                     ;
                     float distanceSquared = Vector2.DistanceSquared(LaneMinion.Position, u.Position);
-                    int attackers = 0; //LaneMinion.IsMelee ? CountUnitsAttackingUnit(u) : 0; // First Wave Behaviour is unfinished
-                    if (
-                        nextTarget == null
-                        || attackers < nextTargetAttackers
-                        || (
-                            attackers == nextTargetAttackers
-                            && (
-                                priority < nextTargetPriority
-                                || (
-                                    priority == nextTargetPriority
-                                    && distanceSquared < nextTargetDistanceSquared
-                                )
-                            )
-                        )
-                    ) {
+                    if (nextTarget == null || priority < nextTargetPriority
+                        || (currentTarget == null && priority == nextTargetPriority
+                            && distanceSquared < nextTargetDistanceSquared))
+                    {
                         nextTarget = u;
                         nextTargetPriority = priority;
                         nextTargetDistanceSquared = distanceSquared;
-                        nextTargetAttackers = attackers;
                     }
                 }
             }
@@ -218,8 +207,8 @@ namespace AIScripts
             {
                 // This is the only place where the target is set
                 LaneMinion.SetTargetUnit(nextTarget, true);
-                targetUnitPriority = nextTargetPriority;
                 timeSinceLastAttack = 0f;
+                targetIsStillValid = true;
                 followsWaypoints = false;
 
                 return true;

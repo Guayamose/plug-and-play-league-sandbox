@@ -1,0 +1,28 @@
+{
+  "r_stacked_true_damage": {
+    "passed": true,
+    "observed": {
+      "rank": 3,
+      "accepted": true,
+      "stacks": 5,
+      "expected": 755,
+      "actual": [
+        755
+      ]
+    }
+  },
+  "r_cost_and_cooldown": {
+    "passed": true,
+    "observed": {
+      "manaSpent": 100,
+      "CurrentCooldown": 79.87499
+    }
+  },
+  "case": "r3",
+  "no_script_runtime_errors": {
+    "passed": true,
+    "observed": []
+  },
+  "failed_checks": [],
+  "passed_all": true
+}

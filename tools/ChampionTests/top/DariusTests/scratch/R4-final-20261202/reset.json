@@ -1,0 +1,27 @@
+{
+  "r_kill_resets_for_window": {
+    "passed": true,
+    "observed": {
+      "accepted": true,
+      "IsDead": true,
+      "buff": true,
+      "State": 0,
+      "CurrentCooldown": 0
+    }
+  },
+  "r_window_expires": {
+    "passed": true,
+    "observed": {
+      "buff": false,
+      "CurrentCooldown": 119.77499,
+      "historicalCooldownAnchor": "unresolved"
+    }
+  },
+  "case": "reset",
+  "no_script_runtime_errors": {
+    "passed": true,
+    "observed": []
+  },
+  "failed_checks": [],
+  "passed_all": true
+}

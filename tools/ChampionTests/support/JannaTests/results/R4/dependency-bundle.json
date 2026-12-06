@@ -1,0 +1,202 @@
+[
+  {
+    "path": "App.config",
+    "sha256": "1A781E7F652142A50D730E5ED3832A3E8676054D74795C01FE9073B2E379129C"
+  },
+  {
+    "path": "Crc32.NET.dll",
+    "sha256": "3F0BC7DAC6B74EBF5C97CE58D35D61457DC84915023F625DBEACB9D84BDD6E24"
+  },
+  {
+    "path": "GameMaths.dll",
+    "sha256": "7E3C872FEA6F6675D1513521EE7F7CAE24C8AA68435B883E68C7B0FE908EC7D0"
+  },
+  {
+    "path": "GameMaths.pdb",
+    "sha256": "A356BFE4AF0923C2DFEA3ACE9C743AA2BFCBABC1D0D18F9749DAEC689AD6CE79"
+  },
+  {
+    "path": "GameServerCore.dll",
+    "sha256": "E638A4F6E8DD3E1790607940506563C0BF2A4410CD527B870ACB23A7DE35DDBC"
+  },
+  {
+    "path": "GameServerCore.pdb",
+    "sha256": "FC9E7FEFDB6AB48EA64FC19BC351FECFACB0C7C22E5FCBD884AD25BE2BD23D93"
+  },
+  {
+    "path": "GameServerLib.deps.json",
+    "sha256": "AA81F039946C058E8BD44D80F8996549E17585ACE6A1CC9956DE2910F28E6422"
+  },
+  {
+    "path": "GameServerLib.dll",
+    "sha256": "3AE91AEC584B9572AEAE43BFC5FC8DE091C05A6253AFD9CB8DC8AC012B9711AB"
+  },
+  {
+    "path": "GameServerLib.pdb",
+    "sha256": "F40619359B7832073E04BA89274BF44CE2D79E7D2DE0ADE4A81B5C3E18DD9D7B"
+  },
+  {
+    "path": "LeaguePackets.dll",
+    "sha256": "325DABE686E6095856612E37D12F47ECCE72A5F0EC6686BCB91D024CFB0723EB"
+  },
+  {
+    "path": "LeaguePackets.pdb",
+    "sha256": "8017576260A586C720BF6C7C99EB99F6E202B46B1B85CC1C0C2DA3CCAF5A3BF7"
+  },
+  {
+    "path": "LENet.dll",
+    "sha256": "FA3072117729045C70F9D787F79A8DA39723CA5674EC1F6421DFDC58D22FADB9"
+  },
+  {
+    "path": "log4net.dll",
+    "sha256": "A6E31101159213B66AE88F722468830E3EEEAD269EFBCF3471A607215068F550"
+  },
+  {
+    "path": "Microsoft.CodeAnalysis.CSharp.dll",
+    "sha256": "E39E962775915C4A74B1B29ED664F352D7EDACD3E8F798F11A482F0057C08820"
+  },
+  {
+    "path": "Microsoft.CodeAnalysis.dll",
+    "sha256": "DE51F515D2D8D7515DB4C60F1F40FAE351FAF14A4EEEA68635F19F9EF11EFC92"
+  },
+  {
+    "path": "Newtonsoft.Json.dll",
+    "sha256": "72CF291D4BAB0EDD08A9B07C6173E1E7AD1ABB7AB727FD7044BF6305D7515661"
+  },
+  {
+    "path": "PriorityQueue.dll",
+    "sha256": "0130B50F093864AF1722BD40EE241F0CCC32D0F88A06FF042892564CA4E8DFC0"
+  },
+  {
+    "path": "QuadTree.dll",
+    "sha256": "76AA78751F19D9DE2BFA8794E78ED57DB240E7D80D15543C0A077D2045A05A7A"
+  },
+  {
+    "path": "QuadTree.pdb",
+    "sha256": "4882F330C82F747B36409784F13C5E9CBDC46C360473CBCA6837DE6C470BC110"
+  },
+  {
+    "path": "Roy-T.AStar.dll",
+    "sha256": "919FF723B43C3464E593FB4A2B83B5CBF3413F09D242371038FDA8C513F197C2"
+  },
+  {
+    "path": "System.Configuration.ConfigurationManager.dll",
+    "sha256": "E814B79F175ECDE855C7AE003CD8BC5ED88EDEA4AB4089D055ED7B63DA7BBEC9"
+  },
+  {
+    "path": "System.Security.Cryptography.ProtectedData.dll",
+    "sha256": "80566F0839ECE5946E66BF9F00D723E59E371BA1341A18E00C7C7A7C49298E1D"
+  },
+  {
+    "path": "System.Security.Permissions.dll",
+    "sha256": "8CA99B4D76D2708D27040D82D87C9F2BEB26987E283146AEA6BC275D92E895CE"
+  },
+  {
+    "path": "cs\\Microsoft.CodeAnalysis.CSharp.resources.dll",
+    "sha256": "FAEE905AAD9725EDCBCD133836CFE954560A5E53BAAD950BB7D51A07534650DB"
+  },
+  {
+    "path": "cs\\Microsoft.CodeAnalysis.resources.dll",
+    "sha256": "00A40FCF66DC3DB3DCD12D8EC33B61F141BF65CF412B5BDDBD61168E86C8D4AD"
+  },
+  {
+    "path": "de\\Microsoft.CodeAnalysis.CSharp.resources.dll",
+    "sha256": "40ECE4E695F2DEB26E8B698FB92F1EC6154E2118BA98202A956F442AAC310C5F"
+  },
+  {
+    "path": "de\\Microsoft.CodeAnalysis.resources.dll",
+    "sha256": "067FB48D020FCDB38C539E89F63F510083D48F0D65E381EF9AB4727A9B679E05"
+  },
+  {
+    "path": "es\\Microsoft.CodeAnalysis.CSharp.resources.dll",
+    "sha256": "539E05E3703FCEFDE7AF043412B51B92BE958432CA53F91CDEB245B264C4356C"
+  },
+  {
+    "path": "es\\Microsoft.CodeAnalysis.resources.dll",
+    "sha256": "F6B4385A24A0E4BC3F671D8494E406458D490E7CD9EB81589B2C88EDDCA3A879"
+  },
+  {
+    "path": "fr\\Microsoft.CodeAnalysis.CSharp.resources.dll",
+    "sha256": "D2A2C43ADCA7AFBEE8B41A0C19722237D46158716E6D2724D557A3CC5E939982"
+  },
+  {
+    "path": "fr\\Microsoft.CodeAnalysis.resources.dll",
+    "sha256": "3265E8A203F50C229453EE2DB7614726C03831B43987088DD7433B920795E759"
+  },
+  {
+    "path": "it\\Microsoft.CodeAnalysis.CSharp.resources.dll",
+    "sha256": "8BD8D8C118D17588609E70A876BBB8688716D186DEEC452D924CD72077B190C0"
+  },
+  {
+    "path": "it\\Microsoft.CodeAnalysis.resources.dll",
+    "sha256": "0836CC9095B28ED0628A94522A5024847F5678B456E00FC3FABB57FBA3B26676"
+  },
+  {
+    "path": "ja\\Microsoft.CodeAnalysis.CSharp.resources.dll",
+    "sha256": "5BDC3E230A4CC2C02588BC765D682BE19719B049ABE32386831FEF1F25C6534C"
+  },
+  {
+    "path": "ja\\Microsoft.CodeAnalysis.resources.dll",
+    "sha256": "0A771069DFD38A596E0A8D7013906399066CA14ACC7A0CC39D226242FF3F5658"
+  },
+  {
+    "path": "ko\\Microsoft.CodeAnalysis.CSharp.resources.dll",
+    "sha256": "0F8AE42EA863B65D62DDC9CA68A8A8365BF5ACD1735DC5F04E3905E6A8C24ACC"
+  },
+  {
+    "path": "ko\\Microsoft.CodeAnalysis.resources.dll",
+    "sha256": "489C421AC847E06F20904E767D0531E3F2865B09EEDA519EFC536CF4469AD141"
+  },
+  {
+    "path": "pl\\Microsoft.CodeAnalysis.CSharp.resources.dll",
+    "sha256": "7CB72692A28B478C769E545D39C98E5AFE827785EDD3DA6A91A28C298174941F"
+  },
+  {
+    "path": "pl\\Microsoft.CodeAnalysis.resources.dll",
+    "sha256": "56909B07F731D7DB1907C6217106F76978C25065273695467655D61A18CB2B0B"
+  },
+  {
+    "path": "pt-BR\\Microsoft.CodeAnalysis.CSharp.resources.dll",
+    "sha256": "4252C1249C8D72A7DFE5969C59A651BD8EF74EFD946B3C60ACCD107BC4D7AB6B"
+  },
+  {
+    "path": "pt-BR\\Microsoft.CodeAnalysis.resources.dll",
+    "sha256": "98B8AB77ABECAAB1476049E8A0F2BD68B3CB444962F2AC2B3CC9DBB80BBD08AC"
+  },
+  {
+    "path": "ru\\Microsoft.CodeAnalysis.CSharp.resources.dll",
+    "sha256": "61D6E150F988C0A0F92678858E52ECC05C0EB5DDBFE435E840B1DEC3442EE721"
+  },
+  {
+    "path": "ru\\Microsoft.CodeAnalysis.resources.dll",
+    "sha256": "30A049BABF91EB7C76E6B501F99C74EB472DED224594CABD15053EE8125448E9"
+  },
+  {
+    "path": "runtimes\\win\\lib\\netstandard2.0\\System.Security.Cryptography.ProtectedData.dll",
+    "sha256": "7F2B633EED63BF20D558A25ED9686D2F1EF6C6E3FEF5C0B19C2C1258D90ACABD"
+  },
+  {
+    "path": "tr\\Microsoft.CodeAnalysis.CSharp.resources.dll",
+    "sha256": "92F1B671AB832A44A0D19EED55E1E4650FAC63EE8BA3CA4EB4F21B2192830FE4"
+  },
+  {
+    "path": "tr\\Microsoft.CodeAnalysis.resources.dll",
+    "sha256": "2255C4CAA9FFBC39D43DEED18BB379AA266E7976C17A80D408D8A3F2E9E2049E"
+  },
+  {
+    "path": "zh-Hans\\Microsoft.CodeAnalysis.CSharp.resources.dll",
+    "sha256": "B8285C748B48991205DB6057632BBF49D9CD780D34E2E211B3835CCFFF6D797E"
+  },
+  {
+    "path": "zh-Hans\\Microsoft.CodeAnalysis.resources.dll",
+    "sha256": "00F9A562427938F83486F053C035384B6F5A837723405BDC1F0ADFC27765E5BF"
+  },
+  {
+    "path": "zh-Hant\\Microsoft.CodeAnalysis.CSharp.resources.dll",
+    "sha256": "1AA294FD2B0497EB391C84206AE0C337449CCED9CF35A23C031D91D719AA07CC"
+  },
+  {
+    "path": "zh-Hant\\Microsoft.CodeAnalysis.resources.dll",
+    "sha256": "0AA5F635078EAAE4443DD521DCD88AC536FC9F91003604E5775383B58BF51DE0"
+  }
+]

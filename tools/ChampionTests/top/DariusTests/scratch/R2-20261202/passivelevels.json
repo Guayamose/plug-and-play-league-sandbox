@@ -1,0 +1,171 @@
+{
+  "passive_total_level_1": {
+    "passed": true,
+    "observed": {
+      "level": 1,
+      "expected": 12,
+      "actual": 12,
+      "tickCount": 4
+    }
+  },
+  "passive_total_level_2": {
+    "passed": true,
+    "observed": {
+      "level": 2,
+      "expected": 12,
+      "actual": 12,
+      "tickCount": 4
+    }
+  },
+  "passive_total_level_3": {
+    "passed": true,
+    "observed": {
+      "level": 3,
+      "expected": 15,
+      "actual": 15,
+      "tickCount": 4
+    }
+  },
+  "passive_total_level_4": {
+    "passed": true,
+    "observed": {
+      "level": 4,
+      "expected": 15,
+      "actual": 15,
+      "tickCount": 4
+    }
+  },
+  "passive_total_level_5": {
+    "passed": true,
+    "observed": {
+      "level": 5,
+      "expected": 18,
+      "actual": 18,
+      "tickCount": 4
+    }
+  },
+  "passive_total_level_6": {
+    "passed": true,
+    "observed": {
+      "level": 6,
+      "expected": 18,
+      "actual": 18,
+      "tickCount": 4
+    }
+  },
+  "passive_total_level_7": {
+    "passed": true,
+    "observed": {
+      "level": 7,
+      "expected": 21,
+      "actual": 21,
+      "tickCount": 4
+    }
+  },
+  "passive_total_level_8": {
+    "passed": true,
+    "observed": {
+      "level": 8,
+      "expected": 21,
+      "actual": 21,
+      "tickCount": 4
+    }
+  },
+  "passive_total_level_9": {
+    "passed": true,
+    "observed": {
+      "level": 9,
+      "expected": 24,
+      "actual": 24,
+      "tickCount": 4
+    }
+  },
+  "passive_total_level_10": {
+    "passed": true,
+    "observed": {
+      "level": 10,
+      "expected": 24,
+      "actual": 24,
+      "tickCount": 4
+    }
+  },
+  "passive_total_level_11": {
+    "passed": true,
+    "observed": {
+      "level": 11,
+      "expected": 27,
+      "actual": 27,
+      "tickCount": 4
+    }
+  },
+  "passive_total_level_12": {
+    "passed": true,
+    "observed": {
+      "level": 12,
+      "expected": 27,
+      "actual": 27,
+      "tickCount": 4
+    }
+  },
+  "passive_total_level_13": {
+    "passed": true,
+    "observed": {
+      "level": 13,
+      "expected": 30,
+      "actual": 30,
+      "tickCount": 4
+    }
+  },
+  "passive_total_level_14": {
+    "passed": true,
+    "observed": {
+      "level": 14,
+      "expected": 30,
+      "actual": 30,
+      "tickCount": 4
+    }
+  },
+  "passive_total_level_15": {
+    "passed": true,
+    "observed": {
+      "level": 15,
+      "expected": 33,
+      "actual": 33,
+      "tickCount": 4
+    }
+  },
+  "passive_total_level_16": {
+    "passed": true,
+    "observed": {
+      "level": 16,
+      "expected": 33,
+      "actual": 33,
+      "tickCount": 4
+    }
+  },
+  "passive_total_level_17": {
+    "passed": true,
+    "observed": {
+      "level": 17,
+      "expected": 36,
+      "actual": 36,
+      "tickCount": 4
+    }
+  },
+  "passive_total_level_18": {
+    "passed": true,
+    "observed": {
+      "level": 18,
+      "expected": 36,
+      "actual": 36,
+      "tickCount": 4
+    }
+  },
+  "case": "passivelevels",
+  "no_script_runtime_errors": {
+    "passed": true,
+    "observed": []
+  },
+  "failed_checks": [],
+  "passed_all": true
+}

@@ -1,0 +1,68 @@
+{
+  "case_name": "sources",
+  "checks": {
+    "turret_responds_DAMAGE_SOURCE_SPELL": {
+      "passed": true,
+      "observed": null
+    },
+    "turret_responds_DAMAGE_SOURCE_SPELLAOE": {
+      "passed": true,
+      "observed": null
+    },
+    "turret_responds_DAMAGE_SOURCE_SPELLPERSIST": {
+      "passed": true,
+      "observed": null
+    },
+    "turret_responds_DAMAGE_SOURCE_PERIODIC": {
+      "passed": true,
+      "observed": null
+    },
+    "turret_responds_DAMAGE_SOURCE_PROC": {
+      "passed": true,
+      "observed": null
+    },
+    "pet_damage_attributed_to_owner": {
+      "passed": true,
+      "observed": null
+    },
+    "pet_owner_outside_turret_range_not_selected": {
+      "passed": true,
+      "observed": null
+    },
+    "damage_to_minion_does_not_trigger_champion_protection": {
+      "passed": true,
+      "observed": null
+    },
+    "invulnerable_victim_does_not_draw_turret": {
+      "passed": true,
+      "observed": null
+    },
+    "damaging_allied_minion_not_champion_protection": {
+      "passed": true,
+      "observed": null
+    },
+    "victim_outside_help_radius_no_aggro": {
+      "passed": true,
+      "observed": null
+    },
+    "environment_damage_no_aggro_or_null_crash": {
+      "passed": true,
+      "observed": null
+    },
+    "no_runtime_script_errors": {
+      "passed": true,
+      "observed": []
+    },
+    "complete_script_compilation": {
+      "passed": true,
+      "observed": []
+    },
+    "real_ai_scripts_loaded": {
+      "passed": true,
+      "observed": "AIScripts.TurretAI"
+    }
+  },
+  "failures": [],
+  "passed_all": true,
+  "engine_sha256": "E63ED50F5F2C75997B5ADABB9A5D2EB6A428AD1FAD29C0816511D96F8602DE72"
+}

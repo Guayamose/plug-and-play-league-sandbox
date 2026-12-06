@@ -1,0 +1,36 @@
+{
+  "case_name": "priority",
+  "checks": {
+    "siege_before_melee_caster_champion": {
+      "passed": true,
+      "observed": "SRU_ChaosMinionSiege"
+    },
+    "melee_before_caster": {
+      "passed": true,
+      "observed": "SRU_ChaosMinionMelee"
+    },
+    "caster_before_champion": {
+      "passed": true,
+      "observed": null
+    },
+    "out_of_range_resets_to_champion": {
+      "passed": true,
+      "observed": null
+    },
+    "no_runtime_script_errors": {
+      "passed": true,
+      "observed": []
+    },
+    "complete_script_compilation": {
+      "passed": true,
+      "observed": []
+    },
+    "real_ai_scripts_loaded": {
+      "passed": true,
+      "observed": "AIScripts.TurretAI"
+    }
+  },
+  "failures": [],
+  "passed_all": true,
+  "engine_sha256": "E63ED50F5F2C75997B5ADABB9A5D2EB6A428AD1FAD29C0816511D96F8602DE72"
+}

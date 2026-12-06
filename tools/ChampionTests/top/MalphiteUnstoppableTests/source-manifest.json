@@ -1,0 +1,41 @@
+{
+  "date": "2026-12-02",
+  "target": "LoL4.20.0.315 / DDragon4.20.1",
+  "scope": "Runtime regression of selected actual enemy spell interactions, not original4.20 runtime capture.",
+  "sources": [
+    {
+      "path": "tools\\ChampionTests\\top\\MalphiteTests\\sources\\Malphite-4.20.1.json",
+      "url": "https://ddragon.leagueoflegends.com/cdn/4.20.1/data/en_US/champion/Malphite.json",
+      "id": "riot-malphite-4.20.1",
+      "fact": "R cost100/range1000/landing knockup1.5s. Tooltip does not enumerate immunity categories.",
+      "sha256": "18AE64D104A772E5227CC13F44A47D340444299846553F18F6D7036A751522D2"
+    },
+    {
+      "path": "tools\\ChampionTests\\support\\JannaTests\\sources\\Janna-4.20.1.json",
+      "url": "https://ddragon.leagueoflegends.com/cdn/4.20.1/data/en_US/champion/Janna.json",
+      "id": "riot-janna-4.20.1",
+      "fact": "Uncharged rank1 Q base60 magic damage and knockup.",
+      "sha256": "2DAD919572EBAFD49209F700A37F9EB460AD99078341457CA00668F873F8CF4E"
+    },
+    {
+      "path": "tools\\ChampionTests\\support\\Leona\\sources\\Leona-4.20.1.json",
+      "url": "https://ddragon.leagueoflegends.com/cdn/4.20.1/data/en_US/champion/Leona.json",
+      "id": "riot-leona-4.20.1",
+      "fact": "Rank1 R150 magic damage and center stun1.5s.",
+      "sha256": "F1D91C658ECDE8EDE0D7879EADB4C94FE511EB30094B458215F7ED93DC9F56D3"
+    },
+    {
+      "path": "Content\\LeagueSandbox-Default\\Spells\\UFSlash\\UFSlash.json",
+      "id": "local-4.20-UFSlash",
+      "fact": "Extracted4.20 spell data; independent source of rank cost/range, not proof of complete immunity set.",
+      "sha256": "869348FE1D6A6995F24B1509C9BD2A5533788D073EF401C72F8B6D3D818D4584"
+    },
+    {
+      "path": "tools\\ChampionTests\\top\\MalphiteTests\\sources\\historical-evidence.json",
+      "id": "historical-immunity-reconciliation",
+      "fact": "Separates old server marker STUN/SNARE/etc. rejection from exact4.20 categories; broad All set remains historically unproven.",
+      "sha256": "619CAF53D30965A72989D9D9138C6067951D4A43448C076836F83276678B8C3B"
+    }
+  ],
+  "historicalLimit": "Official4.20 Malphite tooltip describes the charge/landing but does not state every immunity. The narrow cross-kit runtime behaviors are now established; exact complete historical immunity set remains open."
+}

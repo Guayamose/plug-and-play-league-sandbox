@@ -1,0 +1,701 @@
+{
+  "source_commit": "b37c75483abf66048af7c914e7fab700efaa5e21",
+  "target_version": "4.20.0.315",
+  "methodology": "Revision estatica manual de scripts, enlaces de eventos y pasivas. No equivale a validacion funcional completa.",
+  "champions": [
+    {
+      "champion": "Aatrox",
+      "scripted_slots": [
+        "R"
+      ],
+      "no_matched_spell_script": [
+        "Q",
+        "W",
+        "E"
+      ],
+      "passive": "No se encontró CharScriptAatrox ni implementación de AatroxPassive en los scripts.",
+      "status": "parcial",
+      "evidence": [
+        "Content/LeagueSandbox-Default/Stats/Aatrox/Aatrox.json:83",
+        "Content/LeagueSandbox-Scripts/Characters/Aatrox/R.cs:11"
+      ],
+      "priority": "Implementar Q/W/E y pasiva; verificar R y su buff."
+    },
+    {
+      "champion": "Akali",
+      "scripted_slots": [
+        "Q",
+        "W",
+        "E",
+        "R"
+      ],
+      "no_matched_spell_script": [],
+      "passive": "CharScriptAkali existe; asigna SpellVamp.PercentBonus al activarse, sin validar sus reglas ni actualización posterior.",
+      "status": "parcial",
+      "evidence": [
+        "Content/LeagueSandbox-Scripts/Characters/Akali/W.cs:26",
+        "Content/LeagueSandbox-Scripts/Characters/Akali/R.cs:31",
+        "Content/LeagueSandbox-Scripts/Characters/Akali/R.cs:37",
+        "Content/LeagueSandbox-Scripts/Characters/Akali/CharScriptAkali.cs:9"
+      ],
+      "priority": "Implementar invisibilidad en W, corregir R y conectar su efecto de daño a los eventos; verificar pasiva y todas las habilidades."
+    },
+    {
+      "champion": "Anivia",
+      "scripted_slots": [
+        "R"
+      ],
+      "no_matched_spell_script": [
+        "Q",
+        "W",
+        "E"
+      ],
+      "passive": "No se encontró CharScriptAnivia ni implementación de la pasiva Rebirth.",
+      "status": "parcial",
+      "evidence": [
+        "Content/LeagueSandbox-Default/Stats/Anivia/Anivia.json:57",
+        "Content/LeagueSandbox-Scripts/Characters/Anivia/R.cs:15"
+      ],
+      "priority": "Implementar Q/W/E y renacimiento; verificar R."
+    },
+    {
+      "champion": "Annie",
+      "scripted_slots": [
+        "Q",
+        "W",
+        "E",
+        "R"
+      ],
+      "no_matched_spell_script": [],
+      "passive": "No se encontró CharScriptAnnie ni implementación de Pyromania; R marca la lógica del aturdimiento como pendiente.",
+      "status": "parcial",
+      "evidence": [
+        "Content/LeagueSandbox-Scripts/Characters/Annie/R.cs:45",
+        "Content/LeagueSandbox-Scripts/Characters/Annie/R.cs:79",
+        "Content/LeagueSandbox-Scripts/Characters/Annie/Q.cs:31"
+      ],
+      "priority": "Implementar y verificar cargas y aturdimiento de la pasiva; validar habilidades y Tibbers."
+    },
+    {
+      "champion": "Blitzcrank",
+      "scripted_slots": [
+        "Q",
+        "W"
+      ],
+      "no_matched_spell_script": [
+        "E",
+        "R"
+      ],
+      "passive": "No se encontró CharScriptBlitzcrank ni implementación de ManaBarrier.",
+      "status": "parcial",
+      "evidence": [
+        "Content/LeagueSandbox-Default/Stats/Blitzcrank/Blitzcrank.json:67",
+        "Content/LeagueSandbox-Scripts/Buffs/Blitzcrank/RocketGrab2.cs:23",
+        "Content/LeagueSandbox-Scripts/Buffs/Blitzcrank/RocketGrab2.cs:29"
+      ],
+      "priority": "Implementar E/R y pasiva; validar desplazamiento y terminación del agarre Q."
+    },
+    {
+      "champion": "Caitlyn",
+      "scripted_slots": [
+        "Q",
+        "E",
+        "R"
+      ],
+      "no_matched_spell_script": [
+        "W"
+      ],
+      "passive": "No se encontró CharScriptCaitlyn ni implementación de Headshot.",
+      "status": "parcial",
+      "evidence": [
+        "Content/LeagueSandbox-Default/Stats/Caitlyn/Caitlyn.json:60",
+        "Content/LeagueSandbox-Scripts/Characters/Caitlyn/R.cs:22",
+        "Content/LeagueSandbox-Scripts/Characters/Caitlyn/R.cs:25"
+      ],
+      "priority": "Implementar W y pasiva; conectar y validar proyectil y daño de R."
+    },
+    {
+      "champion": "Corki",
+      "scripted_slots": [
+        "R"
+      ],
+      "no_matched_spell_script": [
+        "Q",
+        "W",
+        "E"
+      ],
+      "passive": "No se encontró CharScriptCorki ni implementación de RapidReload.",
+      "status": "parcial",
+      "evidence": [
+        "Content/LeagueSandbox-Default/Stats/Corki/Corki.json:73",
+        "Content/LeagueSandbox-Scripts/Characters/Corki/R.cs:15"
+      ],
+      "priority": "Implementar Q/W/E y pasiva; validar variantes, cargas y daño de R."
+    },
+    {
+      "champion": "Diana",
+      "scripted_slots": [],
+      "no_matched_spell_script": [
+        "Q",
+        "W",
+        "E",
+        "R"
+      ],
+      "passive": "CharScriptDiana existe pero contiene lógica de animación; no se encontró implementación de DianaPassive.",
+      "status": "parcial",
+      "evidence": [
+        "Content/LeagueSandbox-Default/Stats/Diana/Diana.json:71",
+        "Content/LeagueSandbox-Scripts/Characters/Diana/CharScriptDiana.cs:21"
+      ],
+      "priority": "Implementar Q/W/E/R y pasiva; validar interacciones."
+    },
+    {
+      "champion": "Evelynn",
+      "scripted_slots": [],
+      "no_matched_spell_script": [
+        "Q",
+        "W",
+        "E",
+        "R"
+      ],
+      "passive": "CharScriptEvelynn registra un evento de daño, pero el callback SelfWasDamaged está vacío.",
+      "status": "parcial",
+      "evidence": [
+        "Content/LeagueSandbox-Default/Stats/Evelynn/Evelynn.json:60",
+        "Content/LeagueSandbox-Scripts/Characters/Evelynn/CharScriptEvelynn.cs:11"
+      ],
+      "priority": "Implementar Q/W/E/R y pasiva; validar sigilo y visión."
+    },
+    {
+      "champion": "Ezreal",
+      "classification": "parcial",
+      "Q": "presente",
+      "W": "parcial",
+      "E": "presente",
+      "R": "presente",
+      "passive": "ausente",
+      "findings": [
+        "CharScriptEzreal está vacío; no se localizó implementación de la pasiva.",
+        "W: AddProjectile está comentado y ApplyEffects no es callback de la interfaz; no se identifica otra activación de ese método.",
+        "Q, E y R tienen clases asociables; sus efectos completos y fidelidad quedan sin verificar."
+      ],
+      "evidence": [
+        "Content/LeagueSandbox-Scripts/Characters/Ezreal/CharScriptEzreal.cs:5",
+        "Content/LeagueSandbox-Scripts/Characters/Ezreal/W.cs:27",
+        "Content/LeagueSandbox-Scripts/Characters/Ezreal/W.cs:37",
+        "GameServerLib/Scripting/CSharp/Interfaces/ISpellScript.cs:10"
+      ]
+    },
+    {
+      "champion": "Gangplank",
+      "classification": "parcial",
+      "Q": "parcial",
+      "W": "parcial",
+      "E": "presente",
+      "R": "ausente",
+      "passive": "ausente",
+      "findings": [
+        "Q: proyectil comentado y método ApplyEffects no suscrito al evento OnSpellHit.",
+        "W implementa curación en OnSpellPreCast pero no se observa eliminación de controles; usa target sin comprobación de null.",
+        "E tiene script y buff; su exactitud no ha sido validada.",
+        "R y script de personaje/pasiva no localizados."
+      ],
+      "evidence": [
+        "Content/LeagueSandbox-Scripts/Characters/Gangplank/Q.cs:19",
+        "Content/LeagueSandbox-Scripts/Characters/Gangplank/W.cs:18",
+        "Content/LeagueSandbox-Scripts/Characters/Gangplank/E.cs:19",
+        "Content/LeagueSandbox-Default/Stats/Gangplank/Gangplank.json:68"
+      ]
+    },
+    {
+      "champion": "Garen",
+      "classification": "parcial",
+      "Q": "ausente",
+      "W": "ausente",
+      "E": "parcial",
+      "R": "desconectado",
+      "passive": "ausente",
+      "findings": [
+        "Q y W no tienen clases asociables localizadas; no se localizó CharScriptGaren.",
+        "E implementa daño con temporizadores y marca interacción de movimiento pendiente.",
+        "R declara OnSpellPostCast sin TriggersSpellCasts=true: el cargador no registra ese callback."
+      ],
+      "evidence": [
+        "Content/LeagueSandbox-Default/Stats/Garen/Garen.json:65",
+        "Content/LeagueSandbox-Scripts/Characters/Garen/E.cs:19",
+        "Content/LeagueSandbox-Scripts/Buffs/Garen/GarenE.cs:23",
+        "Content/LeagueSandbox-Scripts/Characters/Garen/R.cs:10",
+        "GameServerLib/GameObjects/Spell/Spell.cs:149",
+        "GameServerLib/Scripting/CSharp/SpellScriptMetadata.cs:59"
+      ]
+    },
+    {
+      "champion": "Graves",
+      "classification": "parcial",
+      "Q": "ausente",
+      "W": "ausente",
+      "E": "presente",
+      "R": "ausente",
+      "passive": "ausente",
+      "findings": [
+        "Solo se localiza clase para E GravesMove, que realiza un desplazamiento y aplica Quickdraw; su exactitud no ha sido probada.",
+        "Sin clases asociables localizadas para Q, W, R o pasiva."
+      ],
+      "evidence": [
+        "Content/LeagueSandbox-Default/Stats/Graves/Graves.json:67",
+        "Content/LeagueSandbox-Scripts/Characters/Graves/E.cs:11",
+        "Content/LeagueSandbox-Scripts/Buffs/Graves/Quickdraw.cs:27"
+      ]
+    },
+    {
+      "champion": "Kalista",
+      "classification": "parcial",
+      "Q": "ausente",
+      "W": "ausente",
+      "E": "ausente",
+      "R": "ausente",
+      "passive": "parcial",
+      "findings": [
+        "No hay clases localizadas con los nombres de los hechizos de Q/W/E/R de los datos de personaje.",
+        "CharScriptKalista intenta implementar el desplazamiento tras ataques, pero declara pendientes los efectos de ralentización y algunos cálculos; su funcionamiento real requiere pruebas."
+      ],
+      "evidence": [
+        "Content/LeagueSandbox-Default/Stats/Kalista/Kalista.json:64",
+        "Content/LeagueSandbox-Scripts/Characters/Kalista/CharScriptKalista.cs:14",
+        "Content/LeagueSandbox-Scripts/Characters/Kalista/CharScriptKalista.cs:45",
+        "Content/LeagueSandbox-Scripts/Characters/Kalista/CharScriptKalista.cs:95"
+      ]
+    },
+    {
+      "champion": "Karthus",
+      "classification": "parcial",
+      "Q": "parcial",
+      "W": "ausente",
+      "E": "ausente",
+      "R": "desconectado",
+      "passive": "ausente",
+      "findings": [
+        "Q cuenta todas las unidades cercanas para decidir si doblar daño antes de filtrar enemigos, por lo que aliados pueden alterar el cálculo.",
+        "R.cs define FallenOne, pero el personaje requiere KarthusFallenOne y el cargador busca coincidencia exacta; además falta TriggersSpellCasts.",
+        "No se localizaron clases para W/E o la pasiva."
+      ],
+      "evidence": [
+        "Content/LeagueSandbox-Scripts/Characters/Karthus/Q.cs:37",
+        "Content/LeagueSandbox-Scripts/Characters/Karthus/Q.cs:44",
+        "Content/LeagueSandbox-Scripts/Characters/Karthus/R.cs:11",
+        "Content/LeagueSandbox-Default/Stats/Karthus/Karthus.json:65",
+        "GameServerLib/GameObjects/Spell/Spell.cs:149"
+      ]
+    },
+    {
+      "champion": "Kassadin",
+      "classification": "parcial",
+      "Q": "parcial",
+      "W": "ausente",
+      "E": "ausente",
+      "R": "ausente",
+      "passive": "ausente",
+      "findings": [
+        "Q tiene proyectil comentado y método ApplyEffects no conectado al evento de impacto en la clase revisada.",
+        "No se localizaron clases para W/E/R o pasiva."
+      ],
+      "evidence": [
+        "Content/LeagueSandbox-Scripts/Characters/Kassadin/Q.cs:26",
+        "Content/LeagueSandbox-Scripts/Characters/Kassadin/Q.cs:31",
+        "Content/LeagueSandbox-Default/Stats/Kassadin/Kassadin.json:60",
+        "GameServerLib/Scripting/CSharp/Interfaces/ISpellScript.cs:10"
+      ]
+    },
+    {
+      "champion": "LeeSin",
+      "classification": "parcial",
+      "Q": "parcial",
+      "W": "ausente",
+      "E": "ausente",
+      "R": "ausente",
+      "passive": "ausente",
+      "findings": [
+        "Q incluye clase de primera y segunda activación y buffs, con comportamientos y comentarios pendientes.",
+        "La creación manual de proyectil está comentada, pero Q declara MissileParameters y el motor puede crear el proyectil automáticamente; se necesita prueba funcional antes de concluir si sale o no.",
+        "No se localizaron clases para W/E/R o pasiva."
+      ],
+      "evidence": [
+        "Content/LeagueSandbox-Scripts/Characters/LeeSin/Q.cs:16",
+        "Content/LeagueSandbox-Scripts/Characters/LeeSin/Q.cs:22",
+        "Content/LeagueSandbox-Scripts/Characters/LeeSin/Q.cs:40",
+        "GameServerLib/GameObjects/Spell/Spell.cs:998",
+        "Content/LeagueSandbox-Default/Stats/LeeSin/LeeSin.json:73"
+      ]
+    },
+    {
+      "champion": "Leona",
+      "classification": "parcial",
+      "Q": "parcial",
+      "W": "ausente",
+      "E": "ausente",
+      "R": "ausente",
+      "passive": "ausente",
+      "findings": [
+        "Q y el ataque potenciado tienen scripts; no se observa aplicación de aturdimiento en el ataque al revisar sus clases y buff.",
+        "El buff marca pendiente el enfriamiento.",
+        "No se localizaron clases para W/E/R o pasiva."
+      ],
+      "evidence": [
+        "Content/LeagueSandbox-Scripts/Characters/Leona/Q.cs:30",
+        "Content/LeagueSandbox-Scripts/Characters/Leona/Q.cs:43",
+        "Content/LeagueSandbox-Scripts/Buffs/Leona/LeonaShieldOfDaybreak.cs:52",
+        "Content/LeagueSandbox-Default/Stats/Leona/Leona.json:68"
+      ]
+    },
+    {
+      "champion": "Lucian",
+      "slots": [
+        "Q",
+        "W",
+        "E"
+      ],
+      "passive": "No se encontró CharScriptLucian; verificar mecanismos alternativos.",
+      "status": "parcial",
+      "issues": [
+        {
+          "path": "Content/LeagueSandbox-Scripts/Characters/Lucian/W.cs",
+          "line": 27,
+          "detail": "La creación del proyectil de W está comentada."
+        }
+      ],
+      "notes": "No hay archivo R en el directorio del campeón. La existencia de Q y E no acredita funcionamiento ni fidelidad."
+    },
+    {
+      "champion": "Lulu",
+      "slots": [
+        "W",
+        "R"
+      ],
+      "passive": "No se encontró CharScriptLulu; verificar mecanismos alternativos.",
+      "status": "parcial",
+      "issues": [
+        {
+          "path": "Content/LeagueSandbox-Scripts/Characters/Lulu/W.cs",
+          "line": 29,
+          "detail": "El proyectil de W contra enemigos está comentado."
+        }
+      ],
+      "notes": "No hay archivos Q ni E en el directorio. R aplica un buff de vida; el conjunto de efectos no está validado."
+    },
+    {
+      "champion": "Lux",
+      "slots": [
+        "R"
+      ],
+      "passive": "No se encontró CharScriptLux; verificar mecanismos alternativos.",
+      "status": "parcial",
+      "issues": [
+        {
+          "path": "Content/LeagueSandbox-Scripts/Characters/Lux/R.cs",
+          "line": 54,
+          "detail": "La visión asociada a R figura como pendiente."
+        }
+      ],
+      "notes": "No hay archivos Q, W ni E en el directorio del campeón."
+    },
+    {
+      "champion": "MasterYi",
+      "slots": [
+        "W",
+        "R"
+      ],
+      "passive": "No se encontró CharScriptMasterYi; verificar mecanismos alternativos.",
+      "status": "parcial",
+      "issues": [
+        {
+          "path": "Content/LeagueSandbox-Scripts/Buffs/MasterYi/Highlander.cs",
+          "line": 31,
+          "detail": "La inmunidad de R a ralentizaciones figura como pendiente."
+        }
+      ],
+      "notes": "No hay archivos Q ni E en el directorio. W sí contiene curación por intervalos en Buffs/MasterYi/Meditate.cs:96; un bloque de curación adicional está comentado en Characters/MasterYi/W.cs:53-61."
+    },
+    {
+      "champion": "Mordekaiser",
+      "slots": [
+        "R"
+      ],
+      "passive": "No se encontró CharScriptMordekaiser; verificar mecanismos alternativos.",
+      "status": "parcial",
+      "issues": [
+        {
+          "path": "Content/LeagueSandbox-Scripts/Characters/Mordekaiser/R.cs",
+          "line": 14,
+          "detail": "Solo se identificó un archivo R entre las habilidades del directorio del campeón."
+        }
+      ],
+      "notes": "Hay buffs de daño y fantasma asociados a R; no se ha validado su funcionamiento ni fidelidad. No hay archivos Q, W ni E en su directorio."
+    },
+    {
+      "champion": "Nasus",
+      "slots": [],
+      "passive": "No se encontró CharScriptNasus; verificar mecanismos alternativos.",
+      "status": "parcial",
+      "issues": [
+        {
+          "path": "Content/LeagueSandbox-Scripts/Characters/Nasus/BasicAttack.cs",
+          "line": 11,
+          "detail": "El único archivo de su directorio implementa variantes de ataque básico; no hay archivos Q, W, E ni R."
+        }
+      ],
+      "notes": "La ausencia de archivos de habilidades en el directorio no demuestra por sí sola la ausencia de toda implementación alternativa."
+    },
+    {
+      "champion": "Nidalee",
+      "slots": [
+        "Q"
+      ],
+      "passive": "No se encontró CharScriptNidalee; verificar mecanismos alternativos.",
+      "status": "parcial",
+      "issues": [
+        {
+          "path": "Content/LeagueSandbox-Scripts/Characters/Nidalee/Q.cs",
+          "line": 36,
+          "detail": "La creación del proyectil de Q está comentada."
+        }
+      ],
+      "notes": "No hay archivos W, E ni R en el directorio. Se deben verificar también los efectos de las dos formas."
+    },
+    {
+      "champion": "Olaf",
+      "slots": [
+        "Q"
+      ],
+      "passive": "No se encontró CharScriptOlaf; verificar mecanismos alternativos.",
+      "status": "parcial",
+      "issues": [
+        {
+          "path": "Content/LeagueSandbox-Scripts/Characters/Olaf/Q.cs",
+          "line": 39,
+          "detail": "La creación del proyectil de Q está comentada."
+        }
+      ],
+      "notes": "No hay archivos W, E ni R en el directorio del campeón."
+    },
+    {
+      "champion": "Shaco",
+      "slots": [
+        "W"
+      ],
+      "passive": "No se encontró CharScriptShaco; verificar mecanismos alternativos.",
+      "status": "parcial",
+      "issues": [
+        {
+          "path": "Content/LeagueSandbox-Scripts/Characters/Shaco/W.cs",
+          "line": 30,
+          "detail": "La duración de invisibilidad figura como pendiente."
+        },
+        {
+          "path": "Content/LeagueSandbox-Scripts/Characters/Shaco/W.cs",
+          "line": 32,
+          "detail": "El miedo figura como pendiente."
+        },
+        {
+          "path": "Content/LeagueSandbox-Scripts/Characters/Shaco/W.cs",
+          "line": 54,
+          "detail": "El daño usa temporizadores y el código lo marca como implementación provisional."
+        }
+      ],
+      "notes": "No hay archivos Q, E ni R en el directorio del campeón."
+    },
+    {
+      "champion": "Sion",
+      "slots": {
+        "Q": "sin clase de hechizo encontrada",
+        "W": "parcial",
+        "E": "sin clase de hechizo encontrada",
+        "R": "sin clase de hechizo encontrada"
+      },
+      "passive": "Hay CharScriptSion y buffs de resurrección temporal; implementación parcial y sin validación funcional.",
+      "status": "parcial",
+      "issues": [
+        {
+          "path": "Content/LeagueSandbox-Scripts/Characters/Sion/W.cs",
+          "line": 22,
+          "detail": "El script de W registra acumulación de vida por bajas y no contiene lógica de escudo o detonación."
+        },
+        {
+          "path": "Content/LeagueSandbox-Scripts/Buffs/Sion/PassiveHandler.cs",
+          "line": 30,
+          "detail": "La pasiva llama a Respawn(); Champion.Respawn reposiciona en el punto de reaparición, por lo que requiere corrección y prueba de comportamiento."
+        },
+        {
+          "path": "Content/LeagueSandbox-Scripts/Buffs/Sion/PassiveSpeedBuff.cs",
+          "line": 23,
+          "detail": "La velocidad de la pasiva no decae durante el buff; hay un TODO explícito."
+        },
+        {
+          "path": "Content/LeagueSandbox-Default/Stats/Sion/Sion.json",
+          "line": 72,
+          "detail": "Los nombres de Q, E y R son SionQ, SionE y SionR; no se encontraron clases Spells con esos nombres en el paquete de scripts."
+        }
+      ],
+      "notes": "Inspección estática: ningún comportamiento se ha validado en una partida. La existencia de archivos de datos no demuestra implementación funcional."
+    },
+    {
+      "champion": "Sivir",
+      "slots": {
+        "Q": "sin clase de hechizo encontrada",
+        "W": "parcial",
+        "E": "sin clase de hechizo encontrada",
+        "R": "sin clase de hechizo encontrada"
+      },
+      "passive": "No se encontró la clase CharScripts.CharScriptSivir en los scripts; la pasiva no está validada.",
+      "status": "parcial",
+      "issues": [
+        {
+          "path": "Content/LeagueSandbox-Scripts/Characters/Sivir/W.cs",
+          "line": 23,
+          "detail": "La W implementa un buff y ataques con rebote, pero no se ha probado su comportamiento completo."
+        },
+        {
+          "path": "Content/LeagueSandbox-Scripts/Buffs/Sivir/SivirW.cs",
+          "line": 51,
+          "detail": "El tratamiento del enfriamiento de la W figura explícitamente como pendiente."
+        },
+        {
+          "path": "Content/LeagueSandbox-Default/Stats/Sivir/Sivir.json",
+          "line": 75,
+          "detail": "Los nombres de Q, E y R son SivirQ, SivirE y SivirR; no se encontraron clases Spells con esos nombres en el paquete de scripts."
+        }
+      ],
+      "notes": "La búsqueda de CharScript ausente no excluye alguna implementación indirecta; requiere pruebas funcionales."
+    },
+    {
+      "champion": "Taric",
+      "slots": {
+        "Q": "script presente, pendiente de validación",
+        "W": "parcial",
+        "E": "parcial con vía de impacto no conectada",
+        "R": "script presente, pendiente de validación"
+      },
+      "passive": "No se encontró la clase CharScripts.CharScriptTaric en los scripts; la pasiva no está validada.",
+      "status": "parcial",
+      "issues": [
+        {
+          "path": "Content/LeagueSandbox-Scripts/Characters/Taric/E.cs",
+          "line": 29,
+          "detail": "La creación del proyectil está comentada; el método ApplyEffects no se registra como receptor del evento de impacto."
+        },
+        {
+          "path": "GameServerLib/GameObjects/Spell/Spell.cs",
+          "line": 195,
+          "detail": "El motor publica el evento OnSpellHit; un método ApplyEffects del script no se llama automáticamente por la interfaz."
+        },
+        {
+          "path": "Content/LeagueSandbox-Scripts/Characters/Taric/W.cs",
+          "line": 38,
+          "detail": "Un return dentro del bucle de enemigos puede detener el procesamiento de los objetivos restantes si uno ya tiene el buff."
+        },
+        {
+          "path": "Content/LeagueSandbox-Scripts/Characters/Taric/W.cs",
+          "line": 47,
+          "detail": "La W utiliza CreateTimer, API marcada como obsoleta y solo para depuración."
+        }
+      ],
+      "notes": "Q y R contienen lógica de curación, daño o buffs; su presencia no certifica fidelidad ni funcionamiento."
+    },
+    {
+      "champion": "Teemo",
+      "slots": {
+        "Q": "parcial con vía de impacto no conectada",
+        "W": "sin clase de hechizo encontrada",
+        "E": "sin clase de hechizo encontrada",
+        "R": "sin clase de hechizo encontrada"
+      },
+      "passive": "No se encontró la clase CharScripts.CharScriptTeemo en los scripts; la pasiva no está validada.",
+      "status": "parcial",
+      "issues": [
+        {
+          "path": "Content/LeagueSandbox-Scripts/Characters/Teemo/Q.cs",
+          "line": 22,
+          "detail": "La creación del proyectil de Q está comentada."
+        },
+        {
+          "path": "Content/LeagueSandbox-Scripts/Characters/Teemo/Q.cs",
+          "line": 25,
+          "detail": "El daño y la ceguera están dentro de ApplyEffects, pero ese método no se registra al evento de impacto del motor."
+        },
+        {
+          "path": "Content/LeagueSandbox-Default/Stats/Teemo/Teemo.json",
+          "line": 63,
+          "detail": "Los nombres de W, E y R son MoveQuick, ToxicShot y BantamTrap; no se encontraron clases Spells con esos nombres en el paquete de scripts."
+        }
+      ],
+      "notes": "Inspección estática: no hay validación funcional de mecánicas ni comparación contra la versión 4.20."
+    },
+    {
+      "champion": "Yasuo",
+      "slots": {
+        "Q": "parcial: variantes Q1, Q2 y Q3",
+        "W": "sin clase de hechizo encontrada",
+        "E": "parcial",
+        "R": "sin clase de hechizo encontrada"
+      },
+      "passive": "No se encontró la clase CharScripts.CharScriptYasuo en los scripts; la pasiva no está validada.",
+      "status": "parcial",
+      "issues": [
+        {
+          "path": "Content/LeagueSandbox-Scripts/Characters/Yasuo/Q1.cs",
+          "line": 55,
+          "detail": "El láser de la Q normal está comentado y el método ApplyEffects no está registrado como receptor de impactos."
+        },
+        {
+          "path": "Content/LeagueSandbox-Scripts/Characters/Yasuo/Q2.cs",
+          "line": 56,
+          "detail": "El láser de la segunda Q está comentado y el método ApplyEffects no está registrado como receptor de impactos."
+        },
+        {
+          "path": "Content/LeagueSandbox-Scripts/Characters/Yasuo/Q3.cs",
+          "line": 56,
+          "detail": "El proyectil de la tercera Q está comentado y el método ApplyEffects no está registrado como receptor de impactos."
+        },
+        {
+          "path": "Content/LeagueSandbox-Scripts/Characters/Yasuo/E.cs",
+          "line": 18,
+          "detail": "El objetivo de la E se guarda en un campo estático compartido, por lo que distintas instancias pueden interferir."
+        },
+        {
+          "path": "Content/LeagueSandbox-Default/Stats/Yasuo/Yasuo.json",
+          "line": 80,
+          "detail": "No se encontraron clases Spells.YasuoWMovingWall ni Spells.YasuoRKnockUpComboW."
+        }
+      ],
+      "notes": "Las ramas de Q durante E contienen daño directo, pero no se ha demostrado su funcionamiento ni fidelidad."
+    },
+    {
+      "champion": "Zed",
+      "slots": {
+        "Q": "sin clase de hechizo encontrada",
+        "W": "parcial",
+        "E": "sin clase de hechizo encontrada",
+        "R": "sin clase de hechizo encontrada"
+      },
+      "passive": "No se encontró la clase CharScripts.CharScriptZed en los scripts; la pasiva no está validada.",
+      "status": "parcial",
+      "issues": [
+        {
+          "path": "Content/LeagueSandbox-Scripts/Buffs/Zed/ZedWHandler.cs",
+          "line": 59,
+          "detail": "ShadowCast solo aparece como definición en los scripts; no se encontró una llamada que conecte la sombra con Q y E."
+        },
+        {
+          "path": "Content/LeagueSandbox-Scripts/Buffs/Zed/ZedWHandler.cs",
+          "line": 62,
+          "detail": "La condición retorna para los slots 0 y 2 cuando existe sombra, por lo que impediría esas réplicas aun si se invocase la función."
+        },
+        {
+          "path": "Content/LeagueSandbox-Default/Stats/Zed/Zed.json",
+          "line": 64,
+          "detail": "Los nombres de Q, E y R son ZedShuriken, ZedPBAOEDummy y ZedUlt; no se encontraron clases Spells con esos nombres."
+        }
+      ],
+      "notes": "La W contiene código de creación e intercambio de sombra, sin prueba funcional."
+    }
+  ]
+}

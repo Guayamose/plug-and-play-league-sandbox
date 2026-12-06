@@ -1,0 +1,90 @@
+[
+  {
+    "case": "e",
+    "passed_all": false,
+    "checks": 9,
+    "failed": [
+      "no_script_runtime_errors"
+    ]
+  },
+  {
+    "case": "negative",
+    "passed_all": false,
+    "checks": 4,
+    "failed": [
+      "no_script_runtime_errors"
+    ]
+  },
+  {
+    "case": "passive",
+    "passed_all": false,
+    "checks": 8,
+    "failed": [
+      "no_script_runtime_errors"
+    ]
+  },
+  {
+    "case": "q",
+    "passed_all": false,
+    "checks": 18,
+    "failed": [
+      "no_script_runtime_errors"
+    ]
+  },
+  {
+    "case": "r_death",
+    "passed_all": false,
+    "checks": 4,
+    "failed": [
+      "no_script_runtime_errors"
+    ]
+  },
+  {
+    "case": "r_interrupt",
+    "passed_all": false,
+    "checks": 5,
+    "failed": [
+      "no_script_runtime_errors"
+    ]
+  },
+  {
+    "case": "r_targetdeath",
+    "passed_all": false,
+    "checks": 4,
+    "failed": [
+      "no_script_runtime_errors"
+    ]
+  },
+  {
+    "case": "r",
+    "passed_all": false,
+    "checks": 7,
+    "failed": [
+      "no_script_runtime_errors"
+    ]
+  },
+  {
+    "case": "r2",
+    "passed_all": false,
+    "checks": 7,
+    "failed": [
+      "no_script_runtime_errors"
+    ]
+  },
+  {
+    "case": "r3",
+    "passed_all": false,
+    "checks": 7,
+    "failed": [
+      "no_script_runtime_errors"
+    ]
+  },
+  {
+    "case": "w",
+    "passed_all": false,
+    "checks": 9,
+    "failed": [
+      "no_script_runtime_errors"
+    ]
+  }
+]

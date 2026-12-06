@@ -1,0 +1,91 @@
+using System.Reflection;
+using System.Security.Cryptography;
+using System.Text.Json;
+using System.Text.Json.Nodes;
+using LeagueSandbox.GameServer;
+
+if (args.Length != 5) { Console.Error.WriteLine("ContentIdentityProbe <new-fixture-dir> <normal-profile> <historical-rev1-catalog> <result.json> <expected-engine-sha256>"); return 2; }
+var checks = new Dictionary<string, object>();
+var failures = new List<string>();
+var engineSha256 = Convert.ToHexString(SHA256.HashData(File.ReadAllBytes(typeof(Game).Assembly.Location))).ToLowerInvariant();
+void Check(string name, bool passed, object observed) { checks[name] = new { passed, observed }; if (!passed) failures.Add(name); Console.WriteLine($"IDENTITY {name} {(passed ? "PASS" : "FAIL")}"); }
+var workerAssembly = Assembly.Load("EnvironmentWorker");
+var catalogType = workerAssembly.GetType("ItemCatalog", true)!;
+var identityType = workerAssembly.GetType("ContentIdentity", true)!;
+var workerType = workerAssembly.GetType("Worker", true)!;
+object Load(string path) => catalogType.GetMethod("Load")!.Invoke(null, new object[] { path })!;
+void Validate(object catalog, string config) => catalogType.GetMethod("ValidateRuntime")!.Invoke(catalog, new object[] { config });
+JsonNode Snapshot(string root) => JsonSerializer.SerializeToNode(identityType.GetMethod("Compute")!.Invoke(null, new object[] { root }))!;
+bool Rejects(Action action, string message)
+{
+    try { action(); return false; }
+    catch (TargetInvocationException e) { return e.InnerException is ArgumentException && e.InnerException.Message.Contains(message, StringComparison.OrdinalIgnoreCase); }
+}
+try
+{
+    Check("loaded_approved_engine", engineSha256.Equals(args[4], StringComparison.OrdinalIgnoreCase), engineSha256);
+    var fixture = Path.GetFullPath(args[0]);
+    if (Directory.Exists(fixture)) throw new ArgumentException("Fixture directory must be new.");
+    var content = Path.Combine(fixture, "Content"); Directory.CreateDirectory(content);
+    var source = Path.Combine(content, "a.cs"); var data = Path.Combine(content, "Z.json"); var nav = Path.Combine(content, "map.nav");
+    File.WriteAllText(source, "class ContractFixture {}\n"); File.WriteAllText(data, "{\"fixture\":1}\n"); File.WriteAllBytes(nav, new byte[] { 0, 5, 9, 255 });
+    var raw = Snapshot(content);
+    var identity = new JsonObject { ["kind"] = raw["Kind"]!.GetValue<string>(), ["fingerprintSha256"] = raw["FingerprintSha256"]!.GetValue<string>(), ["fileCount"] = raw["FileCount"]!.GetValue<int>() };
+    Check("all_content_extensions_count", identity["fileCount"]!.GetValue<int>() == 3, identity);
+    var fixtureCatalog = JsonNode.Parse(File.ReadAllText(args[2]))!;
+    fixtureCatalog["catalogVersion"] = "loader-contract-fixture-only-not-delivery";
+    fixtureCatalog["revision"] = 2; fixtureCatalog["fixtureOnly"] = true;
+    fixtureCatalog["validation"] = new JsonObject { ["engineSha256"] = engineSha256, ["contentIdentity"] = JsonNode.Parse(identity.ToJsonString()), ["full5v5Ready"] = false, ["evidence"] = new JsonArray() };
+    var catalogPath = Path.Combine(fixture, "loader-contract-fixture.json");
+    void SaveCatalog() => File.WriteAllText(catalogPath, fixtureCatalog.ToJsonString());
+    SaveCatalog();
+    var config = JsonNode.Parse(File.ReadAllText(args[1]))!; config["gameInfo"]!["CONTENT_PATH"] = content;
+    var configPath = Path.Combine(fixture, "profile-contract-fixture.json");
+    void SaveConfig() => File.WriteAllText(configPath, config.ToJsonString());
+    SaveConfig();
+    var loaded = Load(catalogPath); Validate(loaded, config.ToJsonString());
+    var metadata = JsonSerializer.SerializeToNode(catalogType.GetProperty("Metadata")!.GetValue(loaded))!;
+    Check("matching_engine_and_content_allow_preinit_validation", metadata["runtimeIdentityVerified"]!.GetValue<bool>(), metadata);
+    Directory.CreateDirectory(Path.Combine(content, "bin")); Directory.CreateDirectory(Path.Combine(content, ".git"));
+    File.WriteAllText(Path.Combine(content, "bin", "ignored.dll"), "not-runtime"); File.WriteAllText(Path.Combine(content, ".git", "ignored"), "metadata");
+    Check("build_and_git_metadata_excluded", Snapshot(content).ToJsonString() == raw.ToJsonString(), Snapshot(content));
+    Validate(Load(catalogPath), config.ToJsonString());
+    void WorkerRejectedBeforeInitialize(string name, string expectedMessage)
+    {
+        var protocol = new StringWriter(); var worker = Activator.CreateInstance(workerType, protocol)!;
+        var code = (int)workerType.GetMethod("Run")!.Invoke(worker, new object[] { new[] { "--config", configPath, "--item-catalog", catalogPath, "--seed", "420", "--port", "55296" } })!;
+        var lines = protocol.ToString().Split('\n', StringSplitOptions.RemoveEmptyEntries);
+        var fatal = lines.Length == 1 ? JsonNode.Parse(lines[0]) : null;
+        var gameIsNull = workerType.GetField("game", BindingFlags.Instance | BindingFlags.NonPublic)!.GetValue(worker) == null;
+        Check(name, code == 2 && gameIsNull && fatal != null && fatal["type"]?.GetValue<string>() == "fatal"
+            && fatal["message"]!.GetValue<string>().Contains(expectedMessage, StringComparison.OrdinalIgnoreCase)
+            && fatal["status"]!["isInitialized"]!.GetValue<bool>() == false,
+            new { code, gameWasNeverCreated = gameIsNull, protocol = protocol.ToString() });
+    }
+    File.AppendAllText(source, "// mutation\n");
+    Check("changed_script_rejected", Rejects(() => Validate(Load(catalogPath), config.ToJsonString()), "Content differs"), Snapshot(content));
+    WorkerRejectedBeforeInitialize("direct_worker_changed_content_rejected_before_game", "Content differs");
+    File.WriteAllText(source, "class ContractFixture {}\n");
+    var additional = Path.Combine(content, "added.json"); File.WriteAllText(additional, "{}\n");
+    Check("added_data_file_rejected", Rejects(() => Validate(Load(catalogPath), config.ToJsonString()), "Content differs"), Snapshot(content)); File.Delete(additional);
+    File.Delete(nav); Check("missing_nav_file_rejected", Rejects(() => Validate(Load(catalogPath), config.ToJsonString()), "Content differs"), Snapshot(content)); File.WriteAllBytes(nav, new byte[] { 0, 5, 9, 255 });
+    fixtureCatalog["validation"]!["engineSha256"] = new string('0', 64); SaveCatalog();
+    WorkerRejectedBeforeInitialize("direct_worker_stale_engine_rejected_before_game", "runtime engine differs");
+    fixtureCatalog["validation"]!["engineSha256"] = engineSha256; SaveCatalog();
+    config["gameInfo"]!.AsObject().Remove("CONTENT_PATH"); SaveConfig();
+    WorkerRejectedBeforeInitialize("direct_worker_missing_explicit_content_rejected", "explicit CONTENT_PATH");
+    config["gameInfo"]!["CONTENT_PATH"] = Path.Combine(fixture, "does-not-exist"); SaveConfig();
+    WorkerRejectedBeforeInitialize("direct_worker_content_fallback_rejected", "explicit CONTENT_PATH");
+    config["gameInfo"]!["CONTENT_PATH"] = content; SaveConfig();
+    fixtureCatalog["status"] = "candidate"; SaveCatalog();
+    WorkerRejectedBeforeInitialize("direct_worker_candidate_rejected", "only accepted catalogs");
+    var historical = Load(args[2]); Validate(historical, "{}");
+    var historicalMetadata = JsonSerializer.SerializeToNode(catalogType.GetProperty("Metadata")!.GetValue(historical))!;
+    Check("historical_revision1_behavior_preserved", !historicalMetadata["runtimeIdentityVerified"]!.GetValue<bool>(), historicalMetadata);
+}
+catch (Exception exception) { failures.Add(exception.ToString()); Console.Error.WriteLine(exception); }
+Directory.CreateDirectory(Path.GetDirectoryName(Path.GetFullPath(args[3]))!);
+File.WriteAllText(args[3], JsonSerializer.Serialize(new { schemaVersion = 1, passed_all = failures.Count == 0, failures, checks, engineSha256,
+    workerSha256 = Convert.ToHexString(SHA256.HashData(File.ReadAllBytes(workerAssembly.Location))).ToLowerInvariant(),
+    scope = "Isolated contract fixtures only. Positive identity validation never initializes Game; negative cases invoke the actual Worker and prove its Game field stays null. No fixture catalog is a delivery acceptance or full-match proof." }, new JsonSerializerOptions { WriteIndented = true }));
+return failures.Count == 0 ? 0 : 1;

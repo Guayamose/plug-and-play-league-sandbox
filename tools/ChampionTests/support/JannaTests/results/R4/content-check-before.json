@@ -1,0 +1,16 @@
+{
+  "checked_at_utc": "2026-12-02T16:14:41.8754827Z",
+  "identity_path": "C:/Users/Rafa Pradillo/Documents/Codex/2026-11-19/una/work/league-sandbox/critical/final-r4/content-identity.json",
+  "identity_file_sha256": "9BF0F8B40D6B9EBF2C2F82A06F99A7C56A0D3333FC11CBE6339A3CF1C53946AB",
+  "expected_fingerprint": "6d37a6afa556de611cc1544f6ce3feecbe29ae8f63a741fb2cd4948f3df34bb6",
+  "actual_fingerprint": "6d37a6afa556de611cc1544f6ce3feecbe29ae8f63a741fb2cd4948f3df34bb6",
+  "expected_count": 6304,
+  "actual_count": 6304,
+  "verified_hashes": 6304,
+  "exact_path_and_hash_set": true,
+  "difference": [],
+  "exclusions": ".git, bin and obj path segments, as defined by root Common-ContentIdentity.ps1",
+  "passed": true,
+  "exact_path_set": true,
+  "changed_files": null
+}

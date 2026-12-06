@@ -1,0 +1,528 @@
+[
+  {
+    "id": 1039,
+    "data": {
+      "name": "Hunter's Machete",
+      "group": "JungleItems",
+      "description": "<passive>Passive - Jungler: </passive> Deal 30 magic damage on hit to monsters over 2 seconds and gain 7 Health and 3 Mana per second while in combat with monsters.<br><br><groupLimit>Limited to 1 Jungle item</groupLimit>",
+      "colloq": ";jungle;Jungle",
+      "plaintext": "Increases combat power against neutral monsters",
+      "into": [
+        "3706",
+        "3711",
+        "3715",
+        "3713",
+        "1080",
+        "3204",
+        "3205"
+      ],
+      "image": {
+        "full": "1039.png",
+        "sprite": "item0.png",
+        "group": "item",
+        "x": 192,
+        "y": 48,
+        "w": 48,
+        "h": 48
+      },
+      "gold": {
+        "base": 400,
+        "purchasable": true,
+        "total": 400,
+        "sell": 160
+      },
+      "tags": [
+        "HealthRegen",
+        "Damage",
+        "ManaRegen",
+        "OnHit",
+        "Jungle"
+      ],
+      "maps": {
+        "12": false
+      },
+      "stats": {},
+      "effect": {
+        "Effect1Amount": "30",
+        "Effect2Amount": "7",
+        "Effect3Amount": "3",
+        "Effect4Amount": "2",
+        "Effect5Amount": "3"
+      }
+    }
+  },
+  {
+    "id": 3706,
+    "data": {
+      "name": "Stalker's Blade",
+      "group": "JungleItems",
+      "description": "<passive>Passive - Chilling Smite:</passive> Smite can be cast on enemy champions, dealing reduced true damage and reducing their movement speed by 50% for 2 seconds. <br><br><passive>Passive - Jungler: </passive> Deal 45 additional magic damage to monsters over 2 seconds and gain 10 Health Regen and 5 Mana Regen per second while in combat with monsters.<br><br><groupLimit>Limited to 1 Jungle item</groupLimit>",
+      "colloq": ";jungle;Jungle",
+      "plaintext": "Lets your Smite slow Champions",
+      "from": [
+        "1039"
+      ],
+      "into": [
+        "3707",
+        "3708",
+        "3709",
+        "3710"
+      ],
+      "image": {
+        "full": "3706.png",
+        "sprite": "item2.png",
+        "group": "item",
+        "x": 240,
+        "y": 288,
+        "w": 48,
+        "h": 48
+      },
+      "gold": {
+        "base": 350,
+        "purchasable": true,
+        "total": 750,
+        "sell": 525
+      },
+      "tags": [
+        "HealthRegen",
+        "Damage",
+        "ManaRegen",
+        "OnHit",
+        "Jungle"
+      ],
+      "maps": {
+        "12": false
+      },
+      "stats": {},
+      "effect": {
+        "Effect1Amount": "45",
+        "Effect2Amount": "10",
+        "Effect3Amount": "5",
+        "Effect4Amount": "2",
+        "Effect5Amount": "3",
+        "Effect6Amount": "-0.5",
+        "Effect7Amount": "2",
+        "Effect8Amount": "3"
+      },
+      "depth": 2
+    }
+  },
+  {
+    "id": 3707,
+    "data": {
+      "name": "Enchantment: Warrior",
+      "group": "JungleItems",
+      "description": "<stats>+45 Attack Damage<br>+10% Cooldown Reduction<br>+10 Armor Penetration</stats>",
+      "from": [
+        "3706",
+        "3134"
+      ],
+      "hideFromAll": true,
+      "into": [],
+      "image": {
+        "full": "3707.png",
+        "sprite": "item2.png",
+        "group": "item",
+        "x": 288,
+        "y": 288,
+        "w": 48,
+        "h": 48
+      },
+      "gold": {
+        "base": 163,
+        "purchasable": true,
+        "total": 2250,
+        "sell": 1575
+      },
+      "tags": [
+        "HealthRegen",
+        "Damage",
+        "ManaRegen",
+        "CooldownReduction",
+        "Slow",
+        "OnHit",
+        "ArmorPenetration",
+        "Jungle"
+      ],
+      "maps": {
+        "12": false
+      },
+      "stats": {},
+      "effect": {
+        "Effect1Amount": "45",
+        "Effect2Amount": "10",
+        "Effect3Amount": "5",
+        "Effect4Amount": "2",
+        "Effect5Amount": "3",
+        "Effect6Amount": "-0.5",
+        "Effect7Amount": "2",
+        "Effect8Amount": "3"
+      },
+      "depth": 3,
+      "colloq": null,
+      "plaintext": null
+    }
+  },
+  {
+    "id": 3709,
+    "data": {
+      "name": "Enchantment: Juggernaut",
+      "group": "JungleItems",
+      "description": "<stats>+500 Health<br>+10% Cooldown Reduction</stats><br><br><unique>UNIQUE Passive - Tenacity:</unique> Reduces the duration of stuns, slows, taunts, fears, silences, blinds, polymorphs, and immobilizes by 35%.<br><br><i>(Unique Passives with the same name don't stack.)</i>",
+      "from": [
+        "3706",
+        "3067",
+        "1028"
+      ],
+      "hideFromAll": true,
+      "into": [],
+      "image": {
+        "full": "3709.png",
+        "sprite": "item2.png",
+        "group": "item",
+        "x": 384,
+        "y": 288,
+        "w": 48,
+        "h": 48
+      },
+      "gold": {
+        "base": 250,
+        "purchasable": true,
+        "total": 2250,
+        "sell": 1575
+      },
+      "tags": [
+        "Health",
+        "HealthRegen",
+        "Damage",
+        "ManaRegen",
+        "CooldownReduction",
+        "Slow",
+        "OnHit",
+        "Tenacity",
+        "Jungle"
+      ],
+      "maps": {
+        "12": false
+      },
+      "stats": {},
+      "effect": {
+        "Effect1Amount": "45",
+        "Effect2Amount": "10",
+        "Effect3Amount": "5",
+        "Effect4Amount": "2",
+        "Effect5Amount": "3",
+        "Effect6Amount": "-0.5",
+        "Effect7Amount": "2",
+        "Effect8Amount": "3"
+      },
+      "depth": 3,
+      "colloq": null,
+      "plaintext": null
+    }
+  },
+  {
+    "id": 3710,
+    "data": {
+      "name": "Enchantment: Devourer",
+      "group": "JungleItems",
+      "description": "<stats>+50% Attack Speed<br>+40 Magic Damage on Hit</stats><br><br><passive>Passive - Devouring:</passive> Killing large monsters increases the magic damage of this item by +1. Champion kills or assists increases the magic damage of this item by +2.",
+      "from": [
+        "3706",
+        "1042",
+        "1042"
+      ],
+      "hideFromAll": true,
+      "into": [],
+      "image": {
+        "full": "3710.png",
+        "sprite": "item2.png",
+        "group": "item",
+        "x": 432,
+        "y": 288,
+        "w": 48,
+        "h": 48
+      },
+      "gold": {
+        "base": 600,
+        "purchasable": true,
+        "total": 2250,
+        "sell": 1575
+      },
+      "tags": [
+        "HealthRegen",
+        "Damage",
+        "AttackSpeed",
+        "ManaRegen",
+        "Slow",
+        "OnHit",
+        "Jungle"
+      ],
+      "maps": {
+        "12": false
+      },
+      "stats": {},
+      "effect": {
+        "Effect1Amount": "45",
+        "Effect2Amount": "10",
+        "Effect3Amount": "5",
+        "Effect4Amount": "2",
+        "Effect5Amount": "3",
+        "Effect6Amount": "-0.5",
+        "Effect7Amount": "2",
+        "Effect8Amount": "20"
+      },
+      "depth": 3,
+      "colloq": null,
+      "plaintext": null
+    }
+  },
+  {
+    "id": 1042,
+    "data": {
+      "name": "Dagger",
+      "description": "<stats>+15% Attack Speed</stats>",
+      "colloq": ";",
+      "plaintext": "Slightly increases Attack Speed",
+      "into": [
+        "3006",
+        "3106",
+        "3086",
+        "3101",
+        "3153",
+        "3046",
+        "3154",
+        "3091",
+        "3085",
+        "3131",
+        "3159",
+        "3710",
+        "3718",
+        "3722",
+        "3726"
+      ],
+      "image": {
+        "full": "1042.png",
+        "sprite": "item0.png",
+        "group": "item",
+        "x": 240,
+        "y": 48,
+        "w": 48,
+        "h": 48
+      },
+      "gold": {
+        "base": 450,
+        "purchasable": true,
+        "total": 450,
+        "sell": 315
+      },
+      "tags": [
+        "AttackSpeed"
+      ],
+      "stats": {
+        "PercentAttackSpeedMod": 0.15
+      }
+    }
+  },
+  {
+    "id": 3134,
+    "data": {
+      "name": "The Brutalizer",
+      "description": "<stats>+25 Attack Damage</stats><br><br><unique>UNIQUE Passive:</unique> +10% Cooldown Reduction<br><unique>UNIQUE Passive:</unique> +10 Armor Penetration<br><br><i>(Armor Penetration: Physical damage is increased by ignoring an amount of the target's Armor equal to Armor Penetration.)</i>",
+      "colloq": ";",
+      "plaintext": "Increases physical damage and Cooldown Reduction",
+      "stacks": 0.0,
+      "from": [
+        "1036",
+        "1036"
+      ],
+      "into": [
+        "3142",
+        "3071",
+        "3707",
+        "3714",
+        "3719",
+        "3723"
+      ],
+      "image": {
+        "full": "3134.png",
+        "sprite": "item1.png",
+        "group": "item",
+        "x": 48,
+        "y": 96,
+        "w": 48,
+        "h": 48
+      },
+      "gold": {
+        "base": 617,
+        "purchasable": true,
+        "total": 1337,
+        "sell": 936
+      },
+      "tags": [
+        "Damage",
+        "CooldownReduction",
+        "ArmorPenetration"
+      ],
+      "stats": {
+        "FlatPhysicalDamageMod": 25.0
+      },
+      "effect": {
+        "Effect1Amount": "-0.1",
+        "Effect2Amount": "10"
+      },
+      "depth": 2
+    }
+  },
+  {
+    "id": 3067,
+    "data": {
+      "name": "Kindlegem",
+      "description": "<stats>+200 Health  </stats><br><br><unique>UNIQUE Passive:</unique> +10% Cooldown Reduction",
+      "colloq": ";",
+      "plaintext": "Increases Health and Cooldown Reduction",
+      "from": [
+        "1028"
+      ],
+      "into": [
+        "3187",
+        "3207",
+        "3401",
+        "3065",
+        "3190",
+        "3050",
+        "3056",
+        "3208",
+        "3709",
+        "3717",
+        "3721",
+        "3725"
+      ],
+      "image": {
+        "full": "3067.png",
+        "sprite": "item0.png",
+        "group": "item",
+        "x": 384,
+        "y": 336,
+        "w": 48,
+        "h": 48
+      },
+      "gold": {
+        "base": 450,
+        "purchasable": true,
+        "total": 850,
+        "sell": 595
+      },
+      "tags": [
+        "Health",
+        "CooldownReduction"
+      ],
+      "stats": {
+        "FlatHPPoolMod": 200.0
+      },
+      "effect": {
+        "Effect1Amount": "-0.1"
+      },
+      "depth": 2
+    }
+  },
+  {
+    "id": 1028,
+    "data": {
+      "name": "Ruby Crystal",
+      "description": "<stats>+150 Health</stats>",
+      "colloq": ";",
+      "plaintext": "Increases Health",
+      "into": [
+        "2051",
+        "2049",
+        "3067",
+        "3044",
+        "3211",
+        "3010",
+        "3105",
+        "3136",
+        "2045",
+        "3185",
+        "3102",
+        "3071",
+        "3083",
+        "3084",
+        "3022",
+        "3056",
+        "3801",
+        "3709",
+        "3717",
+        "3721",
+        "3725"
+      ],
+      "image": {
+        "full": "1028.png",
+        "sprite": "item0.png",
+        "group": "item",
+        "x": 336,
+        "y": 0,
+        "w": 48,
+        "h": 48
+      },
+      "gold": {
+        "base": 400,
+        "purchasable": true,
+        "total": 400,
+        "sell": 280
+      },
+      "tags": [
+        "Health"
+      ],
+      "stats": {
+        "FlatHPPoolMod": 150.0
+      }
+    }
+  },
+  {
+    "id": 1036,
+    "data": {
+      "name": "Long Sword",
+      "description": "<stats>+10 Attack Damage</stats>",
+      "colloq": ";",
+      "plaintext": "Slightly increases Attack Damage",
+      "into": [
+        "1053",
+        "3044",
+        "3134",
+        "3155",
+        "3077",
+        "3035",
+        "3154",
+        "3209",
+        "3144",
+        "3122",
+        "3123",
+        "3141",
+        "3159"
+      ],
+      "image": {
+        "full": "1036.png",
+        "sprite": "item0.png",
+        "group": "item",
+        "x": 48,
+        "y": 48,
+        "w": 48,
+        "h": 48
+      },
+      "gold": {
+        "base": 360,
+        "purchasable": true,
+        "total": 360,
+        "sell": 252
+      },
+      "tags": [
+        "Damage",
+        "Lane"
+      ],
+      "stats": {
+        "FlatPhysicalDamageMod": 10.0
+      }
+    }
+  }
+]

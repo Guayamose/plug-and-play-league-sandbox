@@ -1,0 +1,44 @@
+{
+  "cases": [
+    {
+      "case": "resetdeath",
+      "port": 64540,
+      "exit_code": 0,
+      "passed": true,
+      "checks": 2,
+      "passed_checks": 2,
+      "failed_checks": []
+    },
+    {
+      "case": "resetmana1",
+      "port": 64541,
+      "exit_code": 0,
+      "passed": true,
+      "checks": 6,
+      "passed_checks": 6,
+      "failed_checks": []
+    },
+    {
+      "case": "resetmana2",
+      "port": 64542,
+      "exit_code": 0,
+      "passed": true,
+      "checks": 6,
+      "passed_checks": 6,
+      "failed_checks": []
+    },
+    {
+      "case": "resetmana3",
+      "port": 64543,
+      "exit_code": 0,
+      "passed": true,
+      "checks": 6,
+      "passed_checks": 6,
+      "failed_checks": []
+    }
+  ],
+  "harness_source_sha256": "CA915B360A893340B0FD91EF5BC22536F81912882C0E534C1444E2AD47099D10",
+  "harness_assembly_sha256": "80DF6CD828A95C37FC2FF8FF488127E79E92CB645906572EBF61DA9D89DEF3F5",
+  "engine_sha256": "E63ED50F5F2C75997B5ADABB9A5D2EB6A428AD1FAD29C0816511D96F8602DE72",
+  "passed_all": true
+}

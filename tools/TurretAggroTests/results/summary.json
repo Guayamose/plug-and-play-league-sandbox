@@ -1,0 +1,50 @@
+[
+  {
+    "case": "priority",
+    "passed": true,
+    "failures": [],
+    "engine_sha256": "E63ED50F5F2C75997B5ADABB9A5D2EB6A428AD1FAD29C0816511D96F8602DE72"
+  },
+  {
+    "case": "champion_order",
+    "passed": true,
+    "failures": [],
+    "engine_sha256": "E63ED50F5F2C75997B5ADABB9A5D2EB6A428AD1FAD29C0816511D96F8602DE72"
+  },
+  {
+    "case": "harass",
+    "passed": true,
+    "failures": [],
+    "engine_sha256": "E63ED50F5F2C75997B5ADABB9A5D2EB6A428AD1FAD29C0816511D96F8602DE72"
+  },
+  {
+    "case": "dive",
+    "passed": true,
+    "failures": [],
+    "engine_sha256": "E63ED50F5F2C75997B5ADABB9A5D2EB6A428AD1FAD29C0816511D96F8602DE72"
+  },
+  {
+    "case": "sources",
+    "passed": true,
+    "failures": [],
+    "engine_sha256": "E63ED50F5F2C75997B5ADABB9A5D2EB6A428AD1FAD29C0816511D96F8602DE72"
+  },
+  {
+    "case": "lane",
+    "passed": true,
+    "failures": [],
+    "engine_sha256": "E63ED50F5F2C75997B5ADABB9A5D2EB6A428AD1FAD29C0816511D96F8602DE72"
+  },
+  {
+    "case": "lane_mirror",
+    "passed": true,
+    "failures": [],
+    "engine_sha256": "E63ED50F5F2C75997B5ADABB9A5D2EB6A428AD1FAD29C0816511D96F8602DE72"
+  },
+  {
+    "case": "spell",
+    "passed": true,
+    "failures": [],
+    "engine_sha256": "E63ED50F5F2C75997B5ADABB9A5D2EB6A428AD1FAD29C0816511D96F8602DE72"
+  }
+]

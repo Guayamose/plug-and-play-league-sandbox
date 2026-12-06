@@ -1,0 +1,4161 @@
+{
+  "schemaVersion": 1,
+  "catalogVersion": "league-sandbox-4.20-supported-items/v1",
+  "revision": 1,
+  "status": "accepted",
+  "patch": "4.20.1",
+  "protocolVersion": "4.20.0.315",
+  "mapId": 11,
+  "itemIds": [
+    1001,
+    1004,
+    1006,
+    1011,
+    1018,
+    1026,
+    1027,
+    1028,
+    1029,
+    1031,
+    1033,
+    1036,
+    1037,
+    1038,
+    1039,
+    1042,
+    1043,
+    1051,
+    1052,
+    1053,
+    1055,
+    1056,
+    1058,
+    2003,
+    2004,
+    2043,
+    2044,
+    2045,
+    2049,
+    3006,
+    3020,
+    3024,
+    3031,
+    3035,
+    3046,
+    3057,
+    3067,
+    3069,
+    3086,
+    3089,
+    3096,
+    3097,
+    3098,
+    3101,
+    3108,
+    3110,
+    3111,
+    3134,
+    3135,
+    3136,
+    3142,
+    3158,
+    3301,
+    3302,
+    3303,
+    3340,
+    3341,
+    3342,
+    3361,
+    3362,
+    3363,
+    3364,
+    3706,
+    3707,
+    3709,
+    3710,
+    3801
+  ],
+  "policy": {
+    "onUnsupportedItem": "reject",
+    "errorCode": "unsupported_item",
+    "requireInventoryConstraints": true,
+    "inventoryConstraintContract": "map11-shop-4.20-v1"
+  },
+  "validation": {
+    "full5v5Ready": false,
+    "engineSha256": "ab1f76a6db45448873c71a93e64d79d1d1a72891d9d380375101e2aea79b2dc6",
+    "evidence": [
+      {
+        "kind": "base-items",
+        "path": "C:\\Users\\Rafa Pradillo\\Documents\\Codex\\2026-11-19\\una\\work\\league-sandbox\\resume\\profiles\\base-items-D2c-final-03.json",
+        "engineSha256": "ab1f76a6db45448873c71a93e64d79d1d1a72891d9d380375101e2aea79b2dc6",
+        "sha256": "df02dfbcd5d7aebc575cfcaa48a455218bf173b290c3c857272595e0f139ed13"
+      },
+      {
+        "results": [
+          {
+            "path": "C:\\Users\\Rafa Pradillo\\Documents\\Codex\\2026-11-19\\una\\work\\league-sandbox\\resume\\vision\\D2c-final\\expiry.json",
+            "sha256": "532fbaecb84d00658f109c164b0128ad8221a86b4a95cd972a3ae7a1cb7cd5b8",
+            "checks": 5,
+            "resultReportsEngineHash": true
+          },
+          {
+            "path": "C:\\Users\\Rafa Pradillo\\Documents\\Codex\\2026-11-19\\una\\work\\league-sandbox\\resume\\vision\\D2c-final\\farsight.json",
+            "sha256": "3494c122a2473071c5440bbdf78da6b379eb5c241a8356ffb552abcc19ce9a7b",
+            "checks": 8,
+            "resultReportsEngineHash": true
+          },
+          {
+            "path": "C:\\Users\\Rafa Pradillo\\Documents\\Codex\\2026-11-19\\una\\work\\league-sandbox\\resume\\vision\\D2c-final\\greatergreen.json",
+            "sha256": "6578a1f9f8ba283e6f6ff645886f153a9519e45a55d747ca05e9b08af0acf80b",
+            "checks": 9,
+            "resultReportsEngineHash": true
+          },
+          {
+            "path": "C:\\Users\\Rafa Pradillo\\Documents\\Codex\\2026-11-19\\una\\work\\league-sandbox\\resume\\vision\\D2c-final\\greaterpink.json",
+            "sha256": "1d8d9d61166a2678b591f595b58802e719f3d34555365633f7afc85a8bb4f670",
+            "checks": 9,
+            "resultReportsEngineHash": true
+          },
+          {
+            "path": "C:\\Users\\Rafa Pradillo\\Documents\\Codex\\2026-11-19\\una\\work\\league-sandbox\\resume\\vision\\D2c-final\\green.json",
+            "sha256": "6aea2d0f02901b7a85ccb30caf7e5e9dc4ad4e2a89cc4e40e16e3282e7b64739",
+            "checks": 12,
+            "resultReportsEngineHash": true
+          },
+          {
+            "path": "C:\\Users\\Rafa Pradillo\\Documents\\Codex\\2026-11-19\\una\\work\\league-sandbox\\resume\\vision\\D2c-final\\inventory.json",
+            "sha256": "6392742e9af15b1c2931da19daca202d5404906897f3066b4432b7478ea49827",
+            "checks": 16,
+            "resultReportsEngineHash": true
+          },
+          {
+            "path": "C:\\Users\\Rafa Pradillo\\Documents\\Codex\\2026-11-19\\una\\work\\league-sandbox\\resume\\vision\\D2c-final\\limits.json",
+            "sha256": "ab00a4b9d5c7766f7030cbeebb3fd86d7038ecc96e87eb5bb322a7307e62b75f",
+            "checks": 17,
+            "resultReportsEngineHash": true
+          },
+          {
+            "path": "C:\\Users\\Rafa Pradillo\\Documents\\Codex\\2026-11-19\\una\\work\\league-sandbox\\resume\\vision\\D2c-final\\oracle.json",
+            "sha256": "ddbce8d917a6ad0c558e93c756b6c5a362838cdc6617924aac5ef75052c9026e",
+            "checks": 12,
+            "resultReportsEngineHash": true
+          },
+          {
+            "path": "C:\\Users\\Rafa Pradillo\\Documents\\Codex\\2026-11-19\\una\\work\\league-sandbox\\resume\\vision\\D2c-final\\orb.json",
+            "sha256": "c63a1fe62058bf21919ec0d5903cd475816ee7290cdbaa99a714487707b353b1",
+            "checks": 8,
+            "resultReportsEngineHash": true
+          },
+          {
+            "path": "C:\\Users\\Rafa Pradillo\\Documents\\Codex\\2026-11-19\\una\\work\\league-sandbox\\resume\\vision\\D2c-final\\orb9.json",
+            "sha256": "58604a95610dedc58d3035925abf57bdc23eac370276373675ae1d1ccf860a72",
+            "checks": 8,
+            "resultReportsEngineHash": true
+          },
+          {
+            "path": "C:\\Users\\Rafa Pradillo\\Documents\\Codex\\2026-11-19\\una\\work\\league-sandbox\\resume\\vision\\D2c-final\\ordered_attack.json",
+            "sha256": "b28c393e6ced3e17fa202cd53e469ffca802085050a8f87eeb912b823b6a469a",
+            "checks": 6,
+            "resultReportsEngineHash": true
+          },
+          {
+            "path": "C:\\Users\\Rafa Pradillo\\Documents\\Codex\\2026-11-19\\una\\work\\league-sandbox\\resume\\vision\\D2c-final\\overlap.json",
+            "sha256": "f2b68089def78404e289124fdfd61ab2a046d239150e2345602b05c650eeb982",
+            "checks": 10,
+            "resultReportsEngineHash": true
+          },
+          {
+            "path": "C:\\Users\\Rafa Pradillo\\Documents\\Codex\\2026-11-19\\una\\work\\league-sandbox\\resume\\vision\\D2c-final\\pink.json",
+            "sha256": "be55d169c3320dda791d624ead46deac77a87c256d0291dbbd236754023f904d",
+            "checks": 12,
+            "resultReportsEngineHash": true
+          },
+          {
+            "path": "C:\\Users\\Rafa Pradillo\\Documents\\Codex\\2026-11-19\\una\\work\\league-sandbox\\resume\\vision\\D2c-final\\players.json",
+            "sha256": "45af74ee6999e2302b579c0b76fdf59d989abe7c88a26140d430007215ad0d63",
+            "checks": 12,
+            "resultReportsEngineHash": true
+          },
+          {
+            "path": "C:\\Users\\Rafa Pradillo\\Documents\\Codex\\2026-11-19\\una\\work\\league-sandbox\\resume\\vision\\D2c-final\\ruby.json",
+            "sha256": "769a1d4bbabfaf458bdf4be5ddd5b6e18c27d577b1ff8e597523ef7a6622cae2",
+            "checks": 12,
+            "resultReportsEngineHash": true
+          },
+          {
+            "path": "C:\\Users\\Rafa Pradillo\\Documents\\Codex\\2026-11-19\\una\\work\\league-sandbox\\resume\\vision\\D2c-final\\sale_lock.json",
+            "sha256": "8af33027081e7abc15fefcb2b42159b36ebab9fb91c45a3b76835698e92b7378",
+            "checks": 7,
+            "resultReportsEngineHash": true
+          },
+          {
+            "path": "C:\\Users\\Rafa Pradillo\\Documents\\Codex\\2026-11-19\\una\\work\\league-sandbox\\resume\\vision\\D2c-final\\sweep.json",
+            "sha256": "5a6367295319d2663f6e9d181aedbc938b502bf2ccb441cd85fc7c9dcf98027b",
+            "checks": 10,
+            "resultReportsEngineHash": true
+          },
+          {
+            "path": "C:\\Users\\Rafa Pradillo\\Documents\\Codex\\2026-11-19\\una\\work\\league-sandbox\\resume\\vision\\D2c-final\\sweep9.json",
+            "sha256": "97794e99e01fe72ddb5445223b5b8b76dcdcaec293ee51809724af5fe16f4390",
+            "checks": 8,
+            "resultReportsEngineHash": true
+          },
+          {
+            "path": "C:\\Users\\Rafa Pradillo\\Documents\\Codex\\2026-11-19\\una\\work\\league-sandbox\\resume\\vision\\D2c-final\\upgrade.json",
+            "sha256": "e839407667612cd87f2de8a12d22b13d5ff68b1e826fd684274ebd91ffbfd8f0",
+            "checks": 8,
+            "resultReportsEngineHash": true
+          },
+          {
+            "path": "C:\\Users\\Rafa Pradillo\\Documents\\Codex\\2026-11-19\\una\\work\\league-sandbox\\resume\\vision\\D2c-final\\yellow.json",
+            "sha256": "ce5464b4c7177d162bfa021908f56a9c4a1291a52d50dd1505fbff0112fd560d",
+            "checks": 9,
+            "resultReportsEngineHash": true
+          },
+          {
+            "path": "C:\\Users\\Rafa Pradillo\\Documents\\Codex\\2026-11-19\\una\\work\\league-sandbox\\resume\\vision\\D2c-final\\yellow9.json",
+            "sha256": "ddfd18ba0d25c41b00ba8b0a6731c14aa71fc772af9af92edd187d9246e54ea8",
+            "checks": 9,
+            "resultReportsEngineHash": true
+          }
+        ],
+        "kind": "vision",
+        "path": "C:\\Users\\Rafa Pradillo\\Documents\\Codex\\2026-11-19\\una\\work\\league-sandbox\\resume\\profiles\\vision-family-D2c.json",
+        "engineSha256": "ab1f76a6db45448873c71a93e64d79d1d1a72891d9d380375101e2aea79b2dc6",
+        "sha256": "eb84221205b78cbebe0a64c2f4a96340e4e6b8fa15c285e8831110fa9a9a9802"
+      },
+      {
+        "results": [
+          {
+            "path": "C:\\Users\\Rafa Pradillo\\Documents\\Codex\\2026-11-19\\una\\work\\league-sandbox\\resume\\jungle\\D2c-final\\Amumu-blue.json",
+            "sha256": "609c2915904f045d28e809a8d5957386b37ef21275148c55797f274c2968fe32",
+            "checks": 10,
+            "resultReportsEngineHash": true
+          },
+          {
+            "path": "C:\\Users\\Rafa Pradillo\\Documents\\Codex\\2026-11-19\\una\\work\\league-sandbox\\resume\\jungle\\D2c-final\\Amumu-buy.json",
+            "sha256": "512bde632a75496eb16c153b85828e61a54a94a204c66a0437daded47bf1592c",
+            "checks": 14,
+            "resultReportsEngineHash": true
+          },
+          {
+            "path": "C:\\Users\\Rafa Pradillo\\Documents\\Codex\\2026-11-19\\una\\work\\league-sandbox\\resume\\jungle\\D2c-final\\Amumu-devourer.json",
+            "sha256": "ca98908a6c633cb44111faf792b96d99018ee0fa80854712f820a3b682b20ea0",
+            "checks": 21,
+            "resultReportsEngineHash": true
+          },
+          {
+            "path": "C:\\Users\\Rafa Pradillo\\Documents\\Codex\\2026-11-19\\una\\work\\league-sandbox\\resume\\jungle\\D2c-final\\Amumu-machete.json",
+            "sha256": "5c5edf3a15a5dc8f6c5b73aa63739b61bef603c1eb1f2b0711496269834dd1c1",
+            "checks": 10,
+            "resultReportsEngineHash": true
+          },
+          {
+            "path": "C:\\Users\\Rafa Pradillo\\Documents\\Codex\\2026-11-19\\una\\work\\league-sandbox\\resume\\jungle\\D2c-final\\Amumu-respawn.json",
+            "sha256": "d6b5a6e795dbb274f4bcd4fe9bff8515dfbe1a19d32c15d3c30e25ad3e0ab975",
+            "checks": 23,
+            "resultReportsEngineHash": true
+          },
+          {
+            "path": "C:\\Users\\Rafa Pradillo\\Documents\\Codex\\2026-11-19\\una\\work\\league-sandbox\\resume\\jungle\\D2c-final\\Amumu-smite.json",
+            "sha256": "c3555c01352e030d22c97496bfa8e22ed8fe3871faa2ae1407b15342b14c5147",
+            "checks": 46,
+            "resultReportsEngineHash": true
+          },
+          {
+            "path": "C:\\Users\\Rafa Pradillo\\Documents\\Codex\\2026-11-19\\una\\work\\league-sandbox\\resume\\jungle\\D2c-final\\Amumu-stats.json",
+            "sha256": "16e71461df2c69c918c6ecd98eff1fe774cc8eb48cfb5bf0cbfa81fbf0e5815a",
+            "checks": 9,
+            "resultReportsEngineHash": true
+          },
+          {
+            "path": "C:\\Users\\Rafa Pradillo\\Documents\\Codex\\2026-11-19\\una\\work\\league-sandbox\\resume\\jungle\\D2c-final\\Amumu-upgrade.json",
+            "sha256": "44382f15acc37dfb777a011f105b1f2751e179b3c5ef599a61a1f0354526a2f2",
+            "checks": 10,
+            "resultReportsEngineHash": true
+          },
+          {
+            "path": "C:\\Users\\Rafa Pradillo\\Documents\\Codex\\2026-11-19\\una\\work\\league-sandbox\\resume\\jungle\\D2c-final\\Warwick-blue.json",
+            "sha256": "b2868b32079d164c26bba87330528680717aa17f795e0b0b2e142be66b62e1cf",
+            "checks": 10,
+            "resultReportsEngineHash": true
+          },
+          {
+            "path": "C:\\Users\\Rafa Pradillo\\Documents\\Codex\\2026-11-19\\una\\work\\league-sandbox\\resume\\jungle\\D2c-final\\Warwick-buy.json",
+            "sha256": "2396c118b643eb9847e493fa6a3ecbd80f7f1ec0d8610959c475bf77d86612e5",
+            "checks": 14,
+            "resultReportsEngineHash": true
+          },
+          {
+            "path": "C:\\Users\\Rafa Pradillo\\Documents\\Codex\\2026-11-19\\una\\work\\league-sandbox\\resume\\jungle\\D2c-final\\Warwick-devourer.json",
+            "sha256": "a1915a5b762380fa51f88ec55a44bc5d39f65a8642699a8d2dafb5ecb874e45f",
+            "checks": 21,
+            "resultReportsEngineHash": true
+          },
+          {
+            "path": "C:\\Users\\Rafa Pradillo\\Documents\\Codex\\2026-11-19\\una\\work\\league-sandbox\\resume\\jungle\\D2c-final\\Warwick-machete.json",
+            "sha256": "48eea5a559aa38c2bbfd6051b82ca8f6b5f2a95e1fd1c369d7c821c673299620",
+            "checks": 10,
+            "resultReportsEngineHash": true
+          },
+          {
+            "path": "C:\\Users\\Rafa Pradillo\\Documents\\Codex\\2026-11-19\\una\\work\\league-sandbox\\resume\\jungle\\D2c-final\\Warwick-respawn.json",
+            "sha256": "af61d82b48f113b7b667fcf1e75294f4ba1f5838e2d8e51639326aba4dff3595",
+            "checks": 23,
+            "resultReportsEngineHash": true
+          },
+          {
+            "path": "C:\\Users\\Rafa Pradillo\\Documents\\Codex\\2026-11-19\\una\\work\\league-sandbox\\resume\\jungle\\D2c-final\\Warwick-smite.json",
+            "sha256": "503bfa2d72bcd0c4625834dc2199d0e93ffa54aa2f828480ba63019c5a3de2e8",
+            "checks": 46,
+            "resultReportsEngineHash": true
+          },
+          {
+            "path": "C:\\Users\\Rafa Pradillo\\Documents\\Codex\\2026-11-19\\una\\work\\league-sandbox\\resume\\jungle\\D2c-final\\Warwick-stats.json",
+            "sha256": "f90b3387c4ae60f6cd4fe16e5d3d65156523b55873e6e6df3f486919f7805f81",
+            "checks": 9,
+            "resultReportsEngineHash": true
+          },
+          {
+            "path": "C:\\Users\\Rafa Pradillo\\Documents\\Codex\\2026-11-19\\una\\work\\league-sandbox\\resume\\jungle\\D2c-final\\Warwick-upgrade.json",
+            "sha256": "8b38b4f359b8b8040ade7ca3a33b9bb14fa72e1270b60cf82d3ad5b6d67db5ab",
+            "checks": 10,
+            "resultReportsEngineHash": true
+          },
+          {
+            "path": "C:\\Users\\Rafa Pradillo\\Documents\\Codex\\2026-11-19\\una\\work\\league-sandbox\\resume\\jungle\\D2c-final\\XinZhao-blue.json",
+            "sha256": "f24c1880604d935bcceb11a00e0af6c060561af837d3df816bfd9534537c3cc2",
+            "checks": 10,
+            "resultReportsEngineHash": true
+          },
+          {
+            "path": "C:\\Users\\Rafa Pradillo\\Documents\\Codex\\2026-11-19\\una\\work\\league-sandbox\\resume\\jungle\\D2c-final\\XinZhao-buy.json",
+            "sha256": "4ac52b7a51706e26e33af5521afaa8aabb4cc262dbc346ad75bca17343bd832f",
+            "checks": 14,
+            "resultReportsEngineHash": true
+          },
+          {
+            "path": "C:\\Users\\Rafa Pradillo\\Documents\\Codex\\2026-11-19\\una\\work\\league-sandbox\\resume\\jungle\\D2c-final\\XinZhao-devourer.json",
+            "sha256": "ff98f024e84c9b789be8d602bf7920232b1fb509652402e3b17345f221683eaa",
+            "checks": 21,
+            "resultReportsEngineHash": true
+          },
+          {
+            "path": "C:\\Users\\Rafa Pradillo\\Documents\\Codex\\2026-11-19\\una\\work\\league-sandbox\\resume\\jungle\\D2c-final\\XinZhao-machete.json",
+            "sha256": "8d92317e4fddd426cacb81accd7dcf6d25133ae8d9e536bb98cf552f333c7c78",
+            "checks": 10,
+            "resultReportsEngineHash": true
+          },
+          {
+            "path": "C:\\Users\\Rafa Pradillo\\Documents\\Codex\\2026-11-19\\una\\work\\league-sandbox\\resume\\jungle\\D2c-final\\XinZhao-respawn.json",
+            "sha256": "2e22d0be77795c6579e1fd524f88b8026383c50bcf1ffb6b2f7b305185c305dc",
+            "checks": 23,
+            "resultReportsEngineHash": true
+          },
+          {
+            "path": "C:\\Users\\Rafa Pradillo\\Documents\\Codex\\2026-11-19\\una\\work\\league-sandbox\\resume\\jungle\\D2c-final\\XinZhao-smite.json",
+            "sha256": "1f3f514f03724b4a4a578d665b7403221953226bc4c6fd6c15b1df56d6ec8ed9",
+            "checks": 46,
+            "resultReportsEngineHash": true
+          },
+          {
+            "path": "C:\\Users\\Rafa Pradillo\\Documents\\Codex\\2026-11-19\\una\\work\\league-sandbox\\resume\\jungle\\D2c-final\\XinZhao-stats.json",
+            "sha256": "f4626fd3ca85fc8b05ce291a98c202b65fd1dd0422ae4d743031a06e63887657",
+            "checks": 9,
+            "resultReportsEngineHash": true
+          },
+          {
+            "path": "C:\\Users\\Rafa Pradillo\\Documents\\Codex\\2026-11-19\\una\\work\\league-sandbox\\resume\\jungle\\D2c-final\\XinZhao-upgrade.json",
+            "sha256": "faea52cada73a8ae059ae5cec7a3f02768428abb9eb306f63d5562577e696855",
+            "checks": 10,
+            "resultReportsEngineHash": true
+          }
+        ],
+        "kind": "jungle",
+        "path": "C:\\Users\\Rafa Pradillo\\Documents\\Codex\\2026-11-19\\una\\work\\league-sandbox\\resume\\jungle\\D2c-final\\family-acceptance.json",
+        "engineSha256": "ab1f76a6db45448873c71a93e64d79d1d1a72891d9d380375101e2aea79b2dc6",
+        "sha256": "bf5261094ffc4ddb614bb29ca56509f06fe4c37ea2d0f212441767cd9773051c"
+      },
+      {
+        "results": [
+          {
+            "path": "C:\\Users\\Rafa Pradillo\\Documents\\Codex\\2026-11-19\\una\\work\\league-sandbox\\resume\\support\\D2c-final\\results.json",
+            "sha256": "d8d12662abf00f4663688dbc6985ff686b2acf176c69cb498f6a541bd0574a53",
+            "checks": 113,
+            "resultReportsEngineHash": true
+          }
+        ],
+        "kind": "support",
+        "path": "C:\\Users\\Rafa Pradillo\\Documents\\Codex\\2026-11-19\\una\\work\\league-sandbox\\resume\\support\\D2c-final\\family-acceptance.json",
+        "engineSha256": "ab1f76a6db45448873c71a93e64d79d1d1a72891d9d380375101e2aea79b2dc6",
+        "sha256": "2e0c6dfdc8996a3f617d32757fbe3c2bbf148d3c30e2df0152b578ee5630e80c"
+      },
+      {
+        "results": [
+          {
+            "path": "C:\\Users\\Rafa Pradillo\\Documents\\Codex\\2026-11-19\\una\\work\\league-sandbox\\resume\\finished-tank\\D2c-final\\results-final.json",
+            "sha256": "a3064b32ce64a6091109e60c439064bc6aa0555d7e5199d0cc5bf861459e7108",
+            "checks": 26,
+            "resultReportsEngineHash": true
+          }
+        ],
+        "kind": "finished-tank",
+        "path": "C:\\Users\\Rafa Pradillo\\Documents\\Codex\\2026-11-19\\una\\work\\league-sandbox\\resume\\profiles\\tank-family-D2c.json",
+        "engineSha256": "ab1f76a6db45448873c71a93e64d79d1d1a72891d9d380375101e2aea79b2dc6",
+        "sha256": "364a7b9741d82dd18429bee66b33b5c7d0dfecd08f5201a48d9582518d130e58"
+      },
+      {
+        "results": [
+          {
+            "path": "C:\\Users\\Rafa Pradillo\\Documents\\Codex\\2026-11-19\\una\\work\\league-sandbox\\resume\\finished-attack\\D2c-final\\pd.json",
+            "sha256": "f24045bba7698fe9432bfdef9e602a69ac0431502a5a18528fa5bd0b5d1e1be6",
+            "checks": 12,
+            "resultReportsEngineHash": false
+          },
+          {
+            "path": "C:\\Users\\Rafa Pradillo\\Documents\\Codex\\2026-11-19\\una\\work\\league-sandbox\\resume\\finished-attack\\D2c-final\\sheen.json",
+            "sha256": "2afbb1cd0d43e596562e91c1865787e1b32d9cfd32896fb6743b0635d618eb50",
+            "checks": 27,
+            "resultReportsEngineHash": false
+          },
+          {
+            "path": "C:\\Users\\Rafa Pradillo\\Documents\\Codex\\2026-11-19\\una\\work\\league-sandbox\\resume\\finished-attack\\D2c-final\\q.json",
+            "sha256": "fb3b52d482e57841e3435485212ffe8facc08ee2e13d46c8b7a9dc5d879aeb47",
+            "checks": 8,
+            "resultReportsEngineHash": false
+          }
+        ],
+        "kind": "finished-attack",
+        "path": "C:\\Users\\Rafa Pradillo\\Documents\\Codex\\2026-11-19\\una\\work\\league-sandbox\\resume\\profiles\\attack-family-D2c.json",
+        "engineSha256": "ab1f76a6db45448873c71a93e64d79d1d1a72891d9d380375101e2aea79b2dc6",
+        "sha256": "3b92e9f3d2da9ae715601c750f5e66d8ab8d604b7fe981eb23f760535d76370a"
+      }
+    ],
+    "sourceUrl": "https://ddragon.leagueoflegends.com/cdn/4.20.1/data/en_US/item.json",
+    "sourceSha256": "676c7ec03d389de78f40f8a769804b59636e5245386ce200da5310e72ae259c1",
+    "kind": "Real server inventory/stat/effect probes; bounded independently specified expectations"
+  },
+  "items": [
+    {
+      "id": 1001,
+      "name": "Boots of Speed",
+      "status": "validated",
+      "expectedStatDelta": {
+        "MoveSpeed.FlatBonus": 25.0
+      },
+      "unmappedReferenceStats": [],
+      "officialGold": 325,
+      "officialSellGold": 227,
+      "referenceDescription": "<groupLimit>Limited to 1.</groupLimit><br><br><unique>UNIQUE Passive - Enhanced Movement:</unique> +25 Movement Speed<br><br><i>(Unique Passives with the same name don't stack.)</i>",
+      "validation": {
+        "passed": true,
+        "checks": {
+          "real_shop_purchase": {
+            "passed": true,
+            "observed": true
+          },
+          "purchase_total_price": {
+            "passed": true,
+            "observed": {
+              "spent": 325,
+              "expected": 325
+            }
+          },
+          "stat_MoveSpeed.FlatBonus": {
+            "passed": true,
+            "observed": {
+              "expected": 25,
+              "actual": 25
+            }
+          },
+          "real_shop_sale": {
+            "passed": true,
+            "observed": 0
+          },
+          "sale_official_presentation_tolerance": {
+            "passed": true,
+            "observed": {
+              "refund": 227.5,
+              "officialIntegerPresentation": 227,
+              "maxRoundingDifference": 0.51
+            }
+          },
+          "sale_restores_MoveSpeed.FlatBonus": {
+            "passed": true,
+            "observed": {
+              "expected": 0,
+              "actual": 0
+            }
+          }
+        },
+        "testedItem": {
+          "expectedStatDelta": {
+            "MoveSpeed.FlatBonus": 25
+          },
+          "officialGold": 325,
+          "officialSellGold": 227
+        }
+      }
+    },
+    {
+      "id": 1004,
+      "name": "Faerie Charm",
+      "status": "validated",
+      "expectedStatDelta": {
+        "ManaRegeneration.PercentBaseBonus": 0.25
+      },
+      "unmappedReferenceStats": [],
+      "officialGold": 180,
+      "officialSellGold": 126,
+      "referenceDescription": "<stats>+25% Base Mana Regen </stats>",
+      "validation": {
+        "passed": true,
+        "checks": {
+          "real_shop_purchase": {
+            "passed": true,
+            "observed": true
+          },
+          "purchase_total_price": {
+            "passed": true,
+            "observed": {
+              "spent": 180,
+              "expected": 180
+            }
+          },
+          "stat_ManaRegeneration.PercentBaseBonus": {
+            "passed": true,
+            "observed": {
+              "expected": 0.25,
+              "actual": 0.25
+            }
+          },
+          "real_shop_sale": {
+            "passed": true,
+            "observed": 0
+          },
+          "sale_official_presentation_tolerance": {
+            "passed": true,
+            "observed": {
+              "refund": 126,
+              "officialIntegerPresentation": 126,
+              "maxRoundingDifference": 0.51
+            }
+          },
+          "sale_restores_ManaRegeneration.PercentBaseBonus": {
+            "passed": true,
+            "observed": {
+              "expected": 0,
+              "actual": 0
+            }
+          }
+        },
+        "testedItem": {
+          "expectedStatDelta": {
+            "ManaRegeneration.PercentBaseBonus": 0.25
+          },
+          "officialGold": 180,
+          "officialSellGold": 126
+        }
+      }
+    },
+    {
+      "id": 1006,
+      "name": "Rejuvenation Bead",
+      "status": "validated",
+      "expectedStatDelta": {
+        "HealthRegeneration.PercentBaseBonus": 0.5
+      },
+      "unmappedReferenceStats": [],
+      "officialGold": 180,
+      "officialSellGold": 126,
+      "referenceDescription": "<stats>+50% Base Health Regen </stats>",
+      "validation": {
+        "passed": true,
+        "checks": {
+          "real_shop_purchase": {
+            "passed": true,
+            "observed": true
+          },
+          "purchase_total_price": {
+            "passed": true,
+            "observed": {
+              "spent": 180,
+              "expected": 180
+            }
+          },
+          "stat_HealthRegeneration.PercentBaseBonus": {
+            "passed": true,
+            "observed": {
+              "expected": 0.5,
+              "actual": 0.5
+            }
+          },
+          "real_shop_sale": {
+            "passed": true,
+            "observed": 0
+          },
+          "sale_official_presentation_tolerance": {
+            "passed": true,
+            "observed": {
+              "refund": 126,
+              "officialIntegerPresentation": 126,
+              "maxRoundingDifference": 0.51
+            }
+          },
+          "sale_restores_HealthRegeneration.PercentBaseBonus": {
+            "passed": true,
+            "observed": {
+              "expected": 0,
+              "actual": 0
+            }
+          }
+        },
+        "testedItem": {
+          "expectedStatDelta": {
+            "HealthRegeneration.PercentBaseBonus": 0.5
+          },
+          "officialGold": 180,
+          "officialSellGold": 126
+        }
+      }
+    },
+    {
+      "id": 1011,
+      "name": "Giant's Belt",
+      "status": "validated",
+      "expectedStatDelta": {
+        "HealthPoints.FlatBonus": 380.0
+      },
+      "unmappedReferenceStats": [],
+      "officialGold": 1000,
+      "officialSellGold": 700,
+      "referenceDescription": "<stats>+380 Health</stats>",
+      "validation": {
+        "passed": true,
+        "checks": {
+          "real_shop_purchase": {
+            "passed": true,
+            "observed": true
+          },
+          "purchase_total_price": {
+            "passed": true,
+            "observed": {
+              "spent": 1000,
+              "expected": 1000
+            }
+          },
+          "stat_HealthPoints.FlatBonus": {
+            "passed": true,
+            "observed": {
+              "expected": 380,
+              "actual": 380
+            }
+          },
+          "real_shop_sale": {
+            "passed": true,
+            "observed": 0
+          },
+          "sale_official_presentation_tolerance": {
+            "passed": true,
+            "observed": {
+              "refund": 700,
+              "officialIntegerPresentation": 700,
+              "maxRoundingDifference": 0.51
+            }
+          },
+          "sale_restores_HealthPoints.FlatBonus": {
+            "passed": true,
+            "observed": {
+              "expected": 0,
+              "actual": 0
+            }
+          }
+        },
+        "testedItem": {
+          "expectedStatDelta": {
+            "HealthPoints.FlatBonus": 380
+          },
+          "officialGold": 1000,
+          "officialSellGold": 700
+        }
+      }
+    },
+    {
+      "id": 1018,
+      "name": "Cloak of Agility",
+      "status": "validated",
+      "expectedStatDelta": {
+        "CriticalChance.FlatBonus": 0.15
+      },
+      "unmappedReferenceStats": [],
+      "officialGold": 730,
+      "officialSellGold": 511,
+      "referenceDescription": "<stats>+15% Critical Strike Chance</stats>",
+      "validation": {
+        "passed": true,
+        "checks": {
+          "real_shop_purchase": {
+            "passed": true,
+            "observed": true
+          },
+          "purchase_total_price": {
+            "passed": true,
+            "observed": {
+              "spent": 730,
+              "expected": 730
+            }
+          },
+          "stat_CriticalChance.FlatBonus": {
+            "passed": true,
+            "observed": {
+              "expected": 0.15,
+              "actual": 0.15000000596046448
+            }
+          },
+          "real_shop_sale": {
+            "passed": true,
+            "observed": 0
+          },
+          "sale_official_presentation_tolerance": {
+            "passed": true,
+            "observed": {
+              "refund": 511,
+              "officialIntegerPresentation": 511,
+              "maxRoundingDifference": 0.51
+            }
+          },
+          "sale_restores_CriticalChance.FlatBonus": {
+            "passed": true,
+            "observed": {
+              "expected": 0,
+              "actual": 0
+            }
+          }
+        },
+        "testedItem": {
+          "expectedStatDelta": {
+            "CriticalChance.FlatBonus": 0.15
+          },
+          "officialGold": 730,
+          "officialSellGold": 511
+        }
+      }
+    },
+    {
+      "id": 1026,
+      "name": "Blasting Wand",
+      "status": "validated",
+      "expectedStatDelta": {
+        "AbilityPower.FlatBonus": 40.0
+      },
+      "unmappedReferenceStats": [],
+      "officialGold": 860,
+      "officialSellGold": 602,
+      "referenceDescription": "<stats>+40 Ability Power</stats>",
+      "validation": {
+        "passed": true,
+        "checks": {
+          "real_shop_purchase": {
+            "passed": true,
+            "observed": true
+          },
+          "purchase_total_price": {
+            "passed": true,
+            "observed": {
+              "spent": 860,
+              "expected": 860
+            }
+          },
+          "stat_AbilityPower.FlatBonus": {
+            "passed": true,
+            "observed": {
+              "expected": 40,
+              "actual": 40
+            }
+          },
+          "real_shop_sale": {
+            "passed": true,
+            "observed": 0
+          },
+          "sale_official_presentation_tolerance": {
+            "passed": true,
+            "observed": {
+              "refund": 602,
+              "officialIntegerPresentation": 602,
+              "maxRoundingDifference": 0.51
+            }
+          },
+          "sale_restores_AbilityPower.FlatBonus": {
+            "passed": true,
+            "observed": {
+              "expected": 0,
+              "actual": 0
+            }
+          }
+        },
+        "testedItem": {
+          "expectedStatDelta": {
+            "AbilityPower.FlatBonus": 40
+          },
+          "officialGold": 860,
+          "officialSellGold": 602
+        }
+      }
+    },
+    {
+      "id": 1027,
+      "name": "Sapphire Crystal",
+      "status": "validated",
+      "expectedStatDelta": {
+        "ManaPoints.FlatBonus": 200.0
+      },
+      "unmappedReferenceStats": [],
+      "officialGold": 400,
+      "officialSellGold": 280,
+      "referenceDescription": "<stats>+200 Mana</stats>",
+      "validation": {
+        "passed": true,
+        "checks": {
+          "real_shop_purchase": {
+            "passed": true,
+            "observed": true
+          },
+          "purchase_total_price": {
+            "passed": true,
+            "observed": {
+              "spent": 400,
+              "expected": 400
+            }
+          },
+          "stat_ManaPoints.FlatBonus": {
+            "passed": true,
+            "observed": {
+              "expected": 200,
+              "actual": 200
+            }
+          },
+          "real_shop_sale": {
+            "passed": true,
+            "observed": 0
+          },
+          "sale_official_presentation_tolerance": {
+            "passed": true,
+            "observed": {
+              "refund": 280,
+              "officialIntegerPresentation": 280,
+              "maxRoundingDifference": 0.51
+            }
+          },
+          "sale_restores_ManaPoints.FlatBonus": {
+            "passed": true,
+            "observed": {
+              "expected": 0,
+              "actual": 0
+            }
+          }
+        },
+        "testedItem": {
+          "expectedStatDelta": {
+            "ManaPoints.FlatBonus": 200
+          },
+          "officialGold": 400,
+          "officialSellGold": 280
+        }
+      }
+    },
+    {
+      "id": 1028,
+      "name": "Ruby Crystal",
+      "status": "validated",
+      "expectedStatDelta": {
+        "HealthPoints.FlatBonus": 150.0
+      },
+      "unmappedReferenceStats": [],
+      "officialGold": 400,
+      "officialSellGold": 280,
+      "referenceDescription": "<stats>+150 Health</stats>",
+      "validation": {
+        "passed": true,
+        "checks": {
+          "real_shop_purchase": {
+            "passed": true,
+            "observed": true
+          },
+          "purchase_total_price": {
+            "passed": true,
+            "observed": {
+              "spent": 400,
+              "expected": 400
+            }
+          },
+          "stat_HealthPoints.FlatBonus": {
+            "passed": true,
+            "observed": {
+              "expected": 150,
+              "actual": 150
+            }
+          },
+          "real_shop_sale": {
+            "passed": true,
+            "observed": 0
+          },
+          "sale_official_presentation_tolerance": {
+            "passed": true,
+            "observed": {
+              "refund": 280,
+              "officialIntegerPresentation": 280,
+              "maxRoundingDifference": 0.51
+            }
+          },
+          "sale_restores_HealthPoints.FlatBonus": {
+            "passed": true,
+            "observed": {
+              "expected": 0,
+              "actual": 0
+            }
+          }
+        },
+        "testedItem": {
+          "expectedStatDelta": {
+            "HealthPoints.FlatBonus": 150
+          },
+          "officialGold": 400,
+          "officialSellGold": 280
+        }
+      }
+    },
+    {
+      "id": 1029,
+      "name": "Cloth Armor",
+      "status": "validated",
+      "expectedStatDelta": {
+        "Armor.FlatBonus": 15.0
+      },
+      "unmappedReferenceStats": [],
+      "officialGold": 300,
+      "officialSellGold": 210,
+      "referenceDescription": "<stats>+15 Armor</stats>",
+      "validation": {
+        "passed": true,
+        "checks": {
+          "real_shop_purchase": {
+            "passed": true,
+            "observed": true
+          },
+          "purchase_total_price": {
+            "passed": true,
+            "observed": {
+              "spent": 300,
+              "expected": 300
+            }
+          },
+          "stat_Armor.FlatBonus": {
+            "passed": true,
+            "observed": {
+              "expected": 15,
+              "actual": 15
+            }
+          },
+          "real_shop_sale": {
+            "passed": true,
+            "observed": 0
+          },
+          "sale_official_presentation_tolerance": {
+            "passed": true,
+            "observed": {
+              "refund": 210,
+              "officialIntegerPresentation": 210,
+              "maxRoundingDifference": 0.51
+            }
+          },
+          "sale_restores_Armor.FlatBonus": {
+            "passed": true,
+            "observed": {
+              "expected": 0,
+              "actual": 0
+            }
+          }
+        },
+        "testedItem": {
+          "expectedStatDelta": {
+            "Armor.FlatBonus": 15
+          },
+          "officialGold": 300,
+          "officialSellGold": 210
+        }
+      }
+    },
+    {
+      "id": 1031,
+      "name": "Chain Vest",
+      "status": "validated",
+      "expectedStatDelta": {
+        "Armor.FlatBonus": 40.0
+      },
+      "unmappedReferenceStats": [],
+      "officialGold": 750,
+      "officialSellGold": 525,
+      "referenceDescription": "<stats>+40 Armor</stats>",
+      "validation": {
+        "passed": true,
+        "checks": {
+          "real_shop_purchase": {
+            "passed": true,
+            "observed": true
+          },
+          "purchase_total_price": {
+            "passed": true,
+            "observed": {
+              "spent": 750,
+              "expected": 750
+            }
+          },
+          "stat_Armor.FlatBonus": {
+            "passed": true,
+            "observed": {
+              "expected": 40,
+              "actual": 40
+            }
+          },
+          "real_shop_sale": {
+            "passed": true,
+            "observed": 0
+          },
+          "sale_official_presentation_tolerance": {
+            "passed": true,
+            "observed": {
+              "refund": 525,
+              "officialIntegerPresentation": 525,
+              "maxRoundingDifference": 0.51
+            }
+          },
+          "sale_restores_Armor.FlatBonus": {
+            "passed": true,
+            "observed": {
+              "expected": 0,
+              "actual": 0
+            }
+          }
+        },
+        "testedItem": {
+          "expectedStatDelta": {
+            "Armor.FlatBonus": 40
+          },
+          "officialGold": 750,
+          "officialSellGold": 525
+        }
+      }
+    },
+    {
+      "id": 1033,
+      "name": "Null-Magic Mantle",
+      "status": "validated",
+      "expectedStatDelta": {
+        "MagicResist.FlatBonus": 25.0
+      },
+      "unmappedReferenceStats": [],
+      "officialGold": 500,
+      "officialSellGold": 350,
+      "referenceDescription": "<stats>+25 Magic Resist</stats>",
+      "validation": {
+        "passed": true,
+        "checks": {
+          "real_shop_purchase": {
+            "passed": true,
+            "observed": true
+          },
+          "purchase_total_price": {
+            "passed": true,
+            "observed": {
+              "spent": 500,
+              "expected": 500
+            }
+          },
+          "stat_MagicResist.FlatBonus": {
+            "passed": true,
+            "observed": {
+              "expected": 25,
+              "actual": 25
+            }
+          },
+          "real_shop_sale": {
+            "passed": true,
+            "observed": 0
+          },
+          "sale_official_presentation_tolerance": {
+            "passed": true,
+            "observed": {
+              "refund": 350,
+              "officialIntegerPresentation": 350,
+              "maxRoundingDifference": 0.51
+            }
+          },
+          "sale_restores_MagicResist.FlatBonus": {
+            "passed": true,
+            "observed": {
+              "expected": 0,
+              "actual": 0
+            }
+          }
+        },
+        "testedItem": {
+          "expectedStatDelta": {
+            "MagicResist.FlatBonus": 25
+          },
+          "officialGold": 500,
+          "officialSellGold": 350
+        }
+      }
+    },
+    {
+      "id": 1036,
+      "name": "Long Sword",
+      "status": "validated",
+      "expectedStatDelta": {
+        "AttackDamage.FlatBonus": 10.0
+      },
+      "unmappedReferenceStats": [],
+      "officialGold": 360,
+      "officialSellGold": 252,
+      "referenceDescription": "<stats>+10 Attack Damage</stats>",
+      "validation": {
+        "passed": true,
+        "checks": {
+          "real_shop_purchase": {
+            "passed": true,
+            "observed": true
+          },
+          "purchase_total_price": {
+            "passed": true,
+            "observed": {
+              "spent": 360,
+              "expected": 360
+            }
+          },
+          "stat_AttackDamage.FlatBonus": {
+            "passed": true,
+            "observed": {
+              "expected": 10,
+              "actual": 10
+            }
+          },
+          "real_shop_sale": {
+            "passed": true,
+            "observed": 0
+          },
+          "sale_official_presentation_tolerance": {
+            "passed": true,
+            "observed": {
+              "refund": 252,
+              "officialIntegerPresentation": 252,
+              "maxRoundingDifference": 0.51
+            }
+          },
+          "sale_restores_AttackDamage.FlatBonus": {
+            "passed": true,
+            "observed": {
+              "expected": 0,
+              "actual": 0
+            }
+          }
+        },
+        "testedItem": {
+          "expectedStatDelta": {
+            "AttackDamage.FlatBonus": 10
+          },
+          "officialGold": 360,
+          "officialSellGold": 252
+        }
+      }
+    },
+    {
+      "id": 1037,
+      "name": "Pickaxe",
+      "status": "validated",
+      "expectedStatDelta": {
+        "AttackDamage.FlatBonus": 25.0
+      },
+      "unmappedReferenceStats": [],
+      "officialGold": 875,
+      "officialSellGold": 613,
+      "referenceDescription": "<stats>+25 Attack Damage</stats>",
+      "validation": {
+        "passed": true,
+        "checks": {
+          "real_shop_purchase": {
+            "passed": true,
+            "observed": true
+          },
+          "purchase_total_price": {
+            "passed": true,
+            "observed": {
+              "spent": 875,
+              "expected": 875
+            }
+          },
+          "stat_AttackDamage.FlatBonus": {
+            "passed": true,
+            "observed": {
+              "expected": 25,
+              "actual": 25
+            }
+          },
+          "real_shop_sale": {
+            "passed": true,
+            "observed": 0
+          },
+          "sale_official_presentation_tolerance": {
+            "passed": true,
+            "observed": {
+              "refund": 612.5,
+              "officialIntegerPresentation": 613,
+              "maxRoundingDifference": 0.51
+            }
+          },
+          "sale_restores_AttackDamage.FlatBonus": {
+            "passed": true,
+            "observed": {
+              "expected": 0,
+              "actual": 0
+            }
+          }
+        },
+        "testedItem": {
+          "expectedStatDelta": {
+            "AttackDamage.FlatBonus": 25
+          },
+          "officialGold": 875,
+          "officialSellGold": 613
+        }
+      }
+    },
+    {
+      "id": 1038,
+      "name": "B. F. Sword",
+      "status": "validated",
+      "expectedStatDelta": {
+        "AttackDamage.FlatBonus": 50.0
+      },
+      "unmappedReferenceStats": [],
+      "officialGold": 1550,
+      "officialSellGold": 1085,
+      "referenceDescription": "<stats>+50 Attack Damage</stats>",
+      "validation": {
+        "passed": true,
+        "checks": {
+          "real_shop_purchase": {
+            "passed": true,
+            "observed": true
+          },
+          "purchase_total_price": {
+            "passed": true,
+            "observed": {
+              "spent": 1550,
+              "expected": 1550
+            }
+          },
+          "stat_AttackDamage.FlatBonus": {
+            "passed": true,
+            "observed": {
+              "expected": 50,
+              "actual": 50
+            }
+          },
+          "real_shop_sale": {
+            "passed": true,
+            "observed": 0
+          },
+          "sale_official_presentation_tolerance": {
+            "passed": true,
+            "observed": {
+              "refund": 1085,
+              "officialIntegerPresentation": 1085,
+              "maxRoundingDifference": 0.51
+            }
+          },
+          "sale_restores_AttackDamage.FlatBonus": {
+            "passed": true,
+            "observed": {
+              "expected": 0,
+              "actual": 0
+            }
+          }
+        },
+        "testedItem": {
+          "expectedStatDelta": {
+            "AttackDamage.FlatBonus": 50
+          },
+          "officialGold": 1550,
+          "officialSellGold": 1085
+        }
+      }
+    },
+    {
+      "id": 1039,
+      "name": "Hunter's Machete",
+      "status": "validated",
+      "expectedStatDelta": {},
+      "unmappedReferenceStats": [],
+      "officialGold": 400,
+      "officialSellGold": 160,
+      "referenceDescription": "<passive>Passive - Jungler: </passive> Deal 30 magic damage on hit to monsters over 2 seconds and gain 7 Health and 3 Mana per second while in combat with monsters.<br><br><groupLimit>Limited to 1 Jungle item</groupLimit>",
+      "validation": null
+    },
+    {
+      "id": 1042,
+      "name": "Dagger",
+      "status": "validated",
+      "expectedStatDelta": {
+        "AttackSpeedMultiplier.FlatBonus": 0.15
+      },
+      "unmappedReferenceStats": [],
+      "officialGold": 450,
+      "officialSellGold": 315,
+      "referenceDescription": "<stats>+15% Attack Speed</stats>",
+      "validation": {
+        "passed": true,
+        "checks": {
+          "real_shop_purchase": {
+            "passed": true,
+            "observed": true
+          },
+          "purchase_total_price": {
+            "passed": true,
+            "observed": {
+              "spent": 450,
+              "expected": 450
+            }
+          },
+          "stat_AttackSpeedMultiplier.FlatBonus": {
+            "passed": true,
+            "observed": {
+              "expected": 0.15,
+              "actual": 0.15000000596046448
+            }
+          },
+          "real_shop_sale": {
+            "passed": true,
+            "observed": 0
+          },
+          "sale_official_presentation_tolerance": {
+            "passed": true,
+            "observed": {
+              "refund": 315,
+              "officialIntegerPresentation": 315,
+              "maxRoundingDifference": 0.51
+            }
+          },
+          "sale_restores_AttackSpeedMultiplier.FlatBonus": {
+            "passed": true,
+            "observed": {
+              "expected": 0,
+              "actual": 0
+            }
+          }
+        },
+        "testedItem": {
+          "expectedStatDelta": {
+            "AttackSpeedMultiplier.FlatBonus": 0.15
+          },
+          "officialGold": 450,
+          "officialSellGold": 315
+        }
+      }
+    },
+    {
+      "id": 1043,
+      "name": "Recurve Bow",
+      "status": "validated",
+      "expectedStatDelta": {
+        "AttackSpeedMultiplier.FlatBonus": 0.3
+      },
+      "unmappedReferenceStats": [],
+      "officialGold": 900,
+      "officialSellGold": 630,
+      "referenceDescription": "<stats>+30% Attack Speed</stats>",
+      "validation": {
+        "passed": true,
+        "checks": {
+          "real_shop_purchase": {
+            "passed": true,
+            "observed": true
+          },
+          "purchase_total_price": {
+            "passed": true,
+            "observed": {
+              "spent": 900,
+              "expected": 900
+            }
+          },
+          "stat_AttackSpeedMultiplier.FlatBonus": {
+            "passed": true,
+            "observed": {
+              "expected": 0.3,
+              "actual": 0.30000001192092896
+            }
+          },
+          "real_shop_sale": {
+            "passed": true,
+            "observed": 0
+          },
+          "sale_official_presentation_tolerance": {
+            "passed": true,
+            "observed": {
+              "refund": 630,
+              "officialIntegerPresentation": 630,
+              "maxRoundingDifference": 0.51
+            }
+          },
+          "sale_restores_AttackSpeedMultiplier.FlatBonus": {
+            "passed": true,
+            "observed": {
+              "expected": 0,
+              "actual": 0
+            }
+          }
+        },
+        "testedItem": {
+          "expectedStatDelta": {
+            "AttackSpeedMultiplier.FlatBonus": 0.3
+          },
+          "officialGold": 900,
+          "officialSellGold": 630
+        }
+      }
+    },
+    {
+      "id": 1051,
+      "name": "Brawler's Gloves",
+      "status": "validated",
+      "expectedStatDelta": {
+        "CriticalChance.FlatBonus": 0.08
+      },
+      "unmappedReferenceStats": [],
+      "officialGold": 400,
+      "officialSellGold": 280,
+      "referenceDescription": "<stats>+8% Critical Strike Chance</stats>",
+      "validation": {
+        "passed": true,
+        "checks": {
+          "real_shop_purchase": {
+            "passed": true,
+            "observed": true
+          },
+          "purchase_total_price": {
+            "passed": true,
+            "observed": {
+              "spent": 400,
+              "expected": 400
+            }
+          },
+          "stat_CriticalChance.FlatBonus": {
+            "passed": true,
+            "observed": {
+              "expected": 0.08,
+              "actual": 0.07999999821186066
+            }
+          },
+          "real_shop_sale": {
+            "passed": true,
+            "observed": 0
+          },
+          "sale_official_presentation_tolerance": {
+            "passed": true,
+            "observed": {
+              "refund": 280,
+              "officialIntegerPresentation": 280,
+              "maxRoundingDifference": 0.51
+            }
+          },
+          "sale_restores_CriticalChance.FlatBonus": {
+            "passed": true,
+            "observed": {
+              "expected": 0,
+              "actual": 0
+            }
+          }
+        },
+        "testedItem": {
+          "expectedStatDelta": {
+            "CriticalChance.FlatBonus": 0.08
+          },
+          "officialGold": 400,
+          "officialSellGold": 280
+        }
+      }
+    },
+    {
+      "id": 1052,
+      "name": "Amplifying Tome",
+      "status": "validated",
+      "expectedStatDelta": {
+        "AbilityPower.FlatBonus": 20.0
+      },
+      "unmappedReferenceStats": [],
+      "officialGold": 435,
+      "officialSellGold": 305,
+      "referenceDescription": "<stats>+20 Ability Power</stats>",
+      "validation": {
+        "passed": true,
+        "checks": {
+          "real_shop_purchase": {
+            "passed": true,
+            "observed": true
+          },
+          "purchase_total_price": {
+            "passed": true,
+            "observed": {
+              "spent": 435,
+              "expected": 435
+            }
+          },
+          "stat_AbilityPower.FlatBonus": {
+            "passed": true,
+            "observed": {
+              "expected": 20,
+              "actual": 20
+            }
+          },
+          "real_shop_sale": {
+            "passed": true,
+            "observed": 0
+          },
+          "sale_official_presentation_tolerance": {
+            "passed": true,
+            "observed": {
+              "refund": 304.5,
+              "officialIntegerPresentation": 305,
+              "maxRoundingDifference": 0.51
+            }
+          },
+          "sale_restores_AbilityPower.FlatBonus": {
+            "passed": true,
+            "observed": {
+              "expected": 0,
+              "actual": 0
+            }
+          }
+        },
+        "testedItem": {
+          "expectedStatDelta": {
+            "AbilityPower.FlatBonus": 20
+          },
+          "officialGold": 435,
+          "officialSellGold": 305
+        }
+      }
+    },
+    {
+      "id": 1053,
+      "name": "Vampiric Scepter",
+      "status": "validated",
+      "expectedStatDelta": {
+        "AttackDamage.FlatBonus": 10.0,
+        "LifeSteal.FlatBonus": 0.08
+      },
+      "unmappedReferenceStats": [],
+      "officialGold": 800,
+      "officialSellGold": 560,
+      "referenceDescription": "<stats>+10 Attack Damage<br>+8% Life Steal</stats>",
+      "validation": {
+        "passed": true,
+        "checks": {
+          "real_shop_purchase": {
+            "passed": true,
+            "observed": true
+          },
+          "purchase_total_price": {
+            "passed": true,
+            "observed": {
+              "spent": 800,
+              "expected": 800
+            }
+          },
+          "stat_AttackDamage.FlatBonus": {
+            "passed": true,
+            "observed": {
+              "expected": 10,
+              "actual": 10
+            }
+          },
+          "stat_LifeSteal.FlatBonus": {
+            "passed": true,
+            "observed": {
+              "expected": 0.08,
+              "actual": 0.07999999821186066
+            }
+          },
+          "real_shop_sale": {
+            "passed": true,
+            "observed": 0
+          },
+          "sale_official_presentation_tolerance": {
+            "passed": true,
+            "observed": {
+              "refund": 560,
+              "officialIntegerPresentation": 560,
+              "maxRoundingDifference": 0.51
+            }
+          },
+          "sale_restores_AttackDamage.FlatBonus": {
+            "passed": true,
+            "observed": {
+              "expected": 0,
+              "actual": 0
+            }
+          },
+          "sale_restores_LifeSteal.FlatBonus": {
+            "passed": true,
+            "observed": {
+              "expected": 0,
+              "actual": 0
+            }
+          }
+        },
+        "testedItem": {
+          "expectedStatDelta": {
+            "AttackDamage.FlatBonus": 10,
+            "LifeSteal.FlatBonus": 0.08
+          },
+          "officialGold": 800,
+          "officialSellGold": 560
+        }
+      }
+    },
+    {
+      "id": 1055,
+      "name": "Doran's Blade",
+      "status": "validated",
+      "expectedStatDelta": {
+        "AttackDamage.FlatBonus": 7.0,
+        "LifeSteal.FlatBonus": 0.03,
+        "HealthPoints.FlatBonus": 70.0
+      },
+      "unmappedReferenceStats": [],
+      "officialGold": 440,
+      "officialSellGold": 176,
+      "referenceDescription": "<stats>+70 Health<br>+7 Attack Damage<br>+3% Life Steal</stats>",
+      "validation": {
+        "passed": true,
+        "checks": {
+          "real_shop_purchase": {
+            "passed": true,
+            "observed": true
+          },
+          "purchase_total_price": {
+            "passed": true,
+            "observed": {
+              "spent": 440,
+              "expected": 440
+            }
+          },
+          "stat_HealthPoints.FlatBonus": {
+            "passed": true,
+            "observed": {
+              "expected": 70,
+              "actual": 70
+            }
+          },
+          "stat_AttackDamage.FlatBonus": {
+            "passed": true,
+            "observed": {
+              "expected": 7,
+              "actual": 7
+            }
+          },
+          "stat_LifeSteal.FlatBonus": {
+            "passed": true,
+            "observed": {
+              "expected": 0.03,
+              "actual": 0.029999999329447746
+            }
+          },
+          "real_shop_sale": {
+            "passed": true,
+            "observed": 0
+          },
+          "sale_official_presentation_tolerance": {
+            "passed": true,
+            "observed": {
+              "refund": 176,
+              "officialIntegerPresentation": 176,
+              "maxRoundingDifference": 0.51
+            }
+          },
+          "sale_restores_HealthPoints.FlatBonus": {
+            "passed": true,
+            "observed": {
+              "expected": 0,
+              "actual": 0
+            }
+          },
+          "sale_restores_AttackDamage.FlatBonus": {
+            "passed": true,
+            "observed": {
+              "expected": 0,
+              "actual": 0
+            }
+          },
+          "sale_restores_LifeSteal.FlatBonus": {
+            "passed": true,
+            "observed": {
+              "expected": 0,
+              "actual": 0
+            }
+          }
+        },
+        "testedItem": {
+          "expectedStatDelta": {
+            "HealthPoints.FlatBonus": 70,
+            "AttackDamage.FlatBonus": 7,
+            "LifeSteal.FlatBonus": 0.03
+          },
+          "officialGold": 440,
+          "officialSellGold": 176
+        }
+      }
+    },
+    {
+      "id": 1056,
+      "name": "Doran's Ring",
+      "status": "validated",
+      "expectedStatDelta": {
+        "AbilityPower.FlatBonus": 15.0,
+        "ManaRegeneration.FlatBonus": 0.6,
+        "HealthPoints.FlatBonus": 60.0
+      },
+      "unmappedReferenceStats": [],
+      "officialGold": 400,
+      "officialSellGold": 160,
+      "referenceDescription": "<stats>+60 Health<br>+15 Ability Power</stats><br><passive>Passive:</passive> +3 Mana Regen per 5 seconds.<br><passive>Passive:</passive> Restores 4 Mana upon killing a unit.",
+      "validation": {
+        "passed": true,
+        "checks": {
+          "real_shop_purchase": {
+            "passed": true,
+            "observed": true
+          },
+          "purchase_total_price": {
+            "passed": true,
+            "observed": {
+              "spent": 400,
+              "expected": 400
+            }
+          },
+          "stat_HealthPoints.FlatBonus": {
+            "passed": true,
+            "observed": {
+              "expected": 60,
+              "actual": 60
+            }
+          },
+          "stat_AbilityPower.FlatBonus": {
+            "passed": true,
+            "observed": {
+              "expected": 15,
+              "actual": 15
+            }
+          },
+          "stat_ManaRegeneration.FlatBonus": {
+            "passed": true,
+            "observed": {
+              "expected": 0.6,
+              "actual": 0.6000000238418579
+            }
+          },
+          "real_shop_sale": {
+            "passed": true,
+            "observed": 0
+          },
+          "sale_official_presentation_tolerance": {
+            "passed": true,
+            "observed": {
+              "refund": 160,
+              "officialIntegerPresentation": 160,
+              "maxRoundingDifference": 0.51
+            }
+          },
+          "sale_restores_HealthPoints.FlatBonus": {
+            "passed": true,
+            "observed": {
+              "expected": 0,
+              "actual": 0
+            }
+          },
+          "sale_restores_AbilityPower.FlatBonus": {
+            "passed": true,
+            "observed": {
+              "expected": 0,
+              "actual": 0
+            }
+          },
+          "sale_restores_ManaRegeneration.FlatBonus": {
+            "passed": true,
+            "observed": {
+              "expected": 0,
+              "actual": 0
+            }
+          },
+          "ring_real_kill_restores4mana": {
+            "passed": true,
+            "observed": {
+              "mana": 4,
+              "max": 334,
+              "IsDead": true,
+              "health": 0,
+              "kills": 1,
+              "items": [
+                1056
+              ]
+            }
+          }
+        },
+        "testedItem": {
+          "expectedStatDelta": {
+            "HealthPoints.FlatBonus": 60,
+            "AbilityPower.FlatBonus": 15,
+            "ManaRegeneration.FlatBonus": 0.6
+          },
+          "officialGold": 400,
+          "officialSellGold": 160
+        }
+      }
+    },
+    {
+      "id": 1058,
+      "name": "Needlessly Large Rod",
+      "status": "validated",
+      "expectedStatDelta": {
+        "AbilityPower.FlatBonus": 80.0
+      },
+      "unmappedReferenceStats": [],
+      "officialGold": 1600,
+      "officialSellGold": 1120,
+      "referenceDescription": "<stats>+80 Ability Power</stats>",
+      "validation": {
+        "passed": true,
+        "checks": {
+          "real_shop_purchase": {
+            "passed": true,
+            "observed": true
+          },
+          "purchase_total_price": {
+            "passed": true,
+            "observed": {
+              "spent": 1600,
+              "expected": 1600
+            }
+          },
+          "stat_AbilityPower.FlatBonus": {
+            "passed": true,
+            "observed": {
+              "expected": 80,
+              "actual": 80
+            }
+          },
+          "real_shop_sale": {
+            "passed": true,
+            "observed": 0
+          },
+          "sale_official_presentation_tolerance": {
+            "passed": true,
+            "observed": {
+              "refund": 1120,
+              "officialIntegerPresentation": 1120,
+              "maxRoundingDifference": 0.51
+            }
+          },
+          "sale_restores_AbilityPower.FlatBonus": {
+            "passed": true,
+            "observed": {
+              "expected": 0,
+              "actual": 0
+            }
+          }
+        },
+        "testedItem": {
+          "expectedStatDelta": {
+            "AbilityPower.FlatBonus": 80
+          },
+          "officialGold": 1600,
+          "officialSellGold": 1120
+        }
+      }
+    },
+    {
+      "id": 2003,
+      "name": "Health Potion",
+      "status": "validated",
+      "expectedStatDelta": {},
+      "unmappedReferenceStats": [],
+      "officialGold": 35,
+      "officialSellGold": 14,
+      "referenceDescription": "<groupLimit>Limited to 5 at one time.</groupLimit><br><br><consumable>Click to Consume:</consumable> Restores 150 Health over 15 seconds.",
+      "validation": {
+        "passed": true,
+        "checks": {
+          "real_shop_purchase": {
+            "passed": true,
+            "observed": true
+          },
+          "purchase_total_price": {
+            "passed": true,
+            "observed": {
+              "spent": 35,
+              "expected": 35
+            }
+          },
+          "real_shop_sale": {
+            "passed": true,
+            "observed": 0
+          },
+          "sale_official_presentation_tolerance": {
+            "passed": true,
+            "observed": {
+              "refund": 14,
+              "officialIntegerPresentation": 14,
+              "maxRoundingDifference": 0.51
+            }
+          },
+          "potion_real_cast": {
+            "passed": true,
+            "observed": "RegenerationPotion"
+          },
+          "potion_consumed": {
+            "passed": true,
+            "observed": 0
+          },
+          "potion_restores_over15s": {
+            "passed": true,
+            "observed": {
+              "restored": 150,
+              "expected": 150
+            }
+          },
+          "potion_regen_removed": {
+            "passed": true,
+            "observed": 0
+          },
+          "aligned_potion_purchase": {
+            "passed": true,
+            "observed": 2003
+          },
+          "aligned_potion_cast": {
+            "passed": true,
+            "observed": 16000
+          },
+          "aligned_potion_bounded500ms_quantization": {
+            "passed": true,
+            "observed": {
+              "restored": 145,
+              "officialTotal": 150,
+              "maxSamplingShortfall": 5,
+              "resourceTickMs": 500
+            }
+          }
+        },
+        "testedItem": {
+          "expectedStatDelta": {},
+          "officialGold": 35,
+          "officialSellGold": 14
+        }
+      }
+    },
+    {
+      "id": 2004,
+      "name": "Mana Potion",
+      "status": "validated",
+      "expectedStatDelta": {},
+      "unmappedReferenceStats": [],
+      "officialGold": 35,
+      "officialSellGold": 14,
+      "referenceDescription": "<groupLimit>Limited to 5 at one time.</groupLimit><br><br><consumable>Click to Consume:</consumable> Restores 100 Mana over 15 seconds.",
+      "validation": {
+        "passed": true,
+        "checks": {
+          "real_shop_purchase": {
+            "passed": true,
+            "observed": true
+          },
+          "purchase_total_price": {
+            "passed": true,
+            "observed": {
+              "spent": 35,
+              "expected": 35
+            }
+          },
+          "real_shop_sale": {
+            "passed": true,
+            "observed": 0
+          },
+          "sale_official_presentation_tolerance": {
+            "passed": true,
+            "observed": {
+              "refund": 14,
+              "officialIntegerPresentation": 14,
+              "maxRoundingDifference": 0.51
+            }
+          },
+          "potion_real_cast": {
+            "passed": true,
+            "observed": "FlaskOfCrystalWater"
+          },
+          "potion_consumed": {
+            "passed": true,
+            "observed": 0
+          },
+          "potion_restores_over15s": {
+            "passed": true,
+            "observed": {
+              "restored": 100.00073,
+              "expected": 100
+            }
+          },
+          "potion_regen_removed": {
+            "passed": true,
+            "observed": 0
+          },
+          "aligned_potion_purchase": {
+            "passed": true,
+            "observed": 2004
+          },
+          "aligned_potion_cast": {
+            "passed": true,
+            "observed": 47500
+          },
+          "aligned_potion_bounded500ms_quantization": {
+            "passed": true,
+            "observed": {
+              "restored": 96.66736,
+              "officialTotal": 100,
+              "maxSamplingShortfall": 3.3333333,
+              "resourceTickMs": 500
+            }
+          }
+        },
+        "testedItem": {
+          "expectedStatDelta": {},
+          "officialGold": 35,
+          "officialSellGold": 14
+        }
+      }
+    },
+    {
+      "id": 2043,
+      "name": "Vision Ward",
+      "status": "validated",
+      "expectedStatDelta": {},
+      "unmappedReferenceStats": [],
+      "officialGold": 100,
+      "officialSellGold": 40,
+      "referenceDescription": "<groupLimit>Can only carry 2 Vision Wards in inventory.</groupLimit><br><br><consumable>Click to Consume:</consumable> Places a visible ward that reveals the surrounding area and invisible units in the area until killed. Limit 1 <font color='#BBFFFF'>Vision Ward</font> on the map per player.<br><br><i>(Revealing a ward in this manner grants a portion of the gold reward when that unit is killed.)</i>",
+      "validation": null
+    },
+    {
+      "id": 2044,
+      "name": "Stealth Ward",
+      "status": "validated",
+      "expectedStatDelta": {},
+      "unmappedReferenceStats": [],
+      "officialGold": 75,
+      "officialSellGold": 30,
+      "referenceDescription": "<groupLimit>Can only carry 3 Stealth Wards in inventory.</groupLimit><br><br><consumable>Click to Consume:</consumable> Places an invisible ward that reveals the surrounding area for 3 minutes. Limit 3 <font color='#BBFFFF'>Stealth Wards</font> on the map per player.",
+      "validation": null
+    },
+    {
+      "id": 2045,
+      "name": "Ruby Sightstone",
+      "status": "validated",
+      "expectedStatDelta": {
+        "HealthPoints.FlatBonus": 400.0
+      },
+      "unmappedReferenceStats": [],
+      "officialGold": 1600,
+      "officialSellGold": 640,
+      "referenceDescription": "<stats>+400 Health</stats><br><br><unique>UNIQUE Passive - Ward Refresh:</unique> Holds 5 charges and refills upon visiting the shop.<br><active>UNIQUE Active - Ghost Ward:</active> Consumes a charge to place a <font color='#BBFFFF'>Stealth Ward</font> that reveals the surrounding area for 3 minutes. A player may only have 3 <font color='#BBFFFF'>Stealth Wards</font> on the map at one time.<br><br><i>(Unique Passives with the same name don't stack.)</i>",
+      "validation": null
+    },
+    {
+      "id": 2049,
+      "name": "Sightstone",
+      "status": "validated",
+      "expectedStatDelta": {
+        "HealthPoints.FlatBonus": 150.0
+      },
+      "unmappedReferenceStats": [],
+      "officialGold": 800,
+      "officialSellGold": 320,
+      "referenceDescription": "<stats>+150 Health</stats><br><br><unique>UNIQUE Passive - Ward Refresh:</unique> Holds 4 charges and refills upon visiting the shop.<br><active>UNIQUE Active - Ghost Ward:</active> Consumes a charge to place a <font color='#BBFFFF'>Stealth Ward</font> that reveals the surrounding area for 3 minutes. A player may only have 3 <font color='#BBFFFF'>Stealth Wards</font> on the map at one time.<br><br><i>(Unique Passives with the same name don't stack.)</i>",
+      "validation": null
+    },
+    {
+      "id": 3006,
+      "name": "Berserker's Greaves",
+      "status": "validated",
+      "expectedStatDelta": {
+        "AttackSpeedMultiplier.FlatBonus": 0.25,
+        "MoveSpeed.FlatBonus": 45.0
+      },
+      "unmappedReferenceStats": [],
+      "officialGold": 1000,
+      "officialSellGold": 700,
+      "referenceDescription": "<stats> +25% Attack Speed</stats><br><br><unique>UNIQUE Passive - Enhanced Movement:</unique> +45 Movement Speed<br><br><i>(Unique Passives with the same name don't stack.)</i>",
+      "validation": {
+        "passed": true,
+        "checks": {
+          "real_shop_purchase": {
+            "passed": true,
+            "observed": true
+          },
+          "purchase_total_price": {
+            "passed": true,
+            "observed": {
+              "spent": 1000,
+              "expected": 1000
+            }
+          },
+          "stat_AttackSpeedMultiplier.FlatBonus": {
+            "passed": true,
+            "observed": {
+              "expected": 0.25,
+              "actual": 0.25
+            }
+          },
+          "stat_MoveSpeed.FlatBonus": {
+            "passed": true,
+            "observed": {
+              "expected": 45,
+              "actual": 45
+            }
+          },
+          "real_shop_sale": {
+            "passed": true,
+            "observed": 0
+          },
+          "sale_official_presentation_tolerance": {
+            "passed": true,
+            "observed": {
+              "refund": 700,
+              "officialIntegerPresentation": 700,
+              "maxRoundingDifference": 0.51
+            }
+          },
+          "sale_restores_AttackSpeedMultiplier.FlatBonus": {
+            "passed": true,
+            "observed": {
+              "expected": 0,
+              "actual": 0
+            }
+          },
+          "sale_restores_MoveSpeed.FlatBonus": {
+            "passed": true,
+            "observed": {
+              "expected": 0,
+              "actual": 0
+            }
+          }
+        },
+        "testedItem": {
+          "expectedStatDelta": {
+            "AttackSpeedMultiplier.FlatBonus": 0.25,
+            "MoveSpeed.FlatBonus": 45
+          },
+          "officialGold": 1000,
+          "officialSellGold": 700
+        }
+      }
+    },
+    {
+      "id": 3020,
+      "name": "Sorcerer's Shoes",
+      "status": "validated",
+      "expectedStatDelta": {
+        "MoveSpeed.FlatBonus": 45.0,
+        "MagicPenetration.FlatBonus": 15.0
+      },
+      "unmappedReferenceStats": [],
+      "officialGold": 1100,
+      "officialSellGold": 770,
+      "referenceDescription": "<stats>+15 Magic Penetration</stats><br><br><unique>UNIQUE Passive - Enhanced Movement:</unique> +45 Movement Speed<br><br><i>(Magic Penetration: Magic damage is increased by ignoring an amount of the target's Magic Resist equal to Magic Penetration.)</i><br><br><i>(Unique Passives with the same name don't stack.)</i>",
+      "validation": {
+        "passed": true,
+        "checks": {
+          "real_shop_purchase": {
+            "passed": true,
+            "observed": true
+          },
+          "purchase_total_price": {
+            "passed": true,
+            "observed": {
+              "spent": 1100,
+              "expected": 1100
+            }
+          },
+          "stat_MoveSpeed.FlatBonus": {
+            "passed": true,
+            "observed": {
+              "expected": 45,
+              "actual": 45
+            }
+          },
+          "stat_MagicPenetration.FlatBonus": {
+            "passed": true,
+            "observed": {
+              "expected": 15,
+              "actual": 15
+            }
+          },
+          "real_shop_sale": {
+            "passed": true,
+            "observed": 0
+          },
+          "sale_official_presentation_tolerance": {
+            "passed": true,
+            "observed": {
+              "refund": 770,
+              "officialIntegerPresentation": 770,
+              "maxRoundingDifference": 0.51
+            }
+          },
+          "sale_restores_MoveSpeed.FlatBonus": {
+            "passed": true,
+            "observed": {
+              "expected": 0,
+              "actual": 0
+            }
+          },
+          "sale_restores_MagicPenetration.FlatBonus": {
+            "passed": true,
+            "observed": {
+              "expected": 0,
+              "actual": 0
+            }
+          }
+        },
+        "testedItem": {
+          "expectedStatDelta": {
+            "MoveSpeed.FlatBonus": 45,
+            "MagicPenetration.FlatBonus": 15
+          },
+          "officialGold": 1100,
+          "officialSellGold": 770
+        }
+      }
+    },
+    {
+      "id": 3024,
+      "name": "Glacial Shroud",
+      "status": "validated",
+      "expectedStatDelta": {
+        "Armor.FlatBonus": 20.0,
+        "ManaPoints.FlatBonus": 250.0,
+        "CooldownReduction.Total": 0.1
+      },
+      "unmappedReferenceStats": [],
+      "officialGold": 950,
+      "officialSellGold": 665,
+      "referenceDescription": "<stats>+250 Mana<br>+20 Armor</stats><br><br><unique>UNIQUE Passive:</unique> +10% Cooldown Reduction",
+      "validation": {
+        "passed": true,
+        "checks": {
+          "real_shop_purchase": {
+            "passed": true,
+            "observed": true
+          },
+          "purchase_total_price": {
+            "passed": true,
+            "observed": {
+              "spent": 950,
+              "expected": 950
+            }
+          },
+          "stat_CooldownReduction.Total": {
+            "passed": true,
+            "observed": {
+              "expected": 0.1,
+              "actual": 0.10000000149011612
+            }
+          },
+          "stat_Armor.FlatBonus": {
+            "passed": true,
+            "observed": {
+              "expected": 20,
+              "actual": 20
+            }
+          },
+          "stat_ManaPoints.FlatBonus": {
+            "passed": true,
+            "observed": {
+              "expected": 250,
+              "actual": 250
+            }
+          },
+          "real_shop_sale": {
+            "passed": true,
+            "observed": 0
+          },
+          "sale_official_presentation_tolerance": {
+            "passed": true,
+            "observed": {
+              "refund": 665,
+              "officialIntegerPresentation": 665,
+              "maxRoundingDifference": 0.51
+            }
+          },
+          "sale_restores_CooldownReduction.Total": {
+            "passed": true,
+            "observed": {
+              "expected": 0,
+              "actual": 0
+            }
+          },
+          "sale_restores_Armor.FlatBonus": {
+            "passed": true,
+            "observed": {
+              "expected": 0,
+              "actual": 0
+            }
+          },
+          "sale_restores_ManaPoints.FlatBonus": {
+            "passed": true,
+            "observed": {
+              "expected": 0,
+              "actual": 0
+            }
+          }
+        },
+        "testedItem": {
+          "expectedStatDelta": {
+            "CooldownReduction.Total": 0.1,
+            "Armor.FlatBonus": 20,
+            "ManaPoints.FlatBonus": 250
+          },
+          "officialGold": 950,
+          "officialSellGold": 665
+        }
+      }
+    },
+    {
+      "id": 3031,
+      "name": "Infinity Edge",
+      "status": "validated",
+      "expectedStatDelta": {
+        "AttackDamage.FlatBonus": 80.0,
+        "CriticalChance.FlatBonus": 0.25,
+        "CriticalDamage.FlatBonus": 0.5
+      },
+      "unmappedReferenceStats": [],
+      "officialGold": 3800,
+      "officialSellGold": 2660,
+      "referenceDescription": "<stats>+80 Attack Damage<br>+25% Critical Strike Chance</stats><br><br><unique>UNIQUE Passive:</unique> Critical strikes deal 250% damage instead of 200%.",
+      "validation": {
+        "passed": true,
+        "checks": {
+          "real_shop_purchase": {
+            "passed": true,
+            "observed": true
+          },
+          "purchase_total_price": {
+            "passed": true,
+            "observed": {
+              "spent": 3800,
+              "expected": 3800
+            }
+          },
+          "stat_CriticalChance.FlatBonus": {
+            "passed": true,
+            "observed": {
+              "expected": 0.25,
+              "actual": 0.25
+            }
+          },
+          "stat_AttackDamage.FlatBonus": {
+            "passed": true,
+            "observed": {
+              "expected": 80,
+              "actual": 80
+            }
+          },
+          "stat_CriticalDamage.FlatBonus": {
+            "passed": true,
+            "observed": {
+              "expected": 0.5,
+              "actual": 0.5
+            }
+          },
+          "real_shop_sale": {
+            "passed": true,
+            "observed": 0
+          },
+          "sale_official_presentation_tolerance": {
+            "passed": true,
+            "observed": {
+              "refund": 2660,
+              "officialIntegerPresentation": 2660,
+              "maxRoundingDifference": 0.51
+            }
+          },
+          "sale_restores_CriticalChance.FlatBonus": {
+            "passed": true,
+            "observed": {
+              "expected": 0,
+              "actual": 0
+            }
+          },
+          "sale_restores_AttackDamage.FlatBonus": {
+            "passed": true,
+            "observed": {
+              "expected": 0,
+              "actual": 0
+            }
+          },
+          "sale_restores_CriticalDamage.FlatBonus": {
+            "passed": true,
+            "observed": {
+              "expected": 0,
+              "actual": 0
+            }
+          },
+          "infinity_unique_copies": {
+            "passed": true,
+            "observed": 0.5
+          },
+          "infinity_unique_survives_remove": {
+            "passed": true,
+            "observed": 0.5
+          }
+        },
+        "testedItem": {
+          "expectedStatDelta": {
+            "CriticalChance.FlatBonus": 0.25,
+            "AttackDamage.FlatBonus": 80,
+            "CriticalDamage.FlatBonus": 0.5
+          },
+          "officialGold": 3800,
+          "officialSellGold": 2660
+        }
+      }
+    },
+    {
+      "id": 3035,
+      "name": "Last Whisper",
+      "status": "validated",
+      "expectedStatDelta": {
+        "AttackDamage.FlatBonus": 40.0,
+        "ArmorPenetration.PercentBonus": 0.35
+      },
+      "unmappedReferenceStats": [],
+      "officialGold": 2300,
+      "officialSellGold": 1610,
+      "referenceDescription": "<stats>+40 Attack Damage</stats><br><br><unique>UNIQUE Passive:</unique> Physical damage ignores 35% of the target's Armor (applies before Armor Penetration).",
+      "validation": {
+        "passed": true,
+        "checks": {
+          "real_shop_purchase": {
+            "passed": true,
+            "observed": true
+          },
+          "purchase_total_price": {
+            "passed": true,
+            "observed": {
+              "spent": 2300,
+              "expected": 2300
+            }
+          },
+          "stat_AttackDamage.FlatBonus": {
+            "passed": true,
+            "observed": {
+              "expected": 40,
+              "actual": 40
+            }
+          },
+          "stat_ArmorPenetration.PercentBonus": {
+            "passed": true,
+            "observed": {
+              "expected": 0.35,
+              "actual": 0.3499999940395355
+            }
+          },
+          "real_shop_sale": {
+            "passed": true,
+            "observed": 0
+          },
+          "sale_official_presentation_tolerance": {
+            "passed": true,
+            "observed": {
+              "refund": 1610,
+              "officialIntegerPresentation": 1610,
+              "maxRoundingDifference": 0.51
+            }
+          },
+          "sale_restores_AttackDamage.FlatBonus": {
+            "passed": true,
+            "observed": {
+              "expected": 0,
+              "actual": 0
+            }
+          },
+          "sale_restores_ArmorPenetration.PercentBonus": {
+            "passed": true,
+            "observed": {
+              "expected": 0,
+              "actual": 0
+            }
+          }
+        },
+        "testedItem": {
+          "expectedStatDelta": {
+            "AttackDamage.FlatBonus": 40,
+            "ArmorPenetration.PercentBonus": 0.35
+          },
+          "officialGold": 2300,
+          "officialSellGold": 1610
+        }
+      }
+    },
+    {
+      "id": 3046,
+      "name": "Phantom Dancer",
+      "status": "validated",
+      "expectedStatDelta": {
+        "AttackSpeedMultiplier.FlatBonus": 0.5,
+        "MoveSpeed.PercentBonus": 0.05,
+        "CriticalChance.FlatBonus": 0.3
+      },
+      "unmappedReferenceStats": [],
+      "officialGold": 2800,
+      "officialSellGold": 1960,
+      "referenceDescription": "<stats>+50% Attack Speed<br>+30% Critical Strike Chance<br>+5% Movement Speed</stats><br><br><unique>UNIQUE Passive:</unique> Champion can move through units.",
+      "validation": null
+    },
+    {
+      "id": 3057,
+      "name": "Sheen",
+      "status": "validated",
+      "expectedStatDelta": {
+        "ManaPoints.FlatBonus": 200.0,
+        "AbilityPower.FlatBonus": 25.0
+      },
+      "unmappedReferenceStats": [],
+      "officialGold": 1200,
+      "officialSellGold": 840,
+      "referenceDescription": "<stats>+200 Mana<br>+25 Ability Power</stats><br><br><unique>UNIQUE Passive - Spellblade:</unique> After using an ability, the next basic attack deals bonus physical damage equal to 100% base Attack Damage on hit (1.5 second cooldown).<br><br><i>(Unique Passives with the same name don't stack.)</i>",
+      "validation": null
+    },
+    {
+      "id": 3067,
+      "name": "Kindlegem",
+      "status": "validated",
+      "expectedStatDelta": {
+        "CooldownReduction.Total": 0.1,
+        "HealthPoints.FlatBonus": 200.0
+      },
+      "unmappedReferenceStats": [],
+      "officialGold": 850,
+      "officialSellGold": 595,
+      "referenceDescription": "<stats>+200 Health  </stats><br><br><unique>UNIQUE Passive:</unique> +10% Cooldown Reduction",
+      "validation": {
+        "passed": true,
+        "checks": {
+          "real_shop_purchase": {
+            "passed": true,
+            "observed": true
+          },
+          "purchase_total_price": {
+            "passed": true,
+            "observed": {
+              "spent": 850,
+              "expected": 850
+            }
+          },
+          "stat_CooldownReduction.Total": {
+            "passed": true,
+            "observed": {
+              "expected": 0.1,
+              "actual": 0.10000000149011612
+            }
+          },
+          "stat_HealthPoints.FlatBonus": {
+            "passed": true,
+            "observed": {
+              "expected": 200,
+              "actual": 200
+            }
+          },
+          "real_shop_sale": {
+            "passed": true,
+            "observed": 0
+          },
+          "sale_official_presentation_tolerance": {
+            "passed": true,
+            "observed": {
+              "refund": 595,
+              "officialIntegerPresentation": 595,
+              "maxRoundingDifference": 0.51
+            }
+          },
+          "sale_restores_CooldownReduction.Total": {
+            "passed": true,
+            "observed": {
+              "expected": 0,
+              "actual": 0
+            }
+          },
+          "sale_restores_HealthPoints.FlatBonus": {
+            "passed": true,
+            "observed": {
+              "expected": 0,
+              "actual": 0
+            }
+          }
+        },
+        "testedItem": {
+          "expectedStatDelta": {
+            "CooldownReduction.Total": 0.1,
+            "HealthPoints.FlatBonus": 200
+          },
+          "officialGold": 850,
+          "officialSellGold": 595
+        }
+      }
+    },
+    {
+      "id": 3069,
+      "name": "Talisman of Ascension",
+      "status": "validated",
+      "expectedStatDelta": {},
+      "unmappedReferenceStats": [],
+      "officialGold": 2100,
+      "officialSellGold": 840,
+      "referenceDescription": "<stats>+100% Base Health Regen <br>+100% Base Mana Regen <br>+20 Movement Speed<br>+10% Cooldown Reduction<br>+2 Gold per 10 seconds</stats><br><br><unique>UNIQUE Passive - Favor:</unique> Being near a minion death without dealing the killing blow grants 3 Gold and 10 Health.<br><active>UNIQUE Active:</active> Grants nearby allies +40% Movement Speed for 3 seconds (60 second cooldown).<br><br><groupLimit>Limited to 1 Gold Income item</groupLimit><br><br><i><font color='#447777'>''Praise the sun.'' - Historian Shurelya, 22 September, 25 CLE</font></i><br><br>",
+      "validation": null
+    },
+    {
+      "id": 3086,
+      "name": "Zeal",
+      "status": "validated",
+      "expectedStatDelta": {
+        "AttackSpeedMultiplier.FlatBonus": 0.2,
+        "MoveSpeed.PercentBonus": 0.05,
+        "CriticalChance.FlatBonus": 0.1
+      },
+      "unmappedReferenceStats": [],
+      "officialGold": 1100,
+      "officialSellGold": 770,
+      "referenceDescription": "<stats>+20% Attack Speed<br>+10% Critical Strike Chance<br>+5% Movement Speed</stats>",
+      "validation": {
+        "passed": true,
+        "checks": {
+          "real_shop_purchase": {
+            "passed": true,
+            "observed": true
+          },
+          "purchase_total_price": {
+            "passed": true,
+            "observed": {
+              "spent": 1100,
+              "expected": 1100
+            }
+          },
+          "stat_CriticalChance.FlatBonus": {
+            "passed": true,
+            "observed": {
+              "expected": 0.1,
+              "actual": 0.10000000149011612
+            }
+          },
+          "stat_AttackSpeedMultiplier.FlatBonus": {
+            "passed": true,
+            "observed": {
+              "expected": 0.2,
+              "actual": 0.20000000298023224
+            }
+          },
+          "stat_MoveSpeed.PercentBonus": {
+            "passed": true,
+            "observed": {
+              "expected": 0.05,
+              "actual": 0.05000000074505806
+            }
+          },
+          "real_shop_sale": {
+            "passed": true,
+            "observed": 0
+          },
+          "sale_official_presentation_tolerance": {
+            "passed": true,
+            "observed": {
+              "refund": 770,
+              "officialIntegerPresentation": 770,
+              "maxRoundingDifference": 0.51
+            }
+          },
+          "sale_restores_CriticalChance.FlatBonus": {
+            "passed": true,
+            "observed": {
+              "expected": 0,
+              "actual": 0
+            }
+          },
+          "sale_restores_AttackSpeedMultiplier.FlatBonus": {
+            "passed": true,
+            "observed": {
+              "expected": 0,
+              "actual": 0
+            }
+          },
+          "sale_restores_MoveSpeed.PercentBonus": {
+            "passed": true,
+            "observed": {
+              "expected": 0,
+              "actual": 0
+            }
+          }
+        },
+        "testedItem": {
+          "expectedStatDelta": {
+            "CriticalChance.FlatBonus": 0.1,
+            "AttackSpeedMultiplier.FlatBonus": 0.2,
+            "MoveSpeed.PercentBonus": 0.05
+          },
+          "officialGold": 1100,
+          "officialSellGold": 770
+        }
+      }
+    },
+    {
+      "id": 3089,
+      "name": "Rabadon's Deathcap",
+      "status": "validated",
+      "expectedStatDelta": {
+        "AbilityPower.FlatBonus": 120.0,
+        "AbilityPower.PercentBonus": 0.3
+      },
+      "unmappedReferenceStats": [],
+      "officialGold": 3300,
+      "officialSellGold": 2310,
+      "referenceDescription": "<stats>+120 Ability Power  </stats><br><br><unique>UNIQUE Passive:</unique> Increases Ability Power by 30%.",
+      "validation": {
+        "passed": true,
+        "checks": {
+          "real_shop_purchase": {
+            "passed": true,
+            "observed": true
+          },
+          "purchase_total_price": {
+            "passed": true,
+            "observed": {
+              "spent": 3300,
+              "expected": 3300
+            }
+          },
+          "stat_AbilityPower.FlatBonus": {
+            "passed": true,
+            "observed": {
+              "expected": 120,
+              "actual": 120
+            }
+          },
+          "stat_AbilityPower.PercentBonus": {
+            "passed": true,
+            "observed": {
+              "expected": 0.3,
+              "actual": 0.30000001192092896
+            }
+          },
+          "real_shop_sale": {
+            "passed": true,
+            "observed": 0
+          },
+          "sale_official_presentation_tolerance": {
+            "passed": true,
+            "observed": {
+              "refund": 2310,
+              "officialIntegerPresentation": 2310,
+              "maxRoundingDifference": 0.51
+            }
+          },
+          "sale_restores_AbilityPower.FlatBonus": {
+            "passed": true,
+            "observed": {
+              "expected": 0,
+              "actual": 0
+            }
+          },
+          "sale_restores_AbilityPower.PercentBonus": {
+            "passed": true,
+            "observed": {
+              "expected": 0,
+              "actual": 0
+            }
+          },
+          "rabadon_amplifies_base_plus_item": {
+            "passed": true,
+            "observed": 220.99998
+          }
+        },
+        "testedItem": {
+          "expectedStatDelta": {
+            "AbilityPower.FlatBonus": 120,
+            "AbilityPower.PercentBonus": 0.3
+          },
+          "officialGold": 3300,
+          "officialSellGold": 2310
+        }
+      }
+    },
+    {
+      "id": 3096,
+      "name": "Nomad's Medallion",
+      "status": "validated",
+      "expectedStatDelta": {},
+      "unmappedReferenceStats": [],
+      "officialGold": 865,
+      "officialSellGold": 346,
+      "referenceDescription": "<stats>+25% Base Health Regen <br>+25% Base Mana Regen <br>+10 Movement Speed<br>+2 Gold per 10 seconds</stats><br><br><unique>UNIQUE Passive - Favor:</unique> Being near a minion death without dealing the killing blow grants 3 Gold and 5 Health.<br><br><groupLimit>Limited to 1 Gold Income item</groupLimit><br><br><i><font color='#447777'>''The medallion shines with the glory of a thousand voices when exposed to the sun.'' - Historian Shurelya, 22 June, 24 CLE</font></i><br><br>",
+      "validation": null
+    },
+    {
+      "id": 3097,
+      "name": "Targon's Brace",
+      "status": "validated",
+      "expectedStatDelta": {
+        "HealthPoints.FlatBonus": 175.0
+      },
+      "unmappedReferenceStats": [],
+      "officialGold": 865,
+      "officialSellGold": 346,
+      "referenceDescription": "<stats>+175 Health<br>+50% Base Health Regen </stats><br><br><unique>UNIQUE Passive - Spoils of War:</unique> Melee basic attacks execute minions below 200 Health. Killing a minion heals you and the nearest allied champion for 50 Health and grants them kill Gold.<br><br>These effects require a nearby allied champion. Recharges every 30 seconds. Max 3 charges.<br><br><groupLimit>Limited to 1 Gold Income item</groupLimit>",
+      "validation": null
+    },
+    {
+      "id": 3098,
+      "name": "Frostfang",
+      "status": "validated",
+      "expectedStatDelta": {
+        "AbilityPower.FlatBonus": 10.0
+      },
+      "unmappedReferenceStats": [],
+      "officialGold": 865,
+      "officialSellGold": 346,
+      "referenceDescription": "<stats>+10 Ability Power<br>+50% Base Mana Regen <br>+2 Gold per 10 seconds</stats><br><br><unique>UNIQUE Passive - Tribute:</unique> Spells and basic attacks against champions or buildings deal 15 additional damage and grant 10 Gold. This can occur up to 3 times every 30 seconds. Killing a minion disables this passive for 12 seconds.<br><br><groupLimit>Limited to 1 Gold Income item</groupLimit>",
+      "validation": null
+    },
+    {
+      "id": 3101,
+      "name": "Stinger",
+      "status": "validated",
+      "expectedStatDelta": {
+        "AttackSpeedMultiplier.FlatBonus": 0.4,
+        "CooldownReduction.Total": 0.1
+      },
+      "unmappedReferenceStats": [],
+      "officialGold": 1250,
+      "officialSellGold": 875,
+      "referenceDescription": "<stats>+40% Attack Speed</stats><br><br><unique>UNIQUE Passive:</unique> +10% Cooldown Reduction",
+      "validation": {
+        "passed": true,
+        "checks": {
+          "real_shop_purchase": {
+            "passed": true,
+            "observed": true
+          },
+          "purchase_total_price": {
+            "passed": true,
+            "observed": {
+              "spent": 1250,
+              "expected": 1250
+            }
+          },
+          "stat_AttackSpeedMultiplier.FlatBonus": {
+            "passed": true,
+            "observed": {
+              "expected": 0.4,
+              "actual": 0.4000000059604645
+            }
+          },
+          "stat_CooldownReduction.Total": {
+            "passed": true,
+            "observed": {
+              "expected": 0.1,
+              "actual": 0.10000000149011612
+            }
+          },
+          "real_shop_sale": {
+            "passed": true,
+            "observed": 0
+          },
+          "sale_official_presentation_tolerance": {
+            "passed": true,
+            "observed": {
+              "refund": 875,
+              "officialIntegerPresentation": 875,
+              "maxRoundingDifference": 0.51
+            }
+          },
+          "sale_restores_AttackSpeedMultiplier.FlatBonus": {
+            "passed": true,
+            "observed": {
+              "expected": 0,
+              "actual": 0
+            }
+          },
+          "sale_restores_CooldownReduction.Total": {
+            "passed": true,
+            "observed": {
+              "expected": 0,
+              "actual": 0
+            }
+          }
+        },
+        "testedItem": {
+          "expectedStatDelta": {
+            "AttackSpeedMultiplier.FlatBonus": 0.4,
+            "CooldownReduction.Total": 0.1
+          },
+          "officialGold": 1250,
+          "officialSellGold": 875
+        }
+      }
+    },
+    {
+      "id": 3108,
+      "name": "Fiendish Codex",
+      "status": "validated",
+      "expectedStatDelta": {
+        "CooldownReduction.Total": 0.1,
+        "AbilityPower.FlatBonus": 30.0
+      },
+      "unmappedReferenceStats": [],
+      "officialGold": 820,
+      "officialSellGold": 574,
+      "referenceDescription": "<stats>+30 Ability Power</stats><br><br><unique>UNIQUE Passive:</unique> +10% Cooldown Reduction",
+      "validation": {
+        "passed": true,
+        "checks": {
+          "real_shop_purchase": {
+            "passed": true,
+            "observed": true
+          },
+          "purchase_total_price": {
+            "passed": true,
+            "observed": {
+              "spent": 820,
+              "expected": 820
+            }
+          },
+          "stat_AbilityPower.FlatBonus": {
+            "passed": true,
+            "observed": {
+              "expected": 30,
+              "actual": 30
+            }
+          },
+          "stat_CooldownReduction.Total": {
+            "passed": true,
+            "observed": {
+              "expected": 0.1,
+              "actual": 0.10000000149011612
+            }
+          },
+          "real_shop_sale": {
+            "passed": true,
+            "observed": 0
+          },
+          "sale_official_presentation_tolerance": {
+            "passed": true,
+            "observed": {
+              "refund": 574,
+              "officialIntegerPresentation": 574,
+              "maxRoundingDifference": 0.51
+            }
+          },
+          "sale_restores_AbilityPower.FlatBonus": {
+            "passed": true,
+            "observed": {
+              "expected": 0,
+              "actual": 0
+            }
+          },
+          "sale_restores_CooldownReduction.Total": {
+            "passed": true,
+            "observed": {
+              "expected": 0,
+              "actual": 0
+            }
+          }
+        },
+        "testedItem": {
+          "expectedStatDelta": {
+            "AbilityPower.FlatBonus": 30,
+            "CooldownReduction.Total": 0.1
+          },
+          "officialGold": 820,
+          "officialSellGold": 574
+        }
+      }
+    },
+    {
+      "id": 3110,
+      "name": "Frozen Heart",
+      "status": "validated",
+      "expectedStatDelta": {
+        "ManaPoints.FlatBonus": 400.0,
+        "Armor.FlatBonus": 100.0
+      },
+      "unmappedReferenceStats": [],
+      "officialGold": 2450,
+      "officialSellGold": 1715,
+      "referenceDescription": "<stats>+100 Armor<br>+400 Mana<br>+20% Cooldown Reduction</stats><br><br><aura>UNIQUE Aura:</aura> Reduces the Attack Speed of nearby enemies by 15%.",
+      "validation": null
+    },
+    {
+      "id": 3111,
+      "name": "Mercury's Treads",
+      "status": "validated",
+      "expectedStatDelta": {
+        "MoveSpeed.FlatBonus": 45.0,
+        "Tenacity.FlatBonus": 0.35,
+        "MagicResist.FlatBonus": 25.0
+      },
+      "unmappedReferenceStats": [],
+      "officialGold": 1200,
+      "officialSellGold": 840,
+      "referenceDescription": "<stats>+25 Magic Resist</stats><br><br><unique>UNIQUE Passive - Enhanced Movement:</unique> +45 Movement Speed<br><unique>UNIQUE Passive - Tenacity:</unique> Reduces the duration of stuns, slows, taunts, fears, silences, blinds, polymorphs, and immobilizes by 35%.<br><br><i>(Unique Passives with the same name don't stack.)</i>",
+      "validation": {
+        "passed": true,
+        "checks": {
+          "real_shop_purchase": {
+            "passed": true,
+            "observed": true
+          },
+          "purchase_total_price": {
+            "passed": true,
+            "observed": {
+              "spent": 1200,
+              "expected": 1200
+            }
+          },
+          "stat_MagicResist.FlatBonus": {
+            "passed": true,
+            "observed": {
+              "expected": 25,
+              "actual": 25
+            }
+          },
+          "stat_Tenacity.FlatBonus": {
+            "passed": true,
+            "observed": {
+              "expected": 0.35,
+              "actual": 0.3499999940395355
+            }
+          },
+          "stat_MoveSpeed.FlatBonus": {
+            "passed": true,
+            "observed": {
+              "expected": 45,
+              "actual": 45
+            }
+          },
+          "real_shop_sale": {
+            "passed": true,
+            "observed": 0
+          },
+          "sale_official_presentation_tolerance": {
+            "passed": true,
+            "observed": {
+              "refund": 840,
+              "officialIntegerPresentation": 840,
+              "maxRoundingDifference": 0.51
+            }
+          },
+          "sale_restores_MagicResist.FlatBonus": {
+            "passed": true,
+            "observed": {
+              "expected": 0,
+              "actual": 0
+            }
+          },
+          "sale_restores_Tenacity.FlatBonus": {
+            "passed": true,
+            "observed": {
+              "expected": 0,
+              "actual": 0
+            }
+          },
+          "sale_restores_MoveSpeed.FlatBonus": {
+            "passed": true,
+            "observed": {
+              "expected": 0,
+              "actual": 0
+            }
+          }
+        },
+        "testedItem": {
+          "expectedStatDelta": {
+            "MagicResist.FlatBonus": 25,
+            "Tenacity.FlatBonus": 0.35,
+            "MoveSpeed.FlatBonus": 45
+          },
+          "officialGold": 1200,
+          "officialSellGold": 840
+        }
+      }
+    },
+    {
+      "id": 3134,
+      "name": "The Brutalizer",
+      "status": "validated",
+      "expectedStatDelta": {
+        "AttackDamage.FlatBonus": 25.0,
+        "ArmorPenetration.FlatBonus": 10.0,
+        "CooldownReduction.Total": 0.1
+      },
+      "unmappedReferenceStats": [],
+      "officialGold": 1337,
+      "officialSellGold": 936,
+      "referenceDescription": "<stats>+25 Attack Damage</stats><br><br><unique>UNIQUE Passive:</unique> +10% Cooldown Reduction<br><unique>UNIQUE Passive:</unique> +10 Armor Penetration<br><br><i>(Armor Penetration: Physical damage is increased by ignoring an amount of the target's Armor equal to Armor Penetration.)</i>",
+      "validation": {
+        "passed": true,
+        "checks": {
+          "real_shop_purchase": {
+            "passed": true,
+            "observed": true
+          },
+          "purchase_total_price": {
+            "passed": true,
+            "observed": {
+              "spent": 1337,
+              "expected": 1337
+            }
+          },
+          "stat_CooldownReduction.Total": {
+            "passed": true,
+            "observed": {
+              "expected": 0.1,
+              "actual": 0.10000000149011612
+            }
+          },
+          "stat_ArmorPenetration.FlatBonus": {
+            "passed": true,
+            "observed": {
+              "expected": 10,
+              "actual": 10
+            }
+          },
+          "stat_AttackDamage.FlatBonus": {
+            "passed": true,
+            "observed": {
+              "expected": 25,
+              "actual": 25
+            }
+          },
+          "real_shop_sale": {
+            "passed": true,
+            "observed": 0
+          },
+          "sale_official_presentation_tolerance": {
+            "passed": true,
+            "observed": {
+              "refund": 935.89844,
+              "officialIntegerPresentation": 936,
+              "maxRoundingDifference": 0.51
+            }
+          },
+          "sale_restores_CooldownReduction.Total": {
+            "passed": true,
+            "observed": {
+              "expected": 0,
+              "actual": 0
+            }
+          },
+          "sale_restores_ArmorPenetration.FlatBonus": {
+            "passed": true,
+            "observed": {
+              "expected": 0,
+              "actual": 0
+            }
+          },
+          "sale_restores_AttackDamage.FlatBonus": {
+            "passed": true,
+            "observed": {
+              "expected": 0,
+              "actual": 0
+            }
+          }
+        },
+        "testedItem": {
+          "expectedStatDelta": {
+            "CooldownReduction.Total": 0.1,
+            "ArmorPenetration.FlatBonus": 10,
+            "AttackDamage.FlatBonus": 25
+          },
+          "officialGold": 1337,
+          "officialSellGold": 936
+        }
+      }
+    },
+    {
+      "id": 3135,
+      "name": "Void Staff",
+      "status": "validated",
+      "expectedStatDelta": {
+        "AbilityPower.FlatBonus": 70.0,
+        "MagicPenetration.PercentBonus": 0.35
+      },
+      "unmappedReferenceStats": [],
+      "officialGold": 2295,
+      "officialSellGold": 1607,
+      "referenceDescription": "<stats>+70 Ability Power</stats><br><br><unique>UNIQUE Passive:</unique> Magic damage ignores 35% of the target's Magic Resist (applies before Magic Penetration).",
+      "validation": {
+        "passed": true,
+        "checks": {
+          "real_shop_purchase": {
+            "passed": true,
+            "observed": true
+          },
+          "purchase_total_price": {
+            "passed": true,
+            "observed": {
+              "spent": 2295,
+              "expected": 2295
+            }
+          },
+          "stat_AbilityPower.FlatBonus": {
+            "passed": true,
+            "observed": {
+              "expected": 70,
+              "actual": 70
+            }
+          },
+          "stat_MagicPenetration.PercentBonus": {
+            "passed": true,
+            "observed": {
+              "expected": 0.35,
+              "actual": 0.3499999940395355
+            }
+          },
+          "real_shop_sale": {
+            "passed": true,
+            "observed": 0
+          },
+          "sale_official_presentation_tolerance": {
+            "passed": true,
+            "observed": {
+              "refund": 1606.5,
+              "officialIntegerPresentation": 1607,
+              "maxRoundingDifference": 0.51
+            }
+          },
+          "sale_restores_AbilityPower.FlatBonus": {
+            "passed": true,
+            "observed": {
+              "expected": 0,
+              "actual": 0
+            }
+          },
+          "sale_restores_MagicPenetration.PercentBonus": {
+            "passed": true,
+            "observed": {
+              "expected": 0,
+              "actual": 0
+            }
+          }
+        },
+        "testedItem": {
+          "expectedStatDelta": {
+            "AbilityPower.FlatBonus": 70,
+            "MagicPenetration.PercentBonus": 0.35
+          },
+          "officialGold": 2295,
+          "officialSellGold": 1607
+        }
+      }
+    },
+    {
+      "id": 3136,
+      "name": "Haunting Guise",
+      "status": "validated",
+      "expectedStatDelta": {
+        "AbilityPower.FlatBonus": 25.0,
+        "MagicPenetration.FlatBonus": 15.0,
+        "HealthPoints.FlatBonus": 200.0
+      },
+      "unmappedReferenceStats": [],
+      "officialGold": 1485,
+      "officialSellGold": 1040,
+      "referenceDescription": "<stats>+25 Ability Power<br>+200 Health</stats><br><br><unique>UNIQUE Passive - Eyes of Pain:</unique> +15 Magic Penetration<br><br><i>(Magic Penetration: Magic damage is increased by ignoring an amount of the target's Magic Resist equal to Magic Penetration.)</i><br><br><i>(Unique Passives with the same name do not stack.)</i>",
+      "validation": {
+        "passed": true,
+        "checks": {
+          "real_shop_purchase": {
+            "passed": true,
+            "observed": true
+          },
+          "purchase_total_price": {
+            "passed": true,
+            "observed": {
+              "spent": 1485,
+              "expected": 1485
+            }
+          },
+          "stat_HealthPoints.FlatBonus": {
+            "passed": true,
+            "observed": {
+              "expected": 200,
+              "actual": 200
+            }
+          },
+          "stat_AbilityPower.FlatBonus": {
+            "passed": true,
+            "observed": {
+              "expected": 25,
+              "actual": 25
+            }
+          },
+          "stat_MagicPenetration.FlatBonus": {
+            "passed": true,
+            "observed": {
+              "expected": 15,
+              "actual": 15
+            }
+          },
+          "real_shop_sale": {
+            "passed": true,
+            "observed": 0
+          },
+          "sale_official_presentation_tolerance": {
+            "passed": true,
+            "observed": {
+              "refund": 1039.5,
+              "officialIntegerPresentation": 1040,
+              "maxRoundingDifference": 0.51
+            }
+          },
+          "sale_restores_HealthPoints.FlatBonus": {
+            "passed": true,
+            "observed": {
+              "expected": 0,
+              "actual": 0
+            }
+          },
+          "sale_restores_AbilityPower.FlatBonus": {
+            "passed": true,
+            "observed": {
+              "expected": 0,
+              "actual": 0
+            }
+          },
+          "sale_restores_MagicPenetration.FlatBonus": {
+            "passed": true,
+            "observed": {
+              "expected": 0,
+              "actual": 0
+            }
+          }
+        },
+        "testedItem": {
+          "expectedStatDelta": {
+            "HealthPoints.FlatBonus": 200,
+            "AbilityPower.FlatBonus": 25,
+            "MagicPenetration.FlatBonus": 15
+          },
+          "officialGold": 1485,
+          "officialSellGold": 1040
+        }
+      }
+    },
+    {
+      "id": 3142,
+      "name": "Youmuu's Ghostblade",
+      "status": "validated",
+      "expectedStatDelta": {
+        "AttackDamage.FlatBonus": 30.0,
+        "ArmorPenetration.FlatBonus": 20.0,
+        "CooldownReduction.Total": 0.1,
+        "CriticalChance.FlatBonus": 0.15
+      },
+      "unmappedReferenceStats": [],
+      "officialGold": 2700,
+      "officialSellGold": 1890,
+      "referenceDescription": "<stats>+30 Attack Damage<br>+15% Critical Strike Chance<br>+10% Cooldown Reduction</stats><br><br><passive>UNIQUE Passive:</passive> +20 Armor Penetration</passive><br><active>UNIQUE Active:</active> Grants +20% Movement Speed and +40% Attack Speed for 6 seconds (45 second cooldown).<br><br><i>(Armor Penetration: Physical damage is increased by ignoring an amount of the target's Armor equal to Armor Penetration.)</i>",
+      "validation": {
+        "passed": true,
+        "checks": {
+          "real_shop_purchase": {
+            "passed": true,
+            "observed": true
+          },
+          "purchase_total_price": {
+            "passed": true,
+            "observed": {
+              "spent": 2700,
+              "expected": 2700
+            }
+          },
+          "stat_CriticalChance.FlatBonus": {
+            "passed": true,
+            "observed": {
+              "expected": 0.15,
+              "actual": 0.15000000596046448
+            }
+          },
+          "stat_ArmorPenetration.FlatBonus": {
+            "passed": true,
+            "observed": {
+              "expected": 20,
+              "actual": 20
+            }
+          },
+          "stat_AttackDamage.FlatBonus": {
+            "passed": true,
+            "observed": {
+              "expected": 30,
+              "actual": 30
+            }
+          },
+          "stat_CooldownReduction.Total": {
+            "passed": true,
+            "observed": {
+              "expected": 0.1,
+              "actual": 0.10000000149011612
+            }
+          },
+          "real_shop_sale": {
+            "passed": true,
+            "observed": 0
+          },
+          "sale_official_presentation_tolerance": {
+            "passed": true,
+            "observed": {
+              "refund": 1890,
+              "officialIntegerPresentation": 1890,
+              "maxRoundingDifference": 0.51
+            }
+          },
+          "sale_restores_CriticalChance.FlatBonus": {
+            "passed": true,
+            "observed": {
+              "expected": 0,
+              "actual": 0
+            }
+          },
+          "sale_restores_ArmorPenetration.FlatBonus": {
+            "passed": true,
+            "observed": {
+              "expected": 0,
+              "actual": 0
+            }
+          },
+          "sale_restores_AttackDamage.FlatBonus": {
+            "passed": true,
+            "observed": {
+              "expected": 0,
+              "actual": 0
+            }
+          },
+          "sale_restores_CooldownReduction.Total": {
+            "passed": true,
+            "observed": {
+              "expected": 0,
+              "actual": 0
+            }
+          },
+          "youmuu_cast": {
+            "passed": true,
+            "observed": 45
+          },
+          "youmuu_haste": {
+            "passed": true,
+            "observed": {
+              "move": 0.2,
+              "attack": 0.39999998
+            }
+          },
+          "youmuu_cooldown45": {
+            "passed": true,
+            "observed": 45
+          },
+          "youmuu_expires": {
+            "passed": true,
+            "observed": 0
+          }
+        },
+        "testedItem": {
+          "expectedStatDelta": {
+            "CriticalChance.FlatBonus": 0.15,
+            "ArmorPenetration.FlatBonus": 20,
+            "AttackDamage.FlatBonus": 30,
+            "CooldownReduction.Total": 0.1
+          },
+          "officialGold": 2700,
+          "officialSellGold": 1890
+        }
+      }
+    },
+    {
+      "id": 3158,
+      "name": "Ionian Boots of Lucidity",
+      "status": "validated",
+      "expectedStatDelta": {
+        "CooldownReduction.Total": 0.15,
+        "MoveSpeed.FlatBonus": 45.0
+      },
+      "unmappedReferenceStats": [],
+      "officialGold": 1000,
+      "officialSellGold": 700,
+      "referenceDescription": "<unique>UNIQUE Passive:</unique> +15% Cooldown Reduction<br><unique>UNIQUE Passive - Enhanced Movement:</unique> +45 Movement Speed<br><br><i>(Unique Passives with the same name don't stack.)</i><br><br><i><font color='#FDD017'>''This item is dedicated in honor of Ionia's victory over Noxus in the Rematch for the Southern Provinces on 10 December, 20 CLE.''</font></i>",
+      "validation": {
+        "passed": true,
+        "checks": {
+          "real_shop_purchase": {
+            "passed": true,
+            "observed": true
+          },
+          "purchase_total_price": {
+            "passed": true,
+            "observed": {
+              "spent": 1000,
+              "expected": 1000
+            }
+          },
+          "stat_CooldownReduction.Total": {
+            "passed": true,
+            "observed": {
+              "expected": 0.15,
+              "actual": 0.15000000596046448
+            }
+          },
+          "stat_MoveSpeed.FlatBonus": {
+            "passed": true,
+            "observed": {
+              "expected": 45,
+              "actual": 45
+            }
+          },
+          "real_shop_sale": {
+            "passed": true,
+            "observed": 0
+          },
+          "sale_official_presentation_tolerance": {
+            "passed": true,
+            "observed": {
+              "refund": 700,
+              "officialIntegerPresentation": 700,
+              "maxRoundingDifference": 0.51
+            }
+          },
+          "sale_restores_CooldownReduction.Total": {
+            "passed": true,
+            "observed": {
+              "expected": 0,
+              "actual": 0
+            }
+          },
+          "sale_restores_MoveSpeed.FlatBonus": {
+            "passed": true,
+            "observed": {
+              "expected": 0,
+              "actual": 0
+            }
+          }
+        },
+        "testedItem": {
+          "expectedStatDelta": {
+            "CooldownReduction.Total": 0.15,
+            "MoveSpeed.FlatBonus": 45
+          },
+          "officialGold": 1000,
+          "officialSellGold": 700
+        }
+      }
+    },
+    {
+      "id": 3301,
+      "name": "Ancient Coin",
+      "status": "validated",
+      "expectedStatDelta": {},
+      "unmappedReferenceStats": [],
+      "officialGold": 365,
+      "officialSellGold": 146,
+      "referenceDescription": "<stats>+25% Base Mana Regen </stats><br><br><unique>UNIQUE Passive - Favor:</unique> Being near a minion death without dealing the killing blow grants 2 Gold and 5 Health.<br><br><groupLimit>Limited to 1 Gold Income item</groupLimit><br><br><i><font color='#447777'>''Gold dust rises from the desert and clings to the coin.'' - Historian Shurelya, 11 November, 23 CLE</font></i><br><br>",
+      "validation": null
+    },
+    {
+      "id": 3302,
+      "name": "Relic Shield",
+      "status": "validated",
+      "expectedStatDelta": {
+        "HealthPoints.FlatBonus": 75.0
+      },
+      "unmappedReferenceStats": [],
+      "officialGold": 365,
+      "officialSellGold": 146,
+      "referenceDescription": "<stats>+75 Health</stats><br><br><unique>UNIQUE Passive - Spoils of War:</unique> Melee basic attacks execute minions below 200 Health. Killing a minion heals you and the nearest allied champion for 40 Health and grants them kill Gold.<br><br>These effects require a nearby allied champion. Recharges every 60 seconds. Max 2 charges. <br><br><groupLimit>Limited to 1 Gold Income item</groupLimit>",
+      "validation": null
+    },
+    {
+      "id": 3303,
+      "name": "Spellthief's Edge",
+      "status": "validated",
+      "expectedStatDelta": {
+        "AbilityPower.FlatBonus": 5.0
+      },
+      "unmappedReferenceStats": [],
+      "officialGold": 365,
+      "officialSellGold": 146,
+      "referenceDescription": "<stats>+5 Ability Power<br>+25% Base Mana Regen <br>+2 Gold per 10 seconds</stats><br><br><unique>UNIQUE Passive - Tribute:</unique> Spells and basic attacks against champions or buildings deal 10 additional damage and grant 5 Gold. This can occur up to three times every 30 seconds. Killing a minion disables this passive for 12 seconds.<br><br><groupLimit>Limited to 1 Gold Income item</groupLimit>",
+      "validation": null
+    },
+    {
+      "id": 3340,
+      "name": "Warding Totem (Trinket)",
+      "status": "validated",
+      "expectedStatDelta": {},
+      "unmappedReferenceStats": [],
+      "officialGold": 0,
+      "officialSellGold": 0,
+      "referenceDescription": "<groupLimit>Limited to 1 Trinket.</groupLimit><br><br><unique>Active:</unique> Places a <font color='#BBFFFF'>Stealth Ward</font> that lasts 60 seconds (120 second cooldown).<br><br>At level 9, this ward's duration increases to 120 seconds.<br><br>Limit 3 <font color='#BBFFFF'>Stealth Wards</font> on the map per player.<br><br><i>(Trinkets cannot be used in the first 30 seconds of a game. Selling a Trinket will disable Trinket use for 120 seconds.)</i>",
+      "validation": null
+    },
+    {
+      "id": 3341,
+      "name": "Sweeping Lens (Trinket)",
+      "status": "validated",
+      "expectedStatDelta": {},
+      "unmappedReferenceStats": [],
+      "officialGold": 0,
+      "officialSellGold": 0,
+      "referenceDescription": "<groupLimit>Limited to 1 Trinket.</groupLimit><br><br><unique>Active:</unique> Reveals and disables nearby invisible traps and invisible wards for 6 seconds in a small radius (120 second cooldown.)<br><br>At level 9, cast range and sweep radius increase by 50% each and the cooldown is reduced to 60 seconds.<br><br><i>(Trinkets cannot be used in the first 30 seconds of a game. Selling a Trinket will disable Trinket use for 120 seconds.)</i>",
+      "validation": null
+    },
+    {
+      "id": 3342,
+      "name": "Scrying Orb (Trinket)",
+      "status": "validated",
+      "expectedStatDelta": {},
+      "unmappedReferenceStats": [],
+      "officialGold": 0,
+      "officialSellGold": 0,
+      "referenceDescription": "<groupLimit>Limited to 1 Trinket.</groupLimit><br><br><unique>Active:</unique> Reveals a small location within 2500 range for 2 seconds. Enemy champions found will be revealed for 5 seconds (120 second cooldown).<br><br>At level 9, cast range increases to 3500.<br><br><i>(Trinkets cannot be used in the first 30 seconds of a game. Selling a Trinket will disable Trinket use for 120 seconds.)</i>",
+      "validation": null
+    },
+    {
+      "id": 3361,
+      "name": "Greater Stealth Totem (Trinket)",
+      "status": "validated",
+      "expectedStatDelta": {},
+      "unmappedReferenceStats": [],
+      "officialGold": 475,
+      "officialSellGold": 333,
+      "referenceDescription": "<groupLimit>Limited to 1 Trinket.</groupLimit><stats> Level 9+ required to upgrade.</stats><br><br><unique>UNIQUE Active:</unique> Places an invisible ward that reveals the surrounding area for 180 seconds (90 second cooldown). Limit 3 <font color='#BBFFFF'>Stealth Wards</font> on the map per player.<br><br><i>(Trinkets cannot be used in the first 30 seconds of a game. Selling a Trinket will disable Trinket use for 120 seconds.)</i>",
+      "validation": null
+    },
+    {
+      "id": 3362,
+      "name": "Greater Vision Totem (Trinket)",
+      "status": "validated",
+      "expectedStatDelta": {},
+      "unmappedReferenceStats": [],
+      "officialGold": 475,
+      "officialSellGold": 333,
+      "referenceDescription": "<groupLimit>Limited to 1 Trinket.</groupLimit><stats> Level 9+ required to upgrade.</stats><br><br><unique>UNIQUE Active:</unique> Places a visible ward that reveals the surrounding area and invisible units in the area until killed (180 second cooldown). Limit 1 <font color='#BBFFFF'>Vision Ward</font> on the map per player.<br><br><i>(Trinkets cannot be used in the first 30 seconds of a game. Selling a Trinket will disable Trinket use for 120 seconds.)</i>",
+      "validation": null
+    },
+    {
+      "id": 3363,
+      "name": "Farsight Orb (Trinket)",
+      "status": "validated",
+      "expectedStatDelta": {},
+      "unmappedReferenceStats": [],
+      "officialGold": 475,
+      "officialSellGold": 333,
+      "referenceDescription": "<groupLimit>Limited to 1 Trinket.</groupLimit><stats> Level 9+ required to upgrade.</stats><br><br><unique>UNIQUE Active:</unique> Reveals an area up to 4000 units away for 2 second. Enemy champions found will be revealed for 5 seconds (90 second cooldown).<br><br><i>(Trinkets cannot be used in the first 30 seconds of a game. Selling a Trinket will disable Trinket use for 120 seconds.)</i>",
+      "validation": null
+    },
+    {
+      "id": 3364,
+      "name": "Oracle's Lens (Trinket)",
+      "status": "validated",
+      "expectedStatDelta": {},
+      "unmappedReferenceStats": [],
+      "officialGold": 475,
+      "officialSellGold": 333,
+      "referenceDescription": "<groupLimit>Limited to 1 Trinket.</groupLimit><stats> Level 9+ required to upgrade.</stats><br><br><unique>UNIQUE Active:</unique> Reveals and disables nearby invisible traps and invisible wards for 6 seconds in a medium radius and grants detection of nearby invisible units for 10 seconds (60 second cooldown.)<br><br><i>(Trinkets cannot be used in the first 30 seconds of a game. Selling a Trinket will disable Trinket use for 120 seconds.)</i>",
+      "validation": null
+    },
+    {
+      "id": 3706,
+      "name": "Stalker's Blade",
+      "status": "validated",
+      "expectedStatDelta": {},
+      "unmappedReferenceStats": [],
+      "officialGold": 750,
+      "officialSellGold": 525,
+      "referenceDescription": "<passive>Passive - Chilling Smite:</passive> Smite can be cast on enemy champions, dealing reduced true damage and reducing their movement speed by 50% for 2 seconds. <br><br><passive>Passive - Jungler: </passive> Deal 45 additional magic damage to monsters over 2 seconds and gain 10 Health Regen and 5 Mana Regen per second while in combat with monsters.<br><br><groupLimit>Limited to 1 Jungle item</groupLimit>",
+      "validation": null
+    },
+    {
+      "id": 3707,
+      "name": "Enchantment: Warrior",
+      "status": "validated",
+      "expectedStatDelta": {},
+      "unmappedReferenceStats": [],
+      "officialGold": 2250,
+      "officialSellGold": 1575,
+      "referenceDescription": "<stats>+45 Attack Damage<br>+10% Cooldown Reduction<br>+10 Armor Penetration</stats>",
+      "validation": null
+    },
+    {
+      "id": 3709,
+      "name": "Enchantment: Juggernaut",
+      "status": "validated",
+      "expectedStatDelta": {},
+      "unmappedReferenceStats": [],
+      "officialGold": 2250,
+      "officialSellGold": 1575,
+      "referenceDescription": "<stats>+500 Health<br>+10% Cooldown Reduction</stats><br><br><unique>UNIQUE Passive - Tenacity:</unique> Reduces the duration of stuns, slows, taunts, fears, silences, blinds, polymorphs, and immobilizes by 35%.<br><br><i>(Unique Passives with the same name don't stack.)</i>",
+      "validation": null
+    },
+    {
+      "id": 3710,
+      "name": "Enchantment: Devourer",
+      "status": "validated",
+      "expectedStatDelta": {},
+      "unmappedReferenceStats": [],
+      "officialGold": 2250,
+      "officialSellGold": 1575,
+      "referenceDescription": "<stats>+50% Attack Speed<br>+40 Magic Damage on Hit</stats><br><br><passive>Passive - Devouring:</passive> Killing large monsters increases the magic damage of this item by +1. Champion kills or assists increases the magic damage of this item by +2.",
+      "validation": null
+    },
+    {
+      "id": 3801,
+      "name": "Crystalline Bracer",
+      "status": "validated",
+      "expectedStatDelta": {
+        "HealthPoints.FlatBonus": 200.0,
+        "HealthRegeneration.PercentBaseBonus": 0.5
+      },
+      "unmappedReferenceStats": [],
+      "officialGold": 600,
+      "officialSellGold": 420,
+      "referenceDescription": "<stats>+200 Health<br>+50% Base Health Regen </stats>",
+      "validation": {
+        "passed": true,
+        "checks": {
+          "real_shop_purchase": {
+            "passed": true,
+            "observed": true
+          },
+          "purchase_total_price": {
+            "passed": true,
+            "observed": {
+              "spent": 600,
+              "expected": 600
+            }
+          },
+          "stat_HealthRegeneration.PercentBaseBonus": {
+            "passed": true,
+            "observed": {
+              "expected": 0.5,
+              "actual": 0.5
+            }
+          },
+          "stat_HealthPoints.FlatBonus": {
+            "passed": true,
+            "observed": {
+              "expected": 200,
+              "actual": 200
+            }
+          },
+          "real_shop_sale": {
+            "passed": true,
+            "observed": 0
+          },
+          "sale_official_presentation_tolerance": {
+            "passed": true,
+            "observed": {
+              "refund": 420,
+              "officialIntegerPresentation": 420,
+              "maxRoundingDifference": 0.51
+            }
+          },
+          "sale_restores_HealthRegeneration.PercentBaseBonus": {
+            "passed": true,
+            "observed": {
+              "expected": 0,
+              "actual": 0
+            }
+          },
+          "sale_restores_HealthPoints.FlatBonus": {
+            "passed": true,
+            "observed": {
+              "expected": 0,
+              "actual": 0
+            }
+          }
+        },
+        "testedItem": {
+          "expectedStatDelta": {
+            "HealthRegeneration.PercentBaseBonus": 0.5,
+            "HealthPoints.FlatBonus": 200
+          },
+          "officialGold": 600,
+          "officialSellGold": 420
+        }
+      }
+    }
+  ],
+  "championBuilds": [
+    {
+      "role": "TOP_BRUISER",
+      "champions": [
+        "Garen",
+        "Darius"
+      ],
+      "startingPurchaseIds": [
+        1036,
+        2003,
+        3340
+      ],
+      "midgameInventoryIds": [
+        3111,
+        3134,
+        1011,
+        1031,
+        2044
+      ],
+      "lategameInventoryIds": [
+        3111,
+        3142,
+        3035,
+        3067,
+        3110,
+        1037
+      ],
+      "trinketId": 3340,
+      "missingPlannedIds": [],
+      "claim": "Bounded role-relevant example inventories, not optimal Riot meta builds; components remain where unsupported alternatives are excluded."
+    },
+    {
+      "role": "TOP_TANK",
+      "champions": [
+        "Malphite"
+      ],
+      "startingPurchaseIds": [
+        1028,
+        2003,
+        3340
+      ],
+      "midgameInventoryIds": [
+        3111,
+        3067,
+        1031,
+        2044
+      ],
+      "lategameInventoryIds": [
+        3111,
+        3110,
+        3067,
+        3136,
+        1011,
+        1033
+      ],
+      "trinketId": 3340,
+      "missingPlannedIds": [],
+      "claim": "Bounded role-relevant example inventories, not optimal Riot meta builds; components remain where unsupported alternatives are excluded."
+    },
+    {
+      "role": "JUNGLE_TANK",
+      "champions": [
+        "Amumu"
+      ],
+      "startingPurchaseIds": [
+        1039,
+        2003,
+        3340
+      ],
+      "midgameInventoryIds": [
+        3706,
+        1001,
+        3067,
+        2044
+      ],
+      "lategameInventoryIds": [
+        3709,
+        3111,
+        3110,
+        3067,
+        3136,
+        1026
+      ],
+      "trinketId": 3340,
+      "missingPlannedIds": [],
+      "claim": "Bounded role-relevant example inventories, not optimal Riot meta builds; components remain where unsupported alternatives are excluded."
+    },
+    {
+      "role": "JUNGLE_ONHIT",
+      "champions": [
+        "Warwick"
+      ],
+      "startingPurchaseIds": [
+        1039,
+        2003,
+        3340
+      ],
+      "midgameInventoryIds": [
+        3706,
+        3006,
+        1042,
+        2044
+      ],
+      "lategameInventoryIds": [
+        3710,
+        3006,
+        1053,
+        3067,
+        3110,
+        3035
+      ],
+      "trinketId": 3340,
+      "missingPlannedIds": [],
+      "claim": "Bounded role-relevant example inventories, not optimal Riot meta builds; components remain where unsupported alternatives are excluded."
+    },
+    {
+      "role": "JUNGLE_FIGHTER",
+      "champions": [
+        "XinZhao"
+      ],
+      "startingPurchaseIds": [
+        1039,
+        2003,
+        3340
+      ],
+      "midgameInventoryIds": [
+        3706,
+        1001,
+        3134,
+        2044
+      ],
+      "lategameInventoryIds": [
+        3707,
+        3111,
+        3142,
+        1053,
+        3067,
+        3035
+      ],
+      "trinketId": 3340,
+      "missingPlannedIds": [],
+      "claim": "Bounded role-relevant example inventories, not optimal Riot meta builds; components remain where unsupported alternatives are excluded."
+    },
+    {
+      "role": "MID_MAGE",
+      "champions": [
+        "Annie",
+        "Brand",
+        "Veigar"
+      ],
+      "startingPurchaseIds": [
+        1056,
+        2003,
+        3340
+      ],
+      "midgameInventoryIds": [
+        3020,
+        1056,
+        3108,
+        1026,
+        2044
+      ],
+      "lategameInventoryIds": [
+        3020,
+        3089,
+        3135,
+        3136,
+        3108,
+        1027
+      ],
+      "trinketId": 3340,
+      "missingPlannedIds": [],
+      "claim": "Bounded role-relevant example inventories, not optimal Riot meta builds; components remain where unsupported alternatives are excluded."
+    },
+    {
+      "role": "ADC_CRIT",
+      "champions": [
+        "Ashe",
+        "Tristana"
+      ],
+      "startingPurchaseIds": [
+        1055,
+        2003,
+        3340
+      ],
+      "midgameInventoryIds": [
+        3006,
+        1038,
+        3086,
+        1053,
+        2044
+      ],
+      "lategameInventoryIds": [
+        3006,
+        3031,
+        3046,
+        3035,
+        1053,
+        1055
+      ],
+      "trinketId": 3340,
+      "missingPlannedIds": [],
+      "claim": "Bounded role-relevant example inventories, not optimal Riot meta builds; components remain where unsupported alternatives are excluded."
+    },
+    {
+      "role": "ADC_CASTER",
+      "champions": [
+        "Ezreal"
+      ],
+      "startingPurchaseIds": [
+        1055,
+        2003,
+        3340
+      ],
+      "midgameInventoryIds": [
+        3158,
+        3057,
+        1053,
+        1037,
+        2044
+      ],
+      "lategameInventoryIds": [
+        3158,
+        3057,
+        3035,
+        1053,
+        3142,
+        1055
+      ],
+      "trinketId": 3340,
+      "missingPlannedIds": [],
+      "claim": "Bounded role-relevant example inventories, not optimal Riot meta builds; components remain where unsupported alternatives are excluded."
+    },
+    {
+      "role": "SUPPORT_FRONTLINE",
+      "champions": [
+        "Leona",
+        "Blitzcrank"
+      ],
+      "startingPurchaseIds": [
+        3302,
+        2003,
+        3340
+      ],
+      "midgameInventoryIds": [
+        3097,
+        1001,
+        2049,
+        3067,
+        2043
+      ],
+      "lategameInventoryIds": [
+        3097,
+        3111,
+        2045,
+        3110,
+        3067,
+        1033
+      ],
+      "trinketId": 3340,
+      "missingPlannedIds": [],
+      "claim": "Bounded role-relevant example inventories, not optimal Riot meta builds; components remain where unsupported alternatives are excluded."
+    },
+    {
+      "role": "SUPPORT_ENCHANTER",
+      "champions": [
+        "Janna"
+      ],
+      "startingPurchaseIds": [
+        3301,
+        2003,
+        3340
+      ],
+      "midgameInventoryIds": [
+        3096,
+        1001,
+        2049,
+        1004,
+        2043
+      ],
+      "lategameInventoryIds": [
+        3069,
+        3158,
+        2045,
+        3108,
+        1027,
+        1033
+      ],
+      "trinketId": 3340,
+      "missingPlannedIds": [],
+      "claim": "Bounded role-relevant example inventories, not optimal Riot meta builds; components remain where unsupported alternatives are excluded."
+    }
+  ],
+  "inventoryConstraints": {
+    "jungleItemsMaxCount": 1,
+    "trinketSlots": 1,
+    "goldBaseMaxCount": 1,
+    "regularSlots": 6,
+    "consumeRecipesBeforeExclusiveGroups": true,
+    "owner": "Engine shop preflight, accepted by worker only with this named contract",
+    "contract": "map11-shop-4.20-v1",
+    "dataMaxStacksAndConsumableGroups": true,
+    "requiredSpellAndLevel": true,
+    "bootsMaxCount": 1,
+    "relicBaseMaxCount": 1
+  },
+  "excludedFamilies": [
+    {
+      "reason": "Final support active geometry/behavior not independently accepted.",
+      "ids": [
+        3401,
+        3092
+      ]
+    },
+    {
+      "reason": "Tank reactive/aura/active/healing behavior outside the accepted bounded selection.",
+      "ids": [
+        3068,
+        3143,
+        3075,
+        3065,
+        3083
+      ]
+    },
+    {
+      "reason": "Stasis/Seraph/mana charge behavior outside accepted selection.",
+      "ids": [
+        3157,
+        3040
+      ]
+    },
+    {
+      "reason": "Other on-hit, energized, Trinity and mana stacking/toggle behavior outside accepted selection.",
+      "ids": [
+        3153,
+        3091,
+        3115,
+        3087,
+        3072,
+        3078,
+        3042
+      ]
+    }
+  ],
+  "limitations": [
+    "A catalog is a delivery boundary; existence of other content JSON/scripts does not grant support.",
+    "Only the listed IDs are valid worker purchase actions. Non-purchasable internal transformations may generate other items under validated mastery effects.",
+    "Historical geometry, source attribution and exact initial/recharge semantics retain family-specific confidence limits.",
+    "Role example inventories are not evidence of full-match fidelity, completed six-legendary options or optimal play.",
+    "A revised family or source tree requires fresh acceptance and a new pinned catalog hash."
+  ]
+}

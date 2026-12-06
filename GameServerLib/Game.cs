@@ -15,12 +15,12 @@ using System.Diagnostics;
 using System.IO;
 using System.Linq;
 using System.Reflection;
-using Timer = System.Timers.Timer;
 using LeagueSandbox.GameServer.Packets.PacketHandlers;
 using LeagueSandbox.GameServer.Handlers;
 using GameServerCore.Packets.PacketDefinitions;
 using GameServerCore.Packets.PacketDefinitions.Requests;
 using LeagueSandbox.GameServer.GameObjects.AttackableUnits.AI;
+using LeagueSandbox.GameServer.Content;
 
 namespace LeagueSandbox.GameServer
 {
@@ -38,6 +38,7 @@ namespace LeagueSandbox.GameServer
         private float _nextSyncTime = 10 * 1000;
         protected const double REFRESH_RATE = 1000.0 / 60.0; // GameLoop called 60 times a second.
         private HandleStartGame _gameStartHandler;
+        private bool _serverExitScheduled;
 
         // Server
 
@@ -57,6 +58,14 @@ namespace LeagueSandbox.GameServer
         /// Whether or not the game is set as finished (and thus whether the server should close).
         /// </summary>
         public bool SetToExit { get; set; }
+
+        /// <summary>
+        /// Match result, available as soon as the map declares a winner. Stopping
+        /// the server alone does not declare a winner.
+        /// </summary>
+        public TeamId? WinningTeam { get; private set; }
+        public bool IsMatchEnded => WinningTeam.HasValue;
+        public float? MatchEndTime { get; private set; }
 
         // Networking
 
@@ -116,14 +125,44 @@ namespace LeagueSandbox.GameServer
         /// Class that compiles and loads all scripts which will be used for the game (ex: spells, items, AI, maps, etc).
         /// </summary>
         internal CSharpScriptEngine ScriptEngine { get; private set; }
+        public bool IsInitialized { get; private set; }
+        public string InitializationFailure { get; private set; }
+        public IReadOnlyList<ScriptCompilationReport> ScriptCompilationReports => ScriptEngine.CompilationReports;
+        public SpellScriptIntegrityReport SpellIntegrity => ScriptEngine.SpellIntegrity;
+
+        /// <summary>Declare only capabilities required by this game before initializing it.</summary>
+        public void ConfigureSpellIntegrity(SpellScriptIntegrityProfile profile)
+        {
+            if (IsInitialized) throw new InvalidOperationException("Configure spell integrity before initializing the game.");
+            ScriptEngine.SpellIntegrity = new SpellScriptIntegrityReport(profile ?? throw new ArgumentNullException(nameof(profile)));
+        }
 
         internal FileSystemWatcher ScriptsHotReloadWatcher { get; private set; }
 
         /// <summary>
+        /// Random source shared by this game's units. A seed reproduces engine random
+        /// draws for the same update and action order; scripts must also use this source.
+        /// This does not isolate the static scripting APIs between game instances.
+        /// </summary>
+        public Random Random { get; }
+        public int? RandomSeed { get; }
+
+        /// <summary>
         /// Instantiates all game managers and handlers.
         /// </summary>
-        public Game()
+        public Game() : this((int?)null)
         {
+        }
+
+        public Game(int seed) : this((int?)seed)
+        {
+        }
+
+        private Game(int? seed)
+        {
+            RandomSeed = seed;
+            Random = seed.HasValue ? new Random(seed.Value) : new Random();
+            _gameScriptTimers = new List<GameScriptTimer>();
             ItemManager = new ItemManager();
             ChatCommandManager = new ChatCommandManager(this);
             NetworkIdManager = new NetworkIdManager();
@@ -140,42 +179,54 @@ namespace LeagueSandbox.GameServer
         /// <param name="server">Server networking instance.</param>
         public void Initialize(Config config, PacketServer server)
         {
-            _logger.Info("Loading Config.");
-            Config = config;
-            Config.LoadContent(this);
-            _gameScriptTimers = new List<GameScriptTimer>();
-
-            ChatCommandManager.LoadCommands();
-
-            Map = new MapScriptHandler(this);
-
-            // TODO: GameApp should send the Response/Request handlers
-            _packetServer = server;
-            // TODO: switch the notifier with ResponseHandler
-            PacketNotifier = new PacketNotifier(_packetServer.PacketHandlerManager, Map.NavigationGrid);
-
-            ObjectManager = new ObjectManager(this);
-            ProtectionManager = new ProtectionManager(this);
-            ApiGameEvents.SetGame(this);
-            ApiMapFunctionManager.SetGame(this, Map as MapScriptHandler);
-            ApiFunctionManager.SetGame(this);
-            ApiEventManager.SetGame(this);
-            IsRunning = false;
-
-            Map.Init();
-
-            PauseTimeLeft = 30 * 60; // 30 minutes
-
-            InitializePacketHandlers();
-
-            _logger.Info("Add players");
-            foreach (var p in Config.Players)
+            IsInitialized = false;
+            InitializationFailure = null;
+            try
             {
-                _logger.Info("Player " + p.Name + " Added: " + p.Champion);
-                PlayerManager.AddPlayer(p);
+                _logger.Info("Loading Config.");
+                Config = config;
+                // Package loading rejects any compilation error before creating map or player objects.
+                Config.LoadContent(this);
+                ScriptEngine.SpellIntegrity = ScriptEngine.AuditSpellScripts(SpellIntegrity.Profile, name =>
+                {
+                    try { Config.ContentManager.GetSpellData(name); return true; }
+                    catch (ContentNotFoundException) { return false; }
+                });
+                SpellIntegrity.ValidateStrict();
+                _gameScriptTimers = new List<GameScriptTimer>();
+                ChatCommandManager.LoadCommands();
+                Map = new MapScriptHandler(this);
+                _packetServer = server;
+                PacketNotifier = new PacketNotifier(_packetServer.PacketHandlerManager, Map.NavigationGrid);
+                ObjectManager = new ObjectManager(this);
+                ProtectionManager = new ProtectionManager(this);
+                ApiGameEvents.SetGame(this);
+                ApiMapFunctionManager.SetGame(this, Map as MapScriptHandler);
+                ApiFunctionManager.SetGame(this);
+                ApiEventManager.SetGame(this);
+                IsRunning = false;
+                Map.Init();
+                PauseTimeLeft = 30 * 60;
+                InitializePacketHandlers();
+                _logger.Info("Add players");
+                foreach (var p in Config.Players)
+                {
+                    _logger.Info("Player " + p.Name + " Added: " + p.Champion);
+                    PlayerManager.AddPlayer(p);
+                }
+                if (PlayerManager.GetPlayers().Count != Config.Players.Count)
+                    throw new InvalidOperationException("Player initialization produced an incomplete roster.");
+                // Required scripts can fail during construction/activation even after successful compilation.
+                SpellIntegrity.ValidateStrict();
+                IsInitialized = true;
+                _logger.Info("Game is ready.");
             }
-
-            _logger.Info("Game is ready.");
+            catch (Exception error)
+            {
+                IsRunning = false;
+                InitializationFailure = error.Message;
+                throw;
+            }
         }
 
         /// <summary>
@@ -378,6 +429,11 @@ namespace LeagueSandbox.GameServer
                     {
                         Update(deltaTime);
                     }
+                    else
+                    {
+                        // EndGame stops world updates before its delayed server exit.
+                        UpdateStoppedGameTimers(deltaTime);
+                    }
                 }
 
                 double lastUpdateDuration = lastMapDurationWatch.Elapsed.TotalMilliseconds;
@@ -394,6 +450,10 @@ namespace LeagueSandbox.GameServer
         /// <param name="diff">Number of milliseconds since this tick occurred.</param>
         public void Update(float diff)
         {
+            if (float.IsNaN(diff) || float.IsInfinity(diff) || diff <= 0)
+            {
+                throw new ArgumentOutOfRangeException(nameof(diff), "Tick duration must be finite and positive milliseconds.");
+            }
             // This section dictates the priority of updates.
             GameTime += diff;
             // Collision
@@ -403,8 +463,7 @@ namespace LeagueSandbox.GameServer
             // Protection (TODO: Move this into ObjectManager).
             ProtectionManager.Update(diff);
             ChatCommandManager.GetCommands().ForEach(command => command.Update(diff));
-            _gameScriptTimers.ForEach(gsTimer => gsTimer.Update(diff));
-            _gameScriptTimers.RemoveAll(gsTimer => gsTimer.IsDead());
+            UpdateGameScriptTimers(diff);
 
             // By default, synchronize the game time between server and clients every 10 seconds
             _nextSyncTime += diff;
@@ -424,6 +483,30 @@ namespace LeagueSandbox.GameServer
             _gameScriptTimers.Add(timer);
         }
 
+        private void UpdateStoppedGameTimers(float diff)
+        {
+            // Waiting for clients must not consume timers registered during setup.
+            // Only the post-match/server-exit countdown runs with the world stopped.
+            if (IsMatchEnded || _serverExitScheduled)
+            {
+                UpdateGameScriptTimers(diff);
+            }
+        }
+
+        private void UpdateGameScriptTimers(float diff)
+        {
+            // A callback may cancel another timer or schedule a new one. New timers
+            // begin on the next tick; a cancelled timer cannot fire later in this tick.
+            foreach (var timer in _gameScriptTimers.ToArray())
+            {
+                if (_gameScriptTimers.Contains(timer) && !timer.IsDead())
+                {
+                    timer.Update(diff);
+                }
+            }
+            _gameScriptTimers.RemoveAll(timer => timer.IsDead());
+        }
+
         /// <summary>
         /// Removes a timer from the list of timers which causes it to become inactive.
         /// </summary>
@@ -438,14 +521,21 @@ namespace LeagueSandbox.GameServer
         /// </summary>
         public void Start()
         {
-            IsRunning = true;
+            if (!IsInitialized)
+                throw new InvalidOperationException("Cannot start an incompletely initialized game. " + InitializationFailure);
             try
             {
+                SpellIntegrity.ValidateStrict();
+                IsRunning = true;
                 Map.MapScript.OnMatchStart();
             }
             catch(Exception e)
             {
+                IsRunning = false;
+                IsInitialized = false;
+                InitializationFailure = "Match start failed: " + e.Message;
                 _logger.Error(null, e);
+                throw;
             }
         }
 
@@ -455,6 +545,25 @@ namespace LeagueSandbox.GameServer
         public void Stop()
         {
             IsRunning = false;
+        }
+
+        /// <summary>
+        /// Records the first match result. Repeated end notifications cannot change it.
+        /// </summary>
+        public bool TryEndMatch(TeamId losingTeam)
+        {
+            if (losingTeam != TeamId.TEAM_BLUE && losingTeam != TeamId.TEAM_PURPLE)
+            {
+                throw new ArgumentOutOfRangeException(nameof(losingTeam), "A match must end with a blue or purple team losing.");
+            }
+            if (IsMatchEnded)
+            {
+                return false;
+            }
+
+            WinningTeam = losingTeam == TeamId.TEAM_BLUE ? TeamId.TEAM_PURPLE : TeamId.TEAM_BLUE;
+            MatchEndTime = GameTime;
+            return true;
         }
 
         /// <summary>
@@ -494,14 +603,14 @@ namespace LeagueSandbox.GameServer
         }
 
         /// <summary>
-        /// Prepares to close the Game 10 seconds after being called.
+        /// Prepares to close the Game after 10 seconds of timer updates.
         /// </summary>
         public void SetGameToExit()
         {
+            if (_serverExitScheduled || SetToExit) return;
+            _serverExitScheduled = true;
             _logger.Info("Game is over. Game Server will exit in 10 seconds.");
-            var timer = new Timer(10000) { AutoReset = false };
-            timer.Elapsed += (a, b) => SetToExit = true;
-            timer.Start();
+            AddGameScriptTimer(new GameScriptTimer(10f, () => SetToExit = true));
         }
     }
 }

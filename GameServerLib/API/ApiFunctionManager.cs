@@ -52,6 +52,16 @@ namespace LeagueSandbox.GameServer.API
         }
 
         /// <summary>
+        /// Draws from the current game's random source, including its optional seed.
+        /// Deterministic replay requires the same action/update order and no concurrent
+        /// cheat commands; the scripting API supports one active game per process.
+        /// </summary>
+        public static int RandomInt(int minInclusive, int maxExclusive)
+        {
+            return _game.Random.Next(minInclusive, maxExclusive);
+        }
+
+        /// <summary>
         /// Logs the given string to the server console as info.
         /// </summary>
         /// <param name="format">String to print.</param>
@@ -96,7 +106,7 @@ namespace LeagueSandbox.GameServer.API
         /// Creates a new instance of a GameScriptTimer with the specified arguments.
         /// This should only be used for debug purposes.
         /// </summary>
-        /// <param name="duration">Time till the timer ends.</param>
+        /// <param name="duration">Simulation seconds until the timer ends.</param>
         /// <param name="callback">Action to perform when the timer ends.</param>
         /// <returns>New GameScriptTimer instance.</returns>
         [Obsolete("CreateTimer should only be used for debug purposes.")]
@@ -328,6 +338,7 @@ namespace LeagueSandbox.GameServer.API
         public static void RemoveBuff(Buff buff)
         {
             buff.DeactivateBuff();
+            buff.TargetUnit.RefreshBuffStatusEffects();
         }
 
         /// <summary>
@@ -508,7 +519,7 @@ namespace LeagueSandbox.GameServer.API
         /// <param name="duration">Number of seconds the perception bubble should exist.</param>
         /// <param name="team">Team the perception bubble should be owned by.</param>
         /// <param name="revealStealthed">Whether or not the perception bubble should reveal stealthed units while they are in range.</param>
-        /// <param name="revealSpecificUnitOnly">Specific unit to reveal. Perception bubble will not reveal any other units when used. *NOTE* Currently does nothing.</param>
+        /// <param name="revealSpecificUnitOnly">If provided, reveal only this unit, including when the bubble radius is zero.</param>
         /// <param name="collisionArea">Area around the perception bubble where units are not allowed to move into.</param>
         ///
         /// <returns>New Region instance.</returns>
@@ -524,6 +535,7 @@ namespace LeagueSandbox.GameServer.API
             RegionType regionType = RegionType.Default
         )
         {
+            if (target == null) throw new ArgumentNullException(nameof(target));
             return new Region
             (
                 _game, team, target.Position, regionType,
@@ -745,6 +757,11 @@ namespace LeagueSandbox.GameServer.API
                 keepFacingLastDirection = true;
             }
             unit.DashToLocation(target, speed, animation, gravity, keepFacingLastDirection, consideredAsCC);
+            if (unit.MovementParameters != null)
+            {
+                unit.MovementParameters.StopOnTerrainCollision = movementType == ForceMovementType.FIRST_WALL_HIT || movementType == ForceMovementType.FIRST_COLLISION_HIT;
+                unit.MovementParameters.StopOnUnitCollision = movementType == ForceMovementType.FIRST_COLLISION_HIT;
+            }
         }
 
         /// <summary>
@@ -757,7 +774,7 @@ namespace LeagueSandbox.GameServer.API
         /// <param name="idealDistance">How far the forced movement should travel from the unit's position.</param>
         /// <param name="gravity">How high the force movement should reach at the mid point of the force movement.</param>
         /// <param name="moveBackBy">How far behind the end point the force movement should go before finishing.</param>
-        /// <param name="maxTravelTime">Maximum amount of time the forced movement is allowed to last.</param>
+        /// <param name="maxTravelTime">Maximum simulated time in seconds; zero/negative means no time limit.</param>
         /// <param name="consideredAsCC">Whether or not to prevent movement, casting, or attacking during the duration of the movement.</param>
         /// <param name="movementType">Type of force movement to perform. Refer to ForceMovementType enum.</param>
         /// <param name="movementOrdersType">How should the force movement affect the orders of the unit?</param>
@@ -784,6 +801,11 @@ namespace LeagueSandbox.GameServer.API
                 keepFacingLastDirection = true;
             }
             unit.DashToTarget(target, speed, animation, gravity, keepFacingLastDirection, idealDistance, moveBackBy, maxTravelTime, consideredAsCC);
+            if (unit.MovementParameters != null)
+            {
+                unit.MovementParameters.StopOnTerrainCollision = movementType == ForceMovementType.FIRST_WALL_HIT || movementType == ForceMovementType.FIRST_COLLISION_HIT;
+                unit.MovementParameters.StopOnUnitCollision = movementType == ForceMovementType.FIRST_COLLISION_HIT;
+            }
         }
 
         /// <summary>
@@ -1072,6 +1094,14 @@ namespace LeagueSandbox.GameServer.API
         public static bool TeamHasVision(TeamId team, GameObject unit)
         {
             return _game.ObjectManager.TeamHasVisionOn(team, unit);
+        }
+
+        /// <summary>
+        /// Sight supplied by this unit alone, without shared allied vision.
+        /// </summary>
+        public static bool UnitHasVision(GameObject observer, GameObject unit)
+        {
+            return _game.ObjectManager.UnitHasVisionOn(observer, unit, sharedTeamVisibility: false);
         }
 
         /// <summary>

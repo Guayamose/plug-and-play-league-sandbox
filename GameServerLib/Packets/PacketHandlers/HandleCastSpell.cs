@@ -21,41 +21,51 @@ namespace LeagueSandbox.GameServer.Packets.PacketHandlers
 
         public override bool HandlePacket(int userId, CastSpellRequest req)
         {
+            var owner = _playerManager.GetPeerInfo(userId)?.Champion;
+            // External requests address only the player's main spell books. Never
+            // index an untrusted slot or dereference an unknown peer/target.
+            if (req == null || owner == null || req.Slot > (byte)SpellSlotType.BluePillSlot
+                || !owner.Spells.TryGetValue(req.Slot, out var s) || s == null
+                || !Finite(req.Position.X) || !Finite(req.Position.Y)
+                || !Finite(req.EndPosition.X) || !Finite(req.EndPosition.Y))
+            {
+                return false;
+            }
             var targetObj = _game.ObjectManager.GetObjectById(req.TargetNetID);
             var targetUnit = targetObj as AttackableUnit;
-            var owner = _playerManager.GetPeerInfo(userId).Champion;
-            if (owner == null)
+            var retainedTurret = _game.ObjectManager.GetTurretById(req.TargetNetID);
+            bool retainedAnchor = s.AllowsRetainedAllyTurret(retainedTurret);
+            if (targetUnit == null && retainedAnchor) targetUnit = retainedTurret;
+            if (req.TargetNetID != 0 && (targetUnit == null || (!retainedAnchor && !_game.ObjectManager.PlayerHasVisionOn(owner, targetUnit))))
             {
                 return false;
             }
 
-            var s = owner.Spells[req.Slot];
-            var ownerCastingSpell = owner.GetCastSpell();
-
-            // Instant cast spells can be cast during other spell casts.
-            if (s != null && owner.CanCast(s)
-                && (ownerCastingSpell == null
-                || (ownerCastingSpell != null
-                    && s.SpellData.Flags.HasFlag(SpellDataFlags.InstantCast))
-                    && !ownerCastingSpell.SpellData.CantCancelWhileWindingUp))
+            // Spell.Cast owns the shared readiness/status/target validation, so
+            // the OnCanCast predicate runs exactly once for either entry path.
+            var inventorySlot = req.Slot >= (byte)SpellSlotType.InventorySlots && req.Slot < (byte)SpellSlotType.BluePillSlot;
+            if (inventorySlot && owner.Inventory == null) return false;
+            var itemSlot = (byte)(req.Slot - (byte)SpellSlotType.InventorySlots);
+            var item = inventorySlot ? owner.Inventory.GetItem(itemSlot) : null;
+            if (inventorySlot && (item == null || item.ItemData.SpellName != s.SpellName || s.CastInfo.SpellSlot != req.Slot)) return false;
+            var stacksBefore = item?.StackCount ?? 0;
+            using (inventorySlot ? owner.Inventory.BeginItemUse(itemSlot) : null)
             {
-                if (s.Cast(req.Position, req.EndPosition, targetUnit))
+                if (!s.Cast(req.Position, req.EndPosition, targetUnit)) return false;
+                if (item != null && item.ItemData.Consumed)
                 {
-                    if (s.CastInfo.SpellSlot >= (int)SpellSlotType.InventorySlots && s.CastInfo.SpellSlot < (int)SpellSlotType.BluePillSlot)
+                    // Some legacy consumable scripts remove a stack in PreCast.
+                    // Consume once, from the item instance bound to this request.
+                    var inventory = owner.Inventory;
+                    if (inventory.GetAllItems().Contains(item) && item.StackCount == stacksBefore)
                     {
-                        var item = s.CastInfo.Owner.Inventory.GetItem(s.SpellName);
-                        if (item != null && item.ItemData.Consumed)
-                        {
-                            var inventory = owner.Inventory;
-                            inventory.RemoveItem(inventory.GetItemSlot(item), owner);
-                        }
+                        inventory.RemoveItem(inventory.GetItemSlot(item), owner);
                     }
-
-                    return true;
                 }
+                return true;
             }
-
-            return false;
         }
+
+        private static bool Finite(float value) => !float.IsNaN(value) && !float.IsInfinity(value);
     }
 }

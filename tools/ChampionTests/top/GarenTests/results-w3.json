@@ -1,0 +1,61 @@
+{
+  "test": "w3",
+  "passed_all": true,
+  "checks": {
+    "w_passive_bonus_defense": {
+      "passed": true,
+      "observed": {
+        "armor": 60,
+        "mr": 60
+      }
+    },
+    "w_cast": {
+      "passed": true,
+      "observed": {
+        "wr": 3
+      }
+    },
+    "w_reduces_physical30": {
+      "passed": true,
+      "observed": {
+        "actual": 70
+      }
+    },
+    "w_reduces_magic30": {
+      "passed": true,
+      "observed": {
+        "actual": 70
+      }
+    },
+    "w_true_not_reduced": {
+      "passed": true,
+      "observed": {
+        "actual": 100
+      }
+    },
+    "w_tenacity30": {
+      "passed": true,
+      "observed": {
+        "tenacity": 0.3,
+        "Duration": 0.7
+      }
+    },
+    "w_cc_expires": {
+      "passed": true,
+      "observed": {
+        "stun": false
+      }
+    },
+    "w_expires": {
+      "passed": true,
+      "observed": {
+        "Total": 0
+      }
+    },
+    "no_script_runtime_errors": {
+      "passed": true,
+      "observed": []
+    }
+  },
+  "failures": []
+}

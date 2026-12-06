@@ -1,0 +1,290 @@
+{
+  "scope": "Riot Data Dragon4.20.1 official57masteries only",
+  "source": "https://ddragon.leagueoflegends.com/cdn/4.20.1/data/en_US/mastery.json",
+  "count": 26,
+  "missing": [
+    {
+      "id": "4121",
+      "name": "Expose Weakness",
+      "maxRank": 1,
+      "requiredForScope": true,
+      "official420Reference": true,
+      "requiredEffects": "Damaging an enemy with a spell increases allied champions' damage to that enemy by 1% for the next 3 seconds",
+      "status": "EmptyTalentScript-no-effect",
+      "script": null
+    },
+    {
+      "id": "4131",
+      "name": "Spell Weaving",
+      "maxRank": 1,
+      "requiredForScope": true,
+      "official420Reference": true,
+      "requiredEffects": "Damaging an enemy champion with a Basic Attack increases Spell Damage by 1%, stacking up to 3 times (max 3% damage increase)",
+      "status": "EmptyTalentScript-no-effect",
+      "script": null
+    },
+    {
+      "id": "4141",
+      "name": "Blade Weaving",
+      "maxRank": 1,
+      "requiredForScope": true,
+      "official420Reference": true,
+      "requiredEffects": "Damaging an enemy champion with a spell increases Basic Attack Damage by 1%, stacking up to 3 times (max 3% damage increase)",
+      "status": "EmptyTalentScript-no-effect",
+      "script": null
+    },
+    {
+      "id": "4144",
+      "name": "Dangerous Game",
+      "maxRank": 1,
+      "requiredForScope": true,
+      "official420Reference": true,
+      "requiredEffects": "Champion kills and assists restore 5% missing Health and Mana",
+      "status": "EmptyTalentScript-no-effect",
+      "script": null
+    },
+    {
+      "id": "4214",
+      "name": "Tough Skin",
+      "maxRank": 2,
+      "requiredForScope": true,
+      "official420Reference": true,
+      "requiredEffects": [
+        "Reduces damage taken from neutral monsters by 1<br><br>This does not affect lane minions",
+        "Reduces damage taken from neutral monsters by 2<br><br>This does not affect lane minions"
+      ],
+      "status": "EmptyTalentScript-no-effect",
+      "script": null
+    },
+    {
+      "id": "4224",
+      "name": "Bladed Armor",
+      "maxRank": 1,
+      "requiredForScope": true,
+      "official420Reference": true,
+      "requiredEffects": "Taking Basic Attack Damage from neutral monsters cause them to bleed, dealing physical damage equal to 1% of their current Health each second<br>This does not work against lane minions",
+      "status": "EmptyTalentScript-no-effect",
+      "script": null
+    },
+    {
+      "id": "4231",
+      "name": "Oppression",
+      "maxRank": 1,
+      "requiredForScope": true,
+      "official420Reference": true,
+      "requiredEffects": "Reduces damage taken by 3% from enemies that have impaired movement (slows, snares, taunts, stuns, etc.)",
+      "status": "EmptyTalentScript-no-effect",
+      "script": null
+    },
+    {
+      "id": "4241",
+      "name": "Perseverance ",
+      "maxRank": 3,
+      "requiredForScope": true,
+      "official420Reference": true,
+      "requiredEffects": [
+        "Regenerates 0.35% of missing Health every 5 seconds",
+        "Regenerates 0.675% of missing Health every 5 seconds",
+        "Regenerates 1% of missing Health every 5 seconds"
+      ],
+      "status": "EmptyTalentScript-no-effect",
+      "script": null
+    },
+    {
+      "id": "4243",
+      "name": "Reinforced Armor",
+      "maxRank": 1,
+      "requiredForScope": true,
+      "official420Reference": true,
+      "requiredEffects": "Reduces the total damage taken from critical strikes by 10%",
+      "status": "EmptyTalentScript-no-effect",
+      "script": null
+    },
+    {
+      "id": "4244",
+      "name": "Evasive",
+      "maxRank": 1,
+      "requiredForScope": true,
+      "official420Reference": true,
+      "requiredEffects": "Reduces damage taken by 4% from Area of Effect magic damage",
+      "status": "EmptyTalentScript-no-effect",
+      "script": null
+    },
+    {
+      "id": "4251",
+      "name": "Second Wind",
+      "maxRank": 1,
+      "requiredForScope": true,
+      "official420Reference": true,
+      "requiredEffects": "Increases self-healing, Health Regen, Lifesteal, and Spellvamp by 10% when below 25% Health",
+      "status": "EmptyTalentScript-no-effect",
+      "script": null
+    },
+    {
+      "id": "4252",
+      "name": "Legendary Guardian",
+      "maxRank": 3,
+      "requiredForScope": true,
+      "official420Reference": true,
+      "requiredEffects": [
+        "+1 Armor and 0.5 Magic Resist for each nearby enemy champion",
+        "+2 Armor and 1 Magic Resist for each nearby enemy champion",
+        "+3 Armor and 1.5 Magic Resist for each nearby enemy champion",
+        "+4 Armor and 2 Magic Resist for each nearby enemy champion"
+      ],
+      "status": "EmptyTalentScript-no-effect",
+      "script": null
+    },
+    {
+      "id": "4253",
+      "name": "Runic Blessing",
+      "maxRank": 1,
+      "requiredForScope": true,
+      "official420Reference": true,
+      "requiredEffects": "Start the game with a 50 Health shield. This shield regenerates each time after respawning",
+      "status": "EmptyTalentScript-no-effect",
+      "script": null
+    },
+    {
+      "id": "4262",
+      "name": "Tenacious",
+      "maxRank": 1,
+      "requiredForScope": true,
+      "official420Reference": true,
+      "requiredEffects": "Reduces the duration of crowd control effects by 15%",
+      "status": "EmptyTalentScript-no-effect",
+      "script": null
+    },
+    {
+      "id": "4311",
+      "name": "Phasewalker",
+      "maxRank": 3,
+      "requiredForScope": true,
+      "official420Reference": true,
+      "requiredEffects": "Reduces the casting time of Recall by 1 second<br><br>Dominion - Reduces the casting time of Enhanced Recall by 0.5 seconds",
+      "status": "EmptyTalentScript-no-effect",
+      "script": null
+    },
+    {
+      "id": "4314",
+      "name": "Scout",
+      "maxRank": 1,
+      "requiredForScope": true,
+      "official420Reference": true,
+      "requiredEffects": "Increases the cast range of trinket items by 15%",
+      "status": "EmptyTalentScript-no-effect",
+      "script": null
+    },
+    {
+      "id": "4322",
+      "name": "Summoner's Insight",
+      "maxRank": 3,
+      "requiredForScope": true,
+      "official420Reference": true,
+      "requiredEffects": [
+        "Reduces the cooldown of Summoner Spells by 4%",
+        "Reduces the cooldown of Summoner Spells by 7%",
+        "Reduces the cooldown of Summoner Spells by 10%"
+      ],
+      "status": "EmptyTalentScript-no-effect",
+      "script": null
+    },
+    {
+      "id": "4323",
+      "name": "Strength of Spirit",
+      "maxRank": 1,
+      "requiredForScope": true,
+      "official420Reference": true,
+      "requiredEffects": "+1 Health Regen per 5 seconds for every 300 maximum Mana",
+      "status": "EmptyTalentScript-no-effect",
+      "script": null
+    },
+    {
+      "id": "4324",
+      "name": "Alchemist",
+      "maxRank": 1,
+      "requiredForScope": true,
+      "official420Reference": true,
+      "requiredEffects": "Increases the duration of potions and elixirs by 10%",
+      "status": "EmptyTalentScript-no-effect",
+      "script": null
+    },
+    {
+      "id": "4332",
+      "name": "Runic Affinity",
+      "maxRank": 1,
+      "requiredForScope": true,
+      "official420Reference": true,
+      "requiredEffects": "Increases the duration of shrine, relic, quest, and neutral monster buffs by 20%",
+      "status": "EmptyTalentScript-no-effect",
+      "script": null
+    },
+    {
+      "id": "4334",
+      "name": "Culinary Master",
+      "maxRank": 1,
+      "requiredForScope": true,
+      "official420Reference": true,
+      "requiredEffects": "Health potions are upgraded into Biscuits that restore an additional 20 Health and 10 Mana instantly upon consumption",
+      "status": "EmptyTalentScript-no-effect",
+      "script": null
+    },
+    {
+      "id": "4341",
+      "name": "Scavenger",
+      "maxRank": 1,
+      "requiredForScope": true,
+      "official420Reference": true,
+      "requiredEffects": "+1 Gold each time an ally kills a nearby lane minion",
+      "status": "EmptyTalentScript-no-effect",
+      "script": null
+    },
+    {
+      "id": "4344",
+      "name": "Inspiration",
+      "maxRank": 2,
+      "requiredForScope": true,
+      "official420Reference": true,
+      "requiredEffects": [
+        "+5 Experience every 10 seconds while near a higher level allied champion",
+        "+10 Experience every 10 seconds while near a higher level allied champion"
+      ],
+      "status": "EmptyTalentScript-no-effect",
+      "script": null
+    },
+    {
+      "id": "4352",
+      "name": "Bandit",
+      "maxRank": 1,
+      "requiredForScope": true,
+      "official420Reference": true,
+      "requiredEffects": "Melee - Grants +15 Gold on champion kill or assist<br>Ranged - Grants +3 Gold each time an enemy champion is attacked. This cannot trigger on the same champion more than once every 5 seconds",
+      "status": "EmptyTalentScript-no-effect",
+      "script": null
+    },
+    {
+      "id": "4353",
+      "name": "Intelligence",
+      "maxRank": 3,
+      "requiredForScope": true,
+      "official420Reference": true,
+      "requiredEffects": [
+        "+2% Cooldown Reduction and reduces the cooldown of Activated Items by 4%",
+        "+3.5% Cooldown Reduction and reduces the cooldown of Activated Items by 7%",
+        "+5% Cooldown Reduction and reduces the cooldown of Activated Items by 10%"
+      ],
+      "status": "EmptyTalentScript-no-effect",
+      "script": null
+    },
+    {
+      "id": "4362",
+      "name": "Wanderer",
+      "maxRank": 1,
+      "requiredForScope": true,
+      "official420Reference": true,
+      "requiredEffects": "+5% Movement Speed out of combat",
+      "status": "EmptyTalentScript-no-effect",
+      "script": null
+    }
+  ]
+}

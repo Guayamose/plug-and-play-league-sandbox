@@ -1,0 +1,68 @@
+{
+  "champion": "Janna",
+  "testCase": "e_rank5",
+  "runtime": {
+    "GameServerLib": {
+      "path": "C:\\Users\\Rafa Pradillo\\Desktop\\lol_bots\\GameServer\\tools\\ChampionTests\\support\\JannaTests\\bin\\Release\\net6.0\\GameServerLib.dll",
+      "sha256": "3AE91AEC584B9572AEAE43BFC5FC8DE091C05A6253AFD9CB8DC8AC012B9711AB"
+    },
+    "GameServerCore": {
+      "path": "C:\\Users\\Rafa Pradillo\\Desktop\\lol_bots\\GameServer\\tools\\ChampionTests\\support\\JannaTests\\bin\\Release\\net6.0\\GameServerCore.dll",
+      "sha256": "E638A4F6E8DD3E1790607940506563C0BF2A4410CD527B870ACB23A7DE35DDBC"
+    },
+    "JannaTests": {
+      "path": "C:\\Users\\Rafa Pradillo\\Desktop\\lol_bots\\GameServer\\tools\\ChampionTests\\support\\JannaTests\\bin\\Release\\net6.0\\JannaTests.dll",
+      "sha256": "EA9D76737704FEE14F9F7E12D38F183E5E4851BB6868C55935DE41A1660E501D"
+    }
+  },
+  "passed_all": true,
+  "failures": [],
+  "checks": {
+    "e_cast_ally": {
+      "passed": true,
+      "observed": {}
+    },
+    "e_shield_ad_cost": {
+      "passed": true,
+      "observed": {
+        "shield": 310,
+        "ad": 60,
+        "cost": 110,
+        "expectedShield": 310,
+        "expectedAd": 60,
+        "expectedCost": 110
+      }
+    },
+    "e_partial_absorbs_and_retains_ad": {
+      "passed": true,
+      "observed": {
+        "shield": 210,
+        "hp": 10000,
+        "ad": 60
+      }
+    },
+    "e_break_removes_ad_immediately": {
+      "passed": true,
+      "observed": {
+        "shield": 0,
+        "healthDamage": 25,
+        "ad": 0
+      }
+    },
+    "e_refresh_cast": {
+      "passed": true,
+      "observed": {}
+    },
+    "e_time_expiry_clears_shield_and_ad": {
+      "passed": true,
+      "observed": {
+        "shield": 0,
+        "ad": 0
+      }
+    },
+    "no_script_runtime_errors": {
+      "passed": true,
+      "observed": []
+    }
+  }
+}

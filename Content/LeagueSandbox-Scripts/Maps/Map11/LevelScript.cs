@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Linq;
 using System.Numerics;
 using GameServerCore.Domain;
 using GameServerCore.Enums;
@@ -145,6 +146,7 @@ namespace MapScripts.Map11
 
         public virtual void OnMatchStart()
         {
+            ObjectiveRewards.Initialize();
             LevelScriptObjects.OnMatchStart();
             NeutralMinionSpawn.InitializeCamps();
         }
@@ -166,7 +168,9 @@ namespace MapScripts.Map11
                         if (SetUpLaneMinion())
                         {
                             _minionNumber = 0;
-                            NextSpawnTime = (long)gameTime + MapScriptMetadata.SpawnInterval;
+                            // The interval is measured between wave starts, not
+                            // after the last slot in the preceding wave.
+                            NextSpawnTime += MapScriptMetadata.SpawnInterval;
                         }
                         else
                         {
@@ -270,8 +274,9 @@ namespace MapScripts.Map11
                 Lane lane = barrack.Value.GetSpawnBarrackLaneID();
                 Inhibitor inhibitor = LevelScriptObjects.InhibitorList[opposed_team][lane];
                 Vector2 position = new Vector2(barrack.Value.CentralPoint.X, barrack.Value.CentralPoint.Z);
-                bool isInhibitorDead = inhibitor.InhibitorState == DampenerState.RegenerationState;
-                Tuple<int, List<MinionSpawnType>> spawnWave = MinionWaveToSpawn(GameTime(), _cannonMinionCount, isInhibitorDead, LevelScriptObjects.AllInhibitorsAreDead[opposed_team]);
+                bool spawnSuperMinions = LevelScriptObjects.ShouldSpawnSuperMinions(inhibitor);
+                bool spawnDoubleSuperMinions = LevelScriptObjects.InhibitorList[opposed_team].Values.All(LevelScriptObjects.ShouldSpawnSuperMinions);
+                Tuple<int, List<MinionSpawnType>> spawnWave = MinionWaveToSpawn(GameTime(), _cannonMinionCount, spawnSuperMinions, spawnDoubleSuperMinions);
                 cannonMinionCap = spawnWave.Item1;
 
                 List<Vector2> waypoint = new List<Vector2>(MinionPaths[lane]);

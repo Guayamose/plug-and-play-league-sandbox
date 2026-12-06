@@ -1,0 +1,465 @@
+{
+  "champion": "Janna",
+  "runtime": "R2",
+  "engine_sha256": "E63ED50F5F2C75997B5ADABB9A5D2EB6A428AD1FAD29C0816511D96F8602DE72",
+  "passed_all": true,
+  "processes": 29,
+  "total_checks": 132.0,
+  "cases": [
+    {
+      "case": "passive",
+      "port": 64550,
+      "exit": 0,
+      "passed_all": true,
+      "checks": 5,
+      "failures": [],
+      "script_errors": [],
+      "engine_sha256": "E63ED50F5F2C75997B5ADABB9A5D2EB6A428AD1FAD29C0816511D96F8602DE72",
+      "fixture_sha256": "0A9C993A540CF9108B5FD6A822AAB6E730A5B0B5F739285B9CFA235016F81675"
+    },
+    {
+      "case": "q",
+      "port": 64551,
+      "exit": 0,
+      "passed_all": true,
+      "checks": 8,
+      "failures": [],
+      "script_errors": [],
+      "engine_sha256": "E63ED50F5F2C75997B5ADABB9A5D2EB6A428AD1FAD29C0816511D96F8602DE72",
+      "fixture_sha256": "0A9C993A540CF9108B5FD6A822AAB6E730A5B0B5F739285B9CFA235016F81675"
+    },
+    {
+      "case": "q_full",
+      "port": 64552,
+      "exit": 0,
+      "passed_all": true,
+      "checks": 5,
+      "failures": [],
+      "script_errors": [],
+      "engine_sha256": "E63ED50F5F2C75997B5ADABB9A5D2EB6A428AD1FAD29C0816511D96F8602DE72",
+      "fixture_sha256": "0A9C993A540CF9108B5FD6A822AAB6E730A5B0B5F739285B9CFA235016F81675"
+    },
+    {
+      "case": "q_cooldown",
+      "port": 64553,
+      "exit": 0,
+      "passed_all": true,
+      "checks": 5,
+      "failures": [],
+      "script_errors": [],
+      "engine_sha256": "E63ED50F5F2C75997B5ADABB9A5D2EB6A428AD1FAD29C0816511D96F8602DE72",
+      "fixture_sha256": "0A9C993A540CF9108B5FD6A822AAB6E730A5B0B5F739285B9CFA235016F81675"
+    },
+    {
+      "case": "q_cooldown_cdr",
+      "port": 64554,
+      "exit": 0,
+      "passed_all": true,
+      "checks": 5,
+      "failures": [],
+      "script_errors": [],
+      "engine_sha256": "E63ED50F5F2C75997B5ADABB9A5D2EB6A428AD1FAD29C0816511D96F8602DE72",
+      "fixture_sha256": "0A9C993A540CF9108B5FD6A822AAB6E730A5B0B5F739285B9CFA235016F81675"
+    },
+    {
+      "case": "q_geometry",
+      "port": 64555,
+      "exit": 0,
+      "passed_all": true,
+      "checks": 6,
+      "failures": [],
+      "script_errors": [],
+      "engine_sha256": "E63ED50F5F2C75997B5ADABB9A5D2EB6A428AD1FAD29C0816511D96F8602DE72",
+      "fixture_sha256": "0A9C993A540CF9108B5FD6A822AAB6E730A5B0B5F739285B9CFA235016F81675"
+    },
+    {
+      "case": "q_geometry_full",
+      "port": 64556,
+      "exit": 0,
+      "passed_all": true,
+      "checks": 5,
+      "failures": [],
+      "script_errors": [],
+      "engine_sha256": "E63ED50F5F2C75997B5ADABB9A5D2EB6A428AD1FAD29C0816511D96F8602DE72",
+      "fixture_sha256": "0A9C993A540CF9108B5FD6A822AAB6E730A5B0B5F739285B9CFA235016F81675"
+    },
+    {
+      "case": "q_packet",
+      "port": 64557,
+      "exit": 0,
+      "passed_all": true,
+      "checks": 5,
+      "failures": [],
+      "script_errors": [],
+      "engine_sha256": "E63ED50F5F2C75997B5ADABB9A5D2EB6A428AD1FAD29C0816511D96F8602DE72",
+      "fixture_sha256": "0A9C993A540CF9108B5FD6A822AAB6E730A5B0B5F739285B9CFA235016F81675"
+    },
+    {
+      "case": "q_ward",
+      "port": 64558,
+      "exit": 0,
+      "passed_all": true,
+      "checks": 4,
+      "failures": [],
+      "script_errors": [],
+      "engine_sha256": "E63ED50F5F2C75997B5ADABB9A5D2EB6A428AD1FAD29C0816511D96F8602DE72",
+      "fixture_sha256": "0A9C993A540CF9108B5FD6A822AAB6E730A5B0B5F739285B9CFA235016F81675"
+    },
+    {
+      "case": "multi_q",
+      "port": 64559,
+      "exit": 0,
+      "passed_all": true,
+      "checks": 7,
+      "failures": [],
+      "script_errors": [],
+      "engine_sha256": "E63ED50F5F2C75997B5ADABB9A5D2EB6A428AD1FAD29C0816511D96F8602DE72",
+      "fixture_sha256": "0A9C993A540CF9108B5FD6A822AAB6E730A5B0B5F739285B9CFA235016F81675"
+    },
+    {
+      "case": "w",
+      "port": 64560,
+      "exit": 0,
+      "passed_all": true,
+      "checks": 7,
+      "failures": [],
+      "script_errors": [],
+      "engine_sha256": "E63ED50F5F2C75997B5ADABB9A5D2EB6A428AD1FAD29C0816511D96F8602DE72",
+      "fixture_sha256": "0A9C993A540CF9108B5FD6A822AAB6E730A5B0B5F739285B9CFA235016F81675"
+    },
+    {
+      "case": "w_rank5",
+      "port": 64561,
+      "exit": 0,
+      "passed_all": true,
+      "checks": 7,
+      "failures": [],
+      "script_errors": [],
+      "engine_sha256": "E63ED50F5F2C75997B5ADABB9A5D2EB6A428AD1FAD29C0816511D96F8602DE72",
+      "fixture_sha256": "0A9C993A540CF9108B5FD6A822AAB6E730A5B0B5F739285B9CFA235016F81675"
+    },
+    {
+      "case": "e",
+      "port": 64562,
+      "exit": 0,
+      "passed_all": true,
+      "checks": 7,
+      "failures": [],
+      "script_errors": [],
+      "engine_sha256": "E63ED50F5F2C75997B5ADABB9A5D2EB6A428AD1FAD29C0816511D96F8602DE72",
+      "fixture_sha256": "0A9C993A540CF9108B5FD6A822AAB6E730A5B0B5F739285B9CFA235016F81675"
+    },
+    {
+      "case": "e_rank5",
+      "port": 64563,
+      "exit": 0,
+      "passed_all": true,
+      "checks": 7,
+      "failures": [],
+      "script_errors": [],
+      "engine_sha256": "E63ED50F5F2C75997B5ADABB9A5D2EB6A428AD1FAD29C0816511D96F8602DE72",
+      "fixture_sha256": "0A9C993A540CF9108B5FD6A822AAB6E730A5B0B5F739285B9CFA235016F81675"
+    },
+    {
+      "case": "r",
+      "port": 64564,
+      "exit": 0,
+      "passed_all": true,
+      "checks": 6,
+      "failures": [],
+      "script_errors": [],
+      "engine_sha256": "E63ED50F5F2C75997B5ADABB9A5D2EB6A428AD1FAD29C0816511D96F8602DE72",
+      "fixture_sha256": "0A9C993A540CF9108B5FD6A822AAB6E730A5B0B5F739285B9CFA235016F81675"
+    },
+    {
+      "case": "r_rank3",
+      "port": 64565,
+      "exit": 0,
+      "passed_all": true,
+      "checks": 6,
+      "failures": [],
+      "script_errors": [],
+      "engine_sha256": "E63ED50F5F2C75997B5ADABB9A5D2EB6A428AD1FAD29C0816511D96F8602DE72",
+      "fixture_sha256": "0A9C993A540CF9108B5FD6A822AAB6E730A5B0B5F739285B9CFA235016F81675"
+    },
+    {
+      "case": "r_cancel",
+      "port": 64566,
+      "exit": 0,
+      "passed_all": true,
+      "checks": 4,
+      "failures": [],
+      "script_errors": [],
+      "engine_sha256": "E63ED50F5F2C75997B5ADABB9A5D2EB6A428AD1FAD29C0816511D96F8602DE72",
+      "fixture_sha256": "0A9C993A540CF9108B5FD6A822AAB6E730A5B0B5F739285B9CFA235016F81675"
+    },
+    {
+      "case": "r_cc_cancel",
+      "port": 64567,
+      "exit": 0,
+      "passed_all": true,
+      "checks": 3,
+      "failures": [],
+      "script_errors": [],
+      "engine_sha256": "E63ED50F5F2C75997B5ADABB9A5D2EB6A428AD1FAD29C0816511D96F8602DE72",
+      "fixture_sha256": "0A9C993A540CF9108B5FD6A822AAB6E730A5B0B5F739285B9CFA235016F81675"
+    },
+    {
+      "case": "r_structures",
+      "port": 64568,
+      "exit": 0,
+      "passed_all": true,
+      "checks": 5,
+      "failures": [],
+      "script_errors": [],
+      "engine_sha256": "E63ED50F5F2C75997B5ADABB9A5D2EB6A428AD1FAD29C0816511D96F8602DE72",
+      "fixture_sha256": "0A9C993A540CF9108B5FD6A822AAB6E730A5B0B5F739285B9CFA235016F81675"
+    },
+    {
+      "case": "multi",
+      "port": 64569,
+      "exit": 0,
+      "passed_all": true,
+      "checks": 5,
+      "failures": [],
+      "script_errors": [],
+      "engine_sha256": "E63ED50F5F2C75997B5ADABB9A5D2EB6A428AD1FAD29C0816511D96F8602DE72",
+      "fixture_sha256": "0A9C993A540CF9108B5FD6A822AAB6E730A5B0B5F739285B9CFA235016F81675"
+    },
+    {
+      "case": "death",
+      "port": 64570,
+      "exit": 0,
+      "passed_all": true,
+      "checks": 4,
+      "failures": [],
+      "script_errors": [],
+      "engine_sha256": "E63ED50F5F2C75997B5ADABB9A5D2EB6A428AD1FAD29C0816511D96F8602DE72",
+      "fixture_sha256": "0A9C993A540CF9108B5FD6A822AAB6E730A5B0B5F739285B9CFA235016F81675"
+    },
+    {
+      "case": "negative_ally_w",
+      "port": 64571,
+      "exit": 0,
+      "passed_all": true,
+      "checks": 2,
+      "failures": [],
+      "script_errors": [],
+      "engine_sha256": "E63ED50F5F2C75997B5ADABB9A5D2EB6A428AD1FAD29C0816511D96F8602DE72",
+      "fixture_sha256": "0A9C993A540CF9108B5FD6A822AAB6E730A5B0B5F739285B9CFA235016F81675"
+    },
+    {
+      "case": "negative_enemy_e",
+      "port": 64572,
+      "exit": 0,
+      "passed_all": true,
+      "checks": 2,
+      "failures": [],
+      "script_errors": [],
+      "engine_sha256": "E63ED50F5F2C75997B5ADABB9A5D2EB6A428AD1FAD29C0816511D96F8602DE72",
+      "fixture_sha256": "0A9C993A540CF9108B5FD6A822AAB6E730A5B0B5F739285B9CFA235016F81675"
+    },
+    {
+      "case": "negative_range",
+      "port": 64573,
+      "exit": 0,
+      "passed_all": true,
+      "checks": 2,
+      "failures": [],
+      "script_errors": [],
+      "engine_sha256": "E63ED50F5F2C75997B5ADABB9A5D2EB6A428AD1FAD29C0816511D96F8602DE72",
+      "fixture_sha256": "0A9C993A540CF9108B5FD6A822AAB6E730A5B0B5F739285B9CFA235016F81675"
+    },
+    {
+      "case": "negative_mana",
+      "port": 64574,
+      "exit": 0,
+      "passed_all": true,
+      "checks": 2,
+      "failures": [],
+      "script_errors": [],
+      "engine_sha256": "E63ED50F5F2C75997B5ADABB9A5D2EB6A428AD1FAD29C0816511D96F8602DE72",
+      "fixture_sha256": "0A9C993A540CF9108B5FD6A822AAB6E730A5B0B5F739285B9CFA235016F81675"
+    },
+    {
+      "case": "negative_unlearned",
+      "port": 64575,
+      "exit": 0,
+      "passed_all": true,
+      "checks": 2,
+      "failures": [],
+      "script_errors": [],
+      "engine_sha256": "E63ED50F5F2C75997B5ADABB9A5D2EB6A428AD1FAD29C0816511D96F8602DE72",
+      "fixture_sha256": "0A9C993A540CF9108B5FD6A822AAB6E730A5B0B5F739285B9CFA235016F81675"
+    },
+    {
+      "case": "negative_dead",
+      "port": 64576,
+      "exit": 0,
+      "passed_all": true,
+      "checks": 2,
+      "failures": [],
+      "script_errors": [],
+      "engine_sha256": "E63ED50F5F2C75997B5ADABB9A5D2EB6A428AD1FAD29C0816511D96F8602DE72",
+      "fixture_sha256": "0A9C993A540CF9108B5FD6A822AAB6E730A5B0B5F739285B9CFA235016F81675"
+    },
+    {
+      "case": "negative_e_minion",
+      "port": 64577,
+      "exit": 0,
+      "passed_all": true,
+      "checks": 2,
+      "failures": [],
+      "script_errors": [],
+      "engine_sha256": "E63ED50F5F2C75997B5ADABB9A5D2EB6A428AD1FAD29C0816511D96F8602DE72",
+      "fixture_sha256": "0A9C993A540CF9108B5FD6A822AAB6E730A5B0B5F739285B9CFA235016F81675"
+    },
+    {
+      "case": "negative_e_ward",
+      "port": 64578,
+      "exit": 0,
+      "passed_all": true,
+      "checks": 2,
+      "failures": [],
+      "script_errors": [],
+      "engine_sha256": "E63ED50F5F2C75997B5ADABB9A5D2EB6A428AD1FAD29C0816511D96F8602DE72",
+      "fixture_sha256": "0A9C993A540CF9108B5FD6A822AAB6E730A5B0B5F739285B9CFA235016F81675"
+    }
+  ],
+  "runtime_hashes": [
+    {
+      "Path": "C:\\Users\\Rafa Pradillo\\Desktop\\lol_bots\\GameServer\\tools\\ChampionTests\\support\\JannaTests\\bin\\Release\\net6.0\\Crc32.NET.dll",
+      "Hash": "3F0BC7DAC6B74EBF5C97CE58D35D61457DC84915023F625DBEACB9D84BDD6E24"
+    },
+    {
+      "Path": "C:\\Users\\Rafa Pradillo\\Desktop\\lol_bots\\GameServer\\tools\\ChampionTests\\support\\JannaTests\\bin\\Release\\net6.0\\GameMaths.dll",
+      "Hash": "7E3C872FEA6F6675D1513521EE7F7CAE24C8AA68435B883E68C7B0FE908EC7D0"
+    },
+    {
+      "Path": "C:\\Users\\Rafa Pradillo\\Desktop\\lol_bots\\GameServer\\tools\\ChampionTests\\support\\JannaTests\\bin\\Release\\net6.0\\GameServerCore.dll",
+      "Hash": "E638A4F6E8DD3E1790607940506563C0BF2A4410CD527B870ACB23A7DE35DDBC"
+    },
+    {
+      "Path": "C:\\Users\\Rafa Pradillo\\Desktop\\lol_bots\\GameServer\\tools\\ChampionTests\\support\\JannaTests\\bin\\Release\\net6.0\\GameServerLib.dll",
+      "Hash": "E63ED50F5F2C75997B5ADABB9A5D2EB6A428AD1FAD29C0816511D96F8602DE72"
+    },
+    {
+      "Path": "C:\\Users\\Rafa Pradillo\\Desktop\\lol_bots\\GameServer\\tools\\ChampionTests\\support\\JannaTests\\bin\\Release\\net6.0\\JannaTests.dll",
+      "Hash": "0A9C993A540CF9108B5FD6A822AAB6E730A5B0B5F739285B9CFA235016F81675"
+    },
+    {
+      "Path": "C:\\Users\\Rafa Pradillo\\Desktop\\lol_bots\\GameServer\\tools\\ChampionTests\\support\\JannaTests\\bin\\Release\\net6.0\\LeaguePackets.dll",
+      "Hash": "325DABE686E6095856612E37D12F47ECCE72A5F0EC6686BCB91D024CFB0723EB"
+    },
+    {
+      "Path": "C:\\Users\\Rafa Pradillo\\Desktop\\lol_bots\\GameServer\\tools\\ChampionTests\\support\\JannaTests\\bin\\Release\\net6.0\\LENet.dll",
+      "Hash": "FA3072117729045C70F9D787F79A8DA39723CA5674EC1F6421DFDC58D22FADB9"
+    },
+    {
+      "Path": "C:\\Users\\Rafa Pradillo\\Desktop\\lol_bots\\GameServer\\tools\\ChampionTests\\support\\JannaTests\\bin\\Release\\net6.0\\log4net.dll",
+      "Hash": "A6E31101159213B66AE88F722468830E3EEEAD269EFBCF3471A607215068F550"
+    },
+    {
+      "Path": "C:\\Users\\Rafa Pradillo\\Desktop\\lol_bots\\GameServer\\tools\\ChampionTests\\support\\JannaTests\\bin\\Release\\net6.0\\Microsoft.CodeAnalysis.CSharp.dll",
+      "Hash": "E39E962775915C4A74B1B29ED664F352D7EDACD3E8F798F11A482F0057C08820"
+    },
+    {
+      "Path": "C:\\Users\\Rafa Pradillo\\Desktop\\lol_bots\\GameServer\\tools\\ChampionTests\\support\\JannaTests\\bin\\Release\\net6.0\\Microsoft.CodeAnalysis.dll",
+      "Hash": "DE51F515D2D8D7515DB4C60F1F40FAE351FAF14A4EEEA68635F19F9EF11EFC92"
+    },
+    {
+      "Path": "C:\\Users\\Rafa Pradillo\\Desktop\\lol_bots\\GameServer\\tools\\ChampionTests\\support\\JannaTests\\bin\\Release\\net6.0\\Newtonsoft.Json.dll",
+      "Hash": "72CF291D4BAB0EDD08A9B07C6173E1E7AD1ABB7AB727FD7044BF6305D7515661"
+    },
+    {
+      "Path": "C:\\Users\\Rafa Pradillo\\Desktop\\lol_bots\\GameServer\\tools\\ChampionTests\\support\\JannaTests\\bin\\Release\\net6.0\\PriorityQueue.dll",
+      "Hash": "0130B50F093864AF1722BD40EE241F0CCC32D0F88A06FF042892564CA4E8DFC0"
+    },
+    {
+      "Path": "C:\\Users\\Rafa Pradillo\\Desktop\\lol_bots\\GameServer\\tools\\ChampionTests\\support\\JannaTests\\bin\\Release\\net6.0\\QuadTree.dll",
+      "Hash": "76AA78751F19D9DE2BFA8794E78ED57DB240E7D80D15543C0A077D2045A05A7A"
+    },
+    {
+      "Path": "C:\\Users\\Rafa Pradillo\\Desktop\\lol_bots\\GameServer\\tools\\ChampionTests\\support\\JannaTests\\bin\\Release\\net6.0\\Roy-T.AStar.dll",
+      "Hash": "919FF723B43C3464E593FB4A2B83B5CBF3413F09D242371038FDA8C513F197C2"
+    },
+    {
+      "Path": "C:\\Users\\Rafa Pradillo\\Desktop\\lol_bots\\GameServer\\tools\\ChampionTests\\support\\JannaTests\\bin\\Release\\net6.0\\System.Configuration.ConfigurationManager.dll",
+      "Hash": "E814B79F175ECDE855C7AE003CD8BC5ED88EDEA4AB4089D055ED7B63DA7BBEC9"
+    },
+    {
+      "Path": "C:\\Users\\Rafa Pradillo\\Desktop\\lol_bots\\GameServer\\tools\\ChampionTests\\support\\JannaTests\\bin\\Release\\net6.0\\System.Security.Cryptography.ProtectedData.dll",
+      "Hash": "80566F0839ECE5946E66BF9F00D723E59E371BA1341A18E00C7C7A7C49298E1D"
+    },
+    {
+      "Path": "C:\\Users\\Rafa Pradillo\\Desktop\\lol_bots\\GameServer\\tools\\ChampionTests\\support\\JannaTests\\bin\\Release\\net6.0\\System.Security.Permissions.dll",
+      "Hash": "8CA99B4D76D2708D27040D82D87C9F2BEB26987E283146AEA6BC275D92E895CE"
+    }
+  ],
+  "component_sources_before": [
+    {
+      "Path": "C:\\Users\\Rafa Pradillo\\Desktop\\lol_bots\\GameServer\\Content\\LeagueSandbox-Scripts\\Characters\\Janna\\CharScriptJanna.cs",
+      "Hash": "B0DE2558F63BD12D2E1A9CEBC1AE4D2D44182799C5640FF862186C8F61FB762B"
+    },
+    {
+      "Path": "C:\\Users\\Rafa Pradillo\\Desktop\\lol_bots\\GameServer\\Content\\LeagueSandbox-Scripts\\Characters\\Janna\\E.cs",
+      "Hash": "98E22B2B6415A53AEB8EE15C65F0F3523BE94DDF3496D56B6E8DB27677D0DBED"
+    },
+    {
+      "Path": "C:\\Users\\Rafa Pradillo\\Desktop\\lol_bots\\GameServer\\Content\\LeagueSandbox-Scripts\\Characters\\Janna\\Q.cs",
+      "Hash": "B06461434B2CE2C2842593F1974293372DB5E3B2C4CB7509751BFE3E24A56FAE"
+    },
+    {
+      "Path": "C:\\Users\\Rafa Pradillo\\Desktop\\lol_bots\\GameServer\\Content\\LeagueSandbox-Scripts\\Characters\\Janna\\R.cs",
+      "Hash": "6132F799ED94C2A16B3224F12113DB9C1D231C935FE25B638F245C1BB0E636E6"
+    },
+    {
+      "Path": "C:\\Users\\Rafa Pradillo\\Desktop\\lol_bots\\GameServer\\Content\\LeagueSandbox-Scripts\\Characters\\Janna\\W.cs",
+      "Hash": "4741E347B4A8E0B5EAEB6F35B908EB870834E37D7134D2876F375F8B8E050E90"
+    },
+    {
+      "Path": "C:\\Users\\Rafa Pradillo\\Desktop\\lol_bots\\GameServer\\Content\\LeagueSandbox-Scripts\\Buffs\\Janna\\JannaBuffs.cs",
+      "Hash": "C586B911193773BE166098DB5EE2D220CD387F44CBA61EDE55FDECFD6B7899A1"
+    }
+  ],
+  "component_sources_after": [
+    {
+      "Path": "C:\\Users\\Rafa Pradillo\\Desktop\\lol_bots\\GameServer\\Content\\LeagueSandbox-Scripts\\Characters\\Janna\\CharScriptJanna.cs",
+      "Hash": "B0DE2558F63BD12D2E1A9CEBC1AE4D2D44182799C5640FF862186C8F61FB762B"
+    },
+    {
+      "Path": "C:\\Users\\Rafa Pradillo\\Desktop\\lol_bots\\GameServer\\Content\\LeagueSandbox-Scripts\\Characters\\Janna\\E.cs",
+      "Hash": "98E22B2B6415A53AEB8EE15C65F0F3523BE94DDF3496D56B6E8DB27677D0DBED"
+    },
+    {
+      "Path": "C:\\Users\\Rafa Pradillo\\Desktop\\lol_bots\\GameServer\\Content\\LeagueSandbox-Scripts\\Characters\\Janna\\Q.cs",
+      "Hash": "B06461434B2CE2C2842593F1974293372DB5E3B2C4CB7509751BFE3E24A56FAE"
+    },
+    {
+      "Path": "C:\\Users\\Rafa Pradillo\\Desktop\\lol_bots\\GameServer\\Content\\LeagueSandbox-Scripts\\Characters\\Janna\\R.cs",
+      "Hash": "6132F799ED94C2A16B3224F12113DB9C1D231C935FE25B638F245C1BB0E636E6"
+    },
+    {
+      "Path": "C:\\Users\\Rafa Pradillo\\Desktop\\lol_bots\\GameServer\\Content\\LeagueSandbox-Scripts\\Characters\\Janna\\W.cs",
+      "Hash": "4741E347B4A8E0B5EAEB6F35B908EB870834E37D7134D2876F375F8B8E050E90"
+    },
+    {
+      "Path": "C:\\Users\\Rafa Pradillo\\Desktop\\lol_bots\\GameServer\\Content\\LeagueSandbox-Scripts\\Buffs\\Janna\\JannaBuffs.cs",
+      "Hash": "C586B911193773BE166098DB5EE2D220CD387F44CBA61EDE55FDECFD6B7899A1"
+    }
+  ],
+  "component_changed": [],
+  "fixture_source": {
+    "Path": "C:\\Users\\Rafa Pradillo\\Desktop\\lol_bots\\GameServer\\tools\\ChampionTests\\support\\JannaTests\\Program.cs",
+    "Hash": "501A56130BE576E719E63CAD25450E8BA171DA6507B12F1F0138B0A510DB805F"
+  },
+  "scope": "Component snapshot: other teams were completing unrelated Content. No global Content freeze asserted.",
+  "initial_diagnostics": "R2-initial retains passive enemy-base laser error, ground-projection tolerance and q_ward stale windup assertion.",
+  "build": {
+    "configuration": "Release",
+    "BuildProjectReferences": false,
+    "warnings": 0,
+    "errors": 0,
+    "log": "build.log"
+  }
+}

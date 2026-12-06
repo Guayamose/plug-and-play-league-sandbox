@@ -1,0 +1,38 @@
+{
+  "passed_all": false,
+  "failures": [
+    "w_first_instance_third_hit"
+  ],
+  "checks": {
+    "w_instance_counter_independent": {
+      "passed": true,
+      "observed": {
+        "before": 8880,
+        "after": 8880
+      }
+    },
+    "w_first_instance_third_hit": {
+      "passed": false,
+      "observed": {
+        "before": 8880,
+        "after": 8880
+      }
+    },
+    "q_instance_independent": {
+      "passed": true,
+      "observed": 120
+    },
+    "challenge_armor_reduction": {
+      "passed": true,
+      "observed": 85
+    },
+    "challenge_armor_restored": {
+      "passed": true,
+      "observed": 100
+    },
+    "no_script_runtime_errors": {
+      "passed": true,
+      "observed": []
+    }
+  }
+}

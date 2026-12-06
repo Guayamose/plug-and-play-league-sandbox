@@ -1,0 +1,22 @@
+{
+  "champion": "Malphite",
+  "testCase": "passive",
+  "requestedCase": "passive",
+  "rank": 1,
+  "ultimateRank": 1,
+  "passed_all": false,
+  "failures": [
+    "exception",
+    "no_script_runtime_errors"
+  ],
+  "checks": {
+    "exception": "System.NullReferenceException: Object reference not set to an instance of an object.\r\n   at Program.\u003CMain\u003E$(String[] args) in C:\\Users\\Rafa Pradillo\\Desktop\\lol_bots\\GameServer\\tools\\ChampionTests\\top\\MalphiteTests\\Program.cs:line 38",
+    "no_script_runtime_errors": {
+      "passed": false,
+      "observed": [
+        " System.Net.Sockets.SocketException (10048): Solo se permite un uso de cada direcci\u00F3n de socket (protocolo/direcci\u00F3n de red/puerto)\r\n   at LENet.Host..ctor(Version version, Nullable\u00601 address, UInt32 peerCount, UInt32 channelCount, UInt32 incomingBandwith, UInt32 outgoingBandwith, UInt16 mtu)\r\n   at PacketDefinitions420.PacketServer.InitServer(UInt16 port, String[] blowfishKeys, Game game, NetworkHandler\u00601 netReq, NetworkHandler\u00601 netResp)\r\n   at LeagueSandbox.GameServer.Server.Start()\r\n   at LeagueSandbox.GameServer.GameServerLauncher..ctor(UInt16 serverPort, String configJson, Nullable\u00601 seed)",
+        " System.NullReferenceException: Object reference not set to an instance of an object.\r\n   at LeagueSandbox.GameServer.Game.Start()"
+      ]
+    }
+  }
+}

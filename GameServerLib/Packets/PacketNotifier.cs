@@ -2131,7 +2131,7 @@ namespace PacketDefinitions420
 
             NotifyS2C_UpdateDeathTimer(champ);
 
-            uint killerNetID = deathData.Killer.NetId;
+            uint killerNetID = deathData.Killer?.NetId ?? 0;
 
             var cd = new NPC_Hero_Die
             {

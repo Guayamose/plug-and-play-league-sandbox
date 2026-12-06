@@ -1,0 +1,32 @@
+{
+  "passed_all": true,
+  "checks": {
+    "r_enters_channel_and_suppression": {
+      "passed": true,
+      "observed": {
+        "accepted": true,
+        "State": 3,
+        "Status": 805306384,
+        "hits": 1
+      }
+    },
+    "r_lifesteal_bonus": {
+      "passed": true,
+      "observed": 0.3
+    },
+    "r_death_stops_hits_cleans": {
+      "passed": true,
+      "observed": {
+        "hits": 1,
+        "before": 1,
+        "Status": 536870942,
+        "Total": 0
+      }
+    },
+    "no_script_runtime_errors": {
+      "passed": true,
+      "observed": []
+    }
+  },
+  "failed": []
+}

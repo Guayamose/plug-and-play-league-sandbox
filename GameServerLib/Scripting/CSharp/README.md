@@ -1,0 +1,13 @@
+# Script loading and startup integrity
+
+`Load(files)` remains a diagnostic API: it may return `SomeCompiled` and register surviving files. `Load(files, allowPartial: false, source: ...)` and package loading never register that subset. `LastCompilationReport` and `CompilationReports` expose status, input/compiled/excluded files, assembly identity, publication and structured diagnostics; locations can be absent for reference/signing errors. Locations are one-based when present.
+
+Runtime lookups use one explicit active engine, rather than scanning assemblies left in the process. Both static and instance creation resolve the same registry. Configured package order defines precedence: the first loaded package wins, matching content-data lookup order. Reloading a source replaces its whole bundle in that original priority position, removing retired types. An empty source retains its priority for later restoration. A new engine has an empty registry; older in-memory assemblies cannot satisfy missing classes.
+
+Content-manager startup and reload stage the complete package graph. They publish one index after every package succeeds. Failed reloads retain the previous index and leave attempt reports unpublished; subsequent packages are still inspected during explicit reloads. Assemblies cannot be unloaded with this loader, but an unregistered assembly is never a fallback resolver.
+
+`Game.IsInitialized` becomes true only after package compilation, map/player creation and explicit capability validation finish. `InitializationFailure` and public compilation reports remain available when the launcher catches an exception. `Start()` rejects incomplete initialization and propagates match-start failure with `IsRunning == false`. Callers must check `IsInitialized` before exposing a ready/valid handshake, even when partial map objects exist.
+
+An optional `game.ConfigureSpellIntegrity(profile)` call before `Initialize` declares required spells. Preflight rejects missing names/data/contracts before map construction; a second validation catches recorded construction/activation failures. Undeclared or knowingly incomplete spells retain the observational behavior described by `SpellScriptIntegrityReport`; every empty fallback is not treated as fatal. A successfully resolved class is not evidence that its full gameplay is implemented.
+
+The remaining static gameplay APIs still support one active game per process. This change does not claim concurrent-world isolation. `ScriptLoadingSafetyTests` covers separate assemblies, precedence/removal/restoration, earlier-game isolation, diagnostic/strict partial compilation, absent locations and files, startup rejection, explicit required capabilities and package-graph rollback.

@@ -1,0 +1,75 @@
+{
+  "champion": "Janna",
+  "testCase": "q",
+  "runtime": {
+    "GameServerLib": {
+      "path": "C:\\Users\\Rafa Pradillo\\Desktop\\lol_bots\\GameServer\\tools\\ChampionTests\\support\\JannaTests\\bin\\Release\\net6.0\\GameServerLib.dll",
+      "sha256": "E63ED50F5F2C75997B5ADABB9A5D2EB6A428AD1FAD29C0816511D96F8602DE72"
+    },
+    "GameServerCore": {
+      "path": "C:\\Users\\Rafa Pradillo\\Desktop\\lol_bots\\GameServer\\tools\\ChampionTests\\support\\JannaTests\\bin\\Release\\net6.0\\GameServerCore.dll",
+      "sha256": "E638A4F6E8DD3E1790607940506563C0BF2A4410CD527B870ACB23A7DE35DDBC"
+    },
+    "JannaTests": {
+      "path": "C:\\Users\\Rafa Pradillo\\Desktop\\lol_bots\\GameServer\\tools\\ChampionTests\\support\\JannaTests\\bin\\Release\\net6.0\\JannaTests.dll",
+      "sha256": "0A9C993A540CF9108B5FD6A822AAB6E730A5B0B5F739285B9CFA235016F81675"
+    }
+  },
+  "passed_all": true,
+  "failures": [],
+  "checks": {
+    "q_initial_cast": {
+      "passed": true,
+      "observed": {
+        "SpellName": "HowlingGale"
+      }
+    },
+    "q_cooldown_starts_on_first_cast_one_mana_cost": {
+      "passed": true,
+      "observed": {
+        "cost": 90,
+        "state": "STATE_COOLDOWN",
+        "CurrentCooldown": 14
+      }
+    },
+    "q_recast_at_zero_mana": {
+      "passed": true,
+      "observed": {
+        "mana": 0
+      }
+    },
+    "q_charged_damage_real_missile_once": {
+      "passed": true,
+      "observed": {
+        "damage": 120,
+        "expected": "120..122 at approximately 1s charge, AP100"
+      }
+    },
+    "q_knockup": {
+      "passed": true,
+      "observed": {
+        "Status": 536870928,
+        "canCast": false
+      }
+    },
+    "q_release_preserves_elapsed_cooldown_and_restores_mana": {
+      "passed": true,
+      "observed": {
+        "CurrentCooldown": 12.575022,
+        "State": 2,
+        "cost": 90
+      }
+    },
+    "q_cc_expires_and_no_repeat_damage": {
+      "passed": true,
+      "observed": {
+        "Status": 536870942,
+        "damage": 120
+      }
+    },
+    "no_script_runtime_errors": {
+      "passed": true,
+      "observed": []
+    }
+  }
+}

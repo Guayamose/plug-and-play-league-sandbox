@@ -24,10 +24,11 @@ namespace LeagueSandbox.GameServer.GameObjects
         // Function Vars.
         private readonly bool _infiniteDuration;
         private bool _remove;
+        private bool _durationAdjusted;
 
         public BuffAddType BuffAddType { get; }
         public BuffType BuffType { get; } /// TODO: Add comments to BuffType enum.
-        public float Duration { get; }
+        public float Duration { get; private set; }
         public bool IsHidden { get; }
         public string Name { get; }
         public Spell OriginSpell { get; }
@@ -66,7 +67,7 @@ namespace LeagueSandbox.GameServer.GameObjects
             ScriptNameHash = HashString(Name);
 
             BuffAddType = BuffScript.BuffMetaData.BuffAddType;
-            if (BuffAddType == (BuffAddType.STACKS_AND_RENEWS | BuffAddType.STACKS_AND_CONTINUE | BuffAddType.STACKS_AND_OVERLAPS) && BuffScript.BuffMetaData.MaxStacks < 2)
+            if ((BuffAddType == BuffAddType.STACKS_AND_RENEWS || BuffAddType == BuffAddType.STACKS_AND_CONTINUE || BuffAddType == BuffAddType.STACKS_AND_OVERLAPS) && BuffScript.BuffMetaData.MaxStacks < 2)
             {
                 throw new ArgumentException("Error: Tried to create Stackable Buff, but MaxStacks was less than 2.");
             }
@@ -193,9 +194,32 @@ namespace LeagueSandbox.GameServer.GameObjects
             return buffName == Name;
         }
 
-        public void ResetTimeElapsed()
+        public void ResetTimeElapsed(float? duration = null)
         {
+            if (duration.HasValue) Duration = duration.Value;
             TimeElapsed = 0;
+        }
+
+        internal void ApplyTenacity()
+        {
+            if (_durationAdjusted) return;
+            _durationAdjusted = true;
+            switch (BuffType)
+            {
+                case BuffType.STUN:
+                case BuffType.SILENCE:
+                case BuffType.TAUNT:
+                case BuffType.POLYMORPH:
+                case BuffType.SLOW:
+                case BuffType.SNARE:
+                case BuffType.FEAR:
+                case BuffType.CHARM:
+                case BuffType.BLIND:
+                case BuffType.FLEE:
+                case BuffType.DISARM:
+                    Duration *= (1 - Math.Clamp(TargetUnit.Stats.Tenacity.Total, 0, 1)) * (1 - TargetUnit.Stats.CrowdControlDurationReduction);
+                    break;
+            }
         }
 
         public void SetSlot(byte slot)
@@ -205,24 +229,23 @@ namespace LeagueSandbox.GameServer.GameObjects
 
         public void Update(float diff)
         {
-            if (!_infiniteDuration)
+            if (_remove)
             {
-                TimeElapsed += diff / 1000.0f;
-                if (Math.Abs(Duration) > Extensions.COMPARE_EPSILON)
-                {
-                    try
-                    {
-                        BuffScript.OnUpdate(diff);
-                    }
-                    catch(Exception e)
-                    {
-                        _logger.Error(null, e);
-                    }
-                    if (TimeElapsed >= Duration)
-                    {
-                        DeactivateBuff();
-                    }
-                }
+                return;
+            }
+            TimeElapsed += diff / 1000.0f;
+            try
+            {
+                // Infinite duration affects expiration, not periodic script effects.
+                BuffScript.OnUpdate(diff);
+            }
+            catch (Exception e)
+            {
+                _logger.Error(null, e);
+            }
+            if (!_infiniteDuration && TimeElapsed >= Duration)
+            {
+                DeactivateBuff();
             }
         }
     }

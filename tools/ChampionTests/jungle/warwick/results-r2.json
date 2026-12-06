@@ -1,0 +1,55 @@
+{
+  "passed_all": false,
+  "checks": {
+    "r_enters_channel_and_suppression": {
+      "passed": true,
+      "observed": {
+        "accepted": true,
+        "State": 3,
+        "Status": 805306384,
+        "hits": 1
+      }
+    },
+    "r_lifesteal_bonus": {
+      "passed": true,
+      "observed": 0.3
+    },
+    "r_five_hits_damage_passive": {
+      "passed": true,
+      "observed": {
+        "hits": 5,
+        "magicDamage": 571,
+        "expectedMain": 535
+      }
+    },
+    "r_cleanup_and_cooldown": {
+      "passed": true,
+      "observed": {
+        "Status": 603979806,
+        "Total": 0,
+        "State": 2,
+        "CurrentCooldown": 89.975
+      }
+    },
+    "r_cleanup_preserves_other_cc": {
+      "passed": true,
+      "observed": 603979806
+    },
+    "r_heals_lifesteal_plus_passive": {
+      "passed": true,
+      "observed": {
+        "heal": 196.49988
+      }
+    },
+    "no_script_runtime_errors": {
+      "passed": false,
+      "observed": [
+        "Script compilation error in script C:/Users/Rafa Pradillo/Desktop/lol_bots/GameServer/Content/LeagueSandbox-Scripts\\Characters\\Ezreal\\CharScriptEzreal.cs: CS1501\nNo overload for method \u0027RemoveBuff\u0027 takes 2 arguments on Line 16 pos 55 to Line 16 pos 65 ",
+        "Script compilation error in script C:/Users/Rafa Pradillo/Desktop/lol_bots/GameServer/Content/LeagueSandbox-Scripts\\Characters\\Garen\\CharScriptGaren.cs: CS0246\nThe type or namespace name \u0027Monster\u0027 could not be found (are you missing a using directive or an assembly reference?) on Line 24 pos 85 to Line 24 pos 92 "
+      ]
+    }
+  },
+  "failed": [
+    "no_script_runtime_errors"
+  ]
+}

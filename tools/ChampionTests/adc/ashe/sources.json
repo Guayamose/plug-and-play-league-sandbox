@@ -1,0 +1,7 @@
+{
+  "url": "https://ddragon.leagueoflegends.com/cdn/4.20.1/data/en_US/champion/Ashe.json",
+  "retrieved_utc": "2026-11-19T01:23:35.9488255Z",
+  "sha256": "e817e18282c6199322eede378dd990ab196caaf4613aaf7c5547d4c3d8c71ccf",
+  "reference_server": "4.20.0.315",
+  "note": "Official Riot data; logic not fully specified. Script provenance is separate in docs/champions/adc-ashe.md."
+}

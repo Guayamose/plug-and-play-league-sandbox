@@ -1,0 +1,100 @@
+{
+  "version": "4.20.1",
+  "data": {
+    "3078": {
+      "name": "Trinity Force",
+      "description": "<stats>+30 Attack Damage<br>+30 Ability Power<br>+30% Attack Speed<br>+10% Critical Strike Chance<br>+8% Movement Speed<br>+250 Health<br>+200 Mana</stats><br><br><unique>UNIQUE Passive - Rage:</unique> Basic attacks grant 20 Movement Speed for 2 seconds. Kills grant 60 Movement Speed instead. This Movement Speed bonus is halved for ranged champions.<br><unique>UNIQUE Passive - Spellblade:</unique> After using an ability, the next basic attack deals bonus physical damage equal to 200% of base Attack Damage on hit (1.5 second cooldown).<br><br><i>(Unique Passives with the same name don't stack.)</i>",
+      "colloq": ";triforce;tons of damage",
+      "plaintext": "Tons of Damage",
+      "from": [
+        "3086",
+        "3057",
+        "3044"
+      ],
+      "into": [],
+      "image": {
+        "full": "3078.png",
+        "sprite": "item0.png",
+        "group": "item",
+        "x": 384,
+        "y": 384,
+        "w": 48,
+        "h": 48
+      },
+      "gold": {
+        "base": 78,
+        "purchasable": true,
+        "total": 3703,
+        "sell": 2592
+      },
+      "tags": [
+        "Health",
+        "Damage",
+        "AttackSpeed",
+        "SpellDamage",
+        "Mana",
+        "CriticalStrike",
+        "NonbootsMovement",
+        "OnHit"
+      ],
+      "stats": {
+        "FlatHPPoolMod": 250.0,
+        "FlatMPPoolMod": 200.0,
+        "FlatPhysicalDamageMod": 30.0,
+        "FlatMagicDamageMod": 30.0,
+        "PercentMovementSpeedMod": 0.08,
+        "PercentAttackSpeedMod": 0.3,
+        "FlatCritChanceMod": 0.1
+      },
+      "effect": {
+        "Effect1Amount": "20",
+        "Effect2Amount": "60",
+        "Effect3Amount": "2",
+        "Effect4Amount": "2",
+        "Effect5Amount": "1.5"
+      },
+      "depth": 3
+    },
+    "3153": {
+      "name": "Blade of the Ruined King",
+      "description": "<stats>+25 Attack Damage<br>+40% Attack Speed<br>+10% Life Steal</stats><br><br><unique>UNIQUE Passive:</unique> Basic attacks deal 8% of the target's current Health in bonus physical damage (max 60 vs. monsters and minions) on hit.<br><active>UNIQUE Active:</active> Deals 10% of target champion's maximum Health (min. 100) as physical damage, heals for the same amount, and steals 25% of the target's Movement Speed for 3 seconds (90 second cooldown).",
+      "colloq": ";brk;bork;bork;bork;botrk",
+      "plaintext": "Deals damage based on target's Health, can steal Health and Movement Speed",
+      "from": [
+        "1042",
+        "3144",
+        "1042"
+      ],
+      "into": [],
+      "image": {
+        "full": "3153.png",
+        "sprite": "item1.png",
+        "group": "item",
+        "x": 192,
+        "y": 144,
+        "w": 48,
+        "h": 48
+      },
+      "gold": {
+        "base": 900,
+        "purchasable": true,
+        "total": 3200,
+        "sell": 2240
+      },
+      "tags": [
+        "Damage",
+        "AttackSpeed",
+        "LifeSteal",
+        "NonbootsMovement",
+        "Active",
+        "OnHit"
+      ],
+      "stats": {
+        "FlatPhysicalDamageMod": 25.0,
+        "PercentAttackSpeedMod": 0.4,
+        "PercentLifeStealMod": 0.1
+      },
+      "depth": 4
+    }
+  }
+}

@@ -1,0 +1,60 @@
+{
+  "passed_all": true,
+  "failures": [],
+  "checks": {
+    "r_cast": {
+      "passed": true,
+      "observed": {
+        "hp": 10000
+      }
+    },
+    "r_currentHP_plus_bonusAD": {
+      "passed": true,
+      "observed": {
+        "damage": 1595
+      }
+    },
+    "r_nonchamp_cap600": {
+      "passed": true,
+      "observed": {
+        "damage": 600
+      }
+    },
+    "r_resists_per_champion": {
+      "passed": true,
+      "observed": {
+        "Total": 15,
+        "mr": 15
+      }
+    },
+    "r_unchallenged_knockback": {
+      "passed": true,
+      "observed": {
+        "moving": true
+      }
+    },
+    "r_resists_expire": {
+      "passed": true,
+      "observed": {
+        "armor": 0,
+        "mr": 0
+      }
+    },
+    "r_recast": {
+      "passed": true,
+      "observed": {
+        "mark": true
+      }
+    },
+    "r_challenged_target_stays": {
+      "passed": true,
+      "observed": {
+        "moving": false
+      }
+    },
+    "no_script_runtime_errors": {
+      "passed": true,
+      "observed": []
+    }
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "unlearned_rejected": {
+    "passed": true,
+    "observed": {
+      "SpellLevel": 0
+    }
+  },
+  "no_mana_rejected": {
+    "passed": true,
+    "observed": {
+      "CurrentMana": 0
+    }
+  },
+  "r_range_rejected": {
+    "passed": true,
+    "observed": {
+      "accepted": false,
+      "damage": 0
+    }
+  },
+  "r_ally_rejected": {
+    "passed": true,
+    "observed": {
+      "Model": "Darius",
+      "Team": 100
+    }
+  },
+  "silenced_rejected": {
+    "passed": true,
+    "observed": {
+      "Status": 545259550
+    }
+  },
+  "q_outside_unchanged": {
+    "passed": true,
+    "observed": {
+      "damage": 0,
+      "stacks": 0
+    }
+  },
+  "case": "negative",
+  "no_script_runtime_errors": {
+    "passed": true,
+    "observed": []
+  },
+  "failed_checks": [],
+  "passed_all": true
+}

@@ -1,0 +1,53 @@
+{
+  "policy": "tools/SharedContentTests/Common-ContentIdentity.ps1 Get-CatalogContentIdentity; excludes path segments .git/bin/obj",
+  "identity_fingerprint_sha256": "ede06674083d8b4d2f62fae9977175a98b71a3050960ed02e1153d281a3ec101",
+  "file_count": 6304,
+  "missing": [],
+  "extra": [],
+  "changed": [
+    {
+      "path": "LeagueSandbox-Scripts/Characters/SRU_Baron/CharScriptSRU_Baron.cs",
+      "before_sha256": "fab448583ca2e3cc12bee21e85803beed02207c15ebdb80e5c425220c9bdf5b7",
+      "after_sha256": "e0ae297edd76d46e2bfbdd49866cecbc27383d8f053f3b24eb102e88ebff0e59"
+    }
+  ],
+  "content_identity_stable": false,
+  "darius_content_paths": [
+    "LeagueSandbox-Default/Spells/DariusAxeGrabArmorPen/DariusAxeGrabArmorPen.json",
+    "LeagueSandbox-Default/Spells/DariusAxeGrabCone/DariusAxeGrabCone.json",
+    "LeagueSandbox-Default/Spells/DariusBasicAttack/DariusBasicAttack.json",
+    "LeagueSandbox-Default/Spells/DariusBasicAttack2/DariusBasicAttack2.json",
+    "LeagueSandbox-Default/Spells/DariusCleave/DariusCleave.json",
+    "LeagueSandbox-Default/Spells/DariusCleaveCloseTarget/DariusCleaveCloseTarget.json",
+    "LeagueSandbox-Default/Spells/DariusCritAttack/DariusCritAttack.json",
+    "LeagueSandbox-Default/Spells/DariusExecute/DariusExecute.json",
+    "LeagueSandbox-Default/Spells/DariusExecuteMulticast/DariusExecuteMulticast.json",
+    "LeagueSandbox-Default/Spells/DariusHemo/DariusHemo.json",
+    "LeagueSandbox-Default/Spells/DariusHemoInternal/DariusHemoInternal.json",
+    "LeagueSandbox-Default/Spells/DariusHemoMarker/DariusHemoMarker.json",
+    "LeagueSandbox-Default/Spells/DariusHemoVisual/DariusHemoVisual.json",
+    "LeagueSandbox-Default/Spells/DariusNoxianTacticsActive/DariusNoxianTacticsActive.json",
+    "LeagueSandbox-Default/Spells/DariusNoxianTacticsONH/DariusNoxianTacticsONH.json",
+    "LeagueSandbox-Default/Spells/DariusNoxianTacticsONHAttack/DariusNoxianTacticsONHAttack.json",
+    "LeagueSandbox-Default/Spells/DariusNoxianTacticsSlow/DariusNoxianTacticsSlow.json",
+    "LeagueSandbox-Default/Spells/DariusSlow/DariusSlow.json",
+    "LeagueSandbox-Default/Stats/Darius/Darius.json",
+    "LeagueSandbox-Default/Stats/Darius/Skins/Base/Base.json",
+    "LeagueSandbox-Default/Stats/Darius/Skins/Skin01/Skin01.json",
+    "LeagueSandbox-Default/Stats/Darius/Skins/Skin02/Skin02.json",
+    "LeagueSandbox-Default/Stats/Darius/Skins/Skin03/Skin03.json",
+    "LeagueSandbox-Default/Stats/Darius/Skins/Skin04/Skin04.json",
+    "LeagueSandbox-Scripts/Buffs/Darius/DariusBuffs.cs",
+    "LeagueSandbox-Scripts/Characters/Darius/E.cs",
+    "LeagueSandbox-Scripts/Characters/Darius/Passive.cs",
+    "LeagueSandbox-Scripts/Characters/Darius/Q.cs",
+    "LeagueSandbox-Scripts/Characters/Darius/R.cs",
+    "LeagueSandbox-Scripts/Characters/Darius/W.cs"
+  ],
+  "darius_content_stable": true,
+  "runtime_bundle_differences": [],
+  "fixture_differences": [],
+  "engine_sha256": "3ae91aec584b9572aeae43bfc5fc8de091c05a6253afd9cb8dc8ac012b9711ab",
+  "fixture_source_sha256": "ca915b360a893340b0fd91ef5bc22536f81912882c0e534c1444e2ad47099d10",
+  "fixture_assembly_sha256": "307b15d0783f16ee1835df253cd6571153e720e4d6df1bc1e998e56921086832"
+}

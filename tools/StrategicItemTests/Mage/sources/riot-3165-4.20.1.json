@@ -1,0 +1,49 @@
+{
+  "source": "https://ddragon.leagueoflegends.com/cdn/4.20.1/data/en_US/item.json",
+  "version": "4.20.1",
+  "itemIds": [
+    3165
+  ],
+  "data": {
+    "3165": {
+      "name": "Morellonomicon",
+      "description": "<stats>+80 Ability Power<br>+100% Base Mana Regen <br>+20% Cooldown Reduction</stats><br><br><unique>UNIQUE Passive:</unique> Dealing magic damage to enemy champions below 40% Health inflicts Grievous Wounds for 4 seconds.<br><br><i>(Grievous Wounds reduces incoming healing and regeneration effects by 50%.)</i>",
+      "colloq": ";nmst",
+      "plaintext": "Greatly increases Ability Power and Cooldown Reduction",
+      "from": [
+        "3108",
+        "3114"
+      ],
+      "into": [],
+      "image": {
+        "full": "3165.png",
+        "sprite": "item1.png",
+        "group": "item",
+        "x": 48,
+        "y": 192,
+        "w": 48,
+        "h": 48
+      },
+      "gold": {
+        "base": 680,
+        "purchasable": true,
+        "total": 2100,
+        "sell": 1470
+      },
+      "tags": [
+        "SpellDamage",
+        "ManaRegen",
+        "CooldownReduction"
+      ],
+      "stats": {
+        "FlatMagicDamageMod": 80.0
+      },
+      "effect": {
+        "Effect1Amount": "20",
+        "Effect2Amount": "40",
+        "Effect3Amount": "4"
+      },
+      "depth": 3
+    }
+  }
+}

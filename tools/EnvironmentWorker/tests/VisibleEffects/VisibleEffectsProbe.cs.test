@@ -1,0 +1,176 @@
+using System.Numerics;
+using System.Reflection;
+using System.Security.Cryptography;
+using System.Text.Json;
+using GameServerCore.Enums;
+using LeagueSandbox.GameServer;
+using LeagueSandbox.GameServer.GameObjects;
+using LeagueSandbox.GameServer.GameObjects.AttackableUnits.AI;
+using LeagueSandbox.GameServer.GameObjects.SpellNS;
+using LeagueSandbox.GameServer.GameObjects.SpellNS.Missile;
+
+// Test-only intervention around the actual worker. A protocol cast and fixed
+// worker ticks drive real Q travel/impact. Controlled missiles and providers
+// exercise observation privacy without adding any intervention protocol op.
+if (args.Length != 3) throw new ArgumentException("fourEzrealConfig resultPath port");
+var originalOut = Console.Out;
+Console.SetOut(Console.Error);
+var workerType = Assembly.Load("EnvironmentWorker").GetType("Worker", true)!;
+var protocol = new StringWriter();
+var worker = Activator.CreateInstance(workerType, protocol)!;
+var checks = new Dictionary<string, bool>();
+var evidence = new Dictionary<string, object?>();
+Game Engine() => (Game)workerType.GetField("game", BindingFlags.Instance | BindingFlags.NonPublic)!.GetValue(worker)!;
+Champion Actor(int n) => Engine().PlayerManager.GetPlayers()[n].Champion;
+var controlled = new Dictionary<string, SpellMissile>();
+float beforeHealth = 0;
+uint flightId = 0;
+uint publicFlightId = 0;
+var commands = new[] {
+    "{\"op\":\"init\",\"id\":1,\"clientIds\":[0,1,2]}",
+    "{\"op\":\"start\",\"id\":2,\"clientIds\":[0,1,2]}",
+    "{\"op\":\"step\",\"id\":3,\"ticks\":7,\"clientIds\":[0,1,2],\"actions\":[{\"clientId\":0,\"type\":\"cast\",\"slot\":0,\"position\":{\"x\":9000,\"y\":7000}}]}",
+    "{\"op\":\"step\",\"id\":4,\"ticks\":1,\"clientIds\":[0,1,2]}",
+    "{\"op\":\"step\",\"id\":5,\"ticks\":20,\"clientIds\":[0,1,2]}",
+    "{\"op\":\"observe\",\"id\":6,\"clientIds\":[0,1,2]}",
+    "{\"op\":\"observe\",\"id\":7,\"clientIds\":[0,1,2]}",
+    "{\"op\":\"observe\",\"id\":8,\"clientIds\":[0,1,2]}",
+    "{\"op\":\"observe\",\"id\":9,\"clientIds\":[0,1,2]}",
+    "{\"op\":\"close\",\"id\":10}"
+};
+int Offset(int n) => commands.Take(n).Sum(s => s.Length + 1);
+var interventions = new Dictionary<int, Action> {
+    [Offset(2)] = () => {
+        checks["real_worker_initialized_started"] = Engine().IsInitialized && Engine().IsRunning;
+        foreach (var player in Engine().PlayerManager.GetPlayers()) {
+            player.Champion.PauseAI(true);
+            player.Champion.UpdateMoveOrder(OrderType.Hold, true);
+        }
+        Actor(0).TeleportTo(7000, 7000); Actor(1).TeleportTo(7000, 7600);
+        Actor(2).TeleportTo(7800, 7000); Actor(3).TeleportTo(11000, 11000);
+        Actor(0).Spells[0].SetLevel(1);
+        beforeHealth = Actor(2).Stats.CurrentHealth;
+        // Also exercise a separately controlled public missile. The real Q
+        // visual remains the protocol-driven skillshot acceptance case.
+        var publicFlight = new SpellMissile(Engine(), 60, Actor(0).Spells[45], new CastInfo {
+            Owner = Actor(0), SpellLevel = 1, SpellCastLaunchPosition = new Vector3(7000, 0, 7000),
+            Targets = new() { new CastTarget(Actor(2), HitResult.HIT_Normal) }
+        }, 1000);
+        Engine().ObjectManager.AddObject(publicFlight);
+        publicFlightId = publicFlight.NetId;
+    },
+    [Offset(3)] = () => {
+        var missiles = Engine().ObjectManager.GetObjects().Values.OfType<SpellMissile>()
+            .Where(m => m.NetId != publicFlightId && m.SpellOrigin.SpellName == "EzrealMysticShotMissile" && !m.IsToRemove()).ToArray();
+        checks["real_q_missile_exists_in_engine"] = missiles.Length == 1;
+        if (missiles.Length == 1) flightId = missiles[0].NetId;
+        checks["pinned_q_physical_missile_is_serveronly"] = missiles.Length == 1 && missiles[0].IsServerOnly;
+        evidence["realQEngineAt350ms"] = missiles.Select(m => new { m.NetId, position = new { x = m.Position.X, y = m.Position.Y }, speed = m.GetSpeed(), m.CollisionRadius, m.Type, m.IsServerOnly }).ToArray();
+    },
+    [Offset(5)] = () => {
+        checks["real_q_damaged_target_on_impact"] = Actor(2).Stats.CurrentHealth < beforeHealth;
+        checks["real_q_removed_from_engine_after_impact"] = flightId != 0 && Engine().ObjectManager.GetObjectById(flightId) == null;
+        checks["public_controlled_missile_removed_from_engine_on_impact"] = Engine().ObjectManager.GetObjectById(publicFlightId) == null;
+        evidence["realQImpact"] = new { beforeHealth, afterHealth = Actor(2).Stats.CurrentHealth, flightId };
+        // Clear only the test's vision provider registry, without changing map,
+        // collision, engine code, or the visibility predicate being exercised.
+        var game = Engine();
+        var providers = (Dictionary<TeamId, List<GameObject>>)typeof(ObjectManager)
+            .GetField("_visionProviders", BindingFlags.Instance | BindingFlags.NonPublic)!.GetValue(game.ObjectManager)!;
+        foreach (var list in providers.Values) list.Clear();
+        Actor(0).TeleportTo(1000, 1000); Actor(1).TeleportTo(7000, 7000);
+        Actor(2).TeleportTo(12000, 12000); Actor(3).TeleportTo(12500, 12500);
+        game.ObjectManager.AddVisionProvider(Actor(0), TeamId.TEAM_BLUE);
+        game.ObjectManager.AddVisionProvider(Actor(1), TeamId.TEAM_BLUE);
+        SpellMissile Add(string name, Champion caster, Champion target, Vector2 position, bool serverOnly = false) {
+            var info = new CastInfo { Owner = caster, SpellLevel = 1,
+                SpellCastLaunchPosition = new Vector3(position.X, 0, position.Y),
+                Targets = new() { new CastTarget(target, HitResult.HIT_Normal) } };
+            var missile = new SpellMissile(game, 60, caster.Spells[serverOnly ? (short)0 : (short)45], info, 2000, serverOnly: serverOnly);
+            missile.FaceDirection(new Vector3(3, 0, 4));
+            game.ObjectManager.AddObject(missile);
+            controlled.Add(name, missile);
+            return missile;
+        }
+        Add("visibleHiddenCasterAndTarget", Actor(2), Actor(3), new Vector2(7100, 7000));
+        Add("visibleKnownTarget", Actor(2), Actor(1), new Vector2(7150, 7000));
+        Add("hiddenEnemy", Actor(2), Actor(3), new Vector2(12000, 12000));
+        Add("serverOnly", Actor(2), Actor(3), new Vector2(7200, 7000), true);
+        Add("own", Actor(0), Actor(3), new Vector2(7100, 7000));
+        Add("ally", Actor(1), Actor(3), new Vector2(7100, 7000));
+        evidence["controlledIds"] = controlled.ToDictionary(k => k.Key, k => k.Value.NetId);
+        checks["controlled_enemy_projectile_visible_to_blue"] = game.ObjectManager.PlayerHasVisionOn(Actor(0), controlled["visibleHiddenCasterAndTarget"]);
+        checks["controlled_caster_and_target_hidden_to_blue"] = !game.ObjectManager.PlayerHasVisionOn(Actor(0), Actor(2)) && !game.ObjectManager.PlayerHasVisionOn(Actor(0), Actor(3));
+        checks["controlled_serveronly_in_visible_space"] = game.ObjectManager.PlayerHasVisionOn(Actor(0), controlled["serverOnly"]);
+        checks["controlled_serveronly_has_no_visual_asset"] = string.IsNullOrWhiteSpace(controlled["serverOnly"].SpellOrigin.SpellData.MissileEffect);
+    },
+    [Offset(6)] = () => Actor(0).SetStatus(StatusFlags.NearSighted, true),
+    [Offset(7)] = () => { Actor(0).SetStatus(StatusFlags.NearSighted, false); Actor(2).TeleportTo(7200, 7000); },
+    [Offset(8)] = () => controlled["visibleHiddenCasterAndTarget"].SetToRemove()
+};
+Console.SetIn(new VisibleEffectsReader(string.Join("\n", commands) + "\n", interventions));
+var code = (int)workerType.GetMethod("Run")!.Invoke(worker, new object[] { new[] {
+    "--config", args[0], "--seed", "420", "--port", args[2], "--episode-max-ms", "10000"
+} })!;
+var responses = protocol.ToString().Split('\n', StringSplitOptions.RemoveEmptyEntries)
+    .Select(s => JsonDocument.Parse(s).RootElement.Clone()).ToArray();
+JsonElement Response(int id) => responses!.Single(r => r.TryGetProperty("id", out var n) && n.GetInt32() == id);
+JsonElement Observation(int id, int actor) => Response(id).GetProperty("observations").EnumerateArray().Single(o => o.GetProperty("clientId").GetInt32() == actor);
+JsonElement[] Projectiles(int id, int actor) => Observation(id, actor).GetProperty("visibleProjectiles").EnumerateArray().ToArray();
+JsonElement? Find(int id, int actor, uint netId) => Projectiles(id, actor).Where(p => p.GetProperty("netId").GetUInt32() == netId).Select(p => (JsonElement?)p).FirstOrDefault();
+uint Id(string key) => controlled[key].NetId;
+bool Null(JsonElement? p, string key) => p.HasValue && p.Value.GetProperty(key).ValueKind == JsonValueKind.Null;
+var flightFirst = Find(3, 0, publicFlightId); var flightNext = Find(4, 0, publicFlightId);
+checks["protocol_cast_dispatched_and_accepted"] = Response(3).GetProperty("actions")[0].GetProperty("handlerAccepted").GetBoolean();
+checks["public_controlled_missile_visible_during_flight_to_owner_and_enemy"] = flightFirst.HasValue && Find(3, 2, publicFlightId).HasValue;
+checks["public_controlled_missile_position_advances_with_worker_ticks"] = flightFirst.HasValue && flightNext.HasValue
+    && flightNext.Value.GetProperty("position").GetProperty("x").GetSingle() > flightFirst.Value.GetProperty("position").GetProperty("x").GetSingle() + 40;
+checks["public_controlled_missile_disappears_from_observations_on_impact"] = !Find(5, 0, publicFlightId).HasValue && !Find(5, 2, publicFlightId).HasValue;
+var qFirst = Find(3, 0, flightId); var qNext = Find(4, 0, flightId);
+checks["real_q_visual_observed_by_owner_and_enemy_during_flight"] = qFirst.HasValue && Find(3, 2, flightId).HasValue;
+checks["real_q_visual_position_advances_with_worker_ticks"] = qFirst.HasValue && qNext.HasValue
+    && qNext.Value.GetProperty("position").GetProperty("x").GetSingle() > qFirst.Value.GetProperty("position").GetProperty("x").GetSingle() + 50;
+checks["real_q_visual_disappears_after_impact"] = !Find(5, 0, flightId).HasValue && !Find(5, 2, flightId).HasValue;
+checks["real_q_explicit_visual_asset_exposed"] = qFirst?.GetProperty("visualEffect").GetString() == "Ezreal_mysticshot_mis.troy";
+var visible = Find(6, 0, Id("visibleHiddenCasterAndTarget"));
+checks["hidden_enemy_projectile_omitted"] = !Find(6, 0, Id("hiddenEnemy")).HasValue;
+checks["serveronly_projectile_omitted"] = !Find(6, 0, Id("serverOnly")).HasValue;
+checks["visible_projectile_does_not_reveal_hidden_caster_or_target"] = Null(visible, "casterNetId") && Null(visible, "targetNetId");
+checks["visible_target_reference_included"] = Find(6, 0, Id("visibleKnownTarget"))?.GetProperty("targetNetId").GetUInt32() == Actor(1).NetId;
+checks["own_and_allied_caster_references_included"] = Find(6, 0, Id("own"))?.GetProperty("casterNetId").GetUInt32() == Actor(0).NetId
+    && Find(6, 0, Id("own"))?.GetProperty("own").GetBoolean() == true
+    && Find(6, 0, Id("ally"))?.GetProperty("casterNetId").GetUInt32() == Actor(1).NetId;
+checks["heading_normalized_without_endpoint_fields"] = visible.HasValue
+    && Math.Abs(visible.Value.GetProperty("direction").GetProperty("x").GetSingle() - .6f) < .0001f
+    && Math.Abs(visible.Value.GetProperty("direction").GetProperty("y").GetSingle() - .8f) < .0001f;
+checks["nearsight_loses_shared_projectile_sight_per_observer"] = visible.HasValue
+    && !Find(7, 0, Id("visibleHiddenCasterAndTarget")).HasValue
+    && Find(7, 1, Id("visibleHiddenCasterAndTarget")).HasValue;
+checks["visible_enemy_caster_reference_included"] = Find(8, 0, Id("visibleHiddenCasterAndTarget"))?.GetProperty("casterNetId").GetUInt32() == Actor(2).NetId;
+checks["marked_removed_projectile_omitted_immediately"] = !Find(9, 0, Id("visibleHiddenCasterAndTarget")).HasValue;
+var allowedFields = new HashSet<string> { "netId", "team", "position", "direction", "speed", "radius", "type", "spellName", "visualEffect", "own", "casterNetId", "targetNetId" };
+checks["projectile_schema_contains_no_cast_endpoints_or_unit_state"] = Enumerable.Range(3, 7).SelectMany(id => new[] { 0, 1, 2 }.SelectMany(actor => Projectiles(id, actor)))
+    .All(p => p.EnumerateObject().Select(v => v.Name).ToHashSet().SetEquals(allowedFields));
+checks["no_engine_errors_or_invalid_episode"] = responses.Where(r => r.TryGetProperty("status", out _)).All(r => !r.GetProperty("status").GetProperty("invalid").GetBoolean()
+    && r.GetProperty("status").GetProperty("errorStats").GetProperty("errors").GetInt32() == 0);
+checks["clean_worker_close"] = code == 0;
+string Hash(string path) => Convert.ToHexString(SHA256.HashData(File.ReadAllBytes(path)));
+var assemblyPaths = new[] { typeof(Game).Assembly.Location, workerType.Assembly.Location };
+var passed = checks.Values.All(b => b);
+var report = new { passed, checks, evidence, responses, assemblies = assemblyPaths.Select(path => new { path, sha256 = Hash(path) }),
+    limitation = "Structured public-visual projection, not pixel parity. The engine's IsServerOnly also marks missiles with explicit MissileEffect visual assets; these visual projectiles are included only with per-observer vision. Pure server-only missiles without visual assets are omitted. Real protocol Ezreal Q cast/travel/impact is observed; controlled missiles/providers/positions/statuses exercise privacy. No destinations, hidden unit state, or sectors are projected." };
+File.WriteAllText(args[1], JsonSerializer.Serialize(report, new JsonSerializerOptions { WriteIndented = true }));
+originalOut.WriteLine(JsonSerializer.Serialize(new { passed, checks }));
+return passed ? 0 : 1;
+
+sealed class VisibleEffectsReader : TextReader
+{
+    readonly string input;
+    readonly Dictionary<int, Action> interventions;
+    int offset;
+    public VisibleEffectsReader(string input, Dictionary<int, Action> interventions) { this.input = input; this.interventions = interventions; }
+    public override int Read() {
+        if (interventions.Remove(offset, out var intervene)) intervene();
+        return offset < input.Length ? input[offset++] : -1;
+    }
+}

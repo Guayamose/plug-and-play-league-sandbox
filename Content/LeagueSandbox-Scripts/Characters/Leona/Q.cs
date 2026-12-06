@@ -1,62 +1,34 @@
-﻿using GameServerCore.Enums;
-using static LeagueSandbox.GameServer.API.ApiFunctionManager;
-using LeagueSandbox.GameServer.Scripting.CSharp;
+// Adapted from LeagueSandbox/Jorge Q and Chronobreak Converted Leona (AGPL-3.0).
 using System.Numerics;
-using LeagueSandbox.GameServer.API;
 using GameServerCore.Scripting.CSharp;
-using LeagueSandbox.GameServer.GameObjects.AttackableUnits;
-using LeagueSandbox.GameServer.GameObjects.AttackableUnits.AI;
+using LeagueSandbox.GameServer.Scripting.CSharp;
 using LeagueSandbox.GameServer.GameObjects.SpellNS;
-using LeagueSandbox.GameServer.GameObjects.SpellNS.Missile;
-using LeagueSandbox.GameServer.GameObjects.SpellNS.Sector;
-
+using static LeagueSandbox.GameServer.API.ApiFunctionManager;
 namespace Spells
 {
     public class LeonaShieldOfDaybreak : ISpellScript
     {
-        public SpellScriptMetadata ScriptMetadata { get; private set; } = new SpellScriptMetadata()
-        {
-            TriggersSpellCasts = true,
-            NotSingleTargetSpell = true
-            // TODO
-        };
-
-        public void OnSpellPreCast(ObjAIBase owner, Spell spell, AttackableUnit target, Vector2 start, Vector2 end)
-        {
-            AddBuff("LeonaShieldOfDaybreak", 6.0f, 1, spell, owner, owner);
-        }
-    }
-
-    public class LeonaShieldOfDaybreakAttack : ISpellScript
-    {
-        public SpellScriptMetadata ScriptMetadata { get; private set; } = new SpellScriptMetadata()
-        {
-            NotSingleTargetSpell = true
-            // TODO
-        };
-
-        public void OnActivate(ObjAIBase owner, Spell spell)
-        {
-            ApiEventManager.OnSpellHit.AddListener(this, spell, TargetExecute, false);
-        }
-
-        public void TargetExecute(Spell spell, AttackableUnit target, SpellMissile missile, SpellSector sector)
+        public SpellScriptMetadata ScriptMetadata { get; } = new SpellScriptMetadata { TriggersSpellCasts = true };
+        public void OnSpellPostCast(Spell spell)
         {
             var owner = spell.CastInfo.Owner;
-
-            AddParticle(owner, null, "Leona_ShieldOfDaybreak_nova", target.Position);
-            AddParticleTarget(owner, target, "Leona_ShieldOfDaybreak_tar", target);
-
-            var ap = owner.Stats.AbilityPower.Total * 0.3f;
-            var damage = 40 + (30 * (spell.CastInfo.SpellLevel - 1)) + ap;
-
-            target.TakeDamage(owner, damage, DamageType.DAMAGE_TYPE_MAGICAL, DamageSource.DAMAGE_SOURCE_SPELL, false);
+            if (owner.IsDead || spell.CastInfo.SpellLevel < 1) return;
+            AddBuff("LeonaShieldOfDaybreak", 6f, 1, spell, owner, owner);
+            spell.SetCooldown(0);
         }
-
-        public void OnDeactivate(ObjAIBase owner, Spell spell)
+    }
+    // Q normally uses the normal attack pipeline, preserving crit, blind and physical damage.
+    public class LeonaShieldOfDaybreakAttack : ISpellScript
+    {
+        public SpellScriptMetadata ScriptMetadata { get; } = new SpellScriptMetadata { TriggersSpellCasts = true };
+        public void OnSpellPostCast(Spell spell)
         {
-            ApiEventManager.OnSpellHit.RemoveListener(this);
+            var owner = spell.CastInfo.Owner;
+            var target = spell.CastInfo.Targets.Count > 0 ? spell.CastInfo.Targets[0].Unit : null;
+            if (owner.IsDead || target == null || target.IsDead || target.Team == owner.Team ||
+                !owner.HasBuff("LeonaShieldOfDaybreak") ||
+                Vector2.Distance(owner.Position, target.Position) > owner.Stats.Range.Total + target.CollisionRadius) return;
+            owner.AutoAttackHit(target, false);
         }
     }
 }
-

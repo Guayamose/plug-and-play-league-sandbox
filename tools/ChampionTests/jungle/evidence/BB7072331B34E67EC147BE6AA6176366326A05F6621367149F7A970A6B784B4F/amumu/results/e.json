@@ -1,0 +1,50 @@
+{
+  "champion": "Amumu",
+  "scenario": "e",
+  "passed_all": true,
+  "checks": {
+    "e_cast": {
+      "passed": true,
+      "observed": true
+    },
+    "e_damage": {
+      "passed": true,
+      "observed": 125
+    },
+    "e_cost": {
+      "passed": true,
+      "observed": 35
+    },
+    "attack_accepted_3": {
+      "passed": true,
+      "observed": "AmumuBasicAttack"
+    },
+    "attack_impacted_4": {
+      "passed": true,
+      "observed": 1
+    },
+    "e_physical_reduction": {
+      "passed": true,
+      "observed": 98
+    },
+    "e_cooldown_reduced": {
+      "passed": true,
+      "observed": {
+        "before": 9.950001,
+        "after": 9.0750065
+      }
+    },
+    "e_does_not_reduce_magic": {
+      "passed": true,
+      "observed": {
+        "dealt": 11.3046875,
+        "expectedMagic": 11.304348
+      }
+    },
+    "no_script_runtime_errors": {
+      "passed": true,
+      "observed": []
+    }
+  },
+  "failures": []
+}

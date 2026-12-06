@@ -1,0 +1,375 @@
+{
+  "champion": "Malphite",
+  "runtime": "R2",
+  "engine_sha256": "E63ED50F5F2C75997B5ADABB9A5D2EB6A428AD1FAD29C0816511D96F8602DE72",
+  "passed_all": true,
+  "processes": 23,
+  "total_checks": 129.0,
+  "cases": [
+    {
+      "case": "all",
+      "port": 64579,
+      "exit": 0,
+      "passed_all": true,
+      "checks": 25,
+      "failures": [],
+      "script_errors": [],
+      "engine_sha256": "E63ED50F5F2C75997B5ADABB9A5D2EB6A428AD1FAD29C0816511D96F8602DE72"
+    },
+    {
+      "case": "passive",
+      "port": 64580,
+      "exit": 0,
+      "passed_all": true,
+      "checks": 6,
+      "failures": [],
+      "script_errors": [],
+      "engine_sha256": "E63ED50F5F2C75997B5ADABB9A5D2EB6A428AD1FAD29C0816511D96F8602DE72"
+    },
+    {
+      "case": "q",
+      "port": 64581,
+      "exit": 0,
+      "passed_all": true,
+      "checks": 6,
+      "failures": [],
+      "script_errors": [],
+      "engine_sha256": "E63ED50F5F2C75997B5ADABB9A5D2EB6A428AD1FAD29C0816511D96F8602DE72"
+    },
+    {
+      "case": "q5",
+      "port": 64582,
+      "exit": 0,
+      "passed_all": true,
+      "checks": 6,
+      "failures": [],
+      "script_errors": [],
+      "engine_sha256": "E63ED50F5F2C75997B5ADABB9A5D2EB6A428AD1FAD29C0816511D96F8602DE72"
+    },
+    {
+      "case": "q_overlap",
+      "port": 64583,
+      "exit": 0,
+      "passed_all": true,
+      "checks": 5,
+      "failures": [],
+      "script_errors": [],
+      "engine_sha256": "E63ED50F5F2C75997B5ADABB9A5D2EB6A428AD1FAD29C0816511D96F8602DE72"
+    },
+    {
+      "case": "w",
+      "port": 64584,
+      "exit": 0,
+      "passed_all": true,
+      "checks": 6,
+      "failures": [],
+      "script_errors": [],
+      "engine_sha256": "E63ED50F5F2C75997B5ADABB9A5D2EB6A428AD1FAD29C0816511D96F8602DE72"
+    },
+    {
+      "case": "w5",
+      "port": 64585,
+      "exit": 0,
+      "passed_all": true,
+      "checks": 6,
+      "failures": [],
+      "script_errors": [],
+      "engine_sha256": "E63ED50F5F2C75997B5ADABB9A5D2EB6A428AD1FAD29C0816511D96F8602DE72"
+    },
+    {
+      "case": "e",
+      "port": 64586,
+      "exit": 0,
+      "passed_all": true,
+      "checks": 4,
+      "failures": [],
+      "script_errors": [],
+      "engine_sha256": "E63ED50F5F2C75997B5ADABB9A5D2EB6A428AD1FAD29C0816511D96F8602DE72"
+    },
+    {
+      "case": "e5",
+      "port": 64587,
+      "exit": 0,
+      "passed_all": true,
+      "checks": 4,
+      "failures": [],
+      "script_errors": [],
+      "engine_sha256": "E63ED50F5F2C75997B5ADABB9A5D2EB6A428AD1FAD29C0816511D96F8602DE72"
+    },
+    {
+      "case": "r",
+      "port": 64588,
+      "exit": 0,
+      "passed_all": true,
+      "checks": 7,
+      "failures": [],
+      "script_errors": [],
+      "engine_sha256": "E63ED50F5F2C75997B5ADABB9A5D2EB6A428AD1FAD29C0816511D96F8602DE72"
+    },
+    {
+      "case": "r3",
+      "port": 64589,
+      "exit": 0,
+      "passed_all": true,
+      "checks": 7,
+      "failures": [],
+      "script_errors": [],
+      "engine_sha256": "E63ED50F5F2C75997B5ADABB9A5D2EB6A428AD1FAD29C0816511D96F8602DE72"
+    },
+    {
+      "case": "death",
+      "port": 64590,
+      "exit": 0,
+      "passed_all": true,
+      "checks": 4,
+      "failures": [],
+      "script_errors": [],
+      "engine_sha256": "E63ED50F5F2C75997B5ADABB9A5D2EB6A428AD1FAD29C0816511D96F8602DE72"
+    },
+    {
+      "case": "negative_mana",
+      "port": 64591,
+      "exit": 0,
+      "passed_all": true,
+      "checks": 2,
+      "failures": [],
+      "script_errors": [],
+      "engine_sha256": "E63ED50F5F2C75997B5ADABB9A5D2EB6A428AD1FAD29C0816511D96F8602DE72"
+    },
+    {
+      "case": "negative_unlearned",
+      "port": 64592,
+      "exit": 0,
+      "passed_all": true,
+      "checks": 2,
+      "failures": [],
+      "script_errors": [],
+      "engine_sha256": "E63ED50F5F2C75997B5ADABB9A5D2EB6A428AD1FAD29C0816511D96F8602DE72"
+    },
+    {
+      "case": "negative_ally",
+      "port": 64593,
+      "exit": 0,
+      "passed_all": true,
+      "checks": 2,
+      "failures": [],
+      "script_errors": [],
+      "engine_sha256": "E63ED50F5F2C75997B5ADABB9A5D2EB6A428AD1FAD29C0816511D96F8602DE72"
+    },
+    {
+      "case": "negative_targetless",
+      "port": 64594,
+      "exit": 0,
+      "passed_all": true,
+      "checks": 2,
+      "failures": [],
+      "script_errors": [],
+      "engine_sha256": "E63ED50F5F2C75997B5ADABB9A5D2EB6A428AD1FAD29C0816511D96F8602DE72"
+    },
+    {
+      "case": "negative_dead",
+      "port": 64595,
+      "exit": 0,
+      "passed_all": true,
+      "checks": 2,
+      "failures": [],
+      "script_errors": [],
+      "engine_sha256": "E63ED50F5F2C75997B5ADABB9A5D2EB6A428AD1FAD29C0816511D96F8602DE72"
+    },
+    {
+      "case": "negative_range",
+      "port": 64596,
+      "exit": 0,
+      "passed_all": true,
+      "checks": 2,
+      "failures": [],
+      "script_errors": [],
+      "engine_sha256": "E63ED50F5F2C75997B5ADABB9A5D2EB6A428AD1FAD29C0816511D96F8602DE72"
+    },
+    {
+      "case": "negative_r_root",
+      "port": 64597,
+      "exit": 0,
+      "passed_all": true,
+      "checks": 2,
+      "failures": [],
+      "script_errors": [],
+      "engine_sha256": "E63ED50F5F2C75997B5ADABB9A5D2EB6A428AD1FAD29C0816511D96F8602DE72"
+    },
+    {
+      "case": "w_launch",
+      "port": 64598,
+      "exit": 0,
+      "passed_all": true,
+      "checks": 9,
+      "failures": [],
+      "script_errors": [],
+      "engine_sha256": "E63ED50F5F2C75997B5ADABB9A5D2EB6A428AD1FAD29C0816511D96F8602DE72"
+    },
+    {
+      "case": "w_launch5",
+      "port": 64599,
+      "exit": 0,
+      "passed_all": true,
+      "checks": 9,
+      "failures": [],
+      "script_errors": [],
+      "engine_sha256": "E63ED50F5F2C75997B5ADABB9A5D2EB6A428AD1FAD29C0816511D96F8602DE72"
+    },
+    {
+      "case": "q_ownerdeath",
+      "port": 64550,
+      "exit": 0,
+      "passed_all": true,
+      "checks": 6,
+      "failures": [],
+      "script_errors": [],
+      "engine_sha256": "E63ED50F5F2C75997B5ADABB9A5D2EB6A428AD1FAD29C0816511D96F8602DE72"
+    },
+    {
+      "case": "r_ownerdeath",
+      "port": 64551,
+      "exit": 0,
+      "passed_all": true,
+      "checks": 5,
+      "failures": [],
+      "script_errors": [],
+      "engine_sha256": "E63ED50F5F2C75997B5ADABB9A5D2EB6A428AD1FAD29C0816511D96F8602DE72"
+    }
+  ],
+  "component_sources_before": [
+    {
+      "Path": "C:\\Users\\Rafa Pradillo\\Desktop\\lol_bots\\GameServer\\Content\\LeagueSandbox-Scripts\\Characters\\Malphite\\CharScriptMalphite.cs",
+      "Hash": "4DB4E71E346FA954B4A68551653586F29DE899B1F4C738DEC189E8F5E5B9BB53"
+    },
+    {
+      "Path": "C:\\Users\\Rafa Pradillo\\Desktop\\lol_bots\\GameServer\\Content\\LeagueSandbox-Scripts\\Characters\\Malphite\\E.cs",
+      "Hash": "0E9A83080D0EEAF1A518E1AF5955B90BED6A5D9D57EBDE3C60A3A7EF284F5008"
+    },
+    {
+      "Path": "C:\\Users\\Rafa Pradillo\\Desktop\\lol_bots\\GameServer\\Content\\LeagueSandbox-Scripts\\Characters\\Malphite\\Q.cs",
+      "Hash": "FDC7CB83C9268AA3A2B5077409C4E9E5424D85B18D6BCF884D0800D01828D023"
+    },
+    {
+      "Path": "C:\\Users\\Rafa Pradillo\\Desktop\\lol_bots\\GameServer\\Content\\LeagueSandbox-Scripts\\Characters\\Malphite\\R.cs",
+      "Hash": "4EF4633D6016675ACB40DD579767F6CD74A9BB010F0D75D353A84B0DC98F0216"
+    },
+    {
+      "Path": "C:\\Users\\Rafa Pradillo\\Desktop\\lol_bots\\GameServer\\Content\\LeagueSandbox-Scripts\\Characters\\Malphite\\W.cs",
+      "Hash": "212979956744B8FB3B07C97E8FD11BD00445459270CFC21A016F29B8034E0155"
+    },
+    {
+      "Path": "C:\\Users\\Rafa Pradillo\\Desktop\\lol_bots\\GameServer\\Content\\LeagueSandbox-Scripts\\Buffs\\Malphite\\MalphiteBuffs.cs",
+      "Hash": "FCB6124579C68E12779537899130413A9BEDCD2758640E9E1972A22FF12151A2"
+    }
+  ],
+  "component_sources_after": [
+    {
+      "Path": "C:\\Users\\Rafa Pradillo\\Desktop\\lol_bots\\GameServer\\Content\\LeagueSandbox-Scripts\\Characters\\Malphite\\CharScriptMalphite.cs",
+      "Hash": "4DB4E71E346FA954B4A68551653586F29DE899B1F4C738DEC189E8F5E5B9BB53"
+    },
+    {
+      "Path": "C:\\Users\\Rafa Pradillo\\Desktop\\lol_bots\\GameServer\\Content\\LeagueSandbox-Scripts\\Characters\\Malphite\\E.cs",
+      "Hash": "0E9A83080D0EEAF1A518E1AF5955B90BED6A5D9D57EBDE3C60A3A7EF284F5008"
+    },
+    {
+      "Path": "C:\\Users\\Rafa Pradillo\\Desktop\\lol_bots\\GameServer\\Content\\LeagueSandbox-Scripts\\Characters\\Malphite\\Q.cs",
+      "Hash": "FDC7CB83C9268AA3A2B5077409C4E9E5424D85B18D6BCF884D0800D01828D023"
+    },
+    {
+      "Path": "C:\\Users\\Rafa Pradillo\\Desktop\\lol_bots\\GameServer\\Content\\LeagueSandbox-Scripts\\Characters\\Malphite\\R.cs",
+      "Hash": "4EF4633D6016675ACB40DD579767F6CD74A9BB010F0D75D353A84B0DC98F0216"
+    },
+    {
+      "Path": "C:\\Users\\Rafa Pradillo\\Desktop\\lol_bots\\GameServer\\Content\\LeagueSandbox-Scripts\\Characters\\Malphite\\W.cs",
+      "Hash": "212979956744B8FB3B07C97E8FD11BD00445459270CFC21A016F29B8034E0155"
+    },
+    {
+      "Path": "C:\\Users\\Rafa Pradillo\\Desktop\\lol_bots\\GameServer\\Content\\LeagueSandbox-Scripts\\Buffs\\Malphite\\MalphiteBuffs.cs",
+      "Hash": "FCB6124579C68E12779537899130413A9BEDCD2758640E9E1972A22FF12151A2"
+    }
+  ],
+  "component_changed": [],
+  "scope": "Component snapshot: other teams were completing unrelated Content. No global Content freeze asserted.",
+  "historical_limit": "W/R geometry, dash speed and immunity tests assert current behavior; primary 4.20 evidence remains insufficient.",
+  "runtime_hashes": [
+    {
+      "Path": "C:\\Users\\Rafa Pradillo\\Desktop\\lol_bots\\GameServer\\tools\\ChampionTests\\top\\MalphiteTests\\bin\\Release\\net6.0\\Crc32.NET.dll",
+      "Hash": "3F0BC7DAC6B74EBF5C97CE58D35D61457DC84915023F625DBEACB9D84BDD6E24"
+    },
+    {
+      "Path": "C:\\Users\\Rafa Pradillo\\Desktop\\lol_bots\\GameServer\\tools\\ChampionTests\\top\\MalphiteTests\\bin\\Release\\net6.0\\GameMaths.dll",
+      "Hash": "7E3C872FEA6F6675D1513521EE7F7CAE24C8AA68435B883E68C7B0FE908EC7D0"
+    },
+    {
+      "Path": "C:\\Users\\Rafa Pradillo\\Desktop\\lol_bots\\GameServer\\tools\\ChampionTests\\top\\MalphiteTests\\bin\\Release\\net6.0\\GameServerCore.dll",
+      "Hash": "E638A4F6E8DD3E1790607940506563C0BF2A4410CD527B870ACB23A7DE35DDBC"
+    },
+    {
+      "Path": "C:\\Users\\Rafa Pradillo\\Desktop\\lol_bots\\GameServer\\tools\\ChampionTests\\top\\MalphiteTests\\bin\\Release\\net6.0\\GameServerLib.dll",
+      "Hash": "E63ED50F5F2C75997B5ADABB9A5D2EB6A428AD1FAD29C0816511D96F8602DE72"
+    },
+    {
+      "Path": "C:\\Users\\Rafa Pradillo\\Desktop\\lol_bots\\GameServer\\tools\\ChampionTests\\top\\MalphiteTests\\bin\\Release\\net6.0\\LeaguePackets.dll",
+      "Hash": "325DABE686E6095856612E37D12F47ECCE72A5F0EC6686BCB91D024CFB0723EB"
+    },
+    {
+      "Path": "C:\\Users\\Rafa Pradillo\\Desktop\\lol_bots\\GameServer\\tools\\ChampionTests\\top\\MalphiteTests\\bin\\Release\\net6.0\\LENet.dll",
+      "Hash": "FA3072117729045C70F9D787F79A8DA39723CA5674EC1F6421DFDC58D22FADB9"
+    },
+    {
+      "Path": "C:\\Users\\Rafa Pradillo\\Desktop\\lol_bots\\GameServer\\tools\\ChampionTests\\top\\MalphiteTests\\bin\\Release\\net6.0\\log4net.dll",
+      "Hash": "A6E31101159213B66AE88F722468830E3EEEAD269EFBCF3471A607215068F550"
+    },
+    {
+      "Path": "C:\\Users\\Rafa Pradillo\\Desktop\\lol_bots\\GameServer\\tools\\ChampionTests\\top\\MalphiteTests\\bin\\Release\\net6.0\\MalphiteTests.dll",
+      "Hash": "9867AC01DC7067307FF80B6CBCEB4516E89537C4B544E778B9481E43367A0C4C"
+    },
+    {
+      "Path": "C:\\Users\\Rafa Pradillo\\Desktop\\lol_bots\\GameServer\\tools\\ChampionTests\\top\\MalphiteTests\\bin\\Release\\net6.0\\Microsoft.CodeAnalysis.CSharp.dll",
+      "Hash": "E39E962775915C4A74B1B29ED664F352D7EDACD3E8F798F11A482F0057C08820"
+    },
+    {
+      "Path": "C:\\Users\\Rafa Pradillo\\Desktop\\lol_bots\\GameServer\\tools\\ChampionTests\\top\\MalphiteTests\\bin\\Release\\net6.0\\Microsoft.CodeAnalysis.dll",
+      "Hash": "DE51F515D2D8D7515DB4C60F1F40FAE351FAF14A4EEEA68635F19F9EF11EFC92"
+    },
+    {
+      "Path": "C:\\Users\\Rafa Pradillo\\Desktop\\lol_bots\\GameServer\\tools\\ChampionTests\\top\\MalphiteTests\\bin\\Release\\net6.0\\Newtonsoft.Json.dll",
+      "Hash": "72CF291D4BAB0EDD08A9B07C6173E1E7AD1ABB7AB727FD7044BF6305D7515661"
+    },
+    {
+      "Path": "C:\\Users\\Rafa Pradillo\\Desktop\\lol_bots\\GameServer\\tools\\ChampionTests\\top\\MalphiteTests\\bin\\Release\\net6.0\\PriorityQueue.dll",
+      "Hash": "0130B50F093864AF1722BD40EE241F0CCC32D0F88A06FF042892564CA4E8DFC0"
+    },
+    {
+      "Path": "C:\\Users\\Rafa Pradillo\\Desktop\\lol_bots\\GameServer\\tools\\ChampionTests\\top\\MalphiteTests\\bin\\Release\\net6.0\\QuadTree.dll",
+      "Hash": "76AA78751F19D9DE2BFA8794E78ED57DB240E7D80D15543C0A077D2045A05A7A"
+    },
+    {
+      "Path": "C:\\Users\\Rafa Pradillo\\Desktop\\lol_bots\\GameServer\\tools\\ChampionTests\\top\\MalphiteTests\\bin\\Release\\net6.0\\Roy-T.AStar.dll",
+      "Hash": "919FF723B43C3464E593FB4A2B83B5CBF3413F09D242371038FDA8C513F197C2"
+    },
+    {
+      "Path": "C:\\Users\\Rafa Pradillo\\Desktop\\lol_bots\\GameServer\\tools\\ChampionTests\\top\\MalphiteTests\\bin\\Release\\net6.0\\System.Configuration.ConfigurationManager.dll",
+      "Hash": "E814B79F175ECDE855C7AE003CD8BC5ED88EDEA4AB4089D055ED7B63DA7BBEC9"
+    },
+    {
+      "Path": "C:\\Users\\Rafa Pradillo\\Desktop\\lol_bots\\GameServer\\tools\\ChampionTests\\top\\MalphiteTests\\bin\\Release\\net6.0\\System.Security.Cryptography.ProtectedData.dll",
+      "Hash": "80566F0839ECE5946E66BF9F00D723E59E371BA1341A18E00C7C7A7C49298E1D"
+    },
+    {
+      "Path": "C:\\Users\\Rafa Pradillo\\Desktop\\lol_bots\\GameServer\\tools\\ChampionTests\\top\\MalphiteTests\\bin\\Release\\net6.0\\System.Security.Permissions.dll",
+      "Hash": "8CA99B4D76D2708D27040D82D87C9F2BEB26987E283146AEA6BC275D92E895CE"
+    }
+  ],
+  "fixture_source": {
+    "Path": "C:\\Users\\Rafa Pradillo\\Desktop\\lol_bots\\GameServer\\tools\\ChampionTests\\top\\MalphiteTests\\Program.cs",
+    "Hash": "80164AA5C7E1EBB60AFDFF9DD3A8F1D8517DCEC669464A0B5DE4CE4415ACBE6E"
+  },
+  "build": {
+    "configuration": "Release",
+    "BuildProjectReferences": false,
+    "warnings": 0,
+    "errors": 0
+  }
+}

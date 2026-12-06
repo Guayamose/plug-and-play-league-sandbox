@@ -61,3 +61,164 @@
 #*.PDF   diff=astextplain
 #*.rtf   diff=astextplain
 #*.RTF   diff=astextplain
+
+# Validated 4.20 baseline: preserve the recorded Content working-tree bytes.
+# Explicit exceptions below preserve existing LF-only and mixed-ending files.
+Content/LeagueSandbox-Scripts/** text eol=crlf
+
+"Content/LeagueSandbox-Scripts/Buffs/Amumu/Kit.cs" text eol=lf
+"Content/LeagueSandbox-Scripts/Buffs/Ashe/AsheArrowSlow.cs" text eol=lf
+"Content/LeagueSandbox-Scripts/Buffs/Ashe/AsheArrowStun.cs" text eol=lf
+"Content/LeagueSandbox-Scripts/Buffs/Ashe/AsheFrostSlow.cs" text eol=lf
+"Content/LeagueSandbox-Scripts/Buffs/Brand/BrandAblaze.cs" text eol=lf
+"Content/LeagueSandbox-Scripts/Buffs/Darius/DariusBuffs.cs" text eol=lf
+"Content/LeagueSandbox-Scripts/Buffs/EpicCombat420/BaronCombat.cs" text eol=lf
+"Content/LeagueSandbox-Scripts/Buffs/Items/FinishedAttack420.cs" text eol=lf
+"Content/LeagueSandbox-Scripts/Buffs/Items/Jungle420.cs" text eol=lf
+"Content/LeagueSandbox-Scripts/Buffs/Items/ManaPotion420.cs" text eol=lf
+"Content/LeagueSandbox-Scripts/Buffs/Items/StrategicMage420.cs" text eol=lf
+"Content/LeagueSandbox-Scripts/Buffs/Items/StrategicTank420.cs" text eol=lf
+"Content/LeagueSandbox-Scripts/Buffs/Items/VisionItems420.cs" text eol=lf
+"Content/LeagueSandbox-Scripts/Buffs/Janna/JannaBuffs.cs" text eol=lf
+"Content/LeagueSandbox-Scripts/Buffs/JungleSmite420/CampBuffs.cs" text eol=lf
+"Content/LeagueSandbox-Scripts/Buffs/JungleSmite420/Rewards.cs" text eol=lf
+"Content/LeagueSandbox-Scripts/Buffs/Leona/LeonaCrowdControl.cs" text eol=lf
+"Content/LeagueSandbox-Scripts/Buffs/Leona/LeonaSolarBarrier.cs" text eol=lf
+"Content/LeagueSandbox-Scripts/Buffs/Leona/LeonaSunlight.cs" text eol=lf
+"Content/LeagueSandbox-Scripts/Buffs/Objectives/BaronMinion.cs" text eol=lf
+"Content/LeagueSandbox-Scripts/Buffs/Objectives/DragonSlayer.cs" text eol=lf
+"Content/LeagueSandbox-Scripts/Buffs/Objectives/HandOfBaron.cs" text eol=lf
+"Content/LeagueSandbox-Scripts/Buffs/Objectives/ResistantSkin.cs" text eol=lf
+"Content/LeagueSandbox-Scripts/Buffs/Summoners/Remaining/SummonerBoostRelief.cs" text eol=lf
+"Content/LeagueSandbox-Scripts/Buffs/Summoners/Remaining/SummonerTeleportTargetProtection.cs" text eol=lf
+"Content/LeagueSandbox-Scripts/Buffs/Tristana/ExplosiveShotDebuff.cs" text eol=lf
+"Content/LeagueSandbox-Scripts/Buffs/Tristana/RapidFire.cs" text eol=lf
+"Content/LeagueSandbox-Scripts/Buffs/Tristana/RocketJumpSlow.cs" text eol=lf
+"Content/LeagueSandbox-Scripts/Buffs/Veigar/VeigarEventHorizonStun.cs" text eol=lf
+"Content/LeagueSandbox-Scripts/Buffs/Warwick/E.cs" text eol=lf
+"Content/LeagueSandbox-Scripts/Buffs/Warwick/R.cs" text eol=lf
+"Content/LeagueSandbox-Scripts/Buffs/Warwick/W.cs" text eol=lf
+"Content/LeagueSandbox-Scripts/Characters/Amumu/Kit.cs" text eol=lf
+"Content/LeagueSandbox-Scripts/Characters/Ashe/AsheRules.cs" text eol=lf
+"Content/LeagueSandbox-Scripts/Characters/Ashe/BasicAttack.cs" text eol=lf
+"Content/LeagueSandbox-Scripts/Characters/Ashe/CharScriptAshe.cs" text eol=lf
+"Content/LeagueSandbox-Scripts/Characters/Ashe/E.cs" text eol=lf
+"Content/LeagueSandbox-Scripts/Characters/Ashe/Q.cs" text eol=lf
+"Content/LeagueSandbox-Scripts/Characters/Ashe/R.cs" text eol=lf
+"Content/LeagueSandbox-Scripts/Characters/Ashe/W.cs" text eol=lf
+"Content/LeagueSandbox-Scripts/Characters/Brand/Kit.cs" text eol=lf
+"Content/LeagueSandbox-Scripts/Characters/Darius/E.cs" text eol=lf
+"Content/LeagueSandbox-Scripts/Characters/Darius/Passive.cs" text eol=lf
+"Content/LeagueSandbox-Scripts/Characters/Darius/Q.cs" text eol=lf
+"Content/LeagueSandbox-Scripts/Characters/Darius/R.cs" text eol=lf
+"Content/LeagueSandbox-Scripts/Characters/Darius/W.cs" text eol=lf
+"Content/LeagueSandbox-Scripts/Characters/Garen/Passive.cs" text eol=lf
+"Content/LeagueSandbox-Scripts/Characters/Global/SummonerBarrier.cs" text eol=lf
+"Content/LeagueSandbox-Scripts/Characters/Global/SummonerBoost.cs" text eol=lf
+"Content/LeagueSandbox-Scripts/Characters/Global/SummonerClairvoyance.cs" text eol=lf
+"Content/LeagueSandbox-Scripts/Characters/Global/SummonerTeleport.cs" text eol=lf
+"Content/LeagueSandbox-Scripts/Characters/Janna/CharScriptJanna.cs" text eol=lf
+"Content/LeagueSandbox-Scripts/Characters/Janna/E.cs" text eol=lf
+"Content/LeagueSandbox-Scripts/Characters/Janna/Q.cs" text eol=lf
+"Content/LeagueSandbox-Scripts/Characters/Janna/R.cs" text eol=lf
+"Content/LeagueSandbox-Scripts/Characters/Janna/W.cs" text eol=lf
+"Content/LeagueSandbox-Scripts/Characters/Leona/CharScriptLeona.cs" text eol=lf
+"Content/LeagueSandbox-Scripts/Characters/Leona/E.cs" text eol=lf
+"Content/LeagueSandbox-Scripts/Characters/Leona/LeonaRules.cs" text eol=lf
+"Content/LeagueSandbox-Scripts/Characters/Leona/R.cs" text eol=lf
+"Content/LeagueSandbox-Scripts/Characters/Leona/W.cs" text eol=lf
+"Content/LeagueSandbox-Scripts/Characters/SRU_Blue/CharScriptSRU_Blue.cs" text eol=lf
+"Content/LeagueSandbox-Scripts/Characters/SRU_Dragon/CharScriptSRU_Dragon.cs" text eol=lf
+"Content/LeagueSandbox-Scripts/Characters/SRU_Red/CharScriptSRU_Red.cs" text eol=lf
+"Content/LeagueSandbox-Scripts/Characters/Tristana/BasicAttack.cs" text eol=lf
+"Content/LeagueSandbox-Scripts/Characters/Tristana/E.cs" text eol=lf
+"Content/LeagueSandbox-Scripts/Characters/Tristana/Q.cs" text eol=lf
+"Content/LeagueSandbox-Scripts/Characters/Tristana/TristanaRules.cs" text eol=lf
+"Content/LeagueSandbox-Scripts/Characters/Veigar/CharScriptVeigar.cs" text eol=lf
+"Content/LeagueSandbox-Scripts/Characters/Veigar/E.cs" text eol=lf
+"Content/LeagueSandbox-Scripts/Characters/Veigar/P.cs" text eol=lf
+"Content/LeagueSandbox-Scripts/Characters/Veigar/Q.cs" text eol=lf
+"Content/LeagueSandbox-Scripts/Characters/Veigar/R.cs" text eol=lf
+"Content/LeagueSandbox-Scripts/Characters/Veigar/W.cs" text eol=lf
+"Content/LeagueSandbox-Scripts/Characters/Warwick/E.cs" text eol=lf
+"Content/LeagueSandbox-Scripts/Characters/Warwick/Passive.cs" text eol=lf
+"Content/LeagueSandbox-Scripts/Characters/Warwick/Q.cs" text eol=lf
+"Content/LeagueSandbox-Scripts/Characters/Warwick/R.cs" text eol=lf
+"Content/LeagueSandbox-Scripts/Characters/Warwick/W.cs" text eol=lf
+"Content/LeagueSandbox-Scripts/Items/Actives/FlaskOfCrystalWater.cs" text eol=lf
+"Content/LeagueSandbox-Scripts/Items/Actives/StrategicTank420.cs" text eol=lf
+"Content/LeagueSandbox-Scripts/Items/Actives/VisionItems420.cs" text eol=lf
+"Content/LeagueSandbox-Scripts/Items/Passives/FinishedAttack420.cs" text eol=lf
+"Content/LeagueSandbox-Scripts/Items/Passives/FinishedTank420.cs" text eol=lf
+"Content/LeagueSandbox-Scripts/Items/Passives/Jungle420.cs" text eol=lf
+"Content/LeagueSandbox-Scripts/Items/Passives/StrategicMage420.cs" text eol=lf
+"Content/LeagueSandbox-Scripts/Items/Passives/StrategicTank420.cs" text eol=lf
+"Content/LeagueSandbox-Scripts/Items/Passives/VisionItems420.cs" text eol=lf
+"Content/LeagueSandbox-Scripts/Maps/Map11/ObjectiveRewards.cs" text eol=lf
+"Content/LeagueSandbox-Scripts/Talents/Offense/Mental Force.cs" text eol=lf
+"Content/LeagueSandbox-Scripts/Talents/SharedCombat420.cs" text eol=lf
+
+# Mixed-ending files must bypass line-ending normalization.
+"Content/LeagueSandbox-Scripts/AIScripts/BasicJungleMonsterAI.cs" -text
+"Content/LeagueSandbox-Scripts/AIScripts/RiverCrabAI420.cs" -text
+"Content/LeagueSandbox-Scripts/Buffs/Annie/EBuff.cs" -text
+"Content/LeagueSandbox-Scripts/Buffs/Annie/InfernalGuardian.cs" -text
+"Content/LeagueSandbox-Scripts/Buffs/Annie/InfernalGuardianBurning.cs" -text
+"Content/LeagueSandbox-Scripts/Buffs/Annie/InfernalGuardianTimer.cs" -text
+"Content/LeagueSandbox-Scripts/Buffs/Annie/Pyromania.cs" -text
+"Content/LeagueSandbox-Scripts/Buffs/Blitzcrank/ManaBarrierAndSilence.cs" -text
+"Content/LeagueSandbox-Scripts/Buffs/Blitzcrank/Overdrive.cs" -text
+"Content/LeagueSandbox-Scripts/Buffs/Blitzcrank/PowerFist.cs" -text
+"Content/LeagueSandbox-Scripts/Buffs/Blitzcrank/RocketGrab2.cs" -text
+"Content/LeagueSandbox-Scripts/Buffs/Ezreal/EzrealRisingSpellForceBuff.cs" -text
+"Content/LeagueSandbox-Scripts/Buffs/Garen/GarenBuffs.cs" -text
+"Content/LeagueSandbox-Scripts/Buffs/Garen/GarenE.cs" -text
+"Content/LeagueSandbox-Scripts/Buffs/Items/StrategicUtility420.cs" -text
+"Content/LeagueSandbox-Scripts/Buffs/Leona/LeonaShieldOfDaybreak.cs" -text
+"Content/LeagueSandbox-Scripts/Buffs/LizardElder/BlessingoftheLizardElder.cs" -text
+"Content/LeagueSandbox-Scripts/Buffs/Malphite/MalphiteBuffs.cs" -text
+"Content/LeagueSandbox-Scripts/Buffs/Scuttle420/Shrine.cs" -text
+"Content/LeagueSandbox-Scripts/Buffs/SupportEconomy420.cs" -text
+"Content/LeagueSandbox-Scripts/Buffs/Tristana/BusterShot.cs" -text
+"Content/LeagueSandbox-Scripts/Buffs/XinZhao/Buffs.cs" -text
+"Content/LeagueSandbox-Scripts/Characters/Annie/CharScriptAnnie.cs" -text
+"Content/LeagueSandbox-Scripts/Characters/Annie/E.cs" -text
+"Content/LeagueSandbox-Scripts/Characters/Annie/Q.cs" -text
+"Content/LeagueSandbox-Scripts/Characters/Annie/R.cs" -text
+"Content/LeagueSandbox-Scripts/Characters/Annie/W.cs" -text
+"Content/LeagueSandbox-Scripts/Characters/Blitzcrank/E.cs" -text
+"Content/LeagueSandbox-Scripts/Characters/Blitzcrank/Passive.cs" -text
+"Content/LeagueSandbox-Scripts/Characters/Blitzcrank/Q.cs" -text
+"Content/LeagueSandbox-Scripts/Characters/Blitzcrank/R.cs" -text
+"Content/LeagueSandbox-Scripts/Characters/Blitzcrank/W.cs" -text
+"Content/LeagueSandbox-Scripts/Characters/Ezreal/CharScriptEzreal.cs" -text
+"Content/LeagueSandbox-Scripts/Characters/Ezreal/E.cs" -text
+"Content/LeagueSandbox-Scripts/Characters/Ezreal/EzrealKit.cs" -text
+"Content/LeagueSandbox-Scripts/Characters/Ezreal/Q.cs" -text
+"Content/LeagueSandbox-Scripts/Characters/Ezreal/R.cs" -text
+"Content/LeagueSandbox-Scripts/Characters/Ezreal/W.cs" -text
+"Content/LeagueSandbox-Scripts/Characters/Garen/CharScriptGaren.cs" -text
+"Content/LeagueSandbox-Scripts/Characters/Garen/E.cs" -text
+"Content/LeagueSandbox-Scripts/Characters/Garen/Q.cs" -text
+"Content/LeagueSandbox-Scripts/Characters/Garen/R.cs" -text
+"Content/LeagueSandbox-Scripts/Characters/Garen/W.cs" -text
+"Content/LeagueSandbox-Scripts/Characters/Leona/Q.cs" -text
+"Content/LeagueSandbox-Scripts/Characters/Malphite/CharScriptMalphite.cs" -text
+"Content/LeagueSandbox-Scripts/Characters/Malphite/E.cs" -text
+"Content/LeagueSandbox-Scripts/Characters/Malphite/Q.cs" -text
+"Content/LeagueSandbox-Scripts/Characters/Malphite/R.cs" -text
+"Content/LeagueSandbox-Scripts/Characters/Malphite/W.cs" -text
+"Content/LeagueSandbox-Scripts/Characters/Sru_Crab/CharScriptSru_Crab.cs" -text
+"Content/LeagueSandbox-Scripts/Characters/Tristana/CharScriptTristana.cs" -text
+"Content/LeagueSandbox-Scripts/Characters/Tristana/R.cs" -text
+"Content/LeagueSandbox-Scripts/Characters/Tristana/W.cs" -text
+"Content/LeagueSandbox-Scripts/Characters/XinZhao/CharScriptXinZhao.cs" -text
+"Content/LeagueSandbox-Scripts/Characters/XinZhao/Spells.cs" -text
+"Content/LeagueSandbox-Scripts/Items/Actives/StrategicUtility420.cs" -text
+"Content/LeagueSandbox-Scripts/Items/Actives/SupportEconomy420.cs" -text
+"Content/LeagueSandbox-Scripts/Items/Passives/SupportEconomy420.cs" -text
+"Content/LeagueSandbox-Scripts/Talents/RemainingMasteries420.cs" -text
+
+# Preserve evidence, source archives and fixtures byte for byte.
+tools/** -text
+docs/** -text

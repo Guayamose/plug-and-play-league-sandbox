@@ -1,0 +1,51 @@
+{
+  "champion": "Malphite",
+  "testCase": "w",
+  "requestedCase": "w",
+  "rank": 1,
+  "ultimateRank": 1,
+  "passed_all": true,
+  "failures": [],
+  "checks": {
+    "w_cast": {
+      "passed": true,
+      "observed": {}
+    },
+    "w_stats_cost": {
+      "passed": true,
+      "observed": {
+        "ad": 120,
+        "armor": 120,
+        "cost": 25
+      }
+    },
+    "w_cleave_once": {
+      "passed": true,
+      "observed": {
+        "primary": 120,
+        "splash": 36,
+        "distant": 0
+      }
+    },
+    "w_critical_cleave_and_front_filter": {
+      "passed": true,
+      "observed": {
+        "primary": 240,
+        "splash": 72,
+        "behind": 0,
+        "crit": 2
+      }
+    },
+    "w_stats_expire": {
+      "passed": true,
+      "observed": {
+        "ad": 100,
+        "armor": 100
+      }
+    },
+    "no_script_runtime_errors": {
+      "passed": true,
+      "observed": []
+    }
+  }
+}

@@ -1,0 +1,109 @@
+{
+  "passed_all": false,
+  "failures": [
+    "q_first_damage_totalAD_scaling",
+    "q_cooldown_reduction_no_double_CDR",
+    "q_bonus_cannot_crit",
+    "q_third_damage",
+    "q_consumed_and_knockup",
+    "w_third_hit_heal",
+    "w_active_rank_value",
+    "no_script_runtime_errors"
+  ],
+  "checks": {
+    "q_cast": {
+      "passed": true,
+      "observed": {
+        "rank": 1
+      }
+    },
+    "q_cost": {
+      "passed": true,
+      "observed": {
+        "delta": 30
+      }
+    },
+    "q_first_damage_totalAD_scaling": {
+      "passed": false,
+      "observed": {
+        "first": 120,
+        "expected": 159
+      }
+    },
+    "q_cooldown_reduction_no_double_CDR": {
+      "passed": false,
+      "observed": {
+        "cdDelta": 6.7055225E-06
+      }
+    },
+    "w_does_not_heal_first_hit": {
+      "passed": true,
+      "observed": 9000
+    },
+    "q_bonus_cannot_crit": {
+      "passed": false,
+      "observed": 240
+    },
+    "q_third_damage": {
+      "passed": false,
+      "observed": 120
+    },
+    "q_consumed_and_knockup": {
+      "passed": false,
+      "observed": {
+        "combo": false,
+        "knockup": false
+      }
+    },
+    "w_third_hit_heal": {
+      "passed": false,
+      "observed": 9000
+    },
+    "knockup_expired": {
+      "passed": true,
+      "observed": {
+        "Status": 536870942
+      }
+    },
+    "q_fourth_attack_normal": {
+      "passed": true,
+      "observed": 120
+    },
+    "w_active_cast": {
+      "passed": true,
+      "observed": {
+        "speed": 1
+      }
+    },
+    "w_active_rank_value": {
+      "passed": false,
+      "observed": {
+        "actual": null
+      }
+    },
+    "w_active_expires": {
+      "passed": true,
+      "observed": 1
+    },
+    "no_script_runtime_errors": {
+      "passed": false,
+      "observed": [
+        "Script compilation error in script C:\\Users\\Rafa Pradillo\\Desktop\\lol_bots\\GameServer\\Content/LeagueSandbox-Scripts\\Characters\\XinZhao\\Rules.cs: CS0101\nThe namespace \u0027XinZhaoScripts\u0027 already contains a definition for \u0027Rules\u0027 on Line 6 pos 26 to Line 6 pos 31 ",
+        "Script compilation error in script C:\\Users\\Rafa Pradillo\\Desktop\\lol_bots\\GameServer\\Content/LeagueSandbox-Scripts\\Characters\\XinZhao\\Rules.cs: CS0111\nType \u0027Rules\u0027 already defines a member called \u0027Enemy\u0027 with the same parameter types on Line 9 pos 27 to Line 9 pos 32 ",
+        "Script compilation error in script C:\\Users\\Rafa Pradillo\\Desktop\\lol_bots\\GameServer\\Content/LeagueSandbox-Scripts\\Characters\\XinZhao\\Rules.cs: CS0111\nType \u0027Rules\u0027 already defines a member called \u0027Learned\u0027 with the same parameter types on Line 8 pos 27 to Line 8 pos 34 ",
+        "Script compilation error in script C:\\Users\\Rafa Pradillo\\Desktop\\lol_bots\\GameServer\\Content/LeagueSandbox-Scripts\\Characters\\XinZhao\\CharScriptXinZhao.cs: CS0121\nThe call is ambiguous between the following methods or properties: \u0027Rules.Enemy(ObjAIBase, AttackableUnit)\u0027 and \u0027Rules.Enemy(ObjAIBase, AttackableUnit)\u0027 on Line 41 pos 38 to Line 41 pos 43 ",
+        "Script compilation error in script C:\\Users\\Rafa Pradillo\\Desktop\\lol_bots\\GameServer\\Content/LeagueSandbox-Scripts\\Characters\\XinZhao\\Spells.cs: CS0121\nThe call is ambiguous between the following methods or properties: \u0027Rules.Learned(Spell)\u0027 and \u0027Rules.Learned(Spell)\u0027 on Line 92 pos 17 to Line 92 pos 24 ",
+        "Script compilation error in script C:\\Users\\Rafa Pradillo\\Desktop\\lol_bots\\GameServer\\Content/LeagueSandbox-Scripts\\Characters\\XinZhao\\Spells.cs: CS0121\nThe call is ambiguous between the following methods or properties: \u0027Rules.Enemy(ObjAIBase, AttackableUnit)\u0027 and \u0027Rules.Enemy(ObjAIBase, AttackableUnit)\u0027 on Line 98 pos 21 to Line 98 pos 26 ",
+        "Script compilation error in script C:\\Users\\Rafa Pradillo\\Desktop\\lol_bots\\GameServer\\Content/LeagueSandbox-Scripts\\Characters\\XinZhao\\Spells.cs: CS0121\nThe call is ambiguous between the following methods or properties: \u0027Rules.Learned(Spell)\u0027 and \u0027Rules.Learned(Spell)\u0027 on Line 52 pos 17 to Line 52 pos 24 ",
+        "Script compilation error in script C:\\Users\\Rafa Pradillo\\Desktop\\lol_bots\\GameServer\\Content/LeagueSandbox-Scripts\\Characters\\XinZhao\\Spells.cs: CS0121\nThe call is ambiguous between the following methods or properties: \u0027Rules.Enemy(ObjAIBase, AttackableUnit)\u0027 and \u0027Rules.Enemy(ObjAIBase, AttackableUnit)\u0027 on Line 54 pos 17 to Line 54 pos 22 ",
+        "Script compilation error in script C:\\Users\\Rafa Pradillo\\Desktop\\lol_bots\\GameServer\\Content/LeagueSandbox-Scripts\\Characters\\XinZhao\\Spells.cs: CS0121\nThe call is ambiguous between the following methods or properties: \u0027Rules.Enemy(ObjAIBase, AttackableUnit)\u0027 and \u0027Rules.Enemy(ObjAIBase, AttackableUnit)\u0027 on Line 65 pos 34 to Line 65 pos 39 ",
+        "Script compilation error in script C:\\Users\\Rafa Pradillo\\Desktop\\lol_bots\\GameServer\\Content/LeagueSandbox-Scripts\\Characters\\XinZhao\\Spells.cs: CS0121\nThe call is ambiguous between the following methods or properties: \u0027Rules.Enemy(ObjAIBase, AttackableUnit)\u0027 and \u0027Rules.Enemy(ObjAIBase, AttackableUnit)\u0027 on Line 69 pos 21 to Line 69 pos 26 ",
+        "Script compilation error in script C:\\Users\\Rafa Pradillo\\Desktop\\lol_bots\\GameServer\\Content/LeagueSandbox-Scripts\\Characters\\XinZhao\\Spells.cs: CS0121\nThe call is ambiguous between the following methods or properties: \u0027Rules.Learned(Spell)\u0027 and \u0027Rules.Learned(Spell)\u0027 on Line 33 pos 16 to Line 33 pos 23 ",
+        "Script compilation error in script C:\\Users\\Rafa Pradillo\\Desktop\\lol_bots\\GameServer\\Content/LeagueSandbox-Scripts\\Characters\\XinZhao\\Spells.cs: CS0121\nThe call is ambiguous between the following methods or properties: \u0027Rules.Learned(Spell)\u0027 and \u0027Rules.Learned(Spell)\u0027 on Line 22 pos 17 to Line 22 pos 24 ",
+        "Script compilation error in script C:\\Users\\Rafa Pradillo\\Desktop\\lol_bots\\GameServer\\Content/LeagueSandbox-Scripts\\Characters\\Ezreal\\CharScriptEzreal.cs: CS1501\nNo overload for method \u0027RemoveBuff\u0027 takes 2 arguments on Line 16 pos 55 to Line 16 pos 65 ",
+        "Script compilation error in script C:\\Users\\Rafa Pradillo\\Desktop\\lol_bots\\GameServer\\Content/LeagueSandbox-Scripts\\Characters\\Garen\\CharScriptGaren.cs: CS0246\nThe type or namespace name \u0027Monster\u0027 could not be found (are you missing a using directive or an assembly reference?) on Line 24 pos 85 to Line 24 pos 92 ",
+        "Script compilation error in script C:\\Users\\Rafa Pradillo\\Desktop\\lol_bots\\GameServer\\Content/LeagueSandbox-Scripts\\Buffs\\XinZhao\\Buffs.cs: CS0121\nThe call is ambiguous between the following methods or properties: \u0027Rules.Enemy(ObjAIBase, AttackableUnit)\u0027 and \u0027Rules.Enemy(ObjAIBase, AttackableUnit)\u0027 on Line 32 pos 74 to Line 32 pos 79 "
+      ]
+    }
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "passed_all": true,
+  "failures": [],
+  "checks": {
+    "e_cast": {
+      "passed": true,
+      "observed": {
+        "distance": 600
+      }
+    },
+    "e_follow_timeout_is_seconds": {
+      "passed": true,
+      "observed": {
+        "duration": 1.5
+      }
+    },
+    "e_still_follows_at_1450ms": {
+      "passed": true,
+      "observed": {
+        "elapsed": 1450,
+        "magic": 0
+      }
+    },
+    "e_follow_expires_at_1500ms": {
+      "passed": true,
+      "observed": {
+        "moving": false,
+        "magic": 0
+      }
+    },
+    "e_expired_no_late_impact": {
+      "passed": true,
+      "observed": 0
+    },
+    "no_script_runtime_errors": {
+      "passed": true,
+      "observed": []
+    }
+  }
+}

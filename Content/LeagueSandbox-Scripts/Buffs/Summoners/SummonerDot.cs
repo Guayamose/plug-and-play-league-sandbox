@@ -24,7 +24,8 @@ namespace Buffs
         ObjAIBase Owner;
         AttackableUnit Target;
 
-        float timeSinceLastTick = 1000.0f;
+        float timeSinceLastTick;
+        int ticks;
         float damage;
 
         public void OnActivate(AttackableUnit unit, Buff buff, Spell ownerSpell)
@@ -32,14 +33,17 @@ namespace Buffs
             Owner = ownerSpell.CastInfo.Owner;
             Target = unit;
             damage = 10 + Owner.Stats.Level * 4;
+            StatsModifier.HealingReductionPercent = 0.5f;
+            unit.AddStatModifier(StatsModifier);
             ignite = AddParticleTarget(Owner, unit, "Global_SS_Ignite", unit, buff.Duration, bone: "C_BUFFBONE_GLB_CHEST_LOC");
+            Tick();
         }
 
         public void OnDeactivate(AttackableUnit unit, Buff buff, Spell ownerSpell)
         {
             Owner = null;
             Target = null;
-            ignite.SetToRemove();
+            ignite?.SetToRemove();
         }
 
         public void OnUpdate(float diff)
@@ -51,11 +55,18 @@ namespace Buffs
 
             timeSinceLastTick += diff;
 
-            if (timeSinceLastTick >= 1000.0f)
+            while (timeSinceLastTick >= 1000.0f && ticks < 5)
             {
-                Target.TakeDamage(Owner, damage, DamageType.DAMAGE_TYPE_TRUE, DamageSource.DAMAGE_SOURCE_SPELL, false);
-                timeSinceLastTick = 0;
+                Tick();
+                timeSinceLastTick -= 1000.0f;
             }
+        }
+
+        private void Tick()
+        {
+            if (Target != null && !Target.IsDead && ticks < 5)
+                Target.TakeDamage(Owner, damage, DamageType.DAMAGE_TYPE_TRUE, DamageSource.DAMAGE_SOURCE_PERIODIC, false);
+            ticks++;
         }
     }
 }

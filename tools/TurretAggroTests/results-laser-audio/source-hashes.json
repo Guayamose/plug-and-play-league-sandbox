@@ -1,0 +1,6 @@
+{
+  "Content/LeagueSandbox-Scripts/Buffs/LaserTurrets/SRU_Turret_Laser_Audio.cs": "df7e4ee34b86ae03bb4397dbcafdb488f78160ca8e18aaec2dcaa89490b717c4",
+  "tools/TurretAggroTests/Program.cs": "06d69c7e6e2504fe6d9e398e659a860d953b71da56aba044afbeb0bc6f3dcb37",
+  "tools/TurretAggroTests/bin/Release/net6.0/TurretAggroTests.dll": "59ff26d535ab53b9d8e56fa5f9de491692ccb3bb0da097f5a50e8169fb372a7f",
+  "tools/TurretAggroTests/bin/Release/net6.0/GameServerLib.dll": "e63ed50f5f2c75997b5adabb9a5d2eb6a428ad1fad29c0816511d96f8602de72"
+}

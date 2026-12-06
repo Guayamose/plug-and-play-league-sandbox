@@ -19,6 +19,7 @@ namespace LeagueSandbox.GameServer.Content
     {
         public string PackagePath { get; private set; }
         public string PackageName { get; private set; }
+        public ScriptCompilationReport ScriptCompilation { get; private set; }
 
         private readonly Dictionary<string, CharData> _charData = new Dictionary<string, CharData>();
         private readonly Dictionary<string, SpellData> _spellData = new Dictionary<string, SpellData>();
@@ -40,7 +41,7 @@ namespace LeagueSandbox.GameServer.Content
             PackageName = packageName;
 
             LoadPackage();
-            LoadScripts();
+            if (!LoadScripts()) throw new ScriptCompilationException(ScriptCompilation);
         }
 
         private ContentFile GetContentFileFromJson(string filePath)
@@ -151,6 +152,13 @@ namespace LeagueSandbox.GameServer.Content
                         toReturnMapData.DeathTimes.Add(deathTimefile.GetFloat("TimeDeadPerLevel", $"Level{i}"));
                     }
                 }
+            }
+            if (deathTimefile.Values.ContainsKey("DeathTimeScaling"))
+            {
+                toReturnMapData.DeathScalingStartSeconds = deathTimefile.GetFloat("DeathTimeScaling", "StartTime", 0);
+                toReturnMapData.DeathScalingIncrementSeconds = deathTimefile.GetFloat("DeathTimeScaling", "IncrementTime", 0);
+                toReturnMapData.DeathScalingPercentIncrease = deathTimefile.GetFloat("DeathTimeScaling", "PercentIncrease", 0);
+                toReturnMapData.DeathScalingPercentCap = deathTimefile.GetFloat("DeathTimeScaling", "PercentCap", 1);
             }
 
             if (statProgressionFile.Values.ContainsKey("PerLevelStatsFactor"))
@@ -315,7 +323,8 @@ namespace LeagueSandbox.GameServer.Content
 
         public bool LoadScripts()
         {
-            var scriptLoadResult = _game.ScriptEngine.LoadSubDirectoryScripts(PackagePath);
+            var scriptLoadResult = _game.ScriptEngine.LoadSubDirectoryScripts(PackagePath, allowPartial: false);
+            ScriptCompilation = _game.ScriptEngine.LastCompilationReport;
             switch (scriptLoadResult)
             {
                 case CompilationStatus.Compiled:
@@ -326,9 +335,9 @@ namespace LeagueSandbox.GameServer.Content
                     }
                 case CompilationStatus.SomeCompiled:
                     {
-                        _logger.Debug($"Loaded some C# scripts from package: {PackageName}");
+                        _logger.Error($"Refused incomplete C# scripts from package: {PackageName}");
                         _hasScripts = true;
-                        return true;
+                        return false;
                     }
                 case CompilationStatus.NoneCompiled:
                     {

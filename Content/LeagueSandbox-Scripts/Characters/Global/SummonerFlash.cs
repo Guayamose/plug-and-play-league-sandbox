@@ -13,6 +13,7 @@ namespace Spells
     {
         public SpellScriptMetadata ScriptMetadata { get; private set; } = new SpellScriptMetadata()
         {
+            CooldownIsAffectedByCDR = false,
             CastingBreaksStealth = false,
             TriggersSpellCasts = false,
             NotSingleTargetSpell = true

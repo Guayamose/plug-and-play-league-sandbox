@@ -1,0 +1,27 @@
+[
+  {
+    "sourcePath": "C:\\Users\\Rafa Pradillo\\Documents\\Codex\\2026-11-19\\una\\work\\league-sandbox\\shared-content\\item-4.20.1.json",
+    "archivedPath": "tools\\StrategicItemTests\\Attack\\sources\\primary-item-4.20.1.json",
+    "sha256": "676c7ec03d389de78f40f8a769804b59636e5245386ce200da5310e72ae259c1"
+  },
+  {
+    "sourcePath": "C:\\Users\\Rafa Pradillo\\Documents\\Codex\\2026-11-19\\una\\work\\league-sandbox\\research\\brokenwings-skelsoft\\Content\\AvLua-Converted\\Items\\3078_Trinity_Force\\3078.cs",
+    "archivedPath": "tools\\StrategicItemTests\\Attack\\sources\\donor-3078.cs",
+    "sha256": "95bc86f3b7ac2392fd06ab470ffcb8205b48eedd8091b0c55de6c00840db3ec1"
+  },
+  {
+    "sourcePath": "C:\\Users\\Rafa Pradillo\\Documents\\Codex\\2026-11-19\\una\\work\\league-sandbox\\research\\Chronobreak\\Content\\GameClient\\DATA\\Spells\\ItemSwordOfFeastAndFamine.ini",
+    "archivedPath": "tools\\StrategicItemTests\\Attack\\sources\\donor-ItemSwordOfFeastAndFamine.ini",
+    "sha256": "712365aa7708612ca052471760a67c004064cc9072f68c8ceee52d4e3d51dc90"
+  },
+  {
+    "sourcePath": "C:\\Users\\Rafa Pradillo\\Documents\\Codex\\2026-11-19\\una\\work\\league-sandbox\\research\\Chronobreak\\Content\\GameClient\\DATA\\Spells\\ItemSwordOfFeastAndFamine.lua",
+    "archivedPath": "tools\\StrategicItemTests\\Attack\\sources\\donor-ItemSwordOfFeastAndFamine.lua",
+    "sha256": "a479faa044d02bb774582fda364784d0fdf599e666c3787b8bda7cc7035eab77"
+  },
+  {
+    "sourcePath": "https://ddragon.leagueoflegends.com/cdn/4.20.1/data/en_US/item.json",
+    "archivedPath": "tools\\StrategicItemTests\\Attack\\sources\\riot-items-4.20.1-selected.json",
+    "sha256": "66df10e583b403da9289c3fada278bd657a44460108d429b378db87ca3f92f39"
+  }
+]

@@ -1,0 +1,213 @@
+{
+  "champion": "Malphite",
+  "passed_all": true,
+  "processes": 23,
+  "total_checks": 129,
+  "cases": [
+    {
+      "case": "all",
+      "port": 60100,
+      "passed_all": true,
+      "checks": 25,
+      "failures": [],
+      "script_errors": []
+    },
+    {
+      "case": "passive",
+      "port": 60101,
+      "passed_all": true,
+      "checks": 6,
+      "failures": [],
+      "script_errors": []
+    },
+    {
+      "case": "q",
+      "port": 60102,
+      "passed_all": true,
+      "checks": 6,
+      "failures": [],
+      "script_errors": []
+    },
+    {
+      "case": "q5",
+      "port": 60103,
+      "passed_all": true,
+      "checks": 6,
+      "failures": [],
+      "script_errors": []
+    },
+    {
+      "case": "q_overlap",
+      "port": 60104,
+      "passed_all": true,
+      "checks": 5,
+      "failures": [],
+      "script_errors": []
+    },
+    {
+      "case": "w",
+      "port": 60105,
+      "passed_all": true,
+      "checks": 6,
+      "failures": [],
+      "script_errors": []
+    },
+    {
+      "case": "w5",
+      "port": 60106,
+      "passed_all": true,
+      "checks": 6,
+      "failures": [],
+      "script_errors": []
+    },
+    {
+      "case": "e",
+      "port": 60107,
+      "passed_all": true,
+      "checks": 4,
+      "failures": [],
+      "script_errors": []
+    },
+    {
+      "case": "e5",
+      "port": 60108,
+      "passed_all": true,
+      "checks": 4,
+      "failures": [],
+      "script_errors": []
+    },
+    {
+      "case": "r",
+      "port": 60109,
+      "passed_all": true,
+      "checks": 7,
+      "failures": [],
+      "script_errors": []
+    },
+    {
+      "case": "r3",
+      "port": 60110,
+      "passed_all": true,
+      "checks": 7,
+      "failures": [],
+      "script_errors": []
+    },
+    {
+      "case": "death",
+      "port": 60111,
+      "passed_all": true,
+      "checks": 4,
+      "failures": [],
+      "script_errors": []
+    },
+    {
+      "case": "negative_mana",
+      "port": 60112,
+      "passed_all": true,
+      "checks": 2,
+      "failures": [],
+      "script_errors": []
+    },
+    {
+      "case": "negative_unlearned",
+      "port": 60113,
+      "passed_all": true,
+      "checks": 2,
+      "failures": [],
+      "script_errors": []
+    },
+    {
+      "case": "negative_ally",
+      "port": 60114,
+      "passed_all": true,
+      "checks": 2,
+      "failures": [],
+      "script_errors": []
+    },
+    {
+      "case": "negative_targetless",
+      "port": 60115,
+      "passed_all": true,
+      "checks": 2,
+      "failures": [],
+      "script_errors": []
+    },
+    {
+      "case": "negative_dead",
+      "port": 60116,
+      "passed_all": true,
+      "checks": 2,
+      "failures": [],
+      "script_errors": []
+    },
+    {
+      "case": "negative_range",
+      "port": 60117,
+      "passed_all": true,
+      "checks": 2,
+      "failures": [],
+      "script_errors": []
+    },
+    {
+      "case": "negative_r_root",
+      "port": 60118,
+      "passed_all": true,
+      "checks": 2,
+      "failures": [],
+      "script_errors": []
+    },
+    {
+      "case": "w_launch",
+      "port": 60119,
+      "passed_all": true,
+      "checks": 9,
+      "failures": [],
+      "script_errors": []
+    },
+    {
+      "case": "w_launch5",
+      "port": 60120,
+      "passed_all": true,
+      "checks": 9,
+      "failures": [],
+      "script_errors": []
+    },
+    {
+      "case": "q_ownerdeath",
+      "port": 60121,
+      "passed_all": true,
+      "checks": 6,
+      "failures": [],
+      "script_errors": []
+    },
+    {
+      "case": "r_ownerdeath",
+      "port": 60122,
+      "passed_all": true,
+      "checks": 5,
+      "failures": [],
+      "script_errors": []
+    }
+  ],
+  "runtime_hashes": [
+    {
+      "Algorithm": "SHA256",
+      "Hash": "D1E5240386C3D22DCD5E00BC7EE66DE362075496DDB60705F02750B9E00C9B16",
+      "Path": "C:\\Users\\Rafa Pradillo\\Desktop\\lol_bots\\GameServer\\tools\\ChampionTests\\top\\MalphiteTests\\bin\\Release\\net6.0\\GameServerLib.dll"
+    },
+    {
+      "Algorithm": "SHA256",
+      "Hash": "9C06CADDA2777151AF38E7E719F3D0536B1DE2F5EA33079A4DA65D469DBD0AEA",
+      "Path": "C:\\Users\\Rafa Pradillo\\Desktop\\lol_bots\\GameServer\\tools\\ChampionTests\\top\\MalphiteTests\\bin\\Release\\net6.0\\GameServerCore.dll"
+    }
+  ],
+  "scope": "Real map11 server with25ms simulated updates; real Qmissile, Wordered normal+critical attacks, E/Rcasts/buffs/airborne, Qownerdeath andRdashdeath. No full5v5 match or client rendering.",
+  "remaining_gaps": [
+    "Historical Wgeometry and Rradius/CCimmunity beyond donor not independently proven",
+    "Mixed ASslows/stacking and more overlapping CC require cross-kit tests",
+    "Client presentation/network video not verified",
+    "Long terrain pathing for Wattacks not exercised"
+  ],
+  "no_script_runtime_errors": true,
+  "prior_infrastructure_failures": "Five earlier runs collided with UDP ports10048 before initialization; retained under infrastructure-failures/. Final23processes used unique60100..60122, all zeroerrors. Old Wlaunch failed on incomplete AA targetflags and passed after common motorD1E524 fix; no kit content workaround."
+}

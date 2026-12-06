@@ -1,0 +1,30 @@
+{
+  "passed_all": true,
+  "checks": {
+    "q_ally_rejected_without_cost": {
+      "passed": true,
+      "observed": {
+        "accepted": false,
+        "damage": 0,
+        "manaCost": 0
+      }
+    },
+    "r_ally_rejected_without_cost": {
+      "passed": true,
+      "observed": {
+        "accepted": false,
+        "damage": 0,
+        "manaCost": 0
+      }
+    },
+    "q_zero_mana_rejected": {
+      "passed": true,
+      "observed": 0
+    },
+    "no_script_runtime_errors": {
+      "passed": true,
+      "observed": []
+    }
+  },
+  "failed": []
+}

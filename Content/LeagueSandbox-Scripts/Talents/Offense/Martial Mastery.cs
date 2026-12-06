@@ -10,7 +10,7 @@ namespace Talents
         public void OnActivate(ObjAIBase owner, byte rank)
         {
             var attackDamage = new StatsModifier();
-            attackDamage.AttackDamage.FlatBonus = 5.0f;
+            attackDamage.AttackDamage.FlatBonus = 4.0f;
             owner.AddStatModifier(attackDamage);
         }
     }

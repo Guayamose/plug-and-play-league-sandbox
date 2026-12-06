@@ -1,0 +1,19 @@
+{
+  "r_window_persists_through_death": {
+    "passed": true,
+    "observed": {
+      "accepted": true,
+      "enemyQ": true,
+      "IsDead": true,
+      "CurrentHealth": 0,
+      "buff": true
+    }
+  },
+  "case": "resetdeath",
+  "no_script_runtime_errors": {
+    "passed": true,
+    "observed": []
+  },
+  "failed_checks": [],
+  "passed_all": true
+}

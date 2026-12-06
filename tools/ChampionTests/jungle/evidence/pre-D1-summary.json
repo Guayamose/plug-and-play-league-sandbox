@@ -1,0 +1,234 @@
+[
+  {
+    "champion": "amumu",
+    "scenario": "q",
+    "passed_all": true,
+    "exit_code": 0,
+    "assertions": 8,
+    "failures": []
+  },
+  {
+    "champion": "amumu",
+    "scenario": "qmiss",
+    "passed_all": true,
+    "exit_code": 0,
+    "assertions": 3,
+    "failures": []
+  },
+  {
+    "champion": "amumu",
+    "scenario": "passive",
+    "passed_all": true,
+    "exit_code": 0,
+    "assertions": 11,
+    "failures": []
+  },
+  {
+    "champion": "amumu",
+    "scenario": "w",
+    "passed_all": true,
+    "exit_code": 0,
+    "assertions": 9,
+    "failures": []
+  },
+  {
+    "champion": "amumu",
+    "scenario": "e",
+    "passed_all": true,
+    "exit_code": 0,
+    "assertions": 9,
+    "failures": []
+  },
+  {
+    "champion": "amumu",
+    "scenario": "r",
+    "passed_all": true,
+    "exit_code": 0,
+    "assertions": 7,
+    "failures": []
+  },
+  {
+    "champion": "amumu",
+    "scenario": "rank5",
+    "passed_all": true,
+    "exit_code": 0,
+    "assertions": 10,
+    "failures": []
+  },
+  {
+    "champion": "amumu",
+    "scenario": "negative",
+    "passed_all": true,
+    "exit_code": 0,
+    "assertions": 5,
+    "failures": []
+  },
+  {
+    "champion": "amumu",
+    "scenario": "death",
+    "passed_all": true,
+    "exit_code": 0,
+    "assertions": 3,
+    "failures": []
+  },
+  {
+    "champion": "amumu",
+    "scenario": "structures",
+    "passed_all": true,
+    "exit_code": 0,
+    "assertions": 10,
+    "failures": []
+  },
+  {
+    "champion": "warwick",
+    "scenario": "q",
+    "passed_all": true,
+    "exit_code": 0,
+    "assertions": 18,
+    "failures": []
+  },
+  {
+    "champion": "warwick",
+    "scenario": "passive",
+    "passed_all": true,
+    "exit_code": 0,
+    "assertions": 9,
+    "failures": []
+  },
+  {
+    "champion": "warwick",
+    "scenario": "w",
+    "passed_all": true,
+    "exit_code": 0,
+    "assertions": 10,
+    "failures": []
+  },
+  {
+    "champion": "warwick",
+    "scenario": "e",
+    "passed_all": true,
+    "exit_code": 0,
+    "assertions": 9,
+    "failures": []
+  },
+  {
+    "champion": "warwick",
+    "scenario": "r",
+    "passed_all": true,
+    "exit_code": 0,
+    "assertions": 7,
+    "failures": []
+  },
+  {
+    "champion": "warwick",
+    "scenario": "r2",
+    "passed_all": true,
+    "exit_code": 0,
+    "assertions": 7,
+    "failures": []
+  },
+  {
+    "champion": "warwick",
+    "scenario": "r3",
+    "passed_all": true,
+    "exit_code": 0,
+    "assertions": 7,
+    "failures": []
+  },
+  {
+    "champion": "warwick",
+    "scenario": "r_interrupt",
+    "passed_all": true,
+    "exit_code": 0,
+    "assertions": 5,
+    "failures": []
+  },
+  {
+    "champion": "warwick",
+    "scenario": "r_death",
+    "passed_all": true,
+    "exit_code": 0,
+    "assertions": 4,
+    "failures": []
+  },
+  {
+    "champion": "warwick",
+    "scenario": "r_targetdeath",
+    "passed_all": true,
+    "exit_code": 0,
+    "assertions": 4,
+    "failures": []
+  },
+  {
+    "champion": "warwick",
+    "scenario": "negative",
+    "passed_all": true,
+    "exit_code": 0,
+    "assertions": 4,
+    "failures": []
+  },
+  {
+    "champion": "xin",
+    "scenario": "core",
+    "passed_all": true,
+    "exit_code": 0,
+    "assertions": 16,
+    "failures": []
+  },
+  {
+    "champion": "xin",
+    "scenario": "dash",
+    "passed_all": true,
+    "exit_code": 0,
+    "assertions": 8,
+    "failures": []
+  },
+  {
+    "champion": "xin",
+    "scenario": "ultimate",
+    "passed_all": true,
+    "exit_code": 0,
+    "assertions": 9,
+    "failures": []
+  },
+  {
+    "champion": "xin",
+    "scenario": "expiry",
+    "passed_all": true,
+    "exit_code": 0,
+    "assertions": 5,
+    "failures": []
+  },
+  {
+    "champion": "xin",
+    "scenario": "instances",
+    "passed_all": true,
+    "exit_code": 0,
+    "assertions": 6,
+    "failures": []
+  },
+  {
+    "champion": "xin",
+    "scenario": "rank5",
+    "passed_all": true,
+    "exit_code": 0,
+    "assertions": 16,
+    "failures": []
+  },
+  {
+    "champion": "xin",
+    "scenario": "negative",
+    "passed_all": true,
+    "exit_code": 0,
+    "assertions": 11,
+    "failures": []
+  },
+  {
+    "champion": "xin",
+    "scenario": "structures",
+    "passed_all": true,
+    "exit_code": 0,
+    "assertions": 5,
+    "failures": []
+  }
+]

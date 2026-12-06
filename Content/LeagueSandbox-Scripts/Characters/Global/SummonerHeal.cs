@@ -12,6 +12,7 @@ namespace Spells
     {
         public SpellScriptMetadata ScriptMetadata { get; private set; } = new SpellScriptMetadata()
         {
+            CooldownIsAffectedByCDR = false,
             // TODO
         };
 
@@ -21,6 +22,7 @@ namespace Spells
 
             if (target != null
                 && target is Champion ch
+                && target != owner && target.Team == owner.Team && !target.IsDead
                 && IsUnitInRange(ch, owner.Position, spell.SpellData.CastRangeDisplayOverride, true))
             {
                 mostWoundedAlliedIChampion = ch;
@@ -56,7 +58,7 @@ namespace Spells
 
         private void PerformHeal(ObjAIBase owner, Spell spell, AttackableUnit target)
         {
-            float healthGain = 75 + (target.Stats.Level * 15);
+            float healthGain = 75 + (owner.Stats.Level * 15);
             if (target.HasBuff("HealCheck"))
             {
                 healthGain *= 0.5f;

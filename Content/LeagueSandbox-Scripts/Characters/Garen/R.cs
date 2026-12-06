@@ -1,33 +1,27 @@
+// Pinned4.20 execution; references Jorge74f9720 and CB6dcac298 GarenJustice.
 using GameServerCore.Enums;
-using static LeagueSandbox.GameServer.API.ApiFunctionManager;
-using LeagueSandbox.GameServer.Scripting.CSharp;
 using GameServerCore.Scripting.CSharp;
+using LeagueSandbox.GameServer.API;
+using LeagueSandbox.GameServer.GameObjects.AttackableUnits;
+using LeagueSandbox.GameServer.GameObjects.AttackableUnits.AI;
 using LeagueSandbox.GameServer.GameObjects.SpellNS;
-
-namespace Spells
-{
-    public class GarenR : ISpellScript
-    {
-        public SpellScriptMetadata ScriptMetadata { get; private set; } = new SpellScriptMetadata()
-        {
-            // TODO
-        };
-
-        public void OnSpellPostCast(Spell spell)
-        {
-            var owner = spell.CastInfo.Owner;
-            var target = spell.CastInfo.Targets[0].Unit;
-            AddParticleTarget(owner, target, "Garen_Base_R_Tar_Impact", target);
-            AddParticleTarget(owner, target, "Garen_Base_R_Sword_Tar", target);
-            var missinghealth = target.Stats.HealthPoints.Total - target.Stats.CurrentHealth;
-            var damageperc = missinghealth * new[] { 0.28f, 0.33f, 0.40f }[spell.CastInfo.SpellLevel - 1];
-            var damage = spell.CastInfo.SpellLevel * 175 + damageperc;
-            target.TakeDamage(owner, damage, DamageType.DAMAGE_TYPE_MAGICAL, DamageSource.DAMAGE_SOURCE_SPELL, false);
-            if (target.IsDead)
-            {
-                AddParticleTarget(owner, target, "Garen_Base_R_Champ_Kill", target);
-                AddParticleTarget(owner, target, "Garen_Base_R_Champ_Death", target);
-            }
-        }
-    }
+using LeagueSandbox.GameServer.GameObjects.SpellNS.Missile;
+using LeagueSandbox.GameServer.GameObjects.SpellNS.Sector;
+using LeagueSandbox.GameServer.Scripting.CSharp;
+namespace Spells {
+ public class GarenR : ISpellScript {
+  public SpellScriptMetadata ScriptMetadata {get;}=new SpellScriptMetadata {TriggersSpellCasts=true,IsDamagingSpell=true};
+  public void OnActivate(ObjAIBase owner,Spell spell) {
+   ApiEventManager.OnSpellHit.AddListener(this,spell,Hit);
+  }
+  public void OnSpellPostCast(Spell spell) {
+   if(spell.CastInfo.Targets.Count>0 && spell.CastInfo.Targets[0].Unit!=null)spell.ApplyEffects(spell.CastInfo.Targets[0].Unit);
+  }
+  private void Hit(Spell spell,AttackableUnit target,SpellMissile missile,SpellSector sector) {
+   if (!(target is Champion) || target.Team==spell.CastInfo.Owner.Team || target.IsDead) return;
+   int rank=spell.CastInfo.SpellLevel; if(rank<1||rank>3)return;
+   float missing=target.Stats.HealthPoints.Total-target.Stats.CurrentHealth;
+   target.TakeDamage(spell.CastInfo.Owner,175f*rank+missing/(4f-.5f*rank),DamageType.DAMAGE_TYPE_MAGICAL,DamageSource.DAMAGE_SOURCE_SPELL,false);
+  }
+ }
 }

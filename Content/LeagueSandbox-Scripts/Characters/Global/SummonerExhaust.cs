@@ -12,12 +12,13 @@ namespace Spells
     {
         public SpellScriptMetadata ScriptMetadata { get; private set; } = new SpellScriptMetadata()
         {
+            CooldownIsAffectedByCDR = false,
             // TODO
         };
 
         public void OnSpellPreCast(ObjAIBase owner, Spell spell, AttackableUnit target, Vector2 start, Vector2 end)
         {
-            if (target != null)
+            if (target is Champion && target.Team != owner.Team && !target.IsDead)
             {
                 AddParticleTarget(owner, target, "Global_SS_Exhaust", target);
                 AddBuff("SummonerExhaustDebuff", 2.5f, 1, spell, target, owner);

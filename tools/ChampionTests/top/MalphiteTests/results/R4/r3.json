@@ -1,0 +1,58 @@
+{
+  "champion": "Malphite",
+  "testCase": "r",
+  "requestedCase": "r3",
+  "rank": 5,
+  "ultimateRank": 3,
+  "passed_all": true,
+  "failures": [],
+  "checks": {
+    "r_cast": {
+      "passed": true,
+      "observed": {}
+    },
+    "r_immune_to_displacement_during_dash": {
+      "passed": true,
+      "observed": {
+        "dashing": true,
+        "IsAirborne": false
+      }
+    },
+    "r_arrival_damage_cost": {
+      "passed": true,
+      "observed": {
+        "x": 7600,
+        "y": 7000,
+        "distance": 0,
+        "damage": 500,
+        "distantDamage": 0,
+        "cost": 100
+      }
+    },
+    "r_controls_target": {
+      "passed": true,
+      "observed": {
+        "IsAirborne": true,
+        "AirborneHeight": 283.66666,
+        "status": "CanMoveEver, Targetable",
+        "canMove": false
+      }
+    },
+    "r_releases_immunity": {
+      "passed": true,
+      "observed": {
+        "IsAirborne": true
+      }
+    },
+    "r_control_expires": {
+      "passed": true,
+      "observed": {
+        "status": "CanAttack, CanCast, CanMove, CanMoveEver, Targetable"
+      }
+    },
+    "no_script_runtime_errors": {
+      "passed": true,
+      "observed": []
+    }
+  }
+}

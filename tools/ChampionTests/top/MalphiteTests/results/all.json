@@ -1,0 +1,181 @@
+{
+  "champion": "Malphite",
+  "testCase": "all",
+  "requestedCase": "all",
+  "rank": 1,
+  "ultimateRank": 1,
+  "passed_all": true,
+  "failures": [],
+  "checks": {
+    "passive_shield10pct_two_instances": {
+      "passed": true,
+      "observed": {
+        "first": 1000,
+        "second": 1000
+      }
+    },
+    "passive_absorbs_damage": {
+      "passed": true,
+      "observed": {
+        "hp": 10000,
+        "shield": 900
+      }
+    },
+    "passive_waits10s": {
+      "passed": true,
+      "observed": {
+        "shield": 900
+      }
+    },
+    "passive_repeated_damage_resets_timer": {
+      "passed": true,
+      "observed": {
+        "shield": 850
+      }
+    },
+    "passive_refresh10s": {
+      "passed": true,
+      "observed": {
+        "shield": 1000
+      }
+    },
+    "q_cast": {
+      "passed": true,
+      "observed": {
+        "SpellName": "SeismicShard"
+      }
+    },
+    "q_damage_cost_cd": {
+      "passed": true,
+      "observed": {
+        "damage": 130,
+        "cost": 70,
+        "state": "STATE_COOLDOWN"
+      }
+    },
+    "q_steals_speed": {
+      "passed": true,
+      "observed": {
+        "speed": 325,
+        "targetSpeed": 279.5,
+        "ownerSpeed": 335,
+        "boost": 380.5
+      }
+    },
+    "q_cooldown_reject": {
+      "passed": true,
+      "observed": {
+        "state": "STATE_COOLDOWN"
+      }
+    },
+    "q_speed_expires": {
+      "passed": true,
+      "observed": {
+        "targetSpeed": 325,
+        "ownerSpeed": 335
+      }
+    },
+    "w_cast": {
+      "passed": true,
+      "observed": {}
+    },
+    "w_stats_cost": {
+      "passed": true,
+      "observed": {
+        "ad": 120,
+        "armor": 120,
+        "cost": 25
+      }
+    },
+    "w_cleave_once": {
+      "passed": true,
+      "observed": {
+        "primary": 120,
+        "splash": 36,
+        "distant": 0
+      }
+    },
+    "w_critical_cleave_and_front_filter": {
+      "passed": true,
+      "observed": {
+        "primary": 240,
+        "splash": 72,
+        "behind": 0,
+        "crit": 2
+      }
+    },
+    "w_stats_expire": {
+      "passed": true,
+      "observed": {
+        "ad": 100,
+        "armor": 100
+      }
+    },
+    "e_cast": {
+      "passed": true,
+      "observed": {}
+    },
+    "e_damage_as_cost": {
+      "passed": true,
+      "observed": {
+        "damage": 110,
+        "attackSpeed": 0.7,
+        "before": 1,
+        "cost": 50
+      }
+    },
+    "e_as_expires": {
+      "passed": true,
+      "observed": {
+        "attackSpeed": 1
+      }
+    },
+    "r_cast": {
+      "passed": true,
+      "observed": {}
+    },
+    "r_immune_to_displacement_during_dash": {
+      "passed": true,
+      "observed": {
+        "dashing": true,
+        "IsAirborne": false
+      }
+    },
+    "r_arrival_damage_cost": {
+      "passed": true,
+      "observed": {
+        "x": 7600,
+        "y": 7000,
+        "distance": 0,
+        "damage": 300,
+        "distantDamage": 0,
+        "cost": 100
+      }
+    },
+    "r_controls_target": {
+      "passed": true,
+      "observed": {
+        "IsAirborne": true,
+        "AirborneHeight": 283.66666,
+        "status": "CanMoveEver, Targetable",
+        "canMove": false
+      }
+    },
+    "r_releases_immunity": {
+      "passed": true,
+      "observed": {
+        "IsAirborne": true
+      }
+    },
+    "r_control_expires": {
+      "passed": true,
+      "observed": {
+        "status": "CanAttack, CanCast, CanMove, CanMoveEver, Targetable"
+      }
+    },
+    "no_script_runtime_errors": {
+      "passed": true,
+      "observed": []
+    }
+  }
+}

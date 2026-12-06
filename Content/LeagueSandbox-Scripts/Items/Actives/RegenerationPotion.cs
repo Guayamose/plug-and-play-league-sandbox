@@ -17,7 +17,10 @@ namespace ItemSpells
 
         public void OnSpellPreCast(ObjAIBase owner, Spell spell, AttackableUnit target, Vector2 start, Vector2 end)
         {
+            var item = owner.Inventory.GetItem(spell.SpellName);
+            if (item == null) return;
             AddBuff("RegenerationPotion", 15.0f, 1, spell, owner, owner);
+            owner.Inventory.RemoveItem(owner.Inventory.GetItemSlot(item), owner);
         }
     }
 }

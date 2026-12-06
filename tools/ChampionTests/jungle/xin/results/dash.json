@@ -1,0 +1,58 @@
+{
+  "passed_all": true,
+  "failures": [],
+  "checks": {
+    "e_cast": {
+      "passed": true,
+      "observed": {
+        "distance": 550
+      }
+    },
+    "e_damage_waits_for_arrival": {
+      "passed": true,
+      "observed": {
+        "hp": 10000
+      }
+    },
+    "e_followed_moving_target": {
+      "passed": true,
+      "observed": {
+        "distance": 70
+      }
+    },
+    "e_target_magic_damage": {
+      "passed": true,
+      "observed": {
+        "damage": 130,
+        "hits": 1,
+        "totalHealthDamage": 250
+      }
+    },
+    "e_AoE_damage": {
+      "passed": true,
+      "observed": {
+        "damage": 130
+      }
+    },
+    "e_challenge_slow_cost": {
+      "passed": true,
+      "observed": {
+        "challenge": true,
+        "slow": -0.25,
+        "spent": 60
+      }
+    },
+    "e_slow_expires_no_repeat": {
+      "passed": true,
+      "observed": {
+        "CurrentHealth": 9750,
+        "eDamage": 130,
+        "eHits": 1
+      }
+    },
+    "no_script_runtime_errors": {
+      "passed": true,
+      "observed": []
+    }
+  }
+}

@@ -1,4 +1,5 @@
 using System;
+using LeagueSandbox.GameServer.API;
 using GameServerCore.Enums;
 using LeagueSandbox.GameServer.Scripting.CSharp;
 using GameServerCore.Scripting.CSharp;
@@ -24,7 +25,7 @@ namespace Spells
 
         public void ApplyEffects(ObjAIBase owner, AttackableUnit target, Spell spell, SpellMissile missile)
         {
-            var isCrit = new Random().Next(0, 100) < owner.Stats.CriticalChance.Total;
+            var isCrit = ApiFunctionManager.RandomInt(0, 100) < owner.Stats.CriticalChance.Total;
             var baseDamage = new[] { 20, 45, 70, 95, 120 }[spell.CastInfo.SpellLevel - 1] + owner.Stats.AttackDamage.Total;
             var damage = isCrit ? baseDamage * owner.Stats.CriticalDamage.Total / 100 : baseDamage;
             var goldIncome = new[] { 4, 5, 6, 7, 8 }[spell.CastInfo.SpellLevel - 1];

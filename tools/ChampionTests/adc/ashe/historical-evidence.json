@@ -1,0 +1,28 @@
+{
+  "retrievedUtc": "2026-12-02",
+  "sources": [
+    {
+      "kind": "archived_original_Riot_patch_notes",
+      "patch": "3.8",
+      "url": "https://web.archive.org/web/20130613112830id_/http://na.leagueoflegends.com:80/news/patch-38-notes-0",
+      "local": "riot-patch-3.8-20130613112830.html",
+      "sha256": "AE464F2C2AB372FE81EBDE40B3956060363B9638615936D69747C71DA1ADF6B6",
+      "establishes": "100 stacks force the next basic attack critical; initial stacks equal critical chance. Original rate text3/4/5/6 omits fifth tier, corrected primary3.10 sequence takes priority.",
+      "doesNotEstablish": "Three-second idle wait, exact level breakpoints, postcritical reset/tick cadence."
+    },
+    {
+      "kind": "archived_original_Riot_patch_notes",
+      "patch": "3.10",
+      "url": "https://web.archive.org/web/20131016012510id_/http://na.leagueoflegends.com:80/en/news/game-updates/patch/patch-310-notes",
+      "local": "riot-patch-3.10-20131016012510.html",
+      "sha256": "42D1DE42CBBB0ACB0646934D9152A104FF86F2A171238CD92B14C962A4C8BB10",
+      "establishes": "Focus stacks per second increased to4/5/6/7/8 from3/4/5/6/7; undeserved stacks during cooldown fixed.",
+      "doesNotEstablish": "Three-second idle wait, exact level breakpoints, reset fraction, ward semantics or server tick cadence."
+    }
+  ],
+  "decisions": {
+    "rates": "Primary Riot-confirmed rate sequence; endpoints tested independently at levels1/18. Applying it through4.20 assumes no undocumented intervening change.",
+    "idleWaitAndIntermediateBreakpoints": "Still provisional:3s idle then levels1/5/9/13/17. Original3.10 notes do not contain these details; client Lua/converted server donor implements older pre3.8 crit-chance passive.",
+    "volleyUnlearnedQ": "Still donor-reconciled, not exact4.20-certified: converted VolleyAttack.cs has level>=1 in all three target branches; official4.20 tooltip says applies Frost Shot slow but omits rank0 fallback. No change to no-slow-at-rank0."
+  }
+}

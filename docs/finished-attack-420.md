@@ -1,0 +1,31 @@
+# Objetos de ataque 4.20: alcance y validación
+
+Este documento conserva la familia histórica de Phantom Dancer (3046), Sheen (3057) y el candidato Bloodthirster (3072). La ampliación actual de Trinity Force (3078) y Blade of the Ruined King (3153), con sus fuentes y pruebas independientes, se describe en `docs/strategic-attack-420.md` y en la matriz `docs/testing/STRATEGIC_ITEMS_420.md`. Muramana continúa fuera de este alcance. Las pruebas no acreditan fidelidad total del motor a Riot.
+
+## Fuentes
+
+- Fuente numérica primaria: [Riot Data Dragon 4.20.1 item.json](https://ddragon.leagueoflegends.com/cdn/4.20.1/data/en_US/item.json), copia seleccionada en `tools/FinishedAttackItemTests/sources/riot-items-4.20.1-selected.json`.
+- Archivo de cliente histórico: [skelsoft/brokenwings, 3057.lua, revisión ea2c203afb329360c8ea81b084aab55fca6b48af](https://gitgud.io/skelsoft/brokenwings/-/blob/ea2c203afb329360c8ea81b084aab55fca6b48af/Content/GameClient/DATA/Items/3057.lua). Se consulta como corroboración de comportamiento, no como prueba de que todo ese archivo pertenezca a 4.20. La implementación C# es nueva y no copia su código.
+- 3046: +50% velocidad de ataque, +30% crítico, +5% velocidad de movimiento; atravesar unidades. Precio total 2800; venta 1960. Los atributos vienen del inventario nativo. El efecto usa un buff que activa `StatusFlags.Ghosted`, consultado por la resolución real de colisiones en `AttackableUnit.OnCollision`.
+- 3057: +200 maná, +25 AP; tras usar habilidad, siguiente ataque añade 100% AD base físico, enfriamiento 1,5 s. Precio 1200; venta 840. El plazo de activación de 10 s y captura de AD base al lanzar se corroboran en el archivo de cliente histórico 3057.lua archivado por BrokenWings/skelsoft, copia `sources/3057-client.lua`. Esa copia antigua NO es la autoridad para el enfriamiento, que se toma del DD 4.20. El efecto se arma al terminar un lanzamiento de habilidad, se consume una vez por impacto y se añade después del multiplicador crítico. Ezreal Q usa el mismo evento real de impacto.
+- 3072: +80 AD, UNIQUE +20% robo de vida; exceso de curación de ataques se convierte en escudo, límite 50–350 por nivel y comienzo de deterioro tras 25 s sin hacer/recibir daño. Precio 3500; venta 2450. Data Dragon contiene `Effect4Amount=0.1`, pero por sí solo no demuestra la unidad/curva del deterioro ni la interpolación por nivel.
+
+## Bloodthirster sigue excluido del perfil recomendado
+
+El candidato implementa interpolación lineal nivel 1–18 y deterioro del 10% del escudo máximo por segundo después de 25 s. Son interpretaciones explícitas del dato histórico, pendientes de corroboración semántica primaria; que las pruebas del candidato pasen no las convierte en fidelidad histórica verificada. El catálogo recomendado debe excluir 3072 mientras persista esta limitación.
+
+El candidato utiliza el evento nativo posterior al daño y anterior a la curación de robo de vida; calcula solamente el exceso tras aplicar los multiplicadores reales de curación recibida y propia. No añade una segunda curación. Se ajusta a la base de robo de vida que usa actualmente el motor (daño posterior a mitigación, incluyendo absorción por escudos). Sólo sustituye su propia instancia de escudo para modificar su cantidad; la API actual no permite cambiar el valor de una instancia. La sustitución puede alterar su orden respecto de otros escudos. La venta conserva escudos ajenos. El beneficio UNIQUE se activa una vez por ID aunque haya dos copias; los atributos normales sí se suman.
+
+## Pruebas reproducibles
+
+Desde la raíz del servidor, compilar primero el binario común coordinado. Después compilar exclusivamente el fixture con `dotnet build tools/FinishedAttackItemTests/FinishedAttackItemTests.csproj -c Release -p:BuildProjectReferences=false`. Ejecutar `dotnet tools/FinishedAttackItemTests/bin/Release/net6.0/FinishedAttackItemTests.dll tools/FinishedAttackItemTests/config.json <resultado.json> <puerto> <caso>`.
+
+Casos `pd`, `sheen`, `q`, `bt`, cada uno en proceso nuevo y puerto distinto. Usan tienda real (compra y venta), casts reales de Ezreal, ataques reales, reloj del servidor y resolución de colisión del servidor. Las normalizaciones del fixture fijan las defensas, regeneración y atributos para poder comprobar resultados exactos. El caso `bt` valida comportamiento del candidato, no resuelve la incertidumbre histórica descrita arriba. No diseñan ni implementan modelos, entrenadores o recompensas.
+
+## Resultado D2b de reanudación
+
+Binario común SHA-256 `0FB1E79F3B662B4EF74ED62B472B277E06D6CAD64816DF2053A4D31C0C8C67F7`. Aceptación: Phantom Dancer 12/12 comprobaciones; Sheen 27/27; integración Ezreal Q 8/8. Ningún error de scripts. La cadencia observada de dos ataques fue 1070 ms con Phantom Dancer frente a 1610 ms después de venderlo. El ataque potenciado de Sheen causó 210 de daño frente a 110 sin activación (100 AD base, 10 adicional). Ezreal Q causó 266, incluyendo exactamente 100 de Spellblade.
+
+Bloodthirster candidato pasó 18/18 comprobaciones del comportamiento implementado y continúa excluido del perfil recomendado. Evidencias conservadas en `work/league-sandbox/resume/finished-attack` del área de trabajo: `pd-01.json`, `sheen-02.json`, `q-01.json`, `bt-01.json`, `acceptance-summary.json` y hashes de fuentes/binarios. El primer intento de Sheen conserva dos fallos de diagnóstico: `HasBuff` incluye buffs ya desactivados hasta que el motor los retira en el siguiente tick; el fixture final consulta `!Buff.Elapsed()`. No se cambió Content entre esos intentos.
+
+La ampliación actual comparte el cooldown Spellblade entre Sheen y Trinity y evita consumir una preparación de Sheen caducada. Bloodthirster usa el contexto de autocuración del motor al calcular exceso, para componerlo con Spirit Visage 4.20; sus diagnósticos de integración no resuelven la incertidumbre histórica del deterioro y no lo promueven al catálogo. La regresión final R5 de Phantom Dancer/Sheen/Ezreal Q pasa **47/47**, cero errores, sobre `3AE91AEC584B9572AEAE43BFC5FC8DE091C05A6253AFD9CB8DC8AC012B9711AB`, con Content estable `ede06674083d8b4d2f62fae9977175a98b71a3050960ed02e1153d281a3ec101`. Evidencia: `work/league-sandbox/critical/final-r5/items-new-and-legacy/legacy-attack-family-acceptance.json`. La evidencia histórica anterior permanece conservada.

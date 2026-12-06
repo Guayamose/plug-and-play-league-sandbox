@@ -24,7 +24,7 @@ namespace Buffs
         {
             p = AddParticleTarget(ownerSpell.CastInfo.Owner, unit, "spectral_fury_activate_speed", unit, buff.Duration, size: 2);
             StatsModifier.MoveSpeed.PercentBonus = 0.2f;
-            StatsModifier.AttackSpeed.PercentBonus = 0.4f;
+            StatsModifier.AttackSpeed.FlatBonus = 0.4f;
             unit.AddStatModifier(StatsModifier);
         }
 

@@ -1,0 +1,3324 @@
+{
+  "source_commit": "b37c75483abf66048af7c914e7fab700efaa5e21",
+  "working_tree_status": [
+    " M GameServerConsole/Settings/GameInfo.json.template",
+    "?? docs/COMPLETENESS.md",
+    "?? docs/audit/champion-coverage.json",
+    "?? docs/audit/champion-reviews.json",
+    "?? docs/audit/gameplay-probe-result.json",
+    "?? tools/.gitignore",
+    "?? tools/Audit-ChampionCoverage.ps1",
+    "?? tools/GameplayProbe/.gitignore",
+    "?? tools/GameplayProbe/GameplayProbe.csproj",
+    "?? tools/GameplayProbe/Program.cs",
+    "?? tools/GameplayProbe/Run-Probe.ps1"
+  ],
+  "submodules": [
+    {
+      "path": "Content/LeagueSandbox-Default",
+      "commit": "a81a28558ea0aa4c543ae819f7ad3c4911a8bfe8",
+      "working_tree_status": []
+    },
+    {
+      "path": "LeaguePackets",
+      "commit": "207baab80dc4cd203dd2d41ce9d98f1aae7a1544",
+      "working_tree_status": []
+    }
+  ],
+  "target_version": "4.20.0.315",
+  "methodology": "Inventario estatico de clases por nombre de hechizo de los datos; excluye formas alternativas; no certifica funcionalidad ni fidelidad.",
+  "counts": {
+    "base_champions_in_data": 122,
+    "with_character_directory": 33,
+    "with_matched_primary_spell_class": 28,
+    "validated_complete": 0
+  },
+  "champions": [
+    {
+      "champion": "Aatrox",
+      "id": 266,
+      "data_file": "Content/LeagueSandbox-Default/Stats/Aatrox/Aatrox.json",
+      "has_character_directory": true,
+      "slots": {
+        "Q": {
+          "expected_class": "AatroxQ",
+          "source_files": []
+        },
+        "W": {
+          "expected_class": "AatroxW",
+          "source_files": []
+        },
+        "E": {
+          "expected_class": "AatroxE",
+          "source_files": []
+        },
+        "R": {
+          "expected_class": "AatroxR",
+          "source_files": [
+            "Content/LeagueSandbox-Scripts/Characters/Aatrox/R.cs"
+          ]
+        }
+      },
+      "char_script_files": [],
+      "status": "No validado como completo"
+    },
+    {
+      "champion": "Ahri",
+      "id": 103,
+      "data_file": "Content/LeagueSandbox-Default/Stats/Ahri/Ahri.json",
+      "has_character_directory": false,
+      "slots": {
+        "Q": {
+          "expected_class": "AhriOrbofDeception",
+          "source_files": []
+        },
+        "W": {
+          "expected_class": "AhriFoxFire",
+          "source_files": []
+        },
+        "E": {
+          "expected_class": "AhriSeduce",
+          "source_files": []
+        },
+        "R": {
+          "expected_class": "AhriTumble",
+          "source_files": []
+        }
+      },
+      "char_script_files": [],
+      "status": "No validado como completo"
+    },
+    {
+      "champion": "Akali",
+      "id": 84,
+      "data_file": "Content/LeagueSandbox-Default/Stats/Akali/Akali.json",
+      "has_character_directory": true,
+      "slots": {
+        "Q": {
+          "expected_class": "AkaliMota",
+          "source_files": [
+            "Content/LeagueSandbox-Scripts/Characters/Akali/Q.cs"
+          ]
+        },
+        "W": {
+          "expected_class": "AkaliSmokeBomb",
+          "source_files": [
+            "Content/LeagueSandbox-Scripts/Characters/Akali/W.cs"
+          ]
+        },
+        "E": {
+          "expected_class": "AkaliShadowSwipe",
+          "source_files": [
+            "Content/LeagueSandbox-Scripts/Characters/Akali/E.cs"
+          ]
+        },
+        "R": {
+          "expected_class": "AkaliShadowDance",
+          "source_files": [
+            "Content/LeagueSandbox-Scripts/Characters/Akali/R.cs"
+          ]
+        }
+      },
+      "char_script_files": [
+        "Content/LeagueSandbox-Scripts/Characters/Akali/CharScriptAkali.cs"
+      ],
+      "status": "No validado como completo"
+    },
+    {
+      "champion": "Alistar",
+      "id": 12,
+      "data_file": "Content/LeagueSandbox-Default/Stats/Alistar/Alistar.json",
+      "has_character_directory": false,
+      "slots": {
+        "Q": {
+          "expected_class": "Pulverize",
+          "source_files": []
+        },
+        "W": {
+          "expected_class": "Headbutt",
+          "source_files": []
+        },
+        "E": {
+          "expected_class": "TriumphantRoar",
+          "source_files": []
+        },
+        "R": {
+          "expected_class": "FerociousHowl",
+          "source_files": []
+        }
+      },
+      "char_script_files": [],
+      "status": "No validado como completo"
+    },
+    {
+      "champion": "Amumu",
+      "id": 32,
+      "data_file": "Content/LeagueSandbox-Default/Stats/Amumu/Amumu.json",
+      "has_character_directory": false,
+      "slots": {
+        "Q": {
+          "expected_class": "BandageToss",
+          "source_files": []
+        },
+        "W": {
+          "expected_class": "AuraofDespair",
+          "source_files": []
+        },
+        "E": {
+          "expected_class": "Tantrum",
+          "source_files": []
+        },
+        "R": {
+          "expected_class": "CurseoftheSadMummy",
+          "source_files": []
+        }
+      },
+      "char_script_files": [],
+      "status": "No validado como completo"
+    },
+    {
+      "champion": "Anivia",
+      "id": 34,
+      "data_file": "Content/LeagueSandbox-Default/Stats/Anivia/Anivia.json",
+      "has_character_directory": true,
+      "slots": {
+        "Q": {
+          "expected_class": "FlashFrost",
+          "source_files": []
+        },
+        "W": {
+          "expected_class": "Crystallize",
+          "source_files": []
+        },
+        "E": {
+          "expected_class": "Frostbite",
+          "source_files": []
+        },
+        "R": {
+          "expected_class": "GlacialStorm",
+          "source_files": [
+            "Content/LeagueSandbox-Scripts/Characters/Anivia/R.cs"
+          ]
+        }
+      },
+      "char_script_files": [],
+      "status": "No validado como completo"
+    },
+    {
+      "champion": "Annie",
+      "id": 1,
+      "data_file": "Content/LeagueSandbox-Default/Stats/Annie/Annie.json",
+      "has_character_directory": true,
+      "slots": {
+        "Q": {
+          "expected_class": "Disintegrate",
+          "source_files": [
+            "Content/LeagueSandbox-Scripts/Characters/Annie/Q.cs"
+          ]
+        },
+        "W": {
+          "expected_class": "Incinerate",
+          "source_files": [
+            "Content/LeagueSandbox-Scripts/Characters/Annie/W.cs"
+          ]
+        },
+        "E": {
+          "expected_class": "MoltenShield",
+          "source_files": [
+            "Content/LeagueSandbox-Scripts/Characters/Annie/E.cs"
+          ]
+        },
+        "R": {
+          "expected_class": "InfernalGuardian",
+          "source_files": [
+            "Content/LeagueSandbox-Scripts/Characters/Annie/R.cs"
+          ]
+        }
+      },
+      "char_script_files": [],
+      "status": "No validado como completo"
+    },
+    {
+      "champion": "Ashe",
+      "id": 22,
+      "data_file": "Content/LeagueSandbox-Default/Stats/Ashe/Ashe.json",
+      "has_character_directory": false,
+      "slots": {
+        "Q": {
+          "expected_class": "FrostShot",
+          "source_files": []
+        },
+        "W": {
+          "expected_class": "Volley",
+          "source_files": []
+        },
+        "E": {
+          "expected_class": "AsheSpiritOfTheHawk",
+          "source_files": []
+        },
+        "R": {
+          "expected_class": "EnchantedCrystalArrow",
+          "source_files": []
+        }
+      },
+      "char_script_files": [],
+      "status": "No validado como completo"
+    },
+    {
+      "champion": "Azir",
+      "id": 268,
+      "data_file": "Content/LeagueSandbox-Default/Stats/Azir/Azir.json",
+      "has_character_directory": false,
+      "slots": {
+        "Q": {
+          "expected_class": "AzirQ",
+          "source_files": []
+        },
+        "W": {
+          "expected_class": "AzirW",
+          "source_files": []
+        },
+        "E": {
+          "expected_class": "AzirE",
+          "source_files": []
+        },
+        "R": {
+          "expected_class": "AzirR",
+          "source_files": []
+        }
+      },
+      "char_script_files": [],
+      "status": "No validado como completo"
+    },
+    {
+      "champion": "Blitzcrank",
+      "id": 53,
+      "data_file": "Content/LeagueSandbox-Default/Stats/Blitzcrank/Blitzcrank.json",
+      "has_character_directory": true,
+      "slots": {
+        "Q": {
+          "expected_class": "RocketGrab",
+          "source_files": [
+            "Content/LeagueSandbox-Scripts/Characters/Blitzcrank/Q.cs"
+          ]
+        },
+        "W": {
+          "expected_class": "Overdrive",
+          "source_files": [
+            "Content/LeagueSandbox-Scripts/Characters/Blitzcrank/W.cs"
+          ]
+        },
+        "E": {
+          "expected_class": "PowerFist",
+          "source_files": []
+        },
+        "R": {
+          "expected_class": "StaticField",
+          "source_files": []
+        }
+      },
+      "char_script_files": [],
+      "status": "No validado como completo"
+    },
+    {
+      "champion": "Brand",
+      "id": 63,
+      "data_file": "Content/LeagueSandbox-Default/Stats/Brand/Brand.json",
+      "has_character_directory": false,
+      "slots": {
+        "Q": {
+          "expected_class": "BrandBlaze",
+          "source_files": []
+        },
+        "W": {
+          "expected_class": "BrandFissure",
+          "source_files": []
+        },
+        "E": {
+          "expected_class": "BrandConflagration",
+          "source_files": []
+        },
+        "R": {
+          "expected_class": "BrandWildfire",
+          "source_files": []
+        }
+      },
+      "char_script_files": [],
+      "status": "No validado como completo"
+    },
+    {
+      "champion": "Braum",
+      "id": 201,
+      "data_file": "Content/LeagueSandbox-Default/Stats/Braum/Braum.json",
+      "has_character_directory": false,
+      "slots": {
+        "Q": {
+          "expected_class": "BraumQ",
+          "source_files": []
+        },
+        "W": {
+          "expected_class": "BraumW",
+          "source_files": []
+        },
+        "E": {
+          "expected_class": "BraumE",
+          "source_files": []
+        },
+        "R": {
+          "expected_class": "BraumRWrapper",
+          "source_files": []
+        }
+      },
+      "char_script_files": [],
+      "status": "No validado como completo"
+    },
+    {
+      "champion": "Caitlyn",
+      "id": 51,
+      "data_file": "Content/LeagueSandbox-Default/Stats/Caitlyn/Caitlyn.json",
+      "has_character_directory": true,
+      "slots": {
+        "Q": {
+          "expected_class": "CaitlynPiltoverPeacemaker",
+          "source_files": [
+            "Content/LeagueSandbox-Scripts/Characters/Caitlyn/Q.cs"
+          ]
+        },
+        "W": {
+          "expected_class": "CaitlynYordleTrap",
+          "source_files": []
+        },
+        "E": {
+          "expected_class": "CaitlynEntrapment",
+          "source_files": [
+            "Content/LeagueSandbox-Scripts/Characters/Caitlyn/E.cs"
+          ]
+        },
+        "R": {
+          "expected_class": "CaitlynAceintheHole",
+          "source_files": [
+            "Content/LeagueSandbox-Scripts/Characters/Caitlyn/R.cs"
+          ]
+        }
+      },
+      "char_script_files": [],
+      "status": "No validado como completo"
+    },
+    {
+      "champion": "Cassiopeia",
+      "id": 69,
+      "data_file": "Content/LeagueSandbox-Default/Stats/Cassiopeia/Cassiopeia.json",
+      "has_character_directory": false,
+      "slots": {
+        "Q": {
+          "expected_class": "CassiopeiaNoxiousBlast",
+          "source_files": []
+        },
+        "W": {
+          "expected_class": "CassiopeiaMiasma",
+          "source_files": []
+        },
+        "E": {
+          "expected_class": "CassiopeiaTwinFang",
+          "source_files": []
+        },
+        "R": {
+          "expected_class": "CassiopeiaPetrifyingGaze",
+          "source_files": []
+        }
+      },
+      "char_script_files": [],
+      "status": "No validado como completo"
+    },
+    {
+      "champion": "Chogath",
+      "id": 31,
+      "data_file": "Content/LeagueSandbox-Default/Stats/Chogath/Chogath.json",
+      "has_character_directory": false,
+      "slots": {
+        "Q": {
+          "expected_class": "Rupture",
+          "source_files": []
+        },
+        "W": {
+          "expected_class": "FeralScream",
+          "source_files": []
+        },
+        "E": {
+          "expected_class": "VorpalSpikes",
+          "source_files": []
+        },
+        "R": {
+          "expected_class": "Feast",
+          "source_files": []
+        }
+      },
+      "char_script_files": [],
+      "status": "No validado como completo"
+    },
+    {
+      "champion": "Corki",
+      "id": 42,
+      "data_file": "Content/LeagueSandbox-Default/Stats/Corki/Corki.json",
+      "has_character_directory": true,
+      "slots": {
+        "Q": {
+          "expected_class": "PhosphorusBomb",
+          "source_files": []
+        },
+        "W": {
+          "expected_class": "CarpetBomb",
+          "source_files": []
+        },
+        "E": {
+          "expected_class": "GGun",
+          "source_files": []
+        },
+        "R": {
+          "expected_class": "MissileBarrage",
+          "source_files": [
+            "Content/LeagueSandbox-Scripts/Characters/Corki/R.cs"
+          ]
+        }
+      },
+      "char_script_files": [],
+      "status": "No validado como completo"
+    },
+    {
+      "champion": "Darius",
+      "id": 122,
+      "data_file": "Content/LeagueSandbox-Default/Stats/Darius/Darius.json",
+      "has_character_directory": false,
+      "slots": {
+        "Q": {
+          "expected_class": "DariusCleave",
+          "source_files": []
+        },
+        "W": {
+          "expected_class": "DariusNoxianTacticsONH",
+          "source_files": []
+        },
+        "E": {
+          "expected_class": "DariusAxeGrabCone",
+          "source_files": []
+        },
+        "R": {
+          "expected_class": "DariusExecute",
+          "source_files": []
+        }
+      },
+      "char_script_files": [],
+      "status": "No validado como completo"
+    },
+    {
+      "champion": "Diana",
+      "id": 131,
+      "data_file": "Content/LeagueSandbox-Default/Stats/Diana/Diana.json",
+      "has_character_directory": true,
+      "slots": {
+        "Q": {
+          "expected_class": "DianaArc",
+          "source_files": []
+        },
+        "W": {
+          "expected_class": "DianaOrbs",
+          "source_files": []
+        },
+        "E": {
+          "expected_class": "DianaVortex",
+          "source_files": []
+        },
+        "R": {
+          "expected_class": "DianaTeleport",
+          "source_files": []
+        }
+      },
+      "char_script_files": [
+        "Content/LeagueSandbox-Scripts/Characters/Diana/CharScriptDiana.cs"
+      ],
+      "status": "No validado como completo"
+    },
+    {
+      "champion": "Draven",
+      "id": 119,
+      "data_file": "Content/LeagueSandbox-Default/Stats/Draven/Draven.json",
+      "has_character_directory": false,
+      "slots": {
+        "Q": {
+          "expected_class": "DravenSpinning",
+          "source_files": []
+        },
+        "W": {
+          "expected_class": "DravenFury",
+          "source_files": []
+        },
+        "E": {
+          "expected_class": "DravenDoubleShot",
+          "source_files": []
+        },
+        "R": {
+          "expected_class": "DravenRCast",
+          "source_files": []
+        }
+      },
+      "char_script_files": [],
+      "status": "No validado como completo"
+    },
+    {
+      "champion": "DrMundo",
+      "id": 36,
+      "data_file": "Content/LeagueSandbox-Default/Stats/DrMundo/DrMundo.json",
+      "has_character_directory": false,
+      "slots": {
+        "Q": {
+          "expected_class": "InfectedCleaverMissileCast",
+          "source_files": []
+        },
+        "W": {
+          "expected_class": "BurningAgony",
+          "source_files": []
+        },
+        "E": {
+          "expected_class": "Masochism",
+          "source_files": []
+        },
+        "R": {
+          "expected_class": "Sadism",
+          "source_files": []
+        }
+      },
+      "char_script_files": [],
+      "status": "No validado como completo"
+    },
+    {
+      "champion": "Elise",
+      "id": "60",
+      "data_file": "Content/LeagueSandbox-Default/Stats/Elise/Elise.json",
+      "has_character_directory": false,
+      "slots": {
+        "Q": {
+          "expected_class": "EliseHumanQ",
+          "source_files": []
+        },
+        "W": {
+          "expected_class": "EliseHumanW",
+          "source_files": []
+        },
+        "E": {
+          "expected_class": "EliseHumanE",
+          "source_files": []
+        },
+        "R": {
+          "expected_class": "EliseR",
+          "source_files": []
+        }
+      },
+      "char_script_files": [],
+      "status": "No validado como completo"
+    },
+    {
+      "champion": "Evelynn",
+      "id": 28,
+      "data_file": "Content/LeagueSandbox-Default/Stats/Evelynn/Evelynn.json",
+      "has_character_directory": true,
+      "slots": {
+        "Q": {
+          "expected_class": "EvelynnQ",
+          "source_files": []
+        },
+        "W": {
+          "expected_class": "EvelynnW",
+          "source_files": []
+        },
+        "E": {
+          "expected_class": "EvelynnE",
+          "source_files": []
+        },
+        "R": {
+          "expected_class": "EvelynnR",
+          "source_files": []
+        }
+      },
+      "char_script_files": [
+        "Content/LeagueSandbox-Scripts/Characters/Evelynn/CharScriptEvelynn.cs"
+      ],
+      "status": "No validado como completo"
+    },
+    {
+      "champion": "Ezreal",
+      "id": 81,
+      "data_file": "Content/LeagueSandbox-Default/Stats/Ezreal/Ezreal.json",
+      "has_character_directory": true,
+      "slots": {
+        "Q": {
+          "expected_class": "EzrealMysticShot",
+          "source_files": [
+            "Content/LeagueSandbox-Scripts/Characters/Ezreal/Q.cs"
+          ]
+        },
+        "W": {
+          "expected_class": "EzrealEssenceFlux",
+          "source_files": [
+            "Content/LeagueSandbox-Scripts/Characters/Ezreal/W.cs"
+          ]
+        },
+        "E": {
+          "expected_class": "EzrealArcaneShift",
+          "source_files": [
+            "Content/LeagueSandbox-Scripts/Characters/Ezreal/E.cs"
+          ]
+        },
+        "R": {
+          "expected_class": "EzrealTrueshotBarrage",
+          "source_files": [
+            "Content/LeagueSandbox-Scripts/Characters/Ezreal/R.cs"
+          ]
+        }
+      },
+      "char_script_files": [
+        "Content/LeagueSandbox-Scripts/Characters/Ezreal/CharScriptEzreal.cs"
+      ],
+      "status": "No validado como completo"
+    },
+    {
+      "champion": "FiddleSticks",
+      "id": 9,
+      "data_file": "Content/LeagueSandbox-Default/Stats/FiddleSticks/FiddleSticks.json",
+      "has_character_directory": false,
+      "slots": {
+        "Q": {
+          "expected_class": "Terrify",
+          "source_files": []
+        },
+        "W": {
+          "expected_class": "Drain",
+          "source_files": []
+        },
+        "E": {
+          "expected_class": "FiddlesticksDarkWind",
+          "source_files": []
+        },
+        "R": {
+          "expected_class": "Crowstorm",
+          "source_files": []
+        }
+      },
+      "char_script_files": [],
+      "status": "No validado como completo"
+    },
+    {
+      "champion": "Fiora",
+      "id": 114,
+      "data_file": "Content/LeagueSandbox-Default/Stats/Fiora/Fiora.json",
+      "has_character_directory": false,
+      "slots": {
+        "Q": {
+          "expected_class": "FioraQ",
+          "source_files": []
+        },
+        "W": {
+          "expected_class": "FioraRiposte",
+          "source_files": []
+        },
+        "E": {
+          "expected_class": "FioraFlurry",
+          "source_files": []
+        },
+        "R": {
+          "expected_class": "FioraDance",
+          "source_files": []
+        }
+      },
+      "char_script_files": [],
+      "status": "No validado como completo"
+    },
+    {
+      "champion": "Fizz",
+      "id": 105,
+      "data_file": "Content/LeagueSandbox-Default/Stats/Fizz/Fizz.json",
+      "has_character_directory": false,
+      "slots": {
+        "Q": {
+          "expected_class": "FizzPiercingStrike",
+          "source_files": []
+        },
+        "W": {
+          "expected_class": "FizzSeastonePassive",
+          "source_files": []
+        },
+        "E": {
+          "expected_class": "FizzJump",
+          "source_files": []
+        },
+        "R": {
+          "expected_class": "FizzMarinerDoom",
+          "source_files": []
+        }
+      },
+      "char_script_files": [],
+      "status": "No validado como completo"
+    },
+    {
+      "champion": "Galio",
+      "id": 3,
+      "data_file": "Content/LeagueSandbox-Default/Stats/Galio/Galio.json",
+      "has_character_directory": false,
+      "slots": {
+        "Q": {
+          "expected_class": "GalioResoluteSmite",
+          "source_files": []
+        },
+        "W": {
+          "expected_class": "GalioBulwark",
+          "source_files": []
+        },
+        "E": {
+          "expected_class": "GalioRighteousGust",
+          "source_files": []
+        },
+        "R": {
+          "expected_class": "GalioIdolOfDurand",
+          "source_files": []
+        }
+      },
+      "char_script_files": [],
+      "status": "No validado como completo"
+    },
+    {
+      "champion": "Gangplank",
+      "id": 41,
+      "data_file": "Content/LeagueSandbox-Default/Stats/Gangplank/Gangplank.json",
+      "has_character_directory": true,
+      "slots": {
+        "Q": {
+          "expected_class": "Parley",
+          "source_files": [
+            "Content/LeagueSandbox-Scripts/Characters/Gangplank/Q.cs"
+          ]
+        },
+        "W": {
+          "expected_class": "RemoveScurvy",
+          "source_files": [
+            "Content/LeagueSandbox-Scripts/Characters/Gangplank/W.cs"
+          ]
+        },
+        "E": {
+          "expected_class": "RaiseMorale",
+          "source_files": [
+            "Content/LeagueSandbox-Scripts/Characters/Gangplank/E.cs"
+          ]
+        },
+        "R": {
+          "expected_class": "CannonBarrage",
+          "source_files": []
+        }
+      },
+      "char_script_files": [],
+      "status": "No validado como completo"
+    },
+    {
+      "champion": "Garen",
+      "id": 86,
+      "data_file": "Content/LeagueSandbox-Default/Stats/Garen/Garen.json",
+      "has_character_directory": true,
+      "slots": {
+        "Q": {
+          "expected_class": "GarenQ",
+          "source_files": []
+        },
+        "W": {
+          "expected_class": "GarenW",
+          "source_files": []
+        },
+        "E": {
+          "expected_class": "GarenE",
+          "source_files": [
+            "Content/LeagueSandbox-Scripts/Characters/Garen/E.cs"
+          ]
+        },
+        "R": {
+          "expected_class": "GarenR",
+          "source_files": [
+            "Content/LeagueSandbox-Scripts/Characters/Garen/R.cs"
+          ]
+        }
+      },
+      "char_script_files": [],
+      "status": "No validado como completo"
+    },
+    {
+      "champion": "Gnar",
+      "id": "150",
+      "data_file": "Content/LeagueSandbox-Default/Stats/Gnar/Gnar.json",
+      "has_character_directory": false,
+      "slots": {
+        "Q": {
+          "expected_class": "GnarQ",
+          "source_files": []
+        },
+        "W": {
+          "expected_class": "GnarW",
+          "source_files": []
+        },
+        "E": {
+          "expected_class": "GnarE",
+          "source_files": []
+        },
+        "R": {
+          "expected_class": "GnarR",
+          "source_files": []
+        }
+      },
+      "char_script_files": [],
+      "status": "No validado como completo"
+    },
+    {
+      "champion": "Gragas",
+      "id": 79,
+      "data_file": "Content/LeagueSandbox-Default/Stats/Gragas/Gragas.json",
+      "has_character_directory": false,
+      "slots": {
+        "Q": {
+          "expected_class": "GragasQ",
+          "source_files": []
+        },
+        "W": {
+          "expected_class": "GragasW",
+          "source_files": []
+        },
+        "E": {
+          "expected_class": "GragasE",
+          "source_files": []
+        },
+        "R": {
+          "expected_class": "GragasR",
+          "source_files": []
+        }
+      },
+      "char_script_files": [],
+      "status": "No validado como completo"
+    },
+    {
+      "champion": "Graves",
+      "id": 104,
+      "data_file": "Content/LeagueSandbox-Default/Stats/Graves/Graves.json",
+      "has_character_directory": true,
+      "slots": {
+        "Q": {
+          "expected_class": "GravesClusterShot",
+          "source_files": []
+        },
+        "W": {
+          "expected_class": "GravesSmokeGrenade",
+          "source_files": []
+        },
+        "E": {
+          "expected_class": "GravesMove",
+          "source_files": [
+            "Content/LeagueSandbox-Scripts/Characters/Graves/E.cs"
+          ]
+        },
+        "R": {
+          "expected_class": "GravesChargeShot",
+          "source_files": []
+        }
+      },
+      "char_script_files": [],
+      "status": "No validado como completo"
+    },
+    {
+      "champion": "Hecarim",
+      "id": "120",
+      "data_file": "Content/LeagueSandbox-Default/Stats/Hecarim/Hecarim.json",
+      "has_character_directory": false,
+      "slots": {
+        "Q": {
+          "expected_class": "HecarimRapidSlash",
+          "source_files": []
+        },
+        "W": {
+          "expected_class": "HecarimW",
+          "source_files": []
+        },
+        "E": {
+          "expected_class": "HecarimRamp",
+          "source_files": []
+        },
+        "R": {
+          "expected_class": "HecarimUlt",
+          "source_files": []
+        }
+      },
+      "char_script_files": [],
+      "status": "No validado como completo"
+    },
+    {
+      "champion": "Heimerdinger",
+      "id": 74,
+      "data_file": "Content/LeagueSandbox-Default/Stats/Heimerdinger/Heimerdinger.json",
+      "has_character_directory": false,
+      "slots": {
+        "Q": {
+          "expected_class": "HeimerdingerQ",
+          "source_files": []
+        },
+        "W": {
+          "expected_class": "HeimerdingerW",
+          "source_files": []
+        },
+        "E": {
+          "expected_class": "HeimerdingerE",
+          "source_files": []
+        },
+        "R": {
+          "expected_class": "HeimerdingerR",
+          "source_files": []
+        }
+      },
+      "char_script_files": [],
+      "status": "No validado como completo"
+    },
+    {
+      "champion": "Irelia",
+      "id": 39,
+      "data_file": "Content/LeagueSandbox-Default/Stats/Irelia/Irelia.json",
+      "has_character_directory": false,
+      "slots": {
+        "Q": {
+          "expected_class": "IreliaGatotsu",
+          "source_files": []
+        },
+        "W": {
+          "expected_class": "IreliaHitenStyle",
+          "source_files": []
+        },
+        "E": {
+          "expected_class": "IreliaEquilibriumStrike",
+          "source_files": []
+        },
+        "R": {
+          "expected_class": "IreliaTranscendentBlades",
+          "source_files": []
+        }
+      },
+      "char_script_files": [],
+      "status": "No validado como completo"
+    },
+    {
+      "champion": "Janna",
+      "id": "40",
+      "data_file": "Content/LeagueSandbox-Default/Stats/Janna/Janna.json",
+      "has_character_directory": false,
+      "slots": {
+        "Q": {
+          "expected_class": "HowlingGale",
+          "source_files": []
+        },
+        "W": {
+          "expected_class": "SowTheWind",
+          "source_files": []
+        },
+        "E": {
+          "expected_class": "EyeOfTheStorm",
+          "source_files": []
+        },
+        "R": {
+          "expected_class": "ReapTheWhirlwind",
+          "source_files": []
+        }
+      },
+      "char_script_files": [],
+      "status": "No validado como completo"
+    },
+    {
+      "champion": "JarvanIV",
+      "id": 59,
+      "data_file": "Content/LeagueSandbox-Default/Stats/JarvanIV/JarvanIV.json",
+      "has_character_directory": false,
+      "slots": {
+        "Q": {
+          "expected_class": "JarvanIVDragonStrike",
+          "source_files": []
+        },
+        "W": {
+          "expected_class": "JarvanIVGoldenAegis",
+          "source_files": []
+        },
+        "E": {
+          "expected_class": "JarvanIVDemacianStandard",
+          "source_files": []
+        },
+        "R": {
+          "expected_class": "JarvanIVCataclysm",
+          "source_files": []
+        }
+      },
+      "char_script_files": [],
+      "status": "No validado como completo"
+    },
+    {
+      "champion": "Jax",
+      "id": 24,
+      "data_file": "Content/LeagueSandbox-Default/Stats/Jax/Jax.json",
+      "has_character_directory": false,
+      "slots": {
+        "Q": {
+          "expected_class": "JaxLeapStrike",
+          "source_files": []
+        },
+        "W": {
+          "expected_class": "JaxEmpowerTwo",
+          "source_files": []
+        },
+        "E": {
+          "expected_class": "JaxCounterStrike",
+          "source_files": []
+        },
+        "R": {
+          "expected_class": "JaxRelentlessAssault",
+          "source_files": []
+        }
+      },
+      "char_script_files": [],
+      "status": "No validado como completo"
+    },
+    {
+      "champion": "Jayce",
+      "id": 126,
+      "data_file": "Content/LeagueSandbox-Default/Stats/Jayce/Jayce.json",
+      "has_character_directory": false,
+      "slots": {
+        "Q": {
+          "expected_class": "JayceToTheSkies",
+          "source_files": []
+        },
+        "W": {
+          "expected_class": "JayceStaticField",
+          "source_files": []
+        },
+        "E": {
+          "expected_class": "JayceThunderingBlow",
+          "source_files": []
+        },
+        "R": {
+          "expected_class": "JayceStanceHtG",
+          "source_files": []
+        }
+      },
+      "char_script_files": [],
+      "status": "No validado como completo"
+    },
+    {
+      "champion": "Jinx",
+      "id": 222,
+      "data_file": "Content/LeagueSandbox-Default/Stats/Jinx/Jinx.json",
+      "has_character_directory": false,
+      "slots": {
+        "Q": {
+          "expected_class": "JinxQ",
+          "source_files": []
+        },
+        "W": {
+          "expected_class": "JinxW",
+          "source_files": []
+        },
+        "E": {
+          "expected_class": "JinxE",
+          "source_files": []
+        },
+        "R": {
+          "expected_class": "JinxR",
+          "source_files": []
+        }
+      },
+      "char_script_files": [],
+      "status": "No validado como completo"
+    },
+    {
+      "champion": "Kalista",
+      "id": 429,
+      "data_file": "Content/LeagueSandbox-Default/Stats/Kalista/Kalista.json",
+      "has_character_directory": true,
+      "slots": {
+        "Q": {
+          "expected_class": "KalistaMysticShot",
+          "source_files": []
+        },
+        "W": {
+          "expected_class": "KalistaW",
+          "source_files": []
+        },
+        "E": {
+          "expected_class": "KalistaExpungeWrapper",
+          "source_files": []
+        },
+        "R": {
+          "expected_class": "KalistaRx",
+          "source_files": []
+        }
+      },
+      "char_script_files": [
+        "Content/LeagueSandbox-Scripts/Characters/Kalista/CharScriptKalista.cs"
+      ],
+      "status": "No validado como completo"
+    },
+    {
+      "champion": "Karma",
+      "id": 43,
+      "data_file": "Content/LeagueSandbox-Default/Stats/Karma/Karma.json",
+      "has_character_directory": false,
+      "slots": {
+        "Q": {
+          "expected_class": "KarmaQ",
+          "source_files": []
+        },
+        "W": {
+          "expected_class": "KarmaSpiritBind",
+          "source_files": []
+        },
+        "E": {
+          "expected_class": "KarmaSolKimShield",
+          "source_files": []
+        },
+        "R": {
+          "expected_class": "KarmaMantra",
+          "source_files": []
+        }
+      },
+      "char_script_files": [],
+      "status": "No validado como completo"
+    },
+    {
+      "champion": "Karthus",
+      "id": "30",
+      "data_file": "Content/LeagueSandbox-Default/Stats/Karthus/Karthus.json",
+      "has_character_directory": true,
+      "slots": {
+        "Q": {
+          "expected_class": "KarthusLayWasteA1",
+          "source_files": [
+            "Content/LeagueSandbox-Scripts/Characters/Karthus/Q.cs"
+          ]
+        },
+        "W": {
+          "expected_class": "KarthusWallOfPain",
+          "source_files": []
+        },
+        "E": {
+          "expected_class": "KarthusDefile",
+          "source_files": []
+        },
+        "R": {
+          "expected_class": "KarthusFallenOne",
+          "source_files": []
+        }
+      },
+      "char_script_files": [],
+      "status": "No validado como completo"
+    },
+    {
+      "champion": "Kassadin",
+      "id": 38,
+      "data_file": "Content/LeagueSandbox-Default/Stats/Kassadin/Kassadin.json",
+      "has_character_directory": true,
+      "slots": {
+        "Q": {
+          "expected_class": "NullLance",
+          "source_files": [
+            "Content/LeagueSandbox-Scripts/Characters/Kassadin/Q.cs"
+          ]
+        },
+        "W": {
+          "expected_class": "NetherBlade",
+          "source_files": []
+        },
+        "E": {
+          "expected_class": "ForcePulse",
+          "source_files": []
+        },
+        "R": {
+          "expected_class": "RiftWalk",
+          "source_files": []
+        }
+      },
+      "char_script_files": [],
+      "status": "No validado como completo"
+    },
+    {
+      "champion": "Katarina",
+      "id": 55,
+      "data_file": "Content/LeagueSandbox-Default/Stats/Katarina/Katarina.json",
+      "has_character_directory": false,
+      "slots": {
+        "Q": {
+          "expected_class": "KatarinaQ",
+          "source_files": []
+        },
+        "W": {
+          "expected_class": "KatarinaW",
+          "source_files": []
+        },
+        "E": {
+          "expected_class": "KatarinaE",
+          "source_files": []
+        },
+        "R": {
+          "expected_class": "KatarinaR",
+          "source_files": []
+        }
+      },
+      "char_script_files": [],
+      "status": "No validado como completo"
+    },
+    {
+      "champion": "Kayle",
+      "id": "10",
+      "data_file": "Content/LeagueSandbox-Default/Stats/Kayle/Kayle.json",
+      "has_character_directory": false,
+      "slots": {
+        "Q": {
+          "expected_class": "JudicatorReckoning",
+          "source_files": []
+        },
+        "W": {
+          "expected_class": "JudicatorDivineBlessing",
+          "source_files": []
+        },
+        "E": {
+          "expected_class": "JudicatorRighteousFury",
+          "source_files": []
+        },
+        "R": {
+          "expected_class": "JudicatorIntervention",
+          "source_files": []
+        }
+      },
+      "char_script_files": [],
+      "status": "No validado como completo"
+    },
+    {
+      "champion": "Kennen",
+      "id": 85,
+      "data_file": "Content/LeagueSandbox-Default/Stats/Kennen/Kennen.json",
+      "has_character_directory": false,
+      "slots": {
+        "Q": {
+          "expected_class": "KennenShurikenHurlMissile1",
+          "source_files": []
+        },
+        "W": {
+          "expected_class": "KennenBringTheLight",
+          "source_files": []
+        },
+        "E": {
+          "expected_class": "KennenLightningRush",
+          "source_files": []
+        },
+        "R": {
+          "expected_class": "KennenShurikenStorm",
+          "source_files": []
+        }
+      },
+      "char_script_files": [],
+      "status": "No validado como completo"
+    },
+    {
+      "champion": "Khazix",
+      "id": 121,
+      "data_file": "Content/LeagueSandbox-Default/Stats/Khazix/Khazix.json",
+      "has_character_directory": false,
+      "slots": {
+        "Q": {
+          "expected_class": "KhazixQ",
+          "source_files": []
+        },
+        "W": {
+          "expected_class": "KhazixW",
+          "source_files": []
+        },
+        "E": {
+          "expected_class": "KhazixE",
+          "source_files": []
+        },
+        "R": {
+          "expected_class": "KhazixR",
+          "source_files": []
+        }
+      },
+      "char_script_files": [],
+      "status": "No validado como completo"
+    },
+    {
+      "champion": "KogMaw",
+      "id": 96,
+      "data_file": "Content/LeagueSandbox-Default/Stats/KogMaw/KogMaw.json",
+      "has_character_directory": false,
+      "slots": {
+        "Q": {
+          "expected_class": "KogMawQ",
+          "source_files": []
+        },
+        "W": {
+          "expected_class": "KogMawBioArcaneBarrage",
+          "source_files": []
+        },
+        "E": {
+          "expected_class": "KogMawVoidOoze",
+          "source_files": []
+        },
+        "R": {
+          "expected_class": "KogMawLivingArtillery",
+          "source_files": []
+        }
+      },
+      "char_script_files": [],
+      "status": "No validado como completo"
+    },
+    {
+      "champion": "Leblanc",
+      "id": 7,
+      "data_file": "Content/LeagueSandbox-Default/Stats/Leblanc/Leblanc.json",
+      "has_character_directory": false,
+      "slots": {
+        "Q": {
+          "expected_class": "LeblancChaosOrb",
+          "source_files": []
+        },
+        "W": {
+          "expected_class": "LeblancSlide",
+          "source_files": []
+        },
+        "E": {
+          "expected_class": "LeblancSoulShackle",
+          "source_files": []
+        },
+        "R": {
+          "expected_class": "LeblancMimic",
+          "source_files": []
+        }
+      },
+      "char_script_files": [],
+      "status": "No validado como completo"
+    },
+    {
+      "champion": "LeeSin",
+      "id": 64,
+      "data_file": "Content/LeagueSandbox-Default/Stats/LeeSin/LeeSin.json",
+      "has_character_directory": true,
+      "slots": {
+        "Q": {
+          "expected_class": "BlindMonkQOne",
+          "source_files": [
+            "Content/LeagueSandbox-Scripts/Characters/LeeSin/Q.cs"
+          ]
+        },
+        "W": {
+          "expected_class": "BlindMonkWOne",
+          "source_files": []
+        },
+        "E": {
+          "expected_class": "BlindMonkEOne",
+          "source_files": []
+        },
+        "R": {
+          "expected_class": "BlindMonkRKick",
+          "source_files": []
+        }
+      },
+      "char_script_files": [],
+      "status": "No validado como completo"
+    },
+    {
+      "champion": "Leona",
+      "id": 89,
+      "data_file": "Content/LeagueSandbox-Default/Stats/Leona/Leona.json",
+      "has_character_directory": true,
+      "slots": {
+        "Q": {
+          "expected_class": "LeonaShieldOfDaybreak",
+          "source_files": [
+            "Content/LeagueSandbox-Scripts/Characters/Leona/Q.cs"
+          ]
+        },
+        "W": {
+          "expected_class": "LeonaSolarBarrier",
+          "source_files": []
+        },
+        "E": {
+          "expected_class": "LeonaZenithBlade",
+          "source_files": []
+        },
+        "R": {
+          "expected_class": "LeonaSolarFlare",
+          "source_files": []
+        }
+      },
+      "char_script_files": [],
+      "status": "No validado como completo"
+    },
+    {
+      "champion": "Lissandra",
+      "id": 127,
+      "data_file": "Content/LeagueSandbox-Default/Stats/Lissandra/Lissandra.json",
+      "has_character_directory": false,
+      "slots": {
+        "Q": {
+          "expected_class": "LissandraQ",
+          "source_files": []
+        },
+        "W": {
+          "expected_class": "LissandraW",
+          "source_files": []
+        },
+        "E": {
+          "expected_class": "LissandraE",
+          "source_files": []
+        },
+        "R": {
+          "expected_class": "LissandraR",
+          "source_files": []
+        }
+      },
+      "char_script_files": [],
+      "status": "No validado como completo"
+    },
+    {
+      "champion": "Lucian",
+      "id": 236,
+      "data_file": "Content/LeagueSandbox-Default/Stats/Lucian/Lucian.json",
+      "has_character_directory": true,
+      "slots": {
+        "Q": {
+          "expected_class": "LucianQ",
+          "source_files": [
+            "Content/LeagueSandbox-Scripts/Characters/Lucian/Q.cs"
+          ]
+        },
+        "W": {
+          "expected_class": "LucianW",
+          "source_files": [
+            "Content/LeagueSandbox-Scripts/Characters/Lucian/W.cs"
+          ]
+        },
+        "E": {
+          "expected_class": "LucianE",
+          "source_files": [
+            "Content/LeagueSandbox-Scripts/Characters/Lucian/E.cs"
+          ]
+        },
+        "R": {
+          "expected_class": "LucianR",
+          "source_files": []
+        }
+      },
+      "char_script_files": [],
+      "status": "No validado como completo"
+    },
+    {
+      "champion": "Lulu",
+      "id": 117,
+      "data_file": "Content/LeagueSandbox-Default/Stats/Lulu/Lulu.json",
+      "has_character_directory": true,
+      "slots": {
+        "Q": {
+          "expected_class": "LuluQ",
+          "source_files": []
+        },
+        "W": {
+          "expected_class": "LuluW",
+          "source_files": [
+            "Content/LeagueSandbox-Scripts/Characters/Lulu/W.cs"
+          ]
+        },
+        "E": {
+          "expected_class": "LuluE",
+          "source_files": []
+        },
+        "R": {
+          "expected_class": "LuluR",
+          "source_files": [
+            "Content/LeagueSandbox-Scripts/Characters/Lulu/R.cs"
+          ]
+        }
+      },
+      "char_script_files": [],
+      "status": "No validado como completo"
+    },
+    {
+      "champion": "Lux",
+      "id": 99,
+      "data_file": "Content/LeagueSandbox-Default/Stats/Lux/Lux.json",
+      "has_character_directory": true,
+      "slots": {
+        "Q": {
+          "expected_class": "LuxLightBinding",
+          "source_files": []
+        },
+        "W": {
+          "expected_class": "LuxPrismaticWave",
+          "source_files": []
+        },
+        "E": {
+          "expected_class": "LuxLightStrikeKugel",
+          "source_files": []
+        },
+        "R": {
+          "expected_class": "LuxMaliceCannon",
+          "source_files": [
+            "Content/LeagueSandbox-Scripts/Characters/Lux/R.cs"
+          ]
+        }
+      },
+      "char_script_files": [],
+      "status": "No validado como completo"
+    },
+    {
+      "champion": "Malphite",
+      "id": 54,
+      "data_file": "Content/LeagueSandbox-Default/Stats/Malphite/Malphite.json",
+      "has_character_directory": false,
+      "slots": {
+        "Q": {
+          "expected_class": "SeismicShard",
+          "source_files": []
+        },
+        "W": {
+          "expected_class": "Obduracy",
+          "source_files": []
+        },
+        "E": {
+          "expected_class": "Landslide",
+          "source_files": []
+        },
+        "R": {
+          "expected_class": "UFSlash",
+          "source_files": []
+        }
+      },
+      "char_script_files": [],
+      "status": "No validado como completo"
+    },
+    {
+      "champion": "Malzahar",
+      "id": "90",
+      "data_file": "Content/LeagueSandbox-Default/Stats/Malzahar/Malzahar.json",
+      "has_character_directory": false,
+      "slots": {
+        "Q": {
+          "expected_class": "AlZaharCalloftheVoid",
+          "source_files": []
+        },
+        "W": {
+          "expected_class": "AlZaharNullZone",
+          "source_files": []
+        },
+        "E": {
+          "expected_class": "AlZaharMaleficVisions",
+          "source_files": []
+        },
+        "R": {
+          "expected_class": "AlZaharNetherGrasp",
+          "source_files": []
+        }
+      },
+      "char_script_files": [],
+      "status": "No validado como completo"
+    },
+    {
+      "champion": "Maokai",
+      "id": 57,
+      "data_file": "Content/LeagueSandbox-Default/Stats/Maokai/Maokai.json",
+      "has_character_directory": false,
+      "slots": {
+        "Q": {
+          "expected_class": "MaokaiTrunkLine",
+          "source_files": []
+        },
+        "W": {
+          "expected_class": "MaokaiUnstableGrowth",
+          "source_files": []
+        },
+        "E": {
+          "expected_class": "MaokaiSapling2",
+          "source_files": []
+        },
+        "R": {
+          "expected_class": "MaokaiDrain3",
+          "source_files": []
+        }
+      },
+      "char_script_files": [],
+      "status": "No validado como completo"
+    },
+    {
+      "champion": "MasterYi",
+      "id": 11,
+      "data_file": "Content/LeagueSandbox-Default/Stats/MasterYi/MasterYi.json",
+      "has_character_directory": true,
+      "slots": {
+        "Q": {
+          "expected_class": "AlphaStrike",
+          "source_files": []
+        },
+        "W": {
+          "expected_class": "Meditate",
+          "source_files": [
+            "Content/LeagueSandbox-Scripts/Characters/MasterYi/W.cs"
+          ]
+        },
+        "E": {
+          "expected_class": "WujuStyle",
+          "source_files": []
+        },
+        "R": {
+          "expected_class": "Highlander",
+          "source_files": [
+            "Content/LeagueSandbox-Scripts/Characters/MasterYi/R.cs"
+          ]
+        }
+      },
+      "char_script_files": [],
+      "status": "No validado como completo"
+    },
+    {
+      "champion": "MissFortune",
+      "id": 21,
+      "data_file": "Content/LeagueSandbox-Default/Stats/MissFortune/MissFortune.json",
+      "has_character_directory": false,
+      "slots": {
+        "Q": {
+          "expected_class": "MissFortuneRicochetShot",
+          "source_files": []
+        },
+        "W": {
+          "expected_class": "MissFortuneViciousStrikes",
+          "source_files": []
+        },
+        "E": {
+          "expected_class": "MissFortuneScattershot",
+          "source_files": []
+        },
+        "R": {
+          "expected_class": "MissFortuneBulletTime",
+          "source_files": []
+        }
+      },
+      "char_script_files": [],
+      "status": "No validado como completo"
+    },
+    {
+      "champion": "MonkeyKing",
+      "id": 62,
+      "data_file": "Content/LeagueSandbox-Default/Stats/MonkeyKing/MonkeyKing.json",
+      "has_character_directory": false,
+      "slots": {
+        "Q": {
+          "expected_class": "MonkeyKingDoubleAttack",
+          "source_files": []
+        },
+        "W": {
+          "expected_class": "MonkeyKingDecoy",
+          "source_files": []
+        },
+        "E": {
+          "expected_class": "MonkeyKingNimbus",
+          "source_files": []
+        },
+        "R": {
+          "expected_class": "MonkeyKingSpinToWin",
+          "source_files": []
+        }
+      },
+      "char_script_files": [],
+      "status": "No validado como completo"
+    },
+    {
+      "champion": "Mordekaiser",
+      "id": 82,
+      "data_file": "Content/LeagueSandbox-Default/Stats/Mordekaiser/Mordekaiser.json",
+      "has_character_directory": true,
+      "slots": {
+        "Q": {
+          "expected_class": "MordekaiserMaceOfSpades",
+          "source_files": []
+        },
+        "W": {
+          "expected_class": "MordekaiserCreepingDeathCast",
+          "source_files": []
+        },
+        "E": {
+          "expected_class": "MordekaiserSyphonOfDestruction",
+          "source_files": []
+        },
+        "R": {
+          "expected_class": "MordekaiserChildrenOfTheGrave",
+          "source_files": [
+            "Content/LeagueSandbox-Scripts/Characters/Mordekaiser/R.cs"
+          ]
+        }
+      },
+      "char_script_files": [],
+      "status": "No validado como completo"
+    },
+    {
+      "champion": "Morgana",
+      "id": 25,
+      "data_file": "Content/LeagueSandbox-Default/Stats/Morgana/Morgana.json",
+      "has_character_directory": false,
+      "slots": {
+        "Q": {
+          "expected_class": "DarkBindingMissile",
+          "source_files": []
+        },
+        "W": {
+          "expected_class": "TormentedSoil",
+          "source_files": []
+        },
+        "E": {
+          "expected_class": "BlackShield",
+          "source_files": []
+        },
+        "R": {
+          "expected_class": "SoulShackles",
+          "source_files": []
+        }
+      },
+      "char_script_files": [],
+      "status": "No validado como completo"
+    },
+    {
+      "champion": "Nami",
+      "id": 267,
+      "data_file": "Content/LeagueSandbox-Default/Stats/Nami/Nami.json",
+      "has_character_directory": false,
+      "slots": {
+        "Q": {
+          "expected_class": "NamiQ",
+          "source_files": []
+        },
+        "W": {
+          "expected_class": "NamiW",
+          "source_files": []
+        },
+        "E": {
+          "expected_class": "NamiE",
+          "source_files": []
+        },
+        "R": {
+          "expected_class": "NamiR",
+          "source_files": []
+        }
+      },
+      "char_script_files": [],
+      "status": "No validado como completo"
+    },
+    {
+      "champion": "Nasus",
+      "id": 75,
+      "data_file": "Content/LeagueSandbox-Default/Stats/Nasus/Nasus.json",
+      "has_character_directory": true,
+      "slots": {
+        "Q": {
+          "expected_class": "NasusQ",
+          "source_files": []
+        },
+        "W": {
+          "expected_class": "NasusW",
+          "source_files": []
+        },
+        "E": {
+          "expected_class": "NasusE",
+          "source_files": []
+        },
+        "R": {
+          "expected_class": "NasusR",
+          "source_files": []
+        }
+      },
+      "char_script_files": [],
+      "status": "No validado como completo"
+    },
+    {
+      "champion": "Nautilus",
+      "id": 111,
+      "data_file": "Content/LeagueSandbox-Default/Stats/Nautilus/Nautilus.json",
+      "has_character_directory": false,
+      "slots": {
+        "Q": {
+          "expected_class": "NautilusAnchorDrag",
+          "source_files": []
+        },
+        "W": {
+          "expected_class": "NautilusPiercingGaze",
+          "source_files": []
+        },
+        "E": {
+          "expected_class": "NautilusSplashZone",
+          "source_files": []
+        },
+        "R": {
+          "expected_class": "NautilusGrandLine",
+          "source_files": []
+        }
+      },
+      "char_script_files": [],
+      "status": "No validado como completo"
+    },
+    {
+      "champion": "Nidalee",
+      "id": 76,
+      "data_file": "Content/LeagueSandbox-Default/Stats/Nidalee/Nidalee.json",
+      "has_character_directory": true,
+      "slots": {
+        "Q": {
+          "expected_class": "JavelinToss",
+          "source_files": [
+            "Content/LeagueSandbox-Scripts/Characters/Nidalee/Q.cs"
+          ]
+        },
+        "W": {
+          "expected_class": "Bushwhack",
+          "source_files": []
+        },
+        "E": {
+          "expected_class": "PrimalSurge",
+          "source_files": []
+        },
+        "R": {
+          "expected_class": "AspectOfTheCougar",
+          "source_files": []
+        }
+      },
+      "char_script_files": [],
+      "status": "No validado como completo"
+    },
+    {
+      "champion": "Nocturne",
+      "id": 56,
+      "data_file": "Content/LeagueSandbox-Default/Stats/Nocturne/Nocturne.json",
+      "has_character_directory": false,
+      "slots": {
+        "Q": {
+          "expected_class": "NocturneDuskbringer",
+          "source_files": []
+        },
+        "W": {
+          "expected_class": "NocturneShroudofDarkness",
+          "source_files": []
+        },
+        "E": {
+          "expected_class": "NocturneUnspeakableHorror",
+          "source_files": []
+        },
+        "R": {
+          "expected_class": "NocturneParanoia",
+          "source_files": []
+        }
+      },
+      "char_script_files": [],
+      "status": "No validado como completo"
+    },
+    {
+      "champion": "Nunu",
+      "id": "20",
+      "data_file": "Content/LeagueSandbox-Default/Stats/Nunu/Nunu.json",
+      "has_character_directory": false,
+      "slots": {
+        "Q": {
+          "expected_class": "Consume",
+          "source_files": []
+        },
+        "W": {
+          "expected_class": "BloodBoil",
+          "source_files": []
+        },
+        "E": {
+          "expected_class": "IceBlast",
+          "source_files": []
+        },
+        "R": {
+          "expected_class": "AbsoluteZero",
+          "source_files": []
+        }
+      },
+      "char_script_files": [],
+      "status": "No validado como completo"
+    },
+    {
+      "champion": "Olaf",
+      "id": 2,
+      "data_file": "Content/LeagueSandbox-Default/Stats/Olaf/Olaf.json",
+      "has_character_directory": true,
+      "slots": {
+        "Q": {
+          "expected_class": "OlafAxeThrowCast",
+          "source_files": []
+        },
+        "W": {
+          "expected_class": "OlafFrenziedStrikes",
+          "source_files": []
+        },
+        "E": {
+          "expected_class": "OlafRecklessStrike",
+          "source_files": []
+        },
+        "R": {
+          "expected_class": "OlafRagnarok",
+          "source_files": []
+        }
+      },
+      "char_script_files": [],
+      "status": "No validado como completo"
+    },
+    {
+      "champion": "Orianna",
+      "id": 61,
+      "data_file": "Content/LeagueSandbox-Default/Stats/Orianna/Orianna.json",
+      "has_character_directory": false,
+      "slots": {
+        "Q": {
+          "expected_class": "OrianaIzunaCommand",
+          "source_files": []
+        },
+        "W": {
+          "expected_class": "OrianaDissonanceCommand",
+          "source_files": []
+        },
+        "E": {
+          "expected_class": "OrianaRedactCommand",
+          "source_files": []
+        },
+        "R": {
+          "expected_class": "OrianaDetonateCommand",
+          "source_files": []
+        }
+      },
+      "char_script_files": [],
+      "status": "No validado como completo"
+    },
+    {
+      "champion": "Pantheon",
+      "id": "80",
+      "data_file": "Content/LeagueSandbox-Default/Stats/Pantheon/Pantheon.json",
+      "has_character_directory": false,
+      "slots": {
+        "Q": {
+          "expected_class": "PantheonQ",
+          "source_files": []
+        },
+        "W": {
+          "expected_class": "PantheonW",
+          "source_files": []
+        },
+        "E": {
+          "expected_class": "PantheonE",
+          "source_files": []
+        },
+        "R": {
+          "expected_class": "PantheonRJump",
+          "source_files": []
+        }
+      },
+      "char_script_files": [],
+      "status": "No validado como completo"
+    },
+    {
+      "champion": "Poppy",
+      "id": 78,
+      "data_file": "Content/LeagueSandbox-Default/Stats/Poppy/Poppy.json",
+      "has_character_directory": false,
+      "slots": {
+        "Q": {
+          "expected_class": "PoppyDevastatingBlow",
+          "source_files": []
+        },
+        "W": {
+          "expected_class": "PoppyParagonOfDemacia",
+          "source_files": []
+        },
+        "E": {
+          "expected_class": "PoppyHeroicCharge",
+          "source_files": []
+        },
+        "R": {
+          "expected_class": "PoppyDiplomaticImmunity",
+          "source_files": []
+        }
+      },
+      "char_script_files": [],
+      "status": "No validado como completo"
+    },
+    {
+      "champion": "Quinn",
+      "id": 133,
+      "data_file": "Content/LeagueSandbox-Default/Stats/Quinn/Quinn.json",
+      "has_character_directory": false,
+      "slots": {
+        "Q": {
+          "expected_class": "QuinnQ",
+          "source_files": []
+        },
+        "W": {
+          "expected_class": "QuinnW",
+          "source_files": []
+        },
+        "E": {
+          "expected_class": "QuinnE",
+          "source_files": []
+        },
+        "R": {
+          "expected_class": "QuinnR",
+          "source_files": []
+        }
+      },
+      "char_script_files": [],
+      "status": "No validado como completo"
+    },
+    {
+      "champion": "Rammus",
+      "id": 33,
+      "data_file": "Content/LeagueSandbox-Default/Stats/Rammus/Rammus.json",
+      "has_character_directory": false,
+      "slots": {
+        "Q": {
+          "expected_class": "PowerBall",
+          "source_files": []
+        },
+        "W": {
+          "expected_class": "DefensiveBallCurl",
+          "source_files": []
+        },
+        "E": {
+          "expected_class": "PuncturingTaunt",
+          "source_files": []
+        },
+        "R": {
+          "expected_class": "Tremors2",
+          "source_files": []
+        }
+      },
+      "char_script_files": [],
+      "status": "No validado como completo"
+    },
+    {
+      "champion": "Renekton",
+      "id": 58,
+      "data_file": "Content/LeagueSandbox-Default/Stats/Renekton/Renekton.json",
+      "has_character_directory": false,
+      "slots": {
+        "Q": {
+          "expected_class": "RenektonCleave",
+          "source_files": []
+        },
+        "W": {
+          "expected_class": "RenektonPreExecute",
+          "source_files": []
+        },
+        "E": {
+          "expected_class": "RenektonSliceAndDice",
+          "source_files": []
+        },
+        "R": {
+          "expected_class": "RenektonReignOfTheTyrant",
+          "source_files": []
+        }
+      },
+      "char_script_files": [],
+      "status": "No validado como completo"
+    },
+    {
+      "champion": "Rengar",
+      "id": 107,
+      "data_file": "Content/LeagueSandbox-Default/Stats/Rengar/Rengar.json",
+      "has_character_directory": false,
+      "slots": {
+        "Q": {
+          "expected_class": "RengarQ",
+          "source_files": []
+        },
+        "W": {
+          "expected_class": "RengarW",
+          "source_files": []
+        },
+        "E": {
+          "expected_class": "RengarE",
+          "source_files": []
+        },
+        "R": {
+          "expected_class": "RengarR",
+          "source_files": []
+        }
+      },
+      "char_script_files": [],
+      "status": "No validado como completo"
+    },
+    {
+      "champion": "Riven",
+      "id": 92,
+      "data_file": "Content/LeagueSandbox-Default/Stats/Riven/Riven.json",
+      "has_character_directory": false,
+      "slots": {
+        "Q": {
+          "expected_class": "RivenTriCleave",
+          "source_files": []
+        },
+        "W": {
+          "expected_class": "RivenMartyr",
+          "source_files": []
+        },
+        "E": {
+          "expected_class": "RivenFeint",
+          "source_files": []
+        },
+        "R": {
+          "expected_class": "RivenFengShuiEngine",
+          "source_files": []
+        }
+      },
+      "char_script_files": [],
+      "status": "No validado como completo"
+    },
+    {
+      "champion": "Rumble",
+      "id": 68,
+      "data_file": "Content/LeagueSandbox-Default/Stats/Rumble/Rumble.json",
+      "has_character_directory": false,
+      "slots": {
+        "Q": {
+          "expected_class": "RumbleFlameThrower",
+          "source_files": []
+        },
+        "W": {
+          "expected_class": "RumbleShield",
+          "source_files": []
+        },
+        "E": {
+          "expected_class": "RumbleGrenade",
+          "source_files": []
+        },
+        "R": {
+          "expected_class": "RumbleCarpetBomb",
+          "source_files": []
+        }
+      },
+      "char_script_files": [],
+      "status": "No validado como completo"
+    },
+    {
+      "champion": "Ryze",
+      "id": 13,
+      "data_file": "Content/LeagueSandbox-Default/Stats/Ryze/Ryze.json",
+      "has_character_directory": false,
+      "slots": {
+        "Q": {
+          "expected_class": "Overload",
+          "source_files": []
+        },
+        "W": {
+          "expected_class": "RunePrison",
+          "source_files": []
+        },
+        "E": {
+          "expected_class": "SpellFlux",
+          "source_files": []
+        },
+        "R": {
+          "expected_class": "DesperatePower",
+          "source_files": []
+        }
+      },
+      "char_script_files": [],
+      "status": "No validado como completo"
+    },
+    {
+      "champion": "Sejuani",
+      "id": 113,
+      "data_file": "Content/LeagueSandbox-Default/Stats/Sejuani/Sejuani.json",
+      "has_character_directory": false,
+      "slots": {
+        "Q": {
+          "expected_class": "SejuaniArcticAssault",
+          "source_files": []
+        },
+        "W": {
+          "expected_class": "SejuaniNorthernWinds",
+          "source_files": []
+        },
+        "E": {
+          "expected_class": "SejuaniWintersClaw",
+          "source_files": []
+        },
+        "R": {
+          "expected_class": "SejuaniGlacialPrisonStart",
+          "source_files": []
+        }
+      },
+      "char_script_files": [],
+      "status": "No validado como completo"
+    },
+    {
+      "champion": "Shaco",
+      "id": 35,
+      "data_file": "Content/LeagueSandbox-Default/Stats/Shaco/Shaco.json",
+      "has_character_directory": true,
+      "slots": {
+        "Q": {
+          "expected_class": "Deceive",
+          "source_files": []
+        },
+        "W": {
+          "expected_class": "JackInTheBox",
+          "source_files": [
+            "Content/LeagueSandbox-Scripts/Characters/Shaco/W.cs"
+          ]
+        },
+        "E": {
+          "expected_class": "TwoShivPoison",
+          "source_files": []
+        },
+        "R": {
+          "expected_class": "HallucinateFull",
+          "source_files": []
+        }
+      },
+      "char_script_files": [],
+      "status": "No validado como completo"
+    },
+    {
+      "champion": "Shen",
+      "id": 98,
+      "data_file": "Content/LeagueSandbox-Default/Stats/Shen/Shen.json",
+      "has_character_directory": false,
+      "slots": {
+        "Q": {
+          "expected_class": "ShenVorpalStar",
+          "source_files": []
+        },
+        "W": {
+          "expected_class": "ShenFeint",
+          "source_files": []
+        },
+        "E": {
+          "expected_class": "ShenShadowDash",
+          "source_files": []
+        },
+        "R": {
+          "expected_class": "ShenStandUnited",
+          "source_files": []
+        }
+      },
+      "char_script_files": [],
+      "status": "No validado como completo"
+    },
+    {
+      "champion": "Shyvana",
+      "id": 102,
+      "data_file": "Content/LeagueSandbox-Default/Stats/Shyvana/Shyvana.json",
+      "has_character_directory": false,
+      "slots": {
+        "Q": {
+          "expected_class": "ShyvanaDoubleAttack",
+          "source_files": []
+        },
+        "W": {
+          "expected_class": "ShyvanaImmolationAura",
+          "source_files": []
+        },
+        "E": {
+          "expected_class": "ShyvanaFireball",
+          "source_files": []
+        },
+        "R": {
+          "expected_class": "ShyvanaTransformCast",
+          "source_files": []
+        }
+      },
+      "char_script_files": [],
+      "status": "No validado como completo"
+    },
+    {
+      "champion": "Singed",
+      "id": 27,
+      "data_file": "Content/LeagueSandbox-Default/Stats/Singed/Singed.json",
+      "has_character_directory": false,
+      "slots": {
+        "Q": {
+          "expected_class": "PoisonTrail",
+          "source_files": []
+        },
+        "W": {
+          "expected_class": "MegaAdhesive",
+          "source_files": []
+        },
+        "E": {
+          "expected_class": "Fling",
+          "source_files": []
+        },
+        "R": {
+          "expected_class": "InsanityPotion",
+          "source_files": []
+        }
+      },
+      "char_script_files": [],
+      "status": "No validado como completo"
+    },
+    {
+      "champion": "Sion",
+      "id": 14,
+      "data_file": "Content/LeagueSandbox-Default/Stats/Sion/Sion.json",
+      "has_character_directory": true,
+      "slots": {
+        "Q": {
+          "expected_class": "SionQ",
+          "source_files": []
+        },
+        "W": {
+          "expected_class": "SionW",
+          "source_files": [
+            "Content/LeagueSandbox-Scripts/Characters/Sion/W.cs"
+          ]
+        },
+        "E": {
+          "expected_class": "SionE",
+          "source_files": []
+        },
+        "R": {
+          "expected_class": "SionR",
+          "source_files": []
+        }
+      },
+      "char_script_files": [
+        "Content/LeagueSandbox-Scripts/Characters/Sion/CharScriptSion.cs"
+      ],
+      "status": "No validado como completo"
+    },
+    {
+      "champion": "Sivir",
+      "id": 15,
+      "data_file": "Content/LeagueSandbox-Default/Stats/Sivir/Sivir.json",
+      "has_character_directory": true,
+      "slots": {
+        "Q": {
+          "expected_class": "SivirQ",
+          "source_files": []
+        },
+        "W": {
+          "expected_class": "SivirW",
+          "source_files": [
+            "Content/LeagueSandbox-Scripts/Characters/Sivir/W.cs"
+          ]
+        },
+        "E": {
+          "expected_class": "SivirE",
+          "source_files": []
+        },
+        "R": {
+          "expected_class": "SivirR",
+          "source_files": []
+        }
+      },
+      "char_script_files": [],
+      "status": "No validado como completo"
+    },
+    {
+      "champion": "Skarner",
+      "id": 72,
+      "data_file": "Content/LeagueSandbox-Default/Stats/Skarner/Skarner.json",
+      "has_character_directory": false,
+      "slots": {
+        "Q": {
+          "expected_class": "SkarnerVirulentSlash",
+          "source_files": []
+        },
+        "W": {
+          "expected_class": "SkarnerExoskeleton",
+          "source_files": []
+        },
+        "E": {
+          "expected_class": "SkarnerFracture",
+          "source_files": []
+        },
+        "R": {
+          "expected_class": "SkarnerImpale",
+          "source_files": []
+        }
+      },
+      "char_script_files": [],
+      "status": "No validado como completo"
+    },
+    {
+      "champion": "Sona",
+      "id": 37,
+      "data_file": "Content/LeagueSandbox-Default/Stats/Sona/Sona.json",
+      "has_character_directory": false,
+      "slots": {
+        "Q": {
+          "expected_class": "SonaQ",
+          "source_files": []
+        },
+        "W": {
+          "expected_class": "SonaW",
+          "source_files": []
+        },
+        "E": {
+          "expected_class": "SonaE",
+          "source_files": []
+        },
+        "R": {
+          "expected_class": "SonaR",
+          "source_files": []
+        }
+      },
+      "char_script_files": [],
+      "status": "No validado como completo"
+    },
+    {
+      "champion": "Soraka",
+      "id": 16,
+      "data_file": "Content/LeagueSandbox-Default/Stats/Soraka/Soraka.json",
+      "has_character_directory": false,
+      "slots": {
+        "Q": {
+          "expected_class": "SorakaQ",
+          "source_files": []
+        },
+        "W": {
+          "expected_class": "SorakaW",
+          "source_files": []
+        },
+        "E": {
+          "expected_class": "SorakaE",
+          "source_files": []
+        },
+        "R": {
+          "expected_class": "SorakaR",
+          "source_files": []
+        }
+      },
+      "char_script_files": [],
+      "status": "No validado como completo"
+    },
+    {
+      "champion": "Swain",
+      "id": "50",
+      "data_file": "Content/LeagueSandbox-Default/Stats/Swain/Swain.json",
+      "has_character_directory": false,
+      "slots": {
+        "Q": {
+          "expected_class": "SwainDecrepify",
+          "source_files": []
+        },
+        "W": {
+          "expected_class": "SwainShadowGrasp",
+          "source_files": []
+        },
+        "E": {
+          "expected_class": "SwainTorment",
+          "source_files": []
+        },
+        "R": {
+          "expected_class": "SwainMetamorphism",
+          "source_files": []
+        }
+      },
+      "char_script_files": [],
+      "status": "No validado como completo"
+    },
+    {
+      "champion": "Syndra",
+      "id": 134,
+      "data_file": "Content/LeagueSandbox-Default/Stats/Syndra/Syndra.json",
+      "has_character_directory": false,
+      "slots": {
+        "Q": {
+          "expected_class": "SyndraQ",
+          "source_files": []
+        },
+        "W": {
+          "expected_class": "SyndraW",
+          "source_files": []
+        },
+        "E": {
+          "expected_class": "SyndraE",
+          "source_files": []
+        },
+        "R": {
+          "expected_class": "SyndraR",
+          "source_files": []
+        }
+      },
+      "char_script_files": [],
+      "status": "No validado como completo"
+    },
+    {
+      "champion": "Talon",
+      "id": 91,
+      "data_file": "Content/LeagueSandbox-Default/Stats/Talon/Talon.json",
+      "has_character_directory": false,
+      "slots": {
+        "Q": {
+          "expected_class": "TalonNoxianDiplomacy",
+          "source_files": []
+        },
+        "W": {
+          "expected_class": "TalonRake",
+          "source_files": []
+        },
+        "E": {
+          "expected_class": "TalonCutthroat",
+          "source_files": []
+        },
+        "R": {
+          "expected_class": "TalonShadowAssault",
+          "source_files": []
+        }
+      },
+      "char_script_files": [],
+      "status": "No validado como completo"
+    },
+    {
+      "champion": "Taric",
+      "id": 44,
+      "data_file": "Content/LeagueSandbox-Default/Stats/Taric/Taric.json",
+      "has_character_directory": true,
+      "slots": {
+        "Q": {
+          "expected_class": "Imbue",
+          "source_files": [
+            "Content/LeagueSandbox-Scripts/Characters/Taric/Q.cs"
+          ]
+        },
+        "W": {
+          "expected_class": "Shatter",
+          "source_files": [
+            "Content/LeagueSandbox-Scripts/Characters/Taric/W.cs"
+          ]
+        },
+        "E": {
+          "expected_class": "Dazzle",
+          "source_files": [
+            "Content/LeagueSandbox-Scripts/Characters/Taric/E.cs"
+          ]
+        },
+        "R": {
+          "expected_class": "TaricHammerSmash",
+          "source_files": [
+            "Content/LeagueSandbox-Scripts/Characters/Taric/R.cs"
+          ]
+        }
+      },
+      "char_script_files": [],
+      "status": "No validado como completo"
+    },
+    {
+      "champion": "Teemo",
+      "id": 17,
+      "data_file": "Content/LeagueSandbox-Default/Stats/Teemo/Teemo.json",
+      "has_character_directory": true,
+      "slots": {
+        "Q": {
+          "expected_class": "BlindingDart",
+          "source_files": [
+            "Content/LeagueSandbox-Scripts/Characters/Teemo/Q.cs"
+          ]
+        },
+        "W": {
+          "expected_class": "MoveQuick",
+          "source_files": []
+        },
+        "E": {
+          "expected_class": "ToxicShot",
+          "source_files": []
+        },
+        "R": {
+          "expected_class": "BantamTrap",
+          "source_files": []
+        }
+      },
+      "char_script_files": [],
+      "status": "No validado como completo"
+    },
+    {
+      "champion": "Thresh",
+      "id": 412,
+      "data_file": "Content/LeagueSandbox-Default/Stats/Thresh/Thresh.json",
+      "has_character_directory": false,
+      "slots": {
+        "Q": {
+          "expected_class": "ThreshQ",
+          "source_files": []
+        },
+        "W": {
+          "expected_class": "ThreshW",
+          "source_files": []
+        },
+        "E": {
+          "expected_class": "ThreshE",
+          "source_files": []
+        },
+        "R": {
+          "expected_class": "ThreshRPenta",
+          "source_files": []
+        }
+      },
+      "char_script_files": [],
+      "status": "No validado como completo"
+    },
+    {
+      "champion": "Tristana",
+      "id": 18,
+      "data_file": "Content/LeagueSandbox-Default/Stats/Tristana/Tristana.json",
+      "has_character_directory": false,
+      "slots": {
+        "Q": {
+          "expected_class": "RapidFire",
+          "source_files": []
+        },
+        "W": {
+          "expected_class": "RocketJump",
+          "source_files": []
+        },
+        "E": {
+          "expected_class": "DetonatingShot",
+          "source_files": []
+        },
+        "R": {
+          "expected_class": "BusterShot",
+          "source_files": []
+        }
+      },
+      "char_script_files": [],
+      "status": "No validado como completo"
+    },
+    {
+      "champion": "Trundle",
+      "id": 48,
+      "data_file": "Content/LeagueSandbox-Default/Stats/Trundle/Trundle.json",
+      "has_character_directory": false,
+      "slots": {
+        "Q": {
+          "expected_class": "TrundleTrollSmash",
+          "source_files": []
+        },
+        "W": {
+          "expected_class": "trundledesecrate",
+          "source_files": []
+        },
+        "E": {
+          "expected_class": "TrundleCircle",
+          "source_files": []
+        },
+        "R": {
+          "expected_class": "TrundlePain",
+          "source_files": []
+        }
+      },
+      "char_script_files": [],
+      "status": "No validado como completo"
+    },
+    {
+      "champion": "Tryndamere",
+      "id": 23,
+      "data_file": "Content/LeagueSandbox-Default/Stats/Tryndamere/Tryndamere.json",
+      "has_character_directory": false,
+      "slots": {
+        "Q": {
+          "expected_class": "Bloodlust",
+          "source_files": []
+        },
+        "W": {
+          "expected_class": "MockingShout",
+          "source_files": []
+        },
+        "E": {
+          "expected_class": "slashCast",
+          "source_files": []
+        },
+        "R": {
+          "expected_class": "UndyingRage",
+          "source_files": []
+        }
+      },
+      "char_script_files": [],
+      "status": "No validado como completo"
+    },
+    {
+      "champion": "TwistedFate",
+      "id": 4,
+      "data_file": "Content/LeagueSandbox-Default/Stats/TwistedFate/TwistedFate.json",
+      "has_character_directory": false,
+      "slots": {
+        "Q": {
+          "expected_class": "WildCards",
+          "source_files": []
+        },
+        "W": {
+          "expected_class": "PickACard",
+          "source_files": []
+        },
+        "E": {
+          "expected_class": "CardmasterStack",
+          "source_files": []
+        },
+        "R": {
+          "expected_class": "Destiny",
+          "source_files": []
+        }
+      },
+      "char_script_files": [],
+      "status": "No validado como completo"
+    },
+    {
+      "champion": "Twitch",
+      "id": 29,
+      "data_file": "Content/LeagueSandbox-Default/Stats/Twitch/Twitch.json",
+      "has_character_directory": false,
+      "slots": {
+        "Q": {
+          "expected_class": "TwitchHideInShadows",
+          "source_files": []
+        },
+        "W": {
+          "expected_class": "TwitchVenomCask",
+          "source_files": []
+        },
+        "E": {
+          "expected_class": "TwitchExpunge",
+          "source_files": []
+        },
+        "R": {
+          "expected_class": "TwitchFullAutomatic",
+          "source_files": []
+        }
+      },
+      "char_script_files": [],
+      "status": "No validado como completo"
+    },
+    {
+      "champion": "Udyr",
+      "id": 77,
+      "data_file": "Content/LeagueSandbox-Default/Stats/Udyr/Udyr.json",
+      "has_character_directory": false,
+      "slots": {
+        "Q": {
+          "expected_class": "UdyrTigerStance",
+          "source_files": []
+        },
+        "W": {
+          "expected_class": "UdyrTurtleStance",
+          "source_files": []
+        },
+        "E": {
+          "expected_class": "UdyrBearStance",
+          "source_files": []
+        },
+        "R": {
+          "expected_class": "UdyrPhoenixStance",
+          "source_files": []
+        }
+      },
+      "char_script_files": [],
+      "status": "No validado como completo"
+    },
+    {
+      "champion": "Urgot",
+      "id": 6,
+      "data_file": "Content/LeagueSandbox-Default/Stats/Urgot/Urgot.json",
+      "has_character_directory": false,
+      "slots": {
+        "Q": {
+          "expected_class": "UrgotHeatseekingMissile",
+          "source_files": []
+        },
+        "W": {
+          "expected_class": "UrgotTerrorCapacitorActive2",
+          "source_files": []
+        },
+        "E": {
+          "expected_class": "UrgotPlasmaGrenade",
+          "source_files": []
+        },
+        "R": {
+          "expected_class": "UrgotSwap2",
+          "source_files": []
+        }
+      },
+      "char_script_files": [],
+      "status": "No validado como completo"
+    },
+    {
+      "champion": "Varus",
+      "id": "110",
+      "data_file": "Content/LeagueSandbox-Default/Stats/Varus/Varus.json",
+      "has_character_directory": false,
+      "slots": {
+        "Q": {
+          "expected_class": "VarusQ",
+          "source_files": []
+        },
+        "W": {
+          "expected_class": "VarusW",
+          "source_files": []
+        },
+        "E": {
+          "expected_class": "VarusE",
+          "source_files": []
+        },
+        "R": {
+          "expected_class": "VarusR",
+          "source_files": []
+        }
+      },
+      "char_script_files": [],
+      "status": "No validado como completo"
+    },
+    {
+      "champion": "Vayne",
+      "id": 67,
+      "data_file": "Content/LeagueSandbox-Default/Stats/Vayne/Vayne.json",
+      "has_character_directory": false,
+      "slots": {
+        "Q": {
+          "expected_class": "VayneTumble",
+          "source_files": []
+        },
+        "W": {
+          "expected_class": "VayneSilveredBolts",
+          "source_files": []
+        },
+        "E": {
+          "expected_class": "VayneCondemn",
+          "source_files": []
+        },
+        "R": {
+          "expected_class": "VayneInquisition",
+          "source_files": []
+        }
+      },
+      "char_script_files": [],
+      "status": "No validado como completo"
+    },
+    {
+      "champion": "Veigar",
+      "id": 45,
+      "data_file": "Content/LeagueSandbox-Default/Stats/Veigar/Veigar.json",
+      "has_character_directory": false,
+      "slots": {
+        "Q": {
+          "expected_class": "VeigarBalefulStrike",
+          "source_files": []
+        },
+        "W": {
+          "expected_class": "VeigarDarkMatter",
+          "source_files": []
+        },
+        "E": {
+          "expected_class": "VeigarEventHorizon",
+          "source_files": []
+        },
+        "R": {
+          "expected_class": "VeigarPrimordialBurst",
+          "source_files": []
+        }
+      },
+      "char_script_files": [],
+      "status": "No validado como completo"
+    },
+    {
+      "champion": "Velkoz",
+      "id": 161,
+      "data_file": "Content/LeagueSandbox-Default/Stats/Velkoz/Velkoz.json",
+      "has_character_directory": false,
+      "slots": {
+        "Q": {
+          "expected_class": "VelkozQ",
+          "source_files": []
+        },
+        "W": {
+          "expected_class": "VelkozW",
+          "source_files": []
+        },
+        "E": {
+          "expected_class": "VelkozE",
+          "source_files": []
+        },
+        "R": {
+          "expected_class": "VelkozR",
+          "source_files": []
+        }
+      },
+      "char_script_files": [],
+      "status": "No validado como completo"
+    },
+    {
+      "champion": "Vi",
+      "id": 254,
+      "data_file": "Content/LeagueSandbox-Default/Stats/Vi/Vi.json",
+      "has_character_directory": false,
+      "slots": {
+        "Q": {
+          "expected_class": "ViQ",
+          "source_files": []
+        },
+        "W": {
+          "expected_class": "ViW",
+          "source_files": []
+        },
+        "E": {
+          "expected_class": "ViE",
+          "source_files": []
+        },
+        "R": {
+          "expected_class": "ViR",
+          "source_files": []
+        }
+      },
+      "char_script_files": [],
+      "status": "No validado como completo"
+    },
+    {
+      "champion": "Viktor",
+      "id": 112,
+      "data_file": "Content/LeagueSandbox-Default/Stats/Viktor/Viktor.json",
+      "has_character_directory": false,
+      "slots": {
+        "Q": {
+          "expected_class": "ViktorPowerTransfer",
+          "source_files": []
+        },
+        "W": {
+          "expected_class": "ViktorGravitonField",
+          "source_files": []
+        },
+        "E": {
+          "expected_class": "ViktorDeathRay",
+          "source_files": []
+        },
+        "R": {
+          "expected_class": "ViktorChaosStorm",
+          "source_files": []
+        }
+      },
+      "char_script_files": [],
+      "status": "No validado como completo"
+    },
+    {
+      "champion": "Vladimir",
+      "id": 8,
+      "data_file": "Content/LeagueSandbox-Default/Stats/Vladimir/Vladimir.json",
+      "has_character_directory": false,
+      "slots": {
+        "Q": {
+          "expected_class": "VladimirTransfusion",
+          "source_files": []
+        },
+        "W": {
+          "expected_class": "VladimirSanguinePool",
+          "source_files": []
+        },
+        "E": {
+          "expected_class": "VladimirTidesofBlood",
+          "source_files": []
+        },
+        "R": {
+          "expected_class": "VladimirHemoplague",
+          "source_files": []
+        }
+      },
+      "char_script_files": [],
+      "status": "No validado como completo"
+    },
+    {
+      "champion": "Volibear",
+      "id": 106,
+      "data_file": "Content/LeagueSandbox-Default/Stats/Volibear/Volibear.json",
+      "has_character_directory": false,
+      "slots": {
+        "Q": {
+          "expected_class": "VolibearQ",
+          "source_files": []
+        },
+        "W": {
+          "expected_class": "VolibearW",
+          "source_files": []
+        },
+        "E": {
+          "expected_class": "VolibearE",
+          "source_files": []
+        },
+        "R": {
+          "expected_class": "VolibearR",
+          "source_files": []
+        }
+      },
+      "char_script_files": [],
+      "status": "No validado como completo"
+    },
+    {
+      "champion": "Warwick",
+      "id": 19,
+      "data_file": "Content/LeagueSandbox-Default/Stats/Warwick/Warwick.json",
+      "has_character_directory": false,
+      "slots": {
+        "Q": {
+          "expected_class": "HungeringStrike",
+          "source_files": []
+        },
+        "W": {
+          "expected_class": "HuntersCall",
+          "source_files": []
+        },
+        "E": {
+          "expected_class": "BloodScent",
+          "source_files": []
+        },
+        "R": {
+          "expected_class": "InfiniteDuress",
+          "source_files": []
+        }
+      },
+      "char_script_files": [],
+      "status": "No validado como completo"
+    },
+    {
+      "champion": "Xerath",
+      "id": 101,
+      "data_file": "Content/LeagueSandbox-Default/Stats/Xerath/Xerath.json",
+      "has_character_directory": false,
+      "slots": {
+        "Q": {
+          "expected_class": "XerathArcanopulseChargeUp",
+          "source_files": []
+        },
+        "W": {
+          "expected_class": "XerathArcaneBarrage2",
+          "source_files": []
+        },
+        "E": {
+          "expected_class": "XerathMageSpear",
+          "source_files": []
+        },
+        "R": {
+          "expected_class": "XerathLocusOfPower2",
+          "source_files": []
+        }
+      },
+      "char_script_files": [],
+      "status": "No validado como completo"
+    },
+    {
+      "champion": "XinZhao",
+      "id": 5,
+      "data_file": "Content/LeagueSandbox-Default/Stats/XinZhao/XinZhao.json",
+      "has_character_directory": false,
+      "slots": {
+        "Q": {
+          "expected_class": "XenZhaoComboTarget",
+          "source_files": []
+        },
+        "W": {
+          "expected_class": "XenZhaoBattleCry",
+          "source_files": []
+        },
+        "E": {
+          "expected_class": "XenZhaoSweep",
+          "source_files": []
+        },
+        "R": {
+          "expected_class": "XenZhaoParry",
+          "source_files": []
+        }
+      },
+      "char_script_files": [],
+      "status": "No validado como completo"
+    },
+    {
+      "champion": "Yasuo",
+      "id": 157,
+      "data_file": "Content/LeagueSandbox-Default/Stats/Yasuo/Yasuo.json",
+      "has_character_directory": true,
+      "slots": {
+        "Q": {
+          "expected_class": "YasuoQW",
+          "source_files": [
+            "Content/LeagueSandbox-Scripts/Characters/Yasuo/Q1.cs"
+          ]
+        },
+        "W": {
+          "expected_class": "YasuoWMovingWall",
+          "source_files": []
+        },
+        "E": {
+          "expected_class": "YasuoDashWrapper",
+          "source_files": [
+            "Content/LeagueSandbox-Scripts/Characters/Yasuo/E.cs"
+          ]
+        },
+        "R": {
+          "expected_class": "YasuoRKnockUpComboW",
+          "source_files": []
+        }
+      },
+      "char_script_files": [],
+      "status": "No validado como completo"
+    },
+    {
+      "champion": "Yorick",
+      "id": 83,
+      "data_file": "Content/LeagueSandbox-Default/Stats/Yorick/Yorick.json",
+      "has_character_directory": false,
+      "slots": {
+        "Q": {
+          "expected_class": "YorickSpectral",
+          "source_files": []
+        },
+        "W": {
+          "expected_class": "YorickDecayed",
+          "source_files": []
+        },
+        "E": {
+          "expected_class": "YorickRavenous",
+          "source_files": []
+        },
+        "R": {
+          "expected_class": "YorickReviveAlly",
+          "source_files": []
+        }
+      },
+      "char_script_files": [],
+      "status": "No validado como completo"
+    },
+    {
+      "champion": "Zac",
+      "id": 154,
+      "data_file": "Content/LeagueSandbox-Default/Stats/Zac/Zac.json",
+      "has_character_directory": false,
+      "slots": {
+        "Q": {
+          "expected_class": "ZacQ",
+          "source_files": []
+        },
+        "W": {
+          "expected_class": "ZacW",
+          "source_files": []
+        },
+        "E": {
+          "expected_class": "ZacE",
+          "source_files": []
+        },
+        "R": {
+          "expected_class": "ZacR",
+          "source_files": []
+        }
+      },
+      "char_script_files": [],
+      "status": "No validado como completo"
+    },
+    {
+      "champion": "Zed",
+      "id": 238,
+      "data_file": "Content/LeagueSandbox-Default/Stats/Zed/Zed.json",
+      "has_character_directory": true,
+      "slots": {
+        "Q": {
+          "expected_class": "ZedShuriken",
+          "source_files": []
+        },
+        "W": {
+          "expected_class": "ZedShadowDash",
+          "source_files": [
+            "Content/LeagueSandbox-Scripts/Characters/Zed/W.cs"
+          ]
+        },
+        "E": {
+          "expected_class": "ZedPBAOEDummy",
+          "source_files": []
+        },
+        "R": {
+          "expected_class": "ZedUlt",
+          "source_files": []
+        }
+      },
+      "char_script_files": [],
+      "status": "No validado como completo"
+    },
+    {
+      "champion": "Ziggs",
+      "id": 115,
+      "data_file": "Content/LeagueSandbox-Default/Stats/Ziggs/Ziggs.json",
+      "has_character_directory": false,
+      "slots": {
+        "Q": {
+          "expected_class": "ZiggsQ",
+          "source_files": []
+        },
+        "W": {
+          "expected_class": "ZiggsW",
+          "source_files": []
+        },
+        "E": {
+          "expected_class": "ZiggsE",
+          "source_files": []
+        },
+        "R": {
+          "expected_class": "ZiggsR",
+          "source_files": []
+        }
+      },
+      "char_script_files": [],
+      "status": "No validado como completo"
+    },
+    {
+      "champion": "Zilean",
+      "id": 26,
+      "data_file": "Content/LeagueSandbox-Default/Stats/Zilean/Zilean.json",
+      "has_character_directory": false,
+      "slots": {
+        "Q": {
+          "expected_class": "TimeBomb",
+          "source_files": []
+        },
+        "W": {
+          "expected_class": "Rewind",
+          "source_files": []
+        },
+        "E": {
+          "expected_class": "TimeWarp",
+          "source_files": []
+        },
+        "R": {
+          "expected_class": "ChronoShift",
+          "source_files": []
+        }
+      },
+      "char_script_files": [],
+      "status": "No validado como completo"
+    },
+    {
+      "champion": "Zyra",
+      "id": 143,
+      "data_file": "Content/LeagueSandbox-Default/Stats/Zyra/Zyra.json",
+      "has_character_directory": false,
+      "slots": {
+        "Q": {
+          "expected_class": "ZyraQFissure",
+          "source_files": []
+        },
+        "W": {
+          "expected_class": "ZyraSeed",
+          "source_files": []
+        },
+        "E": {
+          "expected_class": "ZyraGraspingRoots",
+          "source_files": []
+        },
+        "R": {
+          "expected_class": "ZyraBrambleZone",
+          "source_files": []
+        }
+      },
+      "char_script_files": [],
+      "status": "No validado como completo"
+    }
+  ]
+}

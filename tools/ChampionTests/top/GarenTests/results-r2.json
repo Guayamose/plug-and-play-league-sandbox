@@ -1,0 +1,30 @@
+{
+  "test": "r2",
+  "passed_all": true,
+  "checks": {
+    "r_cast": {
+      "passed": true,
+      "observed": {
+        "rr": 2
+      }
+    },
+    "r_magic_missing_health": {
+      "passed": true,
+      "observed": {
+        "actual": 1016.6665,
+        "expected": 1016.6667
+      }
+    },
+    "r_cooldown_reject": {
+      "passed": true,
+      "observed": {
+        "CurrentCooldown": 119.69998
+      }
+    },
+    "no_script_runtime_errors": {
+      "passed": true,
+      "observed": []
+    }
+  },
+  "failures": []
+}

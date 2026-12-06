@@ -1,0 +1,58 @@
+{
+  "champion": "Janna",
+  "testCase": "r_rank3",
+  "runtime": {
+    "GameServerLib": {
+      "path": "C:\\Users\\Rafa Pradillo\\Desktop\\lol_bots\\GameServer\\tools\\ChampionTests\\support\\JannaTests\\bin\\Release\\net6.0\\GameServerLib.dll",
+      "sha256": "E63ED50F5F2C75997B5ADABB9A5D2EB6A428AD1FAD29C0816511D96F8602DE72"
+    },
+    "GameServerCore": {
+      "path": "C:\\Users\\Rafa Pradillo\\Desktop\\lol_bots\\GameServer\\tools\\ChampionTests\\support\\JannaTests\\bin\\Release\\net6.0\\GameServerCore.dll",
+      "sha256": "E638A4F6E8DD3E1790607940506563C0BF2A4410CD527B870ACB23A7DE35DDBC"
+    },
+    "JannaTests": {
+      "path": "C:\\Users\\Rafa Pradillo\\Desktop\\lol_bots\\GameServer\\tools\\ChampionTests\\support\\JannaTests\\bin\\Release\\net6.0\\JannaTests.dll",
+      "sha256": "0EC0E78ECF0CEDD97FB71800E7A5317396EF097CBB0A8FE948914402F255DB30"
+    }
+  },
+  "passed_all": true,
+  "failures": [],
+  "checks": {
+    "r_cast": {
+      "passed": true,
+      "observed": {}
+    },
+    "r_channel_three_seconds": {
+      "passed": true,
+      "observed": {
+        "State": 3,
+        "CurrentChannelDuration": 3
+      }
+    },
+    "r_six_heal_ticks": {
+      "passed": true,
+      "observed": {
+        "selfHealing": 780,
+        "allyHealing": 780
+      }
+    },
+    "r_knockback_and_cost": {
+      "passed": true,
+      "observed": {
+        "distance": 875,
+        "cost": 100,
+        "enemyDamage": 0
+      }
+    },
+    "r_healing_stops_after_channel": {
+      "passed": true,
+      "observed": {
+        "CurrentHealth": 5780
+      }
+    },
+    "no_script_runtime_errors": {
+      "passed": true,
+      "observed": []
+    }
+  }
+}

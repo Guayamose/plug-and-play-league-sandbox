@@ -1,0 +1,174 @@
+{
+  "champion": "Garen",
+  "passed_all": true,
+  "cases": 23,
+  "checks": 146,
+  "script_errors": 0,
+  "engine_sha256": "D1E5240386C3D22DCD5E00BC7EE66DE362075496DDB60705F02750B9E00C9B16",
+  "runtime": "net6.0 Release",
+  "build_errors": 0,
+  "build_warnings": 0,
+  "results": [
+    {
+      "case": "q1",
+      "passed_all": true,
+      "checks": 7,
+      "failures": [],
+      "result": "results-q1.json"
+    },
+    {
+      "case": "q2",
+      "passed_all": true,
+      "checks": 7,
+      "failures": [],
+      "result": "results-q2.json"
+    },
+    {
+      "case": "q3",
+      "passed_all": true,
+      "checks": 7,
+      "failures": [],
+      "result": "results-q3.json"
+    },
+    {
+      "case": "q4",
+      "passed_all": true,
+      "checks": 7,
+      "failures": [],
+      "result": "results-q4.json"
+    },
+    {
+      "case": "q5",
+      "passed_all": true,
+      "checks": 7,
+      "failures": [],
+      "result": "results-q5.json"
+    },
+    {
+      "case": "w1",
+      "passed_all": true,
+      "checks": 9,
+      "failures": [],
+      "result": "results-w1.json"
+    },
+    {
+      "case": "w2",
+      "passed_all": true,
+      "checks": 9,
+      "failures": [],
+      "result": "results-w2.json"
+    },
+    {
+      "case": "w3",
+      "passed_all": true,
+      "checks": 9,
+      "failures": [],
+      "result": "results-w3.json"
+    },
+    {
+      "case": "w4",
+      "passed_all": true,
+      "checks": 9,
+      "failures": [],
+      "result": "results-w4.json"
+    },
+    {
+      "case": "w5",
+      "passed_all": true,
+      "checks": 9,
+      "failures": [],
+      "result": "results-w5.json"
+    },
+    {
+      "case": "e1",
+      "passed_all": true,
+      "checks": 7,
+      "failures": [],
+      "result": "results-e1.json"
+    },
+    {
+      "case": "e2",
+      "passed_all": true,
+      "checks": 7,
+      "failures": [],
+      "result": "results-e2.json"
+    },
+    {
+      "case": "e3",
+      "passed_all": true,
+      "checks": 7,
+      "failures": [],
+      "result": "results-e3.json"
+    },
+    {
+      "case": "e4",
+      "passed_all": true,
+      "checks": 7,
+      "failures": [],
+      "result": "results-e4.json"
+    },
+    {
+      "case": "e5",
+      "passed_all": true,
+      "checks": 7,
+      "failures": [],
+      "result": "results-e5.json"
+    },
+    {
+      "case": "r1",
+      "passed_all": true,
+      "checks": 4,
+      "failures": [],
+      "result": "results-r1.json"
+    },
+    {
+      "case": "r2",
+      "passed_all": true,
+      "checks": 4,
+      "failures": [],
+      "result": "results-r2.json"
+    },
+    {
+      "case": "r3",
+      "passed_all": true,
+      "checks": 4,
+      "failures": [],
+      "result": "results-r3.json"
+    },
+    {
+      "case": "passive",
+      "passed_all": true,
+      "checks": 5,
+      "failures": [],
+      "result": "results-passive.json"
+    },
+    {
+      "case": "cancel",
+      "passed_all": true,
+      "checks": 5,
+      "failures": [],
+      "result": "results-cancel.json"
+    },
+    {
+      "case": "death",
+      "passed_all": true,
+      "checks": 2,
+      "failures": [],
+      "result": "results-death.json"
+    },
+    {
+      "case": "negative",
+      "passed_all": true,
+      "checks": 4,
+      "failures": [],
+      "result": "results-negative.json"
+    },
+    {
+      "case": "ecrit",
+      "passed_all": true,
+      "checks": 3,
+      "failures": [],
+      "result": "results-ecrit.json"
+    }
+  ]
+}

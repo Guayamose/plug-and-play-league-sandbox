@@ -1,4 +1,4 @@
-﻿using static LeagueSandbox.GameServer.API.ApiFunctionManager;
+using static LeagueSandbox.GameServer.API.ApiFunctionManager;
 using LeagueSandbox.GameServer.Scripting.CSharp;
 using System.Numerics;
 using GameServerCore.Scripting.CSharp;
@@ -14,6 +14,13 @@ namespace ItemSpells
         {
             // TODO
         };
+
+        public void OnActivate(ObjAIBase owner, Spell spell)
+        {
+            // Riot4.20 item reference:45seconds; override only this spell's cloned data.
+            for (var rank = 0; rank < spell.SpellData.Cooldown.Length; rank++)
+                spell.SpellData.Cooldown[rank] = 45f;
+        }
 
         public void OnSpellPreCast(ObjAIBase owner, Spell spell, AttackableUnit target, Vector2 start, Vector2 end)
         {

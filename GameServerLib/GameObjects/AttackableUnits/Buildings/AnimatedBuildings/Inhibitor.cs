@@ -39,6 +39,7 @@ namespace LeagueSandbox.GameServer.GameObjects.AttackableUnits.Buildings.Animate
 
         public override void Die(DeathData data)
         {
+            if (DeathProcessed) return;
             base.Die(data);
 
             if (data.Killer is Champion c)

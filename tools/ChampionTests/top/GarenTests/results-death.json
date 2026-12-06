@@ -1,0 +1,20 @@
+{
+  "test": "death",
+  "passed_all": true,
+  "checks": {
+    "death_stops_spin": {
+      "passed": true,
+      "observed": {
+        "IsDead": true,
+        "hp": 10000,
+        "current": 10000,
+        "SpellName": "GarenE"
+      }
+    },
+    "no_script_runtime_errors": {
+      "passed": true,
+      "observed": []
+    }
+  },
+  "failures": []
+}

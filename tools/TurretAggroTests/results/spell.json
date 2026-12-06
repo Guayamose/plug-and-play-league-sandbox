@@ -1,0 +1,44 @@
+{
+  "case_name": "spell",
+  "checks": {
+    "real_harmless_e_cast_accepted": {
+      "passed": true,
+      "observed": null
+    },
+    "real_harmless_cast_does_not_draw_turret": {
+      "passed": true,
+      "observed": null
+    },
+    "real_q_cast_accepted": {
+      "passed": true,
+      "observed": null
+    },
+    "real_q_missile_dealt_damage": {
+      "passed": true,
+      "observed": null
+    },
+    "real_q_hit_draws_turret": {
+      "passed": true,
+      "observed": null
+    },
+    "real_q_does_not_draw_420_lane_guard": {
+      "passed": true,
+      "observed": null
+    },
+    "no_runtime_script_errors": {
+      "passed": true,
+      "observed": []
+    },
+    "complete_script_compilation": {
+      "passed": true,
+      "observed": []
+    },
+    "real_ai_scripts_loaded": {
+      "passed": true,
+      "observed": "AIScripts.TurretAI"
+    }
+  },
+  "failures": [],
+  "passed_all": true,
+  "engine_sha256": "E63ED50F5F2C75997B5ADABB9A5D2EB6A428AD1FAD29C0816511D96F8602DE72"
+}

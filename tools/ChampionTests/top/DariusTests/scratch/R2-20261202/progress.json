@@ -1,0 +1,280 @@
+[
+  {
+    "case": "passivelevels",
+    "port": 64500,
+    "exit_code": 0,
+    "passed": true,
+    "checks": 19,
+    "passed_checks": 19,
+    "failed_checks": [],
+    "elapsed_seconds": 8.72
+  },
+  {
+    "case": "resetmana1",
+    "port": 64501,
+    "exit_code": 1,
+    "passed": false,
+    "checks": 6,
+    "passed_checks": 5,
+    "failed_checks": [
+      "r_recast_kill_cost_no_refund"
+    ],
+    "elapsed_seconds": 4.9
+  },
+  {
+    "case": "resetmana2",
+    "port": 64502,
+    "exit_code": 1,
+    "passed": false,
+    "checks": 6,
+    "passed_checks": 5,
+    "failed_checks": [
+      "r_recast_kill_cost_no_refund"
+    ],
+    "elapsed_seconds": 4.49
+  },
+  {
+    "case": "resetmana3",
+    "port": 64503,
+    "exit_code": 1,
+    "passed": false,
+    "checks": 6,
+    "passed_checks": 5,
+    "failed_checks": [
+      "r_recast_kill_cost_no_refund"
+    ],
+    "elapsed_seconds": 7.77
+  },
+  {
+    "case": "resetdeath",
+    "port": 64504,
+    "exit_code": 1,
+    "passed": false,
+    "checks": 2,
+    "passed_checks": 1,
+    "failed_checks": [
+      "r_window_persists_through_death"
+    ],
+    "elapsed_seconds": 6.03
+  },
+  {
+    "case": "q1",
+    "port": 64505,
+    "exit_code": 0,
+    "passed": true,
+    "checks": 6,
+    "passed_checks": 6,
+    "failed_checks": [],
+    "elapsed_seconds": 5.12
+  },
+  {
+    "case": "q2",
+    "port": 64506,
+    "exit_code": 0,
+    "passed": true,
+    "checks": 6,
+    "passed_checks": 6,
+    "failed_checks": [],
+    "elapsed_seconds": 5.22
+  },
+  {
+    "case": "q3",
+    "port": 64507,
+    "exit_code": 0,
+    "passed": true,
+    "checks": 6,
+    "passed_checks": 6,
+    "failed_checks": [],
+    "elapsed_seconds": 5.87
+  },
+  {
+    "case": "q4",
+    "port": 64508,
+    "exit_code": 0,
+    "passed": true,
+    "checks": 6,
+    "passed_checks": 6,
+    "failed_checks": [],
+    "elapsed_seconds": 5.7
+  },
+  {
+    "case": "q5",
+    "port": 64509,
+    "exit_code": 0,
+    "passed": true,
+    "checks": 6,
+    "passed_checks": 6,
+    "failed_checks": [],
+    "elapsed_seconds": 5.35
+  },
+  {
+    "case": "w1",
+    "port": 64510,
+    "exit_code": 0,
+    "passed": true,
+    "checks": 6,
+    "passed_checks": 6,
+    "failed_checks": [],
+    "elapsed_seconds": 6.47
+  },
+  {
+    "case": "w2",
+    "port": 64511,
+    "exit_code": 0,
+    "passed": true,
+    "checks": 6,
+    "passed_checks": 6,
+    "failed_checks": [],
+    "elapsed_seconds": 7.04
+  },
+  {
+    "case": "w3",
+    "port": 64512,
+    "exit_code": 0,
+    "passed": true,
+    "checks": 6,
+    "passed_checks": 6,
+    "failed_checks": [],
+    "elapsed_seconds": 6.52
+  },
+  {
+    "case": "w4",
+    "port": 64513,
+    "exit_code": 0,
+    "passed": true,
+    "checks": 6,
+    "passed_checks": 6,
+    "failed_checks": [],
+    "elapsed_seconds": 6.28
+  },
+  {
+    "case": "w5",
+    "port": 64514,
+    "exit_code": 0,
+    "passed": true,
+    "checks": 6,
+    "passed_checks": 6,
+    "failed_checks": [],
+    "elapsed_seconds": 6.5
+  },
+  {
+    "case": "e1",
+    "port": 64515,
+    "exit_code": 0,
+    "passed": true,
+    "checks": 5,
+    "passed_checks": 5,
+    "failed_checks": [],
+    "elapsed_seconds": 6.49
+  },
+  {
+    "case": "e2",
+    "port": 64516,
+    "exit_code": 0,
+    "passed": true,
+    "checks": 5,
+    "passed_checks": 5,
+    "failed_checks": [],
+    "elapsed_seconds": 5.5
+  },
+  {
+    "case": "e3",
+    "port": 64517,
+    "exit_code": 0,
+    "passed": true,
+    "checks": 5,
+    "passed_checks": 5,
+    "failed_checks": [],
+    "elapsed_seconds": 4.76
+  },
+  {
+    "case": "e4",
+    "port": 64518,
+    "exit_code": 0,
+    "passed": true,
+    "checks": 5,
+    "passed_checks": 5,
+    "failed_checks": [],
+    "elapsed_seconds": 5.04
+  },
+  {
+    "case": "e5",
+    "port": 64519,
+    "exit_code": 0,
+    "passed": true,
+    "checks": 5,
+    "passed_checks": 5,
+    "failed_checks": [],
+    "elapsed_seconds": 5.24
+  },
+  {
+    "case": "r1",
+    "port": 64520,
+    "exit_code": 0,
+    "passed": true,
+    "checks": 3,
+    "passed_checks": 3,
+    "failed_checks": [],
+    "elapsed_seconds": 4.9
+  },
+  {
+    "case": "r2",
+    "port": 64521,
+    "exit_code": 0,
+    "passed": true,
+    "checks": 3,
+    "passed_checks": 3,
+    "failed_checks": [],
+    "elapsed_seconds": 4.64
+  },
+  {
+    "case": "r3",
+    "port": 64522,
+    "exit_code": 0,
+    "passed": true,
+    "checks": 3,
+    "passed_checks": 3,
+    "failed_checks": [],
+    "elapsed_seconds": 4.32
+  },
+  {
+    "case": "reset",
+    "port": 64523,
+    "exit_code": 0,
+    "passed": true,
+    "checks": 3,
+    "passed_checks": 3,
+    "failed_checks": [],
+    "elapsed_seconds": 5.13
+  },
+  {
+    "case": "negative",
+    "port": 64524,
+    "exit_code": 0,
+    "passed": true,
+    "checks": 7,
+    "passed_checks": 7,
+    "failed_checks": [],
+    "elapsed_seconds": 4.23
+  },
+  {
+    "case": "passive",
+    "port": 64525,
+    "exit_code": 0,
+    "passed": true,
+    "checks": 4,
+    "passed_checks": 4,
+    "failed_checks": [],
+    "elapsed_seconds": 4.55
+  },
+  {
+    "case": "isolation",
+    "port": 64526,
+    "exit_code": 0,
+    "passed": true,
+    "checks": 3,
+    "passed_checks": 3,
+    "failed_checks": [],
+    "elapsed_seconds": 4.85
+  }
+]

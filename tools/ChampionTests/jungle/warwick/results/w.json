@@ -1,0 +1,76 @@
+{
+  "passed_all": true,
+  "checks": {
+    "w_growth_item_fixture": {
+      "passed": true,
+      "observed": {
+        "baseline": 1.7896,
+        "allyBase": 1.8799999,
+        "level": 18
+      }
+    },
+    "w_accepted": {
+      "passed": true,
+      "observed": {
+        "State": 2
+      }
+    },
+    "w_self_40_ally20": {
+      "passed": true,
+      "observed": {
+        "self": 0.39999998,
+        "ally": 0.20000005
+      }
+    },
+    "w_present_until10s": {
+      "passed": true,
+      "observed": {
+        "active": true
+      }
+    },
+    "w_expires_without_residual": {
+      "passed": true,
+      "observed": {
+        "Total": 1.7896,
+        "baseline": 1.7896
+      }
+    },
+    "w_rank2": {
+      "passed": true,
+      "observed": {
+        "self": 0.49999988,
+        "ally": 0.25,
+        "expected": 0.5
+      }
+    },
+    "w_rank3": {
+      "passed": true,
+      "observed": {
+        "self": 0.6,
+        "ally": 0.29999995,
+        "expected": 0.6
+      }
+    },
+    "w_rank4": {
+      "passed": true,
+      "observed": {
+        "self": 0.70000017,
+        "ally": 0.3499999,
+        "expected": 0.70000005
+      }
+    },
+    "w_rank5": {
+      "passed": true,
+      "observed": {
+        "self": 0.8000001,
+        "ally": 0.39999986,
+        "expected": 0.8
+      }
+    },
+    "no_script_runtime_errors": {
+      "passed": true,
+      "observed": []
+    }
+  },
+  "failed": []
+}

@@ -1,0 +1,186 @@
+{
+  "passed_all": true,
+  "case_count": 22,
+  "check_count": 111,
+  "runtime_error_count": 0,
+  "engine_matches_common": true,
+  "engine_sha256": "D1E5240386C3D22DCD5E00BC7EE66DE362075496DDB60705F02750B9E00C9B16",
+  "cases": [
+    {
+      "case": "q1",
+      "passed_all": true,
+      "checks": 6,
+      "failed_checks": [],
+      "result": "scratch/q1.json",
+      "log": "scratch/q1.log"
+    },
+    {
+      "case": "q2",
+      "passed_all": true,
+      "checks": 6,
+      "failed_checks": [],
+      "result": "scratch/q2.json",
+      "log": "scratch/q2.log"
+    },
+    {
+      "case": "q3",
+      "passed_all": true,
+      "checks": 6,
+      "failed_checks": [],
+      "result": "scratch/q3.json",
+      "log": "scratch/q3.log"
+    },
+    {
+      "case": "q4",
+      "passed_all": true,
+      "checks": 6,
+      "failed_checks": [],
+      "result": "scratch/q4.json",
+      "log": "scratch/q4.log"
+    },
+    {
+      "case": "q5",
+      "passed_all": true,
+      "checks": 6,
+      "failed_checks": [],
+      "result": "scratch/q5.json",
+      "log": "scratch/q5.log"
+    },
+    {
+      "case": "w1",
+      "passed_all": true,
+      "checks": 6,
+      "failed_checks": [],
+      "result": "scratch/w1.json",
+      "log": "scratch/w1.log"
+    },
+    {
+      "case": "w2",
+      "passed_all": true,
+      "checks": 6,
+      "failed_checks": [],
+      "result": "scratch/w2.json",
+      "log": "scratch/w2.log"
+    },
+    {
+      "case": "w3",
+      "passed_all": true,
+      "checks": 6,
+      "failed_checks": [],
+      "result": "scratch/w3.json",
+      "log": "scratch/w3.log"
+    },
+    {
+      "case": "w4",
+      "passed_all": true,
+      "checks": 6,
+      "failed_checks": [],
+      "result": "scratch/w4.json",
+      "log": "scratch/w4.log"
+    },
+    {
+      "case": "w5",
+      "passed_all": true,
+      "checks": 6,
+      "failed_checks": [],
+      "result": "scratch/w5.json",
+      "log": "scratch/w5.log"
+    },
+    {
+      "case": "e1",
+      "passed_all": true,
+      "checks": 5,
+      "failed_checks": [],
+      "result": "scratch/e1.json",
+      "log": "scratch/e1.log"
+    },
+    {
+      "case": "e2",
+      "passed_all": true,
+      "checks": 5,
+      "failed_checks": [],
+      "result": "scratch/e2.json",
+      "log": "scratch/e2.log"
+    },
+    {
+      "case": "e3",
+      "passed_all": true,
+      "checks": 5,
+      "failed_checks": [],
+      "result": "scratch/e3.json",
+      "log": "scratch/e3.log"
+    },
+    {
+      "case": "e4",
+      "passed_all": true,
+      "checks": 5,
+      "failed_checks": [],
+      "result": "scratch/e4.json",
+      "log": "scratch/e4.log"
+    },
+    {
+      "case": "e5",
+      "passed_all": true,
+      "checks": 5,
+      "failed_checks": [],
+      "result": "scratch/e5.json",
+      "log": "scratch/e5.log"
+    },
+    {
+      "case": "r1",
+      "passed_all": true,
+      "checks": 3,
+      "failed_checks": [],
+      "result": "scratch/r1.json",
+      "log": "scratch/r1.log"
+    },
+    {
+      "case": "r2",
+      "passed_all": true,
+      "checks": 3,
+      "failed_checks": [],
+      "result": "scratch/r2.json",
+      "log": "scratch/r2.log"
+    },
+    {
+      "case": "r3",
+      "passed_all": true,
+      "checks": 3,
+      "failed_checks": [],
+      "result": "scratch/r3.json",
+      "log": "scratch/r3.log"
+    },
+    {
+      "case": "reset",
+      "passed_all": true,
+      "checks": 3,
+      "failed_checks": [],
+      "result": "scratch/reset.json",
+      "log": "scratch/reset.log"
+    },
+    {
+      "case": "negative",
+      "passed_all": true,
+      "checks": 7,
+      "failed_checks": [],
+      "result": "scratch/negative.json",
+      "log": "scratch/negative.log"
+    },
+    {
+      "case": "passive",
+      "passed_all": true,
+      "checks": 4,
+      "failed_checks": [],
+      "result": "scratch/passive.json",
+      "log": "scratch/passive.log"
+    },
+    {
+      "case": "isolation",
+      "passed_all": true,
+      "checks": 3,
+      "failed_checks": [],
+      "result": "scratch/isolation.json",
+      "log": "scratch/isolation.log"
+    }
+  ]
+}

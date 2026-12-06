@@ -1,0 +1,38 @@
+{
+  "test": "passive",
+  "passed_all": true,
+  "checks": {
+    "passive_waits10s": {
+      "passed": true,
+      "observed": {
+        "hp": 9900,
+        "current": 9900
+      }
+    },
+    "passive_per_instance": {
+      "passed": true,
+      "observed": {
+        "current": 9396
+      }
+    },
+    "passive_heals_point4pct": {
+      "passed": true,
+      "observed": {
+        "hp": 9900,
+        "current": 9904,
+        "expected": 9904
+      }
+    },
+    "passive_caps": {
+      "passed": true,
+      "observed": {
+        "hp": 10000
+      }
+    },
+    "no_script_runtime_errors": {
+      "passed": true,
+      "observed": []
+    }
+  },
+  "failures": []
+}

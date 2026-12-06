@@ -1,0 +1,299 @@
+[
+  {
+    "champion": "amumu",
+    "scenario": "q",
+    "server_sha256": "D1E5240386C3D22DCD5E00BC7EE66DE362075496DDB60705F02750B9E00C9B16",
+    "passed_all": true,
+    "exit_code": 0,
+    "assertions": 8,
+    "failures": []
+  },
+  {
+    "champion": "amumu",
+    "scenario": "qmiss",
+    "server_sha256": "D1E5240386C3D22DCD5E00BC7EE66DE362075496DDB60705F02750B9E00C9B16",
+    "passed_all": true,
+    "exit_code": 0,
+    "assertions": 3,
+    "failures": []
+  },
+  {
+    "champion": "amumu",
+    "scenario": "passive",
+    "server_sha256": "D1E5240386C3D22DCD5E00BC7EE66DE362075496DDB60705F02750B9E00C9B16",
+    "passed_all": true,
+    "exit_code": 0,
+    "assertions": 11,
+    "failures": []
+  },
+  {
+    "champion": "amumu",
+    "scenario": "w",
+    "server_sha256": "D1E5240386C3D22DCD5E00BC7EE66DE362075496DDB60705F02750B9E00C9B16",
+    "passed_all": true,
+    "exit_code": 0,
+    "assertions": 9,
+    "failures": []
+  },
+  {
+    "champion": "amumu",
+    "scenario": "e",
+    "server_sha256": "D1E5240386C3D22DCD5E00BC7EE66DE362075496DDB60705F02750B9E00C9B16",
+    "passed_all": true,
+    "exit_code": 0,
+    "assertions": 9,
+    "failures": []
+  },
+  {
+    "champion": "amumu",
+    "scenario": "r",
+    "server_sha256": "D1E5240386C3D22DCD5E00BC7EE66DE362075496DDB60705F02750B9E00C9B16",
+    "passed_all": true,
+    "exit_code": 0,
+    "assertions": 7,
+    "failures": []
+  },
+  {
+    "champion": "amumu",
+    "scenario": "rank5",
+    "server_sha256": "D1E5240386C3D22DCD5E00BC7EE66DE362075496DDB60705F02750B9E00C9B16",
+    "passed_all": true,
+    "exit_code": 0,
+    "assertions": 10,
+    "failures": []
+  },
+  {
+    "champion": "amumu",
+    "scenario": "negative",
+    "server_sha256": "D1E5240386C3D22DCD5E00BC7EE66DE362075496DDB60705F02750B9E00C9B16",
+    "passed_all": true,
+    "exit_code": 0,
+    "assertions": 5,
+    "failures": []
+  },
+  {
+    "champion": "amumu",
+    "scenario": "death",
+    "server_sha256": "D1E5240386C3D22DCD5E00BC7EE66DE362075496DDB60705F02750B9E00C9B16",
+    "passed_all": true,
+    "exit_code": 0,
+    "assertions": 3,
+    "failures": []
+  },
+  {
+    "champion": "amumu",
+    "scenario": "structures",
+    "server_sha256": "D1E5240386C3D22DCD5E00BC7EE66DE362075496DDB60705F02750B9E00C9B16",
+    "passed_all": true,
+    "exit_code": 0,
+    "assertions": 10,
+    "failures": []
+  },
+  {
+    "champion": "warwick",
+    "scenario": "q",
+    "server_sha256": "D1E5240386C3D22DCD5E00BC7EE66DE362075496DDB60705F02750B9E00C9B16",
+    "passed_all": true,
+    "exit_code": 0,
+    "assertions": 18,
+    "failures": []
+  },
+  {
+    "champion": "warwick",
+    "scenario": "passive",
+    "server_sha256": "D1E5240386C3D22DCD5E00BC7EE66DE362075496DDB60705F02750B9E00C9B16",
+    "passed_all": true,
+    "exit_code": 0,
+    "assertions": 9,
+    "failures": []
+  },
+  {
+    "champion": "warwick",
+    "scenario": "w",
+    "server_sha256": "D1E5240386C3D22DCD5E00BC7EE66DE362075496DDB60705F02750B9E00C9B16",
+    "passed_all": true,
+    "exit_code": 0,
+    "assertions": 10,
+    "failures": []
+  },
+  {
+    "champion": "warwick",
+    "scenario": "e",
+    "server_sha256": "D1E5240386C3D22DCD5E00BC7EE66DE362075496DDB60705F02750B9E00C9B16",
+    "passed_all": true,
+    "exit_code": 0,
+    "assertions": 9,
+    "failures": []
+  },
+  {
+    "champion": "warwick",
+    "scenario": "r",
+    "server_sha256": "D1E5240386C3D22DCD5E00BC7EE66DE362075496DDB60705F02750B9E00C9B16",
+    "passed_all": true,
+    "exit_code": 0,
+    "assertions": 7,
+    "failures": []
+  },
+  {
+    "champion": "warwick",
+    "scenario": "r2",
+    "server_sha256": "D1E5240386C3D22DCD5E00BC7EE66DE362075496DDB60705F02750B9E00C9B16",
+    "passed_all": true,
+    "exit_code": 0,
+    "assertions": 7,
+    "failures": []
+  },
+  {
+    "champion": "warwick",
+    "scenario": "r3",
+    "server_sha256": "D1E5240386C3D22DCD5E00BC7EE66DE362075496DDB60705F02750B9E00C9B16",
+    "passed_all": true,
+    "exit_code": 0,
+    "assertions": 7,
+    "failures": []
+  },
+  {
+    "champion": "warwick",
+    "scenario": "r_interrupt",
+    "server_sha256": "D1E5240386C3D22DCD5E00BC7EE66DE362075496DDB60705F02750B9E00C9B16",
+    "passed_all": true,
+    "exit_code": 0,
+    "assertions": 5,
+    "failures": []
+  },
+  {
+    "champion": "warwick",
+    "scenario": "r_death",
+    "server_sha256": "D1E5240386C3D22DCD5E00BC7EE66DE362075496DDB60705F02750B9E00C9B16",
+    "passed_all": true,
+    "exit_code": 0,
+    "assertions": 4,
+    "failures": []
+  },
+  {
+    "champion": "warwick",
+    "scenario": "r_targetdeath",
+    "server_sha256": "D1E5240386C3D22DCD5E00BC7EE66DE362075496DDB60705F02750B9E00C9B16",
+    "passed_all": true,
+    "exit_code": 0,
+    "assertions": 4,
+    "failures": []
+  },
+  {
+    "champion": "warwick",
+    "scenario": "negative",
+    "server_sha256": "D1E5240386C3D22DCD5E00BC7EE66DE362075496DDB60705F02750B9E00C9B16",
+    "passed_all": true,
+    "exit_code": 0,
+    "assertions": 4,
+    "failures": []
+  },
+  {
+    "champion": "xin",
+    "scenario": "core",
+    "server_sha256": "D1E5240386C3D22DCD5E00BC7EE66DE362075496DDB60705F02750B9E00C9B16",
+    "passed_all": true,
+    "exit_code": 0,
+    "assertions": 16,
+    "failures": []
+  },
+  {
+    "champion": "xin",
+    "scenario": "dash",
+    "server_sha256": "D1E5240386C3D22DCD5E00BC7EE66DE362075496DDB60705F02750B9E00C9B16",
+    "passed_all": true,
+    "exit_code": 0,
+    "assertions": 8,
+    "failures": []
+  },
+  {
+    "champion": "xin",
+    "scenario": "ultimate",
+    "server_sha256": "D1E5240386C3D22DCD5E00BC7EE66DE362075496DDB60705F02750B9E00C9B16",
+    "passed_all": true,
+    "exit_code": 0,
+    "assertions": 9,
+    "failures": []
+  },
+  {
+    "champion": "xin",
+    "scenario": "expiry",
+    "server_sha256": "D1E5240386C3D22DCD5E00BC7EE66DE362075496DDB60705F02750B9E00C9B16",
+    "passed_all": true,
+    "exit_code": 0,
+    "assertions": 5,
+    "failures": []
+  },
+  {
+    "champion": "xin",
+    "scenario": "instances",
+    "server_sha256": "D1E5240386C3D22DCD5E00BC7EE66DE362075496DDB60705F02750B9E00C9B16",
+    "passed_all": true,
+    "exit_code": 0,
+    "assertions": 6,
+    "failures": []
+  },
+  {
+    "champion": "xin",
+    "scenario": "rank5",
+    "server_sha256": "D1E5240386C3D22DCD5E00BC7EE66DE362075496DDB60705F02750B9E00C9B16",
+    "passed_all": true,
+    "exit_code": 0,
+    "assertions": 16,
+    "failures": []
+  },
+  {
+    "champion": "xin",
+    "scenario": "negative",
+    "server_sha256": "D1E5240386C3D22DCD5E00BC7EE66DE362075496DDB60705F02750B9E00C9B16",
+    "passed_all": true,
+    "exit_code": 0,
+    "assertions": 11,
+    "failures": []
+  },
+  {
+    "champion": "xin",
+    "scenario": "structures",
+    "server_sha256": "D1E5240386C3D22DCD5E00BC7EE66DE362075496DDB60705F02750B9E00C9B16",
+    "passed_all": true,
+    "exit_code": 0,
+    "assertions": 5,
+    "failures": []
+  },
+  {
+    "champion": "xin",
+    "scenario": "e_range",
+    "server_sha256": "D1E5240386C3D22DCD5E00BC7EE66DE362075496DDB60705F02750B9E00C9B16",
+    "passed_all": true,
+    "exit_code": 0,
+    "assertions": 5,
+    "failures": []
+  },
+  {
+    "champion": "xin",
+    "scenario": "e_timeout",
+    "server_sha256": "D1E5240386C3D22DCD5E00BC7EE66DE362075496DDB60705F02750B9E00C9B16",
+    "passed_all": true,
+    "exit_code": 0,
+    "assertions": 6,
+    "failures": []
+  },
+  {
+    "champion": "xin",
+    "scenario": "e_ownerdeath",
+    "server_sha256": "D1E5240386C3D22DCD5E00BC7EE66DE362075496DDB60705F02750B9E00C9B16",
+    "passed_all": true,
+    "exit_code": 0,
+    "assertions": 5,
+    "failures": []
+  },
+  {
+    "champion": "xin",
+    "scenario": "e_targetdeath",
+    "server_sha256": "D1E5240386C3D22DCD5E00BC7EE66DE362075496DDB60705F02750B9E00C9B16",
+    "passed_all": true,
+    "exit_code": 0,
+    "assertions": 5,
+    "failures": []
+  }
+]

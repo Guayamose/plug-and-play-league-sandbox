@@ -1,0 +1,23 @@
+[
+  {
+    "champion": "Annie",
+    "source": "https://ddragon.leagueoflegends.com/cdn/4.20.1/data/en_US/champion/Annie.json",
+    "sha256": "88229B569CEC682A67AB7A5AF646D6E8E9BACDE28E5AAF5579223A71991429B7",
+    "version": "4.20.1",
+    "retrievedUtc": "2026-11-19T01:14:53.6677258Z"
+  },
+  {
+    "champion": "Brand",
+    "source": "https://ddragon.leagueoflegends.com/cdn/4.20.1/data/en_US/champion/Brand.json",
+    "sha256": "E7B3678CD2069C92480BAE043A3ADEDF2F14CEC49710F11776143A592C9CC022",
+    "version": "4.20.1",
+    "retrievedUtc": "2026-11-19T01:14:53.7372956Z"
+  },
+  {
+    "champion": "Veigar",
+    "source": "https://ddragon.leagueoflegends.com/cdn/4.20.1/data/en_US/champion/Veigar.json",
+    "sha256": "E879E54175BE30F7BFD970B30E659412C8714869F46CC28B8723644FBD02D191",
+    "version": "4.20.1",
+    "retrievedUtc": "2026-11-19T01:14:53.9373429Z"
+  }
+]

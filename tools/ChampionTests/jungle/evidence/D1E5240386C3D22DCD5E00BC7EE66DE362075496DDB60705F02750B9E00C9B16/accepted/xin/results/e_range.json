@@ -1,0 +1,32 @@
+{
+  "passed_all": true,
+  "failures": [],
+  "checks": {
+    "e_outside650_defers_without_cost": {
+      "passed": true,
+      "observed": {
+        "distance": 651,
+        "CurrentMana": 10000,
+        "queued": true
+      }
+    },
+    "e_at650_accepted": {
+      "passed": true,
+      "observed": {
+        "distance": 650
+      }
+    },
+    "e_at650_cost": {
+      "passed": true,
+      "observed": 9940
+    },
+    "e_at650_impacts": {
+      "passed": true,
+      "observed": 130
+    },
+    "no_script_runtime_errors": {
+      "passed": true,
+      "observed": []
+    }
+  }
+}

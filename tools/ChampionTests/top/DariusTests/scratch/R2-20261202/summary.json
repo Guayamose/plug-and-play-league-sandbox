@@ -1,0 +1,334 @@
+{
+  "engine_sha256": "E63ED50F5F2C75997B5ADABB9A5D2EB6A428AD1FAD29C0816511D96F8602DE72",
+  "component_snapshot_stable": true,
+  "source_manifest": {
+    "Content\\LeagueSandbox-Scripts\\Characters\\Darius\\E.cs": "FF6890271E46A2584131D88A90CA71C3215CE8791C7C22CCA769B7BBF53E6A53",
+    "Content\\LeagueSandbox-Scripts\\Characters\\Darius\\Passive.cs": "C7DDE4C8E42DC784CF76EAB69122B9134ED2B4DD3C1D355E4F9C4640667ED2A2",
+    "Content\\LeagueSandbox-Scripts\\Characters\\Darius\\Q.cs": "A565E0F2D65A0D5846B3FCA66B1A8DB850244D2E00A97BC11E470665003A2F3D",
+    "Content\\LeagueSandbox-Scripts\\Characters\\Darius\\R.cs": "7714477DA4BA050D94ADC9AFC9EC226882CA82DF9979ACE0C24562E44E94FD70",
+    "Content\\LeagueSandbox-Scripts\\Characters\\Darius\\W.cs": "E2FC618CAD0DC04D5975185F73A5AD54513147AE392487F820A18CD2B8C67417",
+    "Content\\LeagueSandbox-Scripts\\Buffs\\Darius\\DariusBuffs.cs": "588ADA8CC20CFE57A202B011FB7B5D2833ACA790E903538E961213557B2E8C52"
+  },
+  "source_after": {
+    "Content\\LeagueSandbox-Scripts\\Characters\\Darius\\E.cs": "FF6890271E46A2584131D88A90CA71C3215CE8791C7C22CCA769B7BBF53E6A53",
+    "Content\\LeagueSandbox-Scripts\\Characters\\Darius\\Passive.cs": "C7DDE4C8E42DC784CF76EAB69122B9134ED2B4DD3C1D355E4F9C4640667ED2A2",
+    "Content\\LeagueSandbox-Scripts\\Characters\\Darius\\Q.cs": "A565E0F2D65A0D5846B3FCA66B1A8DB850244D2E00A97BC11E470665003A2F3D",
+    "Content\\LeagueSandbox-Scripts\\Characters\\Darius\\R.cs": "7714477DA4BA050D94ADC9AFC9EC226882CA82DF9979ACE0C24562E44E94FD70",
+    "Content\\LeagueSandbox-Scripts\\Characters\\Darius\\W.cs": "E2FC618CAD0DC04D5975185F73A5AD54513147AE392487F820A18CD2B8C67417",
+    "Content\\LeagueSandbox-Scripts\\Buffs\\Darius\\DariusBuffs.cs": "588ADA8CC20CFE57A202B011FB7B5D2833ACA790E903538E961213557B2E8C52"
+  },
+  "harness_hashes": {
+    "Program.cs": "DEC1EE8D5204FCBC081F6B0A1FE218D2A5C922FD168C8EB1254381BDB99C1E44",
+    "cases.json": "1EC8D2EF2F66A29C7A3825D6225875B272DDC757AF5D2FEAF7A56B443386A94B",
+    "historical-evidence.json": "23A04BAE0D3126CE9DAE011452C19E191F67329571AE6A7FF740FA954E13C4B4",
+    "darius-4.20.1.source.json": "BB5AECAEF89235FE90C71DF4AB18EE560BC1E969E0342F235498C8B7D2C4BA69",
+    "config.json": "01E9582B60B101EEFDF91D2A132741CD72E2338EAECA5E176CF7487F8C069805"
+  },
+  "assembly_hashes": {
+    "Crc32.NET.dll": "3F0BC7DAC6B74EBF5C97CE58D35D61457DC84915023F625DBEACB9D84BDD6E24",
+    "DariusTests.dll": "EC1B217978942B07E5B8DF5EAAE0200A1EEB0E435C6F07D776BD0A0E68DD7D2C",
+    "GameMaths.dll": "7E3C872FEA6F6675D1513521EE7F7CAE24C8AA68435B883E68C7B0FE908EC7D0",
+    "GameServerCore.dll": "E638A4F6E8DD3E1790607940506563C0BF2A4410CD527B870ACB23A7DE35DDBC",
+    "GameServerLib.dll": "E63ED50F5F2C75997B5ADABB9A5D2EB6A428AD1FAD29C0816511D96F8602DE72",
+    "LeaguePackets.dll": "325DABE686E6095856612E37D12F47ECCE72A5F0EC6686BCB91D024CFB0723EB",
+    "LENet.dll": "FA3072117729045C70F9D787F79A8DA39723CA5674EC1F6421DFDC58D22FADB9",
+    "log4net.dll": "A6E31101159213B66AE88F722468830E3EEEAD269EFBCF3471A607215068F550",
+    "Microsoft.CodeAnalysis.CSharp.dll": "E39E962775915C4A74B1B29ED664F352D7EDACD3E8F798F11A482F0057C08820",
+    "Microsoft.CodeAnalysis.dll": "DE51F515D2D8D7515DB4C60F1F40FAE351FAF14A4EEEA68635F19F9EF11EFC92",
+    "Newtonsoft.Json.dll": "72CF291D4BAB0EDD08A9B07C6173E1E7AD1ABB7AB727FD7044BF6305D7515661",
+    "PriorityQueue.dll": "0130B50F093864AF1722BD40EE241F0CCC32D0F88A06FF042892564CA4E8DFC0",
+    "QuadTree.dll": "76AA78751F19D9DE2BFA8794E78ED57DB240E7D80D15543C0A077D2045A05A7A",
+    "Roy-T.AStar.dll": "919FF723B43C3464E593FB4A2B83B5CBF3413F09D242371038FDA8C513F197C2",
+    "System.Configuration.ConfigurationManager.dll": "E814B79F175ECDE855C7AE003CD8BC5ED88EDEA4AB4089D055ED7B63DA7BBEC9",
+    "System.Security.Cryptography.ProtectedData.dll": "80566F0839ECE5946E66BF9F00D723E59E371BA1341A18E00C7C7A7C49298E1D",
+    "System.Security.Permissions.dll": "8CA99B4D76D2708D27040D82D87C9F2BEB26987E283146AEA6BC275D92E895CE"
+  },
+  "cases": [
+    {
+      "case": "passivelevels",
+      "port": 64500,
+      "exit_code": 0,
+      "passed": true,
+      "checks": 19,
+      "passed_checks": 19,
+      "failed_checks": [],
+      "elapsed_seconds": 8.72
+    },
+    {
+      "case": "resetmana1",
+      "port": 64501,
+      "exit_code": 1,
+      "passed": false,
+      "checks": 6,
+      "passed_checks": 5,
+      "failed_checks": [
+        "r_recast_kill_cost_no_refund"
+      ],
+      "elapsed_seconds": 4.9
+    },
+    {
+      "case": "resetmana2",
+      "port": 64502,
+      "exit_code": 1,
+      "passed": false,
+      "checks": 6,
+      "passed_checks": 5,
+      "failed_checks": [
+        "r_recast_kill_cost_no_refund"
+      ],
+      "elapsed_seconds": 4.49
+    },
+    {
+      "case": "resetmana3",
+      "port": 64503,
+      "exit_code": 1,
+      "passed": false,
+      "checks": 6,
+      "passed_checks": 5,
+      "failed_checks": [
+        "r_recast_kill_cost_no_refund"
+      ],
+      "elapsed_seconds": 7.77
+    },
+    {
+      "case": "resetdeath",
+      "port": 64504,
+      "exit_code": 1,
+      "passed": false,
+      "checks": 2,
+      "passed_checks": 1,
+      "failed_checks": [
+        "r_window_persists_through_death"
+      ],
+      "elapsed_seconds": 6.03
+    },
+    {
+      "case": "q1",
+      "port": 64505,
+      "exit_code": 0,
+      "passed": true,
+      "checks": 6,
+      "passed_checks": 6,
+      "failed_checks": [],
+      "elapsed_seconds": 5.12
+    },
+    {
+      "case": "q2",
+      "port": 64506,
+      "exit_code": 0,
+      "passed": true,
+      "checks": 6,
+      "passed_checks": 6,
+      "failed_checks": [],
+      "elapsed_seconds": 5.22
+    },
+    {
+      "case": "q3",
+      "port": 64507,
+      "exit_code": 0,
+      "passed": true,
+      "checks": 6,
+      "passed_checks": 6,
+      "failed_checks": [],
+      "elapsed_seconds": 5.87
+    },
+    {
+      "case": "q4",
+      "port": 64508,
+      "exit_code": 0,
+      "passed": true,
+      "checks": 6,
+      "passed_checks": 6,
+      "failed_checks": [],
+      "elapsed_seconds": 5.7
+    },
+    {
+      "case": "q5",
+      "port": 64509,
+      "exit_code": 0,
+      "passed": true,
+      "checks": 6,
+      "passed_checks": 6,
+      "failed_checks": [],
+      "elapsed_seconds": 5.35
+    },
+    {
+      "case": "w1",
+      "port": 64510,
+      "exit_code": 0,
+      "passed": true,
+      "checks": 6,
+      "passed_checks": 6,
+      "failed_checks": [],
+      "elapsed_seconds": 6.47
+    },
+    {
+      "case": "w2",
+      "port": 64511,
+      "exit_code": 0,
+      "passed": true,
+      "checks": 6,
+      "passed_checks": 6,
+      "failed_checks": [],
+      "elapsed_seconds": 7.04
+    },
+    {
+      "case": "w3",
+      "port": 64512,
+      "exit_code": 0,
+      "passed": true,
+      "checks": 6,
+      "passed_checks": 6,
+      "failed_checks": [],
+      "elapsed_seconds": 6.52
+    },
+    {
+      "case": "w4",
+      "port": 64513,
+      "exit_code": 0,
+      "passed": true,
+      "checks": 6,
+      "passed_checks": 6,
+      "failed_checks": [],
+      "elapsed_seconds": 6.28
+    },
+    {
+      "case": "w5",
+      "port": 64514,
+      "exit_code": 0,
+      "passed": true,
+      "checks": 6,
+      "passed_checks": 6,
+      "failed_checks": [],
+      "elapsed_seconds": 6.5
+    },
+    {
+      "case": "e1",
+      "port": 64515,
+      "exit_code": 0,
+      "passed": true,
+      "checks": 5,
+      "passed_checks": 5,
+      "failed_checks": [],
+      "elapsed_seconds": 6.49
+    },
+    {
+      "case": "e2",
+      "port": 64516,
+      "exit_code": 0,
+      "passed": true,
+      "checks": 5,
+      "passed_checks": 5,
+      "failed_checks": [],
+      "elapsed_seconds": 5.5
+    },
+    {
+      "case": "e3",
+      "port": 64517,
+      "exit_code": 0,
+      "passed": true,
+      "checks": 5,
+      "passed_checks": 5,
+      "failed_checks": [],
+      "elapsed_seconds": 4.76
+    },
+    {
+      "case": "e4",
+      "port": 64518,
+      "exit_code": 0,
+      "passed": true,
+      "checks": 5,
+      "passed_checks": 5,
+      "failed_checks": [],
+      "elapsed_seconds": 5.04
+    },
+    {
+      "case": "e5",
+      "port": 64519,
+      "exit_code": 0,
+      "passed": true,
+      "checks": 5,
+      "passed_checks": 5,
+      "failed_checks": [],
+      "elapsed_seconds": 5.24
+    },
+    {
+      "case": "r1",
+      "port": 64520,
+      "exit_code": 0,
+      "passed": true,
+      "checks": 3,
+      "passed_checks": 3,
+      "failed_checks": [],
+      "elapsed_seconds": 4.9
+    },
+    {
+      "case": "r2",
+      "port": 64521,
+      "exit_code": 0,
+      "passed": true,
+      "checks": 3,
+      "passed_checks": 3,
+      "failed_checks": [],
+      "elapsed_seconds": 4.64
+    },
+    {
+      "case": "r3",
+      "port": 64522,
+      "exit_code": 0,
+      "passed": true,
+      "checks": 3,
+      "passed_checks": 3,
+      "failed_checks": [],
+      "elapsed_seconds": 4.32
+    },
+    {
+      "case": "reset",
+      "port": 64523,
+      "exit_code": 0,
+      "passed": true,
+      "checks": 3,
+      "passed_checks": 3,
+      "failed_checks": [],
+      "elapsed_seconds": 5.13
+    },
+    {
+      "case": "negative",
+      "port": 64524,
+      "exit_code": 0,
+      "passed": true,
+      "checks": 7,
+      "passed_checks": 7,
+      "failed_checks": [],
+      "elapsed_seconds": 4.23
+    },
+    {
+      "case": "passive",
+      "port": 64525,
+      "exit_code": 0,
+      "passed": true,
+      "checks": 4,
+      "passed_checks": 4,
+      "failed_checks": [],
+      "elapsed_seconds": 4.55
+    },
+    {
+      "case": "isolation",
+      "port": 64526,
+      "exit_code": 0,
+      "passed": true,
+      "checks": 3,
+      "passed_checks": 3,
+      "failed_checks": [],
+      "elapsed_seconds": 4.85
+    }
+  ],
+  "case_count": 27,
+  "checks": 150,
+  "passed_checks": 146,
+  "passed_all": false,
+  "limitations": [
+    "R cooldown anchor and bleed cadence remain historically unproven",
+    "Other Content was not globally frozen; Darius component hashes and engine bundle pinned"
+  ]
+}

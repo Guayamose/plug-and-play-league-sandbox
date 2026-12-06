@@ -1,0 +1,96 @@
+{
+  "source": "https://ddragon.leagueoflegends.com/cdn/4.20.1/data/en_US/item.json",
+  "version": "4.20.1",
+  "data": {
+    "3157": {
+      "name": "Zhonya's Hourglass",
+      "description": "<stats>+120 Ability Power<br>+50 Armor  </stats><br><br><active>UNIQUE Active - Stasis:</active> Champion becomes invulnerable and untargetable for 2.5 seconds, but is unable to move, attack, cast spells, or use items during this time (90 second cooldown).",
+      "colloq": ";zhg;zonyas",
+      "plaintext": "Activate to become invincible but unable to take actions",
+      "from": [
+        "3191",
+        "1058"
+      ],
+      "into": [],
+      "image": {
+        "full": "3157.png",
+        "sprite": "item1.png",
+        "group": "item",
+        "x": 384,
+        "y": 144,
+        "w": 48,
+        "h": 48
+      },
+      "gold": {
+        "base": 500,
+        "purchasable": true,
+        "total": 3300,
+        "sell": 2310
+      },
+      "tags": [
+        "Armor",
+        "SpellDamage",
+        "Active"
+      ],
+      "maps": {
+        "10": false
+      },
+      "stats": {
+        "FlatArmorMod": 50.0,
+        "FlatMagicDamageMod": 120.0
+      },
+      "effect": {
+        "Effect2Amount": "2.5",
+        "Effect3Amount": "90"
+      },
+      "depth": 3
+    },
+    "3190": {
+      "name": "Locket of the Iron Solari",
+      "description": "<stats>+400 Health<br>+20 Magic Resistance<br>+10% Cooldown Reduction</stats><br><br><active>UNIQUE Active:</active> Grants a shield to nearby allies for 5 seconds that absorbs up to 50 (+10 per level) damage (60 second cooldown).<br><aura>UNIQUE Aura - Legion:</aura> Grants nearby allies +20 Magic Resist and +75% Base Health Regen.<br><br><i>(Unique Auras with the same name don't stack.)",
+      "colloq": ";",
+      "plaintext": "Activate to shield nearby allies from damage",
+      "from": [
+        "3105",
+        "3067"
+      ],
+      "into": [],
+      "image": {
+        "full": "3190.png",
+        "sprite": "item1.png",
+        "group": "item",
+        "x": 336,
+        "y": 240,
+        "w": 48,
+        "h": 48
+      },
+      "gold": {
+        "base": 50,
+        "purchasable": true,
+        "total": 2800,
+        "sell": 1960
+      },
+      "tags": [
+        "Health",
+        "SpellBlock",
+        "HealthRegen",
+        "CooldownReduction",
+        "Active",
+        "Aura"
+      ],
+      "stats": {
+        "FlatHPPoolMod": 400.0,
+        "FlatSpellBlockMod": 20.0
+      },
+      "effect": {
+        "Effect1Amount": "20",
+        "Effect2Amount": "0.75",
+        "Effect3Amount": "5",
+        "Effect4Amount": "50",
+        "Effect5Amount": "10",
+        "Effect6Amount": "60"
+      },
+      "depth": 3
+    }
+  }
+}

@@ -1,0 +1,34 @@
+[
+  {
+    "file": "3190-client.ini",
+    "sha256": "8118c913f61643062ae29b7d3da0b7a4184857cc356f8c761c85382f72218687"
+  },
+  {
+    "file": "IronStylus-client.ini",
+    "sha256": "0ab18af8482c979c7d6fed3a31f61ae2d368ee7144fc3cfae7f42b1ddbfbc3d7"
+  },
+  {
+    "file": "provenance.json",
+    "sha256": "c8ef15a9d1898e39b5d23d4343f3b3af5af960a0364eb709427fd124f44921be"
+  },
+  {
+    "file": "riot-item-4.20.1-original.json",
+    "sha256": "676c7ec03d389de78f40f8a769804b59636e5245386ce200da5310e72ae259c1"
+  },
+  {
+    "file": "riot-items-4.20.1-selected.json",
+    "sha256": "e88fa70a4f342d3dcbb50b0661be9131fa29da114ae4a18e135f11d4e524bf29"
+  },
+  {
+    "file": "ZhonyasHourglass-client.ini",
+    "sha256": "e7d495daf976837b80b023b62914ce999b6f55ba4c13642a2b2698f031d32924"
+  },
+  {
+    "file": "ZhonyasHourglass-client.lua",
+    "sha256": "cebada4d2e02532e8849dab63e1e605b92b3b1253e695b91e7b26df9f974aa2a"
+  },
+  {
+    "file": "ZhonyasRingShield-client.lua",
+    "sha256": "bf1ecd5d572417fe50bf1160e617eaa835f1f64cd71c9c9bf60d00ba3b703ba6"
+  }
+]

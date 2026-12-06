@@ -18,18 +18,17 @@ namespace LeagueSandbox.GameServer.Packets.PacketHandlers
 
         public override bool HandlePacket(int userId, SwapItemsRequest req)
         {
-            if (req.Source > 6 || req.Destination > 6)
+            if (req == null || req.Source >= 6 || req.Destination >= 6)
             {
                 return false;
             }
 
-            var champion = _playerManager.GetPeerInfo(userId).Champion;
+            var champion = _playerManager.GetPeerInfo(userId)?.Champion;
+            if (champion == null) return false;
 
             // "Holy shit this needs refactoring" - Mythic, April 13th 2016
-            champion.Inventory.SwapItems(req.Source, req.Destination);
+            if (!champion.Inventory.TrySwapItems(req.Source, req.Destination, champion)) return false;
             _game.PacketNotifier.NotifySwapItemAns(champion, req.Source, req.Destination);
-            champion.SwapSpells((byte)(req.Source + Shop.ITEM_ACTIVE_OFFSET),
-                (byte)(req.Destination + Shop.ITEM_ACTIVE_OFFSET));
             return true;
         }
     }

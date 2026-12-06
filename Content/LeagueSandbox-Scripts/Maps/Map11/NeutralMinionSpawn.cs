@@ -1,4 +1,4 @@
-﻿using GameServerCore.Enums;
+using GameServerCore.Enums;
 using GameServerLib.GameObjects;
 using LeagueSandbox.GameServer.GameObjects;
 using System.Collections.Generic;
@@ -64,7 +64,7 @@ namespace MapScripts.Map11
             var dragon = CreateJungleCamp(new Vector3(9866.14846f, 60.0f, 4414.01403f), 6, TeamId.TEAM_UNKNOWN, "Dragon", 143.5f * 1000, revealEvent: 43, spawnDuration: 6.5f);
             MonsterCamps.Add(dragon, new List<Monster>
             {
-                CreateJungleMonster("Dragon6.1.1", "SRU_Dragon", new Vector2(9866.14846f, 4414.01403f), new Vector3(10517.62846f, -67.0f, 5171.98403f), dragon, spawnAnimation: "spawn", aiScript: "BasicJungleMonsterAI")
+                CreateJungleMonster("Dragon6.1.1", "SRU_Dragon", new Vector2(9866.14846f, 4414.01403f), new Vector3(10517.62846f, -67.0f, 5171.98403f), dragon, spawnAnimation: "spawn", aiScript: "EpicMonsterAI420")
             });
 
             //Red Side BlueBuff
@@ -116,8 +116,8 @@ namespace MapScripts.Map11
             var baron = CreateJungleCamp(new Vector3(5007.123577f, 60.0f, 10471.445944f), 12, TeamId.TEAM_UNKNOWN, "Baron", 1191.5f * 1000, revealEvent: 42, spawnDuration: 8.5f);
             MonsterCamps.Add(baron, new List<Monster>
             {
-                CreateJungleMonster("SRU_Baron12.1.1", "SRU_Baron", new Vector2(5007.123577f, 10471.445944f), new Vector3(4736.05846f, -71.0f, 10107.98403f), baron, spawnAnimation: "spawn", aiScript: "BasicJungleMonsterAI"),
-                CreateJungleMonster("SRU_BaronSpawn12.1.2", "SRU_BaronSpawn", new Vector2(5007.123577f, 10471.445944f), new Vector3(4736.05846f, -71.0f, 10107.98403f), baron, spawnAnimation: "spawn", aiScript: "BasicJungleMonsterAI")
+                CreateJungleMonster("SRU_Baron12.1.1", "SRU_Baron", new Vector2(5007.123577f, 10471.445944f), new Vector3(4736.05846f, -71.0f, 10107.98403f), baron, spawnAnimation: "spawn", aiScript: "EpicMonsterAI420"),
+                CreateJungleMonster("SRU_BaronSpawn12.1.2", "SRU_BaronSpawn", new Vector2(5007.123577f, 10471.445944f), new Vector3(4736.05846f, -71.0f, 10107.98403f), baron, spawnAnimation: "spawn", aiScript: "EpicMonsterAI420")
             });
 
             //Blue Side Gromp
@@ -138,14 +138,14 @@ namespace MapScripts.Map11
             var dragScuttle = CreateJungleCamp(new Vector3(10500.0f, 60.0f, 5170.0f), 15, TeamId.TEAM_UNKNOWN, "LesserCamp", 147.8f * 1000, spawnDuration: 2.2f);
             MonsterCamps.Add(dragScuttle, new List<Monster>
             {
-                CreateJungleMonster("Sru_Crab15.1.1", "Sru_Crab", new Vector2(10500.0f, 5170.0f), new Vector3(9830.0f, 0.0f, 5780.0f), dragScuttle, spawnAnimation: "crab_hide")
+                CreateJungleMonster("Sru_Crab15.1.1", "Sru_Crab", new Vector2(10500.0f, 5170.0f), new Vector3(9830.0f, 0.0f, 5780.0f), dragScuttle, spawnAnimation: "crab_hide", aiScript: "RiverCrabAI420")
             });
 
             //Baron pit Scuttle Crab
             var baronScuttle = CreateJungleCamp(new Vector3(4400.0f, 60.0f, 9600.0f), 16, TeamId.TEAM_UNKNOWN, "LesserCamp", 147.8f * 1000, spawnDuration: 2.2f);
             MonsterCamps.Add(baronScuttle, new List<Monster>
             {
-                CreateJungleMonster("Sru_Crab16.1.1", "Sru_Crab", new Vector2(4400.0f, 9600.0f), new Vector3(5240.0f, 0.0f, 8950.0f), baronScuttle, spawnAnimation: "crab_hide")
+                CreateJungleMonster("Sru_Crab16.1.1", "Sru_Crab", new Vector2(4400.0f, 9600.0f), new Vector3(5240.0f, 0.0f, 8950.0f), baronScuttle, spawnAnimation: "crab_hide", aiScript: "RiverCrabAI420")
             });
         }
 

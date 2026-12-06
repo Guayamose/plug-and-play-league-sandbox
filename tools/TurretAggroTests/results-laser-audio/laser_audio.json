@@ -1,0 +1,63 @@
+{
+  "case_name": "laser_audio",
+  "checks": {
+    "laser_audio_first_application_exists": {
+      "passed": true,
+      "observed": null
+    },
+    "laser_audio_uses_single_effect_renewal": {
+      "passed": true,
+      "observed": null
+    },
+    "laser_audio_repeated_application_retains_one_instance": {
+      "passed": true,
+      "observed": null
+    },
+    "laser_audio_lives_past_original_expiry": {
+      "passed": true,
+      "observed": null
+    },
+    "laser_audio_expires_after_final_renewal": {
+      "passed": true,
+      "observed": null
+    },
+    "real_laser_attack_deals_damage": {
+      "passed": true,
+      "observed": {
+        "before": 10000,
+        "after": 9400
+      }
+    },
+    "real_laser_attack_applies_audio_repeatedly": {
+      "passed": true,
+      "observed": 120
+    },
+    "real_laser_attack_keeps_audio_singleton": {
+      "passed": true,
+      "observed": 1
+    },
+    "real_laser_audio_expires_after_target_leaves": {
+      "passed": true,
+      "observed": null
+    },
+    "real_laser_target_released": {
+      "passed": true,
+      "observed": null
+    },
+    "no_runtime_script_errors": {
+      "passed": true,
+      "observed": []
+    },
+    "complete_script_compilation": {
+      "passed": true,
+      "observed": []
+    },
+    "real_ai_scripts_loaded": {
+      "passed": true,
+      "observed": "AIScripts.TurretAI"
+    }
+  },
+  "failures": [],
+  "passed_all": true,
+  "engine_sha256": "E63ED50F5F2C75997B5ADABB9A5D2EB6A428AD1FAD29C0816511D96F8602DE72"
+}

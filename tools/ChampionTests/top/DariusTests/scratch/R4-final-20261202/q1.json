@@ -1,0 +1,54 @@
+{
+  "q_cast_cost_cd": {
+    "passed": true,
+    "observed": {
+      "accepted": true,
+      "manaSpent": 40,
+      "CurrentCooldown": 8.500008
+    }
+  },
+  "q_inner_outer_once": {
+    "passed": true,
+    "observed": {
+      "rank": 1,
+      "expected": 105,
+      "actual": [
+        {
+          "NetId": 1073743475,
+          "Damage": 105
+        },
+        {
+          "NetId": 1073743546,
+          "Damage": 157.5
+        }
+      ]
+    }
+  },
+  "q_one_bleed_each": {
+    "passed": true,
+    "observed": {
+      "inner": 1,
+      "outer": 1
+    }
+  },
+  "q_cooldown_blocks": {
+    "passed": true,
+    "observed": {
+      "State": 2,
+      "CurrentCooldown": 8.500008
+    }
+  },
+  "q_no_modern_heal": {
+    "passed": true,
+    "observed": {
+      "CurrentHealth": 9000
+    }
+  },
+  "case": "q1",
+  "no_script_runtime_errors": {
+    "passed": true,
+    "observed": []
+  },
+  "failed_checks": [],
+  "passed_all": true
+}

@@ -1,0 +1,48 @@
+{
+  "date": "2026-12-02",
+  "runtime": "R4 Release",
+  "engineSha256": "3AE91AEC584B9572AEAE43BFC5FC8DE091C05A6253AFD9CB8DC8AC012B9711AB",
+  "passedAll": true,
+  "worldCount": 2,
+  "checks": 44.0,
+  "contentIdentityPath": "C:\\Users\\Rafa Pradillo\\Documents\\Codex\\2026-11-19\\una\\work\\league-sandbox\\critical\\final-r4\\content-identity.json",
+  "contentBeforeSha256": "6d37a6afa556de611cc1544f6ce3feecbe29ae8f63a741fb2cd4948f3df34bb6",
+  "contentAfterSha256": "6d37a6afa556de611cc1544f6ce3feecbe29ae8f63a741fb2cd4948f3df34bb6",
+  "contentFileCount": 6304,
+  "wholeContentStable": true,
+  "scope": "Controlled XP and cross-kit fixtures; actual upgrade/cast handlers and world updates; not continuous match proof.",
+  "gameplayChanges": "None; root owns R4 canonical-slot fix.",
+  "cases": [
+    {
+      "scenario": "rank2",
+      "port": 64647,
+      "exitCode": 0,
+      "passed": true,
+      "checks": 19,
+      "failures": [],
+      "core": "3AE91AEC584B9572AEAE43BFC5FC8DE091C05A6253AFD9CB8DC8AC012B9711AB",
+      "harnessSha256": "DC221979E86EB875148E76E33E8F8938B2A2270A0EC4FE4179B4DFBD51160542",
+      "result": "C:\\Users\\Rafa Pradillo\\Documents\\Codex\\2026-11-19\\una\\work\\league-sandbox\\critical\\final-r4\\annie-transform\\rank2.json",
+      "resultSha256": "3E695831502918FB9342AAA59CDED4616710D208D9B2DC6A6BA8A5697A7DA2A6",
+      "log": "C:\\Users\\Rafa Pradillo\\Documents\\Codex\\2026-11-19\\una\\work\\league-sandbox\\critical\\final-r4\\annie-transform\\rank2.log",
+      "logSha256": "654BC7F8345E1A8B709845ADAD733A3328CC19D0E909297FFB64E32CB4B2BBEF",
+      "errorLineCount": 0
+    },
+    {
+      "scenario": "rank3",
+      "port": 64648,
+      "exitCode": 0,
+      "passed": true,
+      "checks": 25,
+      "failures": [],
+      "core": "3AE91AEC584B9572AEAE43BFC5FC8DE091C05A6253AFD9CB8DC8AC012B9711AB",
+      "harnessSha256": "DC221979E86EB875148E76E33E8F8938B2A2270A0EC4FE4179B4DFBD51160542",
+      "result": "C:\\Users\\Rafa Pradillo\\Documents\\Codex\\2026-11-19\\una\\work\\league-sandbox\\critical\\final-r4\\annie-transform\\rank3.json",
+      "resultSha256": "4C7D1BD0F0B23E6F8A53511961C7358A3D25827D218B120708799DC4DFC7B54D",
+      "log": "C:\\Users\\Rafa Pradillo\\Documents\\Codex\\2026-11-19\\una\\work\\league-sandbox\\critical\\final-r4\\annie-transform\\rank3.log",
+      "logSha256": "B3E99ED905A1F636ED0CF4A3B24F8D6B27A8CAAD59722BA9B3B16ADB8FA1C5A9",
+      "errorLineCount": 0
+    }
+  ],
+  "metadataNote": "Derived check count normalized from unchanged per-case reports; no simulation rerun."
+}

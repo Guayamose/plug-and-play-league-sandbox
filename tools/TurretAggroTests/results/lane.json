@@ -1,0 +1,60 @@
+{
+  "case_name": "lane",
+  "checks": {
+    "lane_acquires_enemy_minion": {
+      "passed": true,
+      "observed": null
+    },
+    "lane_attack_order_without_hit_no_aggro": {
+      "passed": true,
+      "observed": null
+    },
+    "lane_420_ignores_DAMAGE_SOURCE_SPELL": {
+      "passed": true,
+      "observed": null
+    },
+    "lane_420_ignores_DAMAGE_SOURCE_SPELLAOE": {
+      "passed": true,
+      "observed": null
+    },
+    "lane_420_ignores_DAMAGE_SOURCE_PERIODIC": {
+      "passed": true,
+      "observed": null
+    },
+    "lane_attack_harass_draws_guard": {
+      "passed": true,
+      "observed": null
+    },
+    "lane_equal_priority_keeps_first_aggressor": {
+      "passed": true,
+      "observed": null
+    },
+    "lane_harasser_range_exit_resets": {
+      "passed": true,
+      "observed": null
+    },
+    "actual_lane_attack_deals_damage": {
+      "passed": true,
+      "observed": null
+    },
+    "lane_team_untargetable_released": {
+      "passed": true,
+      "observed": null
+    },
+    "no_runtime_script_errors": {
+      "passed": true,
+      "observed": []
+    },
+    "complete_script_compilation": {
+      "passed": true,
+      "observed": []
+    },
+    "real_ai_scripts_loaded": {
+      "passed": true,
+      "observed": "AIScripts.TurretAI"
+    }
+  },
+  "failures": [],
+  "passed_all": true,
+  "engine_sha256": "E63ED50F5F2C75997B5ADABB9A5D2EB6A428AD1FAD29C0816511D96F8602DE72"
+}

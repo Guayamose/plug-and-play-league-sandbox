@@ -1,56 +1,42 @@
+// Adapted from LeagueSandbox Annie scripts (Jorge 74f9720). Values: Riot Data Dragon 4.20.1.
 using GameServerCore.Enums;
-using LeagueSandbox.GameServer.GameObjects.StatsNS;
-using LeagueSandbox.GameServer.API;
-using static LeagueSandbox.GameServer.API.ApiFunctionManager;
 using GameServerCore.Scripting.CSharp;
+using LeagueSandbox.GameServer.API;
 using LeagueSandbox.GameServer.Scripting.CSharp;
-using LeagueSandbox.GameServer.GameObjects.AttackableUnits;
 using LeagueSandbox.GameServer.GameObjects;
-using LeagueSandbox.GameServer.GameObjects.SpellNS;
+using LeagueSandbox.GameServer.GameObjects.AttackableUnits;
 using LeagueSandbox.GameServer.GameObjects.AttackableUnits.AI;
-
+using LeagueSandbox.GameServer.GameObjects.SpellNS;
+using LeagueSandbox.GameServer.GameObjects.StatsNS;
+using GameServerLib.GameObjects.AttackableUnits;
 namespace Buffs
 {
     internal class MoltenShield : IBuffGameScript
     {
-        public BuffScriptMetaData BuffMetaData { get; set; } = new BuffScriptMetaData
-        {
-            BuffType = BuffType.COMBAT_ENCHANCER
-        };
-
-        public StatsModifier StatsModifier { get; private set; } = new StatsModifier();
-
+        public BuffScriptMetaData BuffMetaData { get; } = new BuffScriptMetaData
+        { BuffType = BuffType.COMBAT_ENCHANCER, BuffAddType = BuffAddType.REPLACE_EXISTING };
+        public StatsModifier StatsModifier { get; } = new StatsModifier();
+        private Spell _spell;
+        private AttackableUnit _unit;
+        private float _baseDamage;
         public void OnActivate(AttackableUnit unit, Buff buff, Spell ownerSpell)
         {
-            float bonus = 10f + (10f * ownerSpell.CastInfo.Owner.Stats.Level);
-            
-            StatsModifier.Armor.FlatBonus += bonus;
-            StatsModifier.MagicResist.FlatBonus += bonus;
+            _spell = ownerSpell; _unit = unit;
+            _baseDamage = 10 + 10 * ownerSpell.CastInfo.SpellLevel;
+            StatsModifier.Armor.FlatBonus = _baseDamage;
+            StatsModifier.MagicResist.FlatBonus = _baseDamage;
             unit.AddStatModifier(StatsModifier);
-
-            // TODO: Use OnPreDamage instead.
-            ApiEventManager.OnBeingHit.AddListener(this, unit, OnBeingHit, false);
+            ApiEventManager.OnTakeDamage.AddListener(this, unit, Hit, false);
         }
-
-        public void OnBeingHit(AttackableUnit owner, AttackableUnit attacker)
+        private void Hit(DamageData data)
         {
-            if (!(attacker is BaseTurret) && owner is ObjAIBase obj)
-            {
-                float ap = obj.Stats.AbilityPower.Total * 0.2f;
-                float damage = ap + 10f + (obj.Spells[2].CastInfo.SpellLevel * 10f);
-
-                attacker.TakeDamage(obj, damage, DamageType.DAMAGE_TYPE_MAGICAL, DamageSource.DAMAGE_SOURCE_ATTACK, false);
-                AddParticleTarget(obj, null, "global_armor_pos_buf", attacker);
-            }
+            if (!data.IsAutoAttack || data.DamageSource != DamageSource.DAMAGE_SOURCE_ATTACK
+                || data.Attacker == null || data.Attacker is BaseTurret || data.Attacker.Team == _unit.Team
+                || data.Attacker.IsDead) return;
+            data.Attacker.TakeDamage(_spell.CastInfo.Owner, _baseDamage + .2f * _spell.CastInfo.Owner.Stats.AbilityPower.Total,
+                DamageType.DAMAGE_TYPE_MAGICAL, DamageSource.DAMAGE_SOURCE_REACTIVE, false, _spell);
         }
-
         public void OnDeactivate(AttackableUnit unit, Buff buff, Spell ownerSpell)
-        {
-            ApiEventManager.OnBeingHit.RemoveListener(this);
-        }
-
-        public void OnUpdate(float diff)
-        {
-        }
+        { ApiEventManager.RemoveAllListenersForOwner(this); }
     }
 }

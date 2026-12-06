@@ -1,0 +1,75 @@
+{
+  "passed_all": false,
+  "checks": {
+    "w_accepted": {
+      "passed": true,
+      "observed": {
+        "State": 2
+      }
+    },
+    "w_self_40_ally20": {
+      "passed": true,
+      "observed": {
+        "self": 0.39999998,
+        "ally": 0.20000005
+      }
+    },
+    "w_present_until10s": {
+      "passed": true,
+      "observed": {
+        "active": true
+      }
+    },
+    "w_expires_without_residual": {
+      "passed": true,
+      "observed": {
+        "Total": 1,
+        "baseline": 1
+      }
+    },
+    "w_rank2": {
+      "passed": true,
+      "observed": {
+        "self": 0.5,
+        "ally": 0.25,
+        "expected": 0.5
+      }
+    },
+    "w_rank3": {
+      "passed": true,
+      "observed": {
+        "self": 0.6,
+        "ally": 0.29999995,
+        "expected": 0.6
+      }
+    },
+    "w_rank4": {
+      "passed": true,
+      "observed": {
+        "self": 0.70000005,
+        "ally": 0.35000002,
+        "expected": 0.70000005
+      }
+    },
+    "w_rank5": {
+      "passed": true,
+      "observed": {
+        "self": 0.79999995,
+        "ally": 0.39999998,
+        "expected": 0.8
+      }
+    },
+    "no_script_runtime_errors": {
+      "passed": false,
+      "observed": [
+        "Script compilation error in script C:/Users/Rafa Pradillo/Desktop/lol_bots/GameServer/Content/LeagueSandbox-Scripts\\Characters\\Ezreal\\CharScriptEzreal.cs: CS1501\nNo overload for method \u0027RemoveBuff\u0027 takes 2 arguments on Line 16 pos 55 to Line 16 pos 65 ",
+        "Script compilation error in script C:/Users/Rafa Pradillo/Desktop/lol_bots/GameServer/Content/LeagueSandbox-Scripts\\Characters\\Garen\\CharScriptGaren.cs: CS0246\nThe type or namespace name \u0027Monster\u0027 could not be found (are you missing a using directive or an assembly reference?) on Line 24 pos 85 to Line 24 pos 92 ",
+        " System.NullReferenceException: Object reference not set to an instance of an object.\r\n   at LeagueSandbox.GameServer.GameObjects.SpellNS.Spell.SetSpellToggle(Boolean toggle) in C:\\Users\\Rafa Pradillo\\Desktop\\lol_bots\\GameServer\\GameServerLib\\GameObjects\\Spell\\Spell.cs:line 1663\r\n   at Spells.BloodScent.OnActivate(ObjAIBase owner, Spell spell)\r\n   at LeagueSandbox.GameServer.GameObjects.SpellNS.Spell.LoadScript() in C:\\Users\\Rafa Pradillo\\Desktop\\lol_bots\\GameServer\\GameServerLib\\GameObjects\\Spell\\Spell.cs:line 180",
+        " System.NullReferenceException: Object reference not set to an instance of an object.\r\n   at LeagueSandbox.GameServer.GameObjects.SpellNS.Spell.SetSpellToggle(Boolean toggle) in C:\\Users\\Rafa Pradillo\\Desktop\\lol_bots\\GameServer\\GameServerLib\\GameObjects\\Spell\\Spell.cs:line 1663\r\n   at Spells.BloodScent.OnActivate(ObjAIBase owner, Spell spell)\r\n   at LeagueSandbox.GameServer.GameObjects.SpellNS.Spell.LoadScript() in C:\\Users\\Rafa Pradillo\\Desktop\\lol_bots\\GameServer\\GameServerLib\\GameObjects\\Spell\\Spell.cs:line 180"
+      ]
+    }
+  },
+  "failed": [
+    "no_script_runtime_errors"
+  ]
+}

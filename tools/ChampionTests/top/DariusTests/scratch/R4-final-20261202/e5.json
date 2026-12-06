@@ -1,0 +1,40 @@
+{
+  "e_passive": {
+    "passed": true,
+    "observed": {
+      "rank": 5,
+      "PercentBonus": 0.25
+    }
+  },
+  "e_pull_and_exclusion": {
+    "passed": true,
+    "observed": {
+      "accepted": true,
+      "pulledDistance": 150,
+      "offConeMovement": 0,
+      "manaSpent": 45
+    }
+  },
+  "e_no_damage_or_bleed": {
+    "passed": true,
+    "observed": {
+      "damage": 0,
+      "stacks": 0
+    }
+  },
+  "e_penetration_changes_damage": {
+    "passed": true,
+    "observed": {
+      "rank": 5,
+      "expected": 85.71429,
+      "actual": 85.71429
+    }
+  },
+  "case": "e5",
+  "no_script_runtime_errors": {
+    "passed": true,
+    "observed": []
+  },
+  "failed_checks": [],
+  "passed_all": true
+}

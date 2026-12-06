@@ -1,0 +1,45 @@
+{
+  "champion": "Janna",
+  "testCase": "q_ward",
+  "runtime": {
+    "GameServerLib": {
+      "path": "C:\\Users\\Rafa Pradillo\\Desktop\\lol_bots\\GameServer\\tools\\ChampionTests\\support\\JannaTests\\bin\\Release\\net6.0\\GameServerLib.dll",
+      "sha256": "E63ED50F5F2C75997B5ADABB9A5D2EB6A428AD1FAD29C0816511D96F8602DE72"
+    },
+    "GameServerCore": {
+      "path": "C:\\Users\\Rafa Pradillo\\Desktop\\lol_bots\\GameServer\\tools\\ChampionTests\\support\\JannaTests\\bin\\Release\\net6.0\\GameServerCore.dll",
+      "sha256": "E638A4F6E8DD3E1790607940506563C0BF2A4410CD527B870ACB23A7DE35DDBC"
+    },
+    "JannaTests": {
+      "path": "C:\\Users\\Rafa Pradillo\\Desktop\\lol_bots\\GameServer\\tools\\ChampionTests\\support\\JannaTests\\bin\\Release\\net6.0\\JannaTests.dll",
+      "sha256": "0EC0E78ECF0CEDD97FB71800E7A5317396EF097CBB0A8FE948914402F255DB30"
+    }
+  },
+  "passed_all": false,
+  "failures": [
+    "q_ignores_ward_and_hits_champion"
+  ],
+  "checks": {
+    "q_ward_initial_cast": {
+      "passed": true,
+      "observed": {}
+    },
+    "q_ward_release": {
+      "passed": true,
+      "observed": {}
+    },
+    "q_ignores_ward_and_hits_champion": {
+      "passed": false,
+      "observed": {
+        "wardBefore": 3,
+        "wardAfter": 3,
+        "championDamage": 95,
+        "IsAirborne": false
+      }
+    },
+    "no_script_runtime_errors": {
+      "passed": true,
+      "observed": []
+    }
+  }
+}

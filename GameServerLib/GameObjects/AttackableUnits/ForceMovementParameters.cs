@@ -10,7 +10,7 @@ namespace LeagueSandbox.GameServer.GameObjects.AttackableUnits
         /// </summary>
         public StatusFlags SetStatus { get; set; } = StatusFlags.CanAttack | StatusFlags.CanCast | StatusFlags.CanMove;
         /// <summary>
-        /// Amount of time passed since the unit started dashing.
+        /// Amount of simulated time passed since the unit started dashing, in milliseconds.
         /// </summary>
         public float ElapsedTime { get; set; }
         /// <summary>
@@ -47,8 +47,13 @@ namespace LeagueSandbox.GameServer.GameObjects.AttackableUnits
         /// </summary>
         public float FollowBackDistance { get; set; }
         /// <summary>
-        /// Maximum amount of time to follow the FollowNetID.
+        /// Maximum amount of time to follow the FollowNetID, in seconds.
+        /// Zero or a negative sentinel means no time limit. Packet fields use seconds too.
         /// </summary>
         public float FollowTravelTime { get; set; }
+        /// <summary>Stop on the first terrain collision instead of passing over walls.</summary>
+        public bool StopOnTerrainCollision { get; set; }
+        /// <summary>Stop when the collision manager reports another blocking unit.</summary>
+        public bool StopOnUnitCollision { get; set; }
     }
 }

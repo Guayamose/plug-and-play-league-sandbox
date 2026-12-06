@@ -1,0 +1,22 @@
+{
+  "champion": "Malphite",
+  "testCase": "negative_unlearned",
+  "requestedCase": "negative_unlearned",
+  "rank": 1,
+  "ultimateRank": 1,
+  "passed_all": true,
+  "failures": [],
+  "checks": {
+    "negative_unlearned": {
+      "passed": true,
+      "observed": {
+        "accepted": false,
+        "cost": 0
+      }
+    },
+    "no_script_runtime_errors": {
+      "passed": true,
+      "observed": []
+    }
+  }
+}

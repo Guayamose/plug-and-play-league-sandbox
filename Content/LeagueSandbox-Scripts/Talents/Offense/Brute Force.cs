@@ -1,6 +1,7 @@
 ﻿using GameServerCore.Scripting.CSharp;
 using LeagueSandbox.GameServer.GameObjects.AttackableUnits.AI;
 using LeagueSandbox.GameServer.GameObjects.StatsNS;
+using LeagueSandbox.GameServer.API;
 
 namespace Talents
 {
@@ -10,9 +11,14 @@ namespace Talents
         {
             var attackPerLevel = new StatsModifier();
             float[] statPerRank = new[] { 0.22f, 0.39f, 0.55f };
-            attackPerLevel.AttackDamagePerLevel.FlatBonus = statPerRank[rank - 1];
-
+            attackPerLevel.AttackDamage.FlatBonus = statPerRank[rank - 1] * owner.Stats.Level;
             owner.AddStatModifier(attackPerLevel);
+            ApiEventManager.OnLevelUp.AddListener(this, owner, _ =>
+            {
+                owner.RemoveStatModifier(attackPerLevel);
+                attackPerLevel.AttackDamage.FlatBonus = statPerRank[rank - 1] * owner.Stats.Level;
+                owner.AddStatModifier(attackPerLevel);
+            });
         }
     }
 }

@@ -1,0 +1,37 @@
+{
+  "passed_all": true,
+  "failures": [],
+  "checks": {
+    "e_tower_rejected_without_cost": {
+      "passed": true,
+      "observed": {
+        "mana": 10000
+      }
+    },
+    "r_tower_unaffected": {
+      "passed": true,
+      "observed": {
+        "CurrentHealth": 10000,
+        "moving": false
+      }
+    },
+    "tower_attack_no_challenge_or_Q_bonus": {
+      "passed": true,
+      "observed": {
+        "raw": 120,
+        "towerDamage": 90.225586,
+        "mark": false
+      }
+    },
+    "tower_attack_does_not_consume_Q": {
+      "passed": true,
+      "observed": {
+        "combo": true
+      }
+    },
+    "no_script_runtime_errors": {
+      "passed": true,
+      "observed": []
+    }
+  }
+}

@@ -5,6 +5,8 @@ using LeagueSandbox.GameServer.GameObjects.SpellNS;
 using LeagueSandbox.GameServer.GameObjects.StatsNS;
 using GameServerCore.Scripting.CSharp;
 using LeagueSandbox.GameServer.Scripting.CSharp;
+using LeagueSandbox.GameServer.API;
+using GameServerLib.GameObjects.AttackableUnits;
 
 namespace Buffs
 {
@@ -25,6 +27,17 @@ namespace Buffs
             StatsModifier.Armor.BaseBonus = -10;
             StatsModifier.MagicResist.BaseBonus = -10;
             unit.AddStatModifier(StatsModifier);
+            ApiEventManager.OnPreDealDamage.AddListener(this, unit, ReduceOutgoingDamage);
+        }
+
+        private void ReduceOutgoingDamage(DamageData damage)
+        {
+            if (damage.DamageType != DamageType.DAMAGE_TYPE_TRUE) damage.Damage *= 0.6f;
+        }
+
+        public void OnDeactivate(AttackableUnit unit, Buff buff, Spell ownerSpell)
+        {
+            ApiEventManager.OnPreDealDamage.RemoveListener(this);
         }
     }
 }

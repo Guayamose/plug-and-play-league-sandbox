@@ -1,0 +1,44 @@
+{
+  "champion": "Malphite",
+  "testCase": "r_ownerdeath",
+  "requestedCase": "r_ownerdeath",
+  "rank": 1,
+  "ultimateRank": 1,
+  "passed_all": true,
+  "failures": [],
+  "checks": {
+    "r_ownerdeath_cast": {
+      "passed": true,
+      "observed": {}
+    },
+    "r_dash_active_before_death": {
+      "passed": true,
+      "observed": {
+        "dashing": true,
+        "immune": true,
+        "elapsed": 150,
+        "distance": 200.25
+      }
+    },
+    "r_death_cleans_dash_and_immunity": {
+      "passed": true,
+      "observed": {
+        "IsDead": true,
+        "dashing": false,
+        "immune": false
+      }
+    },
+    "r_death_prevents_landing_damage": {
+      "passed": true,
+      "observed": {
+        "damage": 0,
+        "splash": 0,
+        "IsAirborne": false
+      }
+    },
+    "no_script_runtime_errors": {
+      "passed": true,
+      "observed": []
+    }
+  }
+}

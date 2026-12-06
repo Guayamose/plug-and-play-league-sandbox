@@ -1,0 +1,1839 @@
+{
+  "date": "2026-11-19",
+  "conclusion": "Se identificaron mejoras reutilizables y se ejecutaron escenarios parciales; ninguna partida completa 5v5 ni base completa fiel a 4.20 fue validada.",
+  "sandbox_forks": {
+    "source": "Statically inspected code; no behavioral correctness or license clearance is implied.",
+    "baseline_commit": "b37c75483abf66048af7c914e7fab700efaa5e21",
+    "jorge": {
+      "url": "https://github.com/jorge990125/LeagueServer",
+      "sha": "74f9720dd1873385ecf3cf56cfaedad516b180f7",
+      "last_commit": "2024-07-05",
+      "dotnet": "6.0",
+      "primary_classes": 242,
+      "champions_with_all_primary_classes": 55,
+      "note": "Static name match only. Sion Q and R use pre-rework abilities; ProcessKill has no callers found. Shop and skill point defects persist.",
+      "build": {
+        "mode": "Release, SDK 6.0.428",
+        "success": true,
+        "errors": 0,
+        "warnings": 447
+      },
+      "gameplay_probe": {
+        "passed": 14,
+        "total": 14,
+        "scenario": "One Ezreal on map 11; mana, cooldown, spawn and motion; direct game ticks, no graphical client",
+        "result": "jorge-probe/result.json"
+      },
+      "spell_comparison": {
+        "scenario": "Two champions 200 units apart, 5 seconds, direct fixed 50ms ticks; skill levels injected manually",
+        "garen_r_original_final_health": 536.012,
+        "garen_r_jorge_final_health": 419.2486,
+        "ezreal_w_observed_missiles_original": 0,
+        "ezreal_w_observed_missiles_jorge": 0,
+        "caveat": "Observations apply only to these runs. No independent verification of damage formula or full 4.20 fidelity.",
+        "details": "spell-compare/result-{original,jorge}-{garen-r,ezreal-w}.json"
+      },
+      "source_specific_warnings": [
+        "Code implements old Sion Q Cryptic Gaze and R Cannibalism, contrary to Riot 4.20 Data Dragon.",
+        "ChampionDeathHandler.ProcessKill found only as definition; Champion.Die still contains TODO for assists.",
+        "Shop code lacks location check; LevelUpSpell subtracts skill point before base validation.",
+        "Repository root has no LICENSE file; GameServerLib/LICENSE identifies GPL version 3 or later. The upstream GameServer declares AGPL; do not infer legal reuse rights from a single file."
+      ],
+      "champions_with_any_primary_classes": 70,
+      "runtime_results": {
+        "feature_probe": "jorge-probe/result.json",
+        "full_log": "jorge-probe/run.log",
+        "build_log": "fork-jorge-build.log",
+        "garen_original": "spell-compare/result-original-garen-r.json",
+        "garen_jorge": "spell-compare/result-jorge-garen-r.json",
+        "ezreal_original": "spell-compare/result-original-ezreal-w.json",
+        "ezreal_jorge": "spell-compare/result-jorge-ezreal-w.json",
+        "test_source": "spell-compare/Program.cs",
+        "runner": "spell-compare/run.ps1",
+        "caveats": "La habilidad se subió manualmente; el cálculo se observó después de cinco segundos; no se verificó progresión, desempeño completo, daño exacto histórico ni 5v5."
+      }
+    },
+    "mlx": {
+      "url": "https://github.com/MLXProjects/LSGameServer",
+      "sha": "5fda44339fc7d68651ee449a2d07318df74307a6",
+      "last_commit": "2022-07-30",
+      "dotnet": "6.0",
+      "primary_classes": 51,
+      "champions_with_all_primary_classes": 4,
+      "note": "No increase in the same static coverage index against original."
+    },
+    "cabeca": {
+      "url": "https://github.com/cabeca1143/GameServer",
+      "sha": "8e6406ffa2889d1e383cc4b05f57f3e89a7d1b82",
+      "last_commit": "2024-12-04",
+      "dotnet": "8.0",
+      "primary_classes": 51,
+      "champions_with_all_primary_classes": 4,
+      "note": "New unverified assistance code; absent LeaguePackets and content submodules; no tests in snapshot."
+    },
+    "spells": {
+      "url": "https://github.com/xxx3456789/my-spells-testing",
+      "sha": "0f0a051d673b8cebbb4614ff73b1c8a4aa6adf44",
+      "last_commit": "2019-01-06",
+      "note": "Small 2019 wrapper with submodules pointing to microsoftv/GameServer and microsoftv/CustomLeagueContent, availability to check."
+    },
+    "lucifer": {
+      "url": "https://github.com/lucifer-G/LeagueSandbox",
+      "sha": "ef316985a62edde05e1656ef0592d8a1d09361ca",
+      "last_commit": "2026-05-31",
+      "dotnet": "10.0",
+      "primary_classes": 61,
+      "champions_with_any_primary_classes": 29,
+      "champions_with_four_primary_classes": 7,
+      "note": "Static names only. Adds Anivia QWE, Graves QWR, Syndra QWER compared to baseline. Syndra W applies area damage and slow but contains no observed grab/throw logic. Common shop, level upgrade and assist gaps persist.",
+      "syndra_original_4_20": "https://ddragon.leagueoflegends.com/cdn/4.20.1/data/en_US/champion/Syndra.json",
+      "syndra_w_source": "https://github.com/lucifer-G/LeagueSandbox/blob/ef316985a62edde05e1656ef0592d8a1d09361ca/GameServer/Content/LeagueSandbox-Scripts/Characters/Syndra/W.cs"
+    },
+    "comparison_method": "Roslyn syntax declarations in namespace Spells with ordinal case-sensitive matching, direct or indirect ISpellScript inheritance, expected primary classes from 122 baseline 4.20 data records. Cross-namespace base resolution uses simple-name fallback; runtime loading, exact historical mechanics and full champion kits are not proven. Code: type-audit/.",
+    "versions_official_source": "https://ddragon.leagueoflegends.com/cdn/4.20.1/data/en_US/champion/Sion.json",
+    "baseline": {
+      "url": "https://github.com/LeagueSandbox/GameServer",
+      "sha": "b37c75483abf66048af7c914e7fab700efaa5e21",
+      "primary_slots_matched": 51,
+      "champions_with_any": 28,
+      "champions_with_four": 4,
+      "full_kits_verified": 0
+    },
+    "coverage_files": {
+      "original": "exact-coverage-fork-0.json",
+      "jorge": "exact-coverage-fork-1.json",
+      "mlx": "exact-coverage-fork-2.json",
+      "cabeca": "exact-coverage-fork-3.json",
+      "lucifer": "exact-coverage-fork-4.json",
+      "tool": "type-audit/"
+    },
+    "other_access": {
+      "old_wrapper_note": "2019 wrapper points to microsoftv/GameServer and microsoftv/CustomLeagueContent; both returned 404 through accessible GitHub API; private/deleted/renamed not distinguished.",
+      "mlx_note": "GameServerLib, GameServerCore, and Content/LeagueSandbox-Scripts Git trees are identical to the baseline.",
+      "cabeca_note": "Some unverified assist-handling code added but ProcessKill not found called in normal source; dependency submodules removed."
+    }
+  },
+  "chronobreak_content": {
+    "title": "Chronobreak: auditoría de contenido, versión y carga",
+    "date": "2026-11-19",
+    "revision": "6dcac298fb641547f69d4a9d8c5160165484e7a2",
+    "repository": "https://github.com/Shadoukita/Chronobreak",
+    "baseline": "LeagueSandbox/GameServer b37c75483abf66048af7c914e7fab700efaa5e21; LeagueSandbox-Default a81a28558ea0aa4c543ae819f7ad3c4911a8bfe8",
+    "research_scope": "Inspección estática del código y los datos; comparación del registro real exportado tras inicializar Game por el equipo. Coincidencias no prueban efecto, fidelidad, partida ni completitud.",
+    "source_and_loading": {
+      "target_framework": "net8.0",
+      "default_content_path": "Content/GameClient",
+      "default_assemblies_in_order": [
+        "ScriptsCore",
+        "CBProject-Converted",
+        "Chronobreak-Scripts"
+      ],
+      "script_resolution": "Spells.<nombre exacto> en tipos cargados; las clases heredadas funcionan y el último ensamblado prevalece si hay duplicados. El motor busca <nombre>.bb.lua como alternativa y, si no existe, usa un script por defecto vacío.",
+      "default_lua_building_block_files": 0,
+      "evidence": [
+        "https://github.com/Shadoukita/Chronobreak/blob/6dcac298fb641547f69d4a9d8c5160165484e7a2/GameServerConsole/Settings/GameInfo.json.template#L16",
+        "https://github.com/Shadoukita/Chronobreak/blob/6dcac298fb641547f69d4a9d8c5160165484e7a2/GameServerLib/Scripting/CSharp/CSharpScriptEngine.cs#L22",
+        "https://github.com/Shadoukita/Chronobreak/blob/6dcac298fb641547f69d4a9d8c5160165484e7a2/GameServerLib/GameObjects/Spell/Spell.cs#L1062",
+        "https://github.com/Shadoukita/Chronobreak/blob/6dcac298fb641547f69d4a9d8c5160165484e7a2/GameServerLib/Scripting/Lua/LuaScriptEngine.cs#L658",
+        "https://github.com/Shadoukita/Chronobreak/blob/6dcac298fb641547f69d4a9d8c5160165484e7a2/Content/CBProject-Converted/CBProject-Converted.csproj"
+      ]
+    },
+    "champion_inventory": {
+      "sample": "122 campeones base y sus 488 nombres de habilidades principales 4.20 del inventario original; las formas alternativas no cuentan como campeones adicionales.",
+      "registered_exact_primary_types": 332,
+      "baseline_source_exact_primary_types": 51,
+      "champions_with_four_registered_primary_types": 79,
+      "baseline_champions_with_four_source_primary_types": 4,
+      "champions_by_matched_primary_types": {
+        "4": 79,
+        "3": 4,
+        "2": 1,
+        "1": 2,
+        "0": 36
+      },
+      "types_from_converted": 328,
+      "types_from_chronobreak_scripts": 4,
+      "charscripts_registered_by_exact_name": 91,
+      "registry_vs_source_differences": 0,
+      "constructor_and_type_checks": "El registro exportado confirma nombre exacto, ISpellScript, clase no abstracta y constructor público sin parámetros, pero no ejecuta cada habilidad.",
+      "missing_character_ini": [
+        "Aatrox",
+        "MasterYi",
+        "Rengar",
+        "Skarner",
+        "Teemo"
+      ],
+      "four_classes_and_character_ini": 76,
+      "inis_present_with_different_primary_names": 0,
+      "missing_ini_impact": "El cargador busca <campeón>.ini; si no lo encuentra devuelve null y AttackableUnit usa CharData por defecto. MasterYi, Skarner y Teemo figuran entre los 79 por coincidencia de clases pese a carecer de ese archivo en Content/GameClient.",
+      "detail_json": "chronobreak-coverage.json",
+      "registry_comparison_json": "chronobreak-registry-comparison.json",
+      "full_runtime_registry_json": "chronobreak-probe/registry.json",
+      "evidence": [
+        "https://github.com/Shadoukita/Chronobreak/blob/6dcac298fb641547f69d4a9d8c5160165484e7a2/GameServerLib/Content/ContentManager.cs#L398",
+        "https://github.com/Shadoukita/Chronobreak/blob/6dcac298fb641547f69d4a9d8c5160165484e7a2/GameServerLib/GameObjects/AttackableUnit/AttackableUnit.cs#L166"
+      ]
+    },
+    "sample_findings": [
+      {
+        "subject": "Annie Q",
+        "finding": "La clase contiene lógica de daño, consumo de la pasiva y reembolso, pero las bases 85/125/165/205/245 del script difieren de 80/115/150/185/220 en el INI 4.20 incluido. El resultado de combate y la referencia histórica independiente necesitan pruebas.",
+        "evidence": [
+          "https://github.com/Shadoukita/Chronobreak/blob/6dcac298fb641547f69d4a9d8c5160165484e7a2/Content/CBProject-Converted/Spells/Disintegrate.cs#L12",
+          "https://github.com/Shadoukita/Chronobreak/blob/6dcac298fb641547f69d4a9d8c5160165484e7a2/Content/GameClient/DATA/Characters/Annie/Spells/Disintegrate.ini#L51"
+        ]
+      },
+      {
+        "subject": "Annie pasiva y R",
+        "finding": "Hay código de acumulación Pyromania, aturdimiento, Tibbers y su quemadura. SpawnPet acepta healthBonus y damageBonus pero los ignora en esa ruta; el buff separado también modifica estadísticas, por lo que el resultado final debe probarse.",
+        "evidence": [
+          "https://github.com/Shadoukita/Chronobreak/blob/6dcac298fb641547f69d4a9d8c5160165484e7a2/Content/CBProject-Converted/Characters/Annie/Scripts/CharScriptAnnie.cs#L10",
+          "https://github.com/Shadoukita/Chronobreak/blob/6dcac298fb641547f69d4a9d8c5160165484e7a2/Content/CBProject-Converted/Spells/InfernalGuardian.cs#L34",
+          "https://github.com/Shadoukita/Chronobreak/blob/6dcac298fb641547f69d4a9d8c5160165484e7a2/GameServerLib/Scripting/Lua/Functions/Functions.BBB.cs#L18",
+          "https://github.com/Shadoukita/Chronobreak/blob/6dcac298fb641547f69d4a9d8c5160165484e7a2/Content/CBProject-Converted/Spells/InfernalGuardianBurning.cs#L56"
+        ]
+      },
+      {
+        "subject": "Akali W",
+        "finding": "El script convertido añade buff de invisibilidad y éste llama SetStealthed; es una mejora estructural sobre la copia original, pero visión, duración y fidelidad requieren ejecución.",
+        "evidence": [
+          "https://github.com/Shadoukita/Chronobreak/blob/6dcac298fb641547f69d4a9d8c5160165484e7a2/Content/CBProject-Converted/Spells/AkaliSmokeBomb.cs#L72",
+          "https://github.com/Shadoukita/Chronobreak/blob/6dcac298fb641547f69d4a9d8c5160165484e7a2/Content/CBProject-Converted/Spells/AkaliSBStealth.cs#L19"
+        ]
+      },
+      {
+        "subject": "Ezreal W",
+        "finding": "Hay clases para el lanzamiento y proyectil, con daño y buff en el impacto; se deben probar conexiones, valores y efectos.",
+        "evidence": [
+          "https://github.com/Shadoukita/Chronobreak/blob/6dcac298fb641547f69d4a9d8c5160165484e7a2/Content/CBProject-Converted/Spells/EzrealEssenceFlux.cs#L15",
+          "https://github.com/Shadoukita/Chronobreak/blob/6dcac298fb641547f69d4a9d8c5160165484e7a2/Content/CBProject-Converted/Spells/EzrealEssenceFluxMissile.cs#L15"
+        ]
+      },
+      {
+        "subject": "Ahri y Taric",
+        "finding": "Hay clases asociadas a las cuatro habilidades principales, con lógica de hechizo y efectos de encanto/aturdimiento en ejemplos E. La presencia de esas clases no certifica el kit.",
+        "evidence": [
+          "https://github.com/Shadoukita/Chronobreak/blob/6dcac298fb641547f69d4a9d8c5160165484e7a2/Content/CBProject-Converted/Spells/AhriSeduce.cs#L11",
+          "https://github.com/Shadoukita/Chronobreak/blob/6dcac298fb641547f69d4a9d8c5160165484e7a2/Content/CBProject-Converted/Spells/Dazzle.cs#L15"
+        ]
+      },
+      {
+        "subject": "Sion",
+        "finding": "Los datos esperan SionQ/SionW/SionE/SionR y SionPassive, pero el CharScript convertido es FeelNoPain y aparecen los hechizos antiguos CrypticGaze, DeathsCaress, Enrage y Cannibalism. El registro no encuentra los cuatro nombres principales esperados.",
+        "evidence": [
+          "https://github.com/Shadoukita/Chronobreak/blob/6dcac298fb641547f69d4a9d8c5160165484e7a2/Content/GameClient/DATA/Characters/Sion/Sion.ini#L70",
+          "https://github.com/Shadoukita/Chronobreak/blob/6dcac298fb641547f69d4a9d8c5160165484e7a2/Content/GameClient/DATA/Characters/Sion/Sion.ini#L81",
+          "https://github.com/Shadoukita/Chronobreak/blob/6dcac298fb641547f69d4a9d8c5160165484e7a2/Content/CBProject-Converted/Characters/Sion/Scripts/CharScriptSion.cs#L14"
+        ]
+      },
+      {
+        "subject": "Velkoz E",
+        "finding": "Hay una clase principal registrada, pero TargetExecute solo llama al método base vacío y la finalización observada genera efectos visuales y un mensaje de chat. No se ve daño ni control en esa clase; comportamiento completo no probado.",
+        "evidence": [
+          "https://github.com/Shadoukita/Chronobreak/blob/6dcac298fb641547f69d4a9d8c5160165484e7a2/Content/Chronobreak-Scripts/Characters/Velkoz/Spells/E/VelkozE.cs#L16",
+          "https://github.com/Shadoukita/Chronobreak/blob/6dcac298fb641547f69d4a9d8c5160165484e7a2/GameServerLib/Scripting/CSharp/Converted/CSpellScript.cs#L57"
+        ]
+      },
+      {
+        "subject": "Azir, Kalista, Yasuo",
+        "finding": "El registro encuentra Azir W, ninguna clase principal de Kalista y ninguna clase principal de Yasuo. Existen archivos .lua y datos de estos campeones, pero no archivos .bb.lua en la ruta de contenido predeterminada.",
+        "evidence": [
+          "https://github.com/Shadoukita/Chronobreak/blob/6dcac298fb641547f69d4a9d8c5160165484e7a2/Content/Chronobreak-Scripts/Characters/Azir/Spells/AzirW.cs#L9",
+          "https://github.com/Shadoukita/Chronobreak/blob/6dcac298fb641547f69d4a9d8c5160165484e7a2/GameServerLib/Scripting/Lua/LuaScriptEngine.cs#L658"
+        ]
+      }
+    ],
+    "shared_systems": {
+      "flash": {
+        "script_cooldown_without_old_mastery_seconds": 265,
+        "data_cooldown_seconds": 300,
+        "status": "Discrepancia observada en código; motor usa AdjustCooldown. Validar mediante ejecución y referencia histórica.",
+        "evidence": [
+          "https://github.com/Shadoukita/Chronobreak/blob/6dcac298fb641547f69d4a9d8c5160165484e7a2/Content/CBProject-Converted/Spells/SummonerFlash.cs#L44",
+          "https://github.com/Shadoukita/Chronobreak/blob/6dcac298fb641547f69d4a9d8c5160165484e7a2/Content/GameClient/DATA/Spells/SummonerFlash.ini#L23",
+          "https://github.com/Shadoukita/Chronobreak/blob/6dcac298fb641547f69d4a9d8c5160165484e7a2/GameServerLib/GameObjects/Spell/Spell.cs#L718"
+        ]
+      },
+      "smite": {
+        "script_cooldown_seconds": 70,
+        "data_cooldown_seconds": 90,
+        "status": "Discrepancia observada en código; validar mediante ejecución y referencia histórica.",
+        "evidence": [
+          "https://github.com/Shadoukita/Chronobreak/blob/6dcac298fb641547f69d4a9d8c5160165484e7a2/Content/CBProject-Converted/Spells/SummonerSmite.cs#L25",
+          "https://github.com/Shadoukita/Chronobreak/blob/6dcac298fb641547f69d4a9d8c5160165484e7a2/Content/GameClient/DATA/Spells/SummonerSmite.ini#L19"
+        ]
+      },
+      "masteries": {
+        "baseline_numeric_ids": 116,
+        "converted_numeric_files": 94,
+        "id_overlap": 0,
+        "default_4_20_configuration_ids": 16,
+        "default_ids_with_matching_script": 0,
+        "status": "Comparación exacta de IDs numéricos en el contenido inspeccionado. No se encontró script para los 16 IDs de la plantilla; el cargador usa TalentScript vacío si falta la clase.",
+        "evidence": [
+          "https://github.com/Shadoukita/Chronobreak/blob/6dcac298fb641547f69d4a9d8c5160165484e7a2/GameServerLib/Inventories/Talent/Talent.cs#L29",
+          "https://github.com/Shadoukita/Chronobreak/blob/6dcac298fb641547f69d4a9d8c5160165484e7a2/GameServerLib/Scripting/CSharp/Scripts/Core/TalentScript.cs#L10",
+          "https://github.com/Shadoukita/Chronobreak/blob/6dcac298fb641547f69d4a9d8c5160165484e7a2/Content/CBProject-Converted/Talents/411.cs#L3"
+        ]
+      },
+      "item_scripts": {
+        "converted_numeric_files": 101,
+        "files_with_matching_ItemID_class": 89,
+        "matching_classes_with_baseline_item_data": 86,
+        "status": "Correspondencia de IDs y clases, no confirmación de 86 objetos funcionales; los scripts activos pueden estar separados.",
+        "evidence": [
+          "https://github.com/Shadoukita/Chronobreak/blob/6dcac298fb641547f69d4a9d8c5160165484e7a2/GameServerLib/Inventories/Inventory/ItemInventory.cs#L132",
+          "https://github.com/Shadoukita/Chronobreak/blob/6dcac298fb641547f69d4a9d8c5160165484e7a2/Content/CBProject-Converted/Items/3031.cs#L3",
+          "https://github.com/Shadoukita/Chronobreak/blob/6dcac298fb641547f69d4a9d8c5160165484e7a2/Content/CBProject-Converted/Spells/InfinityEdge.cs#L3"
+        ]
+      }
+    },
+    "license_sources": [
+      {
+        "path": "LICENSE",
+        "label": "GNU AGPL v3",
+        "url": "https://github.com/Shadoukita/Chronobreak/blob/6dcac298fb641547f69d4a9d8c5160165484e7a2/LICENSE"
+      },
+      {
+        "path": "GameServerLib/LICENSE",
+        "label": "GNU GPL v3 text",
+        "url": "https://github.com/Shadoukita/Chronobreak/blob/6dcac298fb641547f69d4a9d8c5160165484e7a2/GameServerLib/LICENSE"
+      },
+      {
+        "path": "README.md",
+        "label": "Declara licencia AGPL-3.0 para el repositorio",
+        "url": "https://github.com/Shadoukita/Chronobreak/blob/6dcac298fb641547f69d4a9d8c5160165484e7a2/README.md#L38"
+      }
+    ],
+    "reuse_caveat": "El código convertido y los datos del cliente son contenidos distintos; comprobar su procedencia y condiciones específicas antes de reutilizarlos o distribuirlos. No se ha hecho una conclusión jurídica."
+  },
+  "chronobreak_core": {
+    "repository": "https://github.com/Shadoukita/Chronobreak",
+    "commit": "6dcac298fb641547f69d4a9d8c5160165484e7a2",
+    "scope": "Revisión estática del código para contrastar mecánicas comunes con LeagueSandbox; no se ha ejecutado por esta auditoría ni se declara fidelidad a 4.20.",
+    "findings": [
+      {
+        "area": "tienda",
+        "status": "mejora estática; falta validar modos, radio y temporización",
+        "detail": "Compra, venta y deshacer exigen ShopEnabled; Champion lo calcula como InPool o ShopForceEnabled. SpawnPoint actualiza InPool para campeones aliados en radio de regeneración a intervalos configurables; valor predeterminado de intervalo 1 segundo.",
+        "evidence": [
+          "GameServerLib/Packets/PacketHandlers/HandleItem.cs:11",
+          "GameServerLib/GameObjects/AttackableUnit/AI/Champion.cs:50",
+          "GameServerLib/GameObjects/AttackableUnit/Buildings/SpawnPoint.cs:28",
+          "GameServerLib/Content/GlobalData/SpawnPointVariables.cs:24"
+        ]
+      },
+      {
+        "area": "mejora de habilidades",
+        "status": "mejora estática; requiere prueba funcional",
+        "detail": "Champion.LevelUpSpell invoca primero base.LevelUpSpell y solo gasta punto si recibe un hechizo no nulo, evitando la pérdida de punto ante un rechazo en esa ruta.",
+        "evidence": [
+          "GameServerLib/GameObjects/AttackableUnit/AI/Champion.cs:184",
+          "GameServerLib/GameObjects/AttackableUnit/AI/ObjAIBase.cs:662"
+        ]
+      },
+      {
+        "area": "asistencias y recompensas de campeón",
+        "status": "implementación sustancial disponible; comportamiento y fidelidad no probados",
+        "detail": "Hay registros de asistencias, cálculo y distribución de oro y experiencia, evento y estadísticas; el código deja pendiente el límite de bonificación por asistencia.",
+        "evidence": [
+          "GameServerLib/Managers/ChampionDeathManager.cs:66",
+          "GameServerLib/Managers/ChampionDeathManager.cs:94",
+          "GameServerLib/Managers/ChampionDeathManager.cs:155",
+          "GameServerLib/GameObjects/AttackableUnit/AI/ObjAIBase.cs:1629"
+        ]
+      },
+      {
+        "area": "oro de torres",
+        "status": "posible defecto compartido, constatado solo mediante inspección estática",
+        "detail": "El listado de campeones cercanos se usa como divisor antes de excluir campeones del equipo de la torre. Si incluye defensores, los atacantes recibirían menos oro local; requiere prueba y contraste de las reglas del parche.",
+        "evidence": [
+          "GameServerLib/GameObjects/AttackableUnit/AI/LaneTurret.cs:92"
+        ]
+      },
+      {
+        "area": "maná y enfriamientos",
+        "status": "código para ambos; no verificado en este motor",
+        "detail": "El coste calculado consulta EnableManaCosts, y el lanzamiento lo usa al comprobar y descontar. El cálculo de enfriamiento y transición de estado consultan EnableCooldowns. La plantilla desactiva ambos por defecto.",
+        "evidence": [
+          "GameServerLib/GameObjects/Spell/Spell.cs:91",
+          "GameServerLib/GameObjects/Spell/Spell.cs:123",
+          "GameServerLib/GameObjects/Spell/Spell.cs:374",
+          "GameServerLib/GameObjects/Spell/Spell.cs:513",
+          "GameServerConsole/Settings/GameInfo.json.template:25"
+        ]
+      },
+      {
+        "area": "impactos y canalizaciones",
+        "status": "arquitectura diferente con callbacks y carga; sin validar kits concretos",
+        "detail": "ApplyEffects llama Script.OnSpellHit/TargetExecute y publica eventos. La petición C2S_SpellChargeUpdateReq actualiza SpellChargePosition cuando existe ChannelSpell; no demuestra que la carga y cancelación completas funcionen para todos los campeones.",
+        "evidence": [
+          "GameServerLib/GameObjects/Spell/Spell.cs:966",
+          "GameServerLib/Packets/PacketHandlers/HandleSpells.cs:47"
+        ]
+      },
+      {
+        "area": "visión y sigilo",
+        "status": "lógica de visión presente con un posible defecto de sigilo pendiente de prueba",
+        "detail": "VisionService.UnitHasVisionOn identifica Stealthed, pero el caso general por distancia y obstáculos puede devolver true sin revisar ese indicador. Un proveedor de visión ordinario podría revelar a un enemigo invisible; verificar en ejecución con un objetivo y una región que revela sigilo.",
+        "evidence": [
+          "GameServerLib/Services/VisionService.cs:94",
+          "GameServerLib/Services/VisionService.cs:101",
+          "GameServerLib/Services/VisionService.cs:144",
+          "GameServerLib/GameObjects/AttackableUnit/AttackableUnit.cs:104"
+        ]
+      },
+      {
+        "area": "arbustos",
+        "status": "implementación parcial aparente; no validada",
+        "detail": "IsVisible(Vector2) conserva un TODO de arbustos. En cambio CastRay sí contiene reglas sobre celdas de hierba. No debe concluirse que el soporte de arbustos esté completamente ausente.",
+        "evidence": [
+          "GameServerLib/Content/Navigation/NavigationGrid.cs:541",
+          "GameServerLib/Content/Navigation/NavigationGrid.cs:672"
+        ]
+      },
+      {
+        "area": "súbditos, jungla y final de partida",
+        "status": "se hallan rutas y datos, sin prueba de funcionamiento integral",
+        "detail": "El mapa 11 proporciona LevelScript.lua y clases de modo clásico; programa oleadas, llama a InitializeNeutralMinionInfo al comenzar y HandleDestroyedObject invoca ceremonia para nexo. Los errores de Lua se capturan y la ruta requiere comprobarse con contenido cargado y partida en marcha.",
+        "evidence": [
+          "GameServerLib/Handlers/MapHandler.cs:89",
+          "GameServerLib/Handlers/MapHandler.cs:118",
+          "GameServerLib/Scripting/Lua/Scripts/Core/LuaLevelScript.cs:21",
+          "GameServerLib/Scripting/Lua/Scripts/Core/LuaLevelScript.cs:63",
+          "Content/Chronobreak-Scripts/Maps/Map11/GameModes/CLASSIC.cs:24",
+          "Content/GameClient/LEVELS/map11/Scripts/LevelScript.lua:16",
+          "Content/GameClient/LEVELS/map11/Scripts/LevelScript.lua:877"
+        ]
+      },
+      {
+        "area": "interfaz para aprendizaje por refuerzo",
+        "status": "adaptación requerida; interfaz pública de stepping no encontrada",
+        "detail": "El constructor Game(Config, ushort) inicializa contenido y red. Game.Start carga mapa/jugadores y entra en bucle bloqueante; Game.Update es privado estático y Time.Update interno. Las propiedades de estado y gestores son mayoritariamente estáticos; la puesta en marcha normal requiere jugador conectado. Un experimento con reflexión o un adaptador propio podría controlar el reloj, pero no está demostrado.",
+        "evidence": [
+          "GameServerLib/Game.cs:27",
+          "GameServerLib/Game.cs:95",
+          "GameServerLib/Game.cs:117",
+          "GameServerLib/Game.cs:133",
+          "GameServerLib/Game.cs:179",
+          "GameServerLib/Time.cs:48",
+          "GameServerLib/Handlers/StateHandler.cs:70"
+        ]
+      },
+      {
+        "area": "determinismo y aislamiento",
+        "status": "riesgo confirmado por estructuras de código; no medido dinámicamente",
+        "detail": "El bucle emplea Stopwatch y espera de red, Game y varios gestores guardan estado estático, hay Random.Shared y generadores Random sin semilla proporcionada, y salida/pausa usan temporizadores de sistema. Es razonable aislar procesos y modificar el control de tiempo y semillas antes de asegurar reproducibilidad.",
+        "evidence": [
+          "GameServerLib/Game.cs:29",
+          "GameServerLib/Game.cs:133",
+          "GameServerLib/Time.cs:5",
+          "GameServerLib/GameObjects/Spell/Spell.cs:478",
+          "GameServerLib/API/ApiFunctionManager.cs:29",
+          "GameServerLib/Handlers/StateHandler.cs:155",
+          "GameServerLib/Packets/PacketHandlers/HandleUnpauseReq.cs:20"
+        ]
+      },
+      {
+        "area": "índice Lua y visibilidad de errores",
+        "status": "defecto estructural potencial; colisiones reales en datos; efecto funcional no probado",
+        "detail": "El cargador indexa Lua por basename minúsculo y sobrescribe colisiones; la plantilla silencia avisos al activar SUPRESS_SCRIPT_NOT_FOUND_LOGS. En las ocho raíces del cargador para mapa 11 se contaron 8.384 archivos .lua/.preload, 35 nombres repetidos y 16 grupos con hashes diferentes. BraumQ/W/E aparecen en rutas Deprecated y actuales con contenido diferente. Antes de afirmar un fallo concreto hay que confirmar si el motor realmente usa el Lua afectado, pues una clase C# puede tener prioridad.",
+        "evidence": [
+          "GameServerLib/Scripting/Lua/LuaScriptEngine.cs:51",
+          "GameServerLib/Scripting/Lua/LuaScriptEngine.cs:496",
+          "GameServerConsole/Settings/GameInfo.json.template:23",
+          "Content/GameClient/DATA/Characters/Braum/Spells/Deprecated/BraumQ.lua",
+          "Content/GameClient/DATA/Characters/Braum/Spells/BraumQ.lua",
+          "GameServerLib/GameObjects/Spell/Spell.cs:1069"
+        ]
+      },
+      {
+        "area": "scripts y excepciones",
+        "status": "riesgo de falsos positivos al evaluar funcionamiento",
+        "detail": "El código intenta resolver clases C#, luego scripts Lua compatibles y finalmente un SpellScript vacío. Los callbacks de hechizo se ejecutan dentro de manejadores TryCatch que registran errores y pueden permitir que el proceso continúe. Por ello compilar y arrancar no demuestra cobertura funcional; registrar tipo de script y examinar errores por habilidad.",
+        "evidence": [
+          "GameServerLib/GameObjects/Spell/Spell.cs:1069",
+          "GameServerLib/GameObjects/Spell/Spell.cs:1181",
+          "GameServerLib/Scripting/Lua/Scripts/Core/LuaLevelScript.cs:30"
+        ]
+      },
+      {
+        "area": "compilación reproducible",
+        "status": "observación del repositorio",
+        "detail": "Hay binarios y directorios bin/obj versionados, incluidos DLL/EXE. Para verificar el código fuente deben regenerarse ensamblados, registrar versión y no confiar en artefactos preexistentes; la propia construcción puede modificar los archivos rastreados del clon de investigación.",
+        "evidence": [
+          "GameServerConsole/bin/Debug/net8.0/GameServerConsole.dll",
+          "GameServerLib/obj/Release/net8.0/GameServerLib.AssemblyInfo.cs",
+          "GameServerConsole/GameServerConsole.csproj:5"
+        ]
+      }
+    ],
+    "overall": "Chronobreak aporta mejoras compartidas concretas y contenido potencial, pero conserva fallos y puntos no demostrados; no hay evidencia de que solucione automáticamente todas las reglas de la partida ni disponga de soporte RL determinista y sin cliente. Comparar con pruebas equivalentes antes de decidir una migración."
+  },
+  "alternative_engines": {
+    "scope": "Alternativas de servidores publicos de League of Legends; inspeccion de codigo y documentacion, sin compilacion, ni ejecucion, ni pruebas con cliente.",
+    "evaluated_on": "2026-11-19",
+    "projects": [
+      {
+        "name": "BrokenWings / Children of the Grave",
+        "repository": "https://gitgud.io/skelsoft/brokenwings",
+        "revision": "ea2c203afb329360c8ea81b084aab55fca6b48af",
+        "revision_date": "2026-06-19",
+        "game_version": "1.0.0.126, temporada 1; ciertos scripts son de 1.0.0.131",
+        "lineage": "El propio README lo describe como descendiente de LeagueSandbox y Chronobreak, con adaptacion de protocolos a 1.0.0.126; no es un linaje independiente.",
+        "runtime_dependencies": ".NET 10; usa paquetes C# y motor Lua; el cliente 1.0.0.126 se distribuye por separado. Una sesion headless automatizada requiere adaptar el servidor.",
+        "coverage_evidence": [
+          "cotg_docs/Doc-Readme.md afirma 75 campeones jugables y tres mapas, con excepciones; es autoevaluacion, no validacion independiente.",
+          "cotg_docs/Champion_list.md clasifica 48 nombres como working, 26 con problemas menores, ocho con fallos, dos con dodge pendiente y siete posteriores que requieren modding; las categorias son declaraciones del proyecto, no pruebas del presente analisis.",
+          "La implementacion de impacto de W de Ezreal en Content/AvLua-Converted/Characters/Ezreal/EzrealEssenceFluxMissile.cs:14-39 incluye dano, modificacion de velocidad de ataque aliada y debuff de velocidad de ataque enemiga. No se verifico en ejecucion."
+        ],
+        "shared_rule_evidence": [
+          "Compra: Packets/SiphoningStrike/PacketHandlers/SiphoningStrike/Handle_C2S_BuyItemReq.cs:12 consulta ShopEnabled; AI_Hero.cs:72-74 y SpawnPoint.cs:62-63 conectan el estado de fuente a la disponibilidad de tienda.",
+          "Asistencias: Managers/ChampionDeathManager.cs:102-118 recopila marcadores y llama al reparto de recompensas; :163-197 implementa oro y experiencia, con TODO en algunas formulas.",
+          "Mejoras: GameObjects/AttackableUnits/AI/AI_Hero.cs:340-354 descuenta el punto despues de la llamada base si esta tiene exito.",
+          "Impactos: GameObjects/Spell/Spell.cs:1218-1246 invoca Script.OnSpellHit y publica el evento de impacto. Su presencia no acredita la correccion de todos los hechizos."
+        ],
+        "integration_limits": [
+          "Game.cs:192-260 usa Stopwatch, bucle de red y metodo Update privado estatico; StateHandler.cs:72-75 exige al menos un jugador conectado al forzar inicio. No hay API publica de step/reset acreditada en este codigo.",
+          "API/ApiFunctionManager.cs:30 crea RNG estatico sin semilla proporcionada en esa linea; no se ha demostrado reproducibilidad ni aislamiento de episodios.",
+          "GameInfo.json.template:18,36-42 selecciona mapa 4 por defecto, 30 ciclos por segundo y manacostes, enfriamientos y subditos activados. El mapa 1 es la Grieta de la version 2011."
+        ],
+        "provenance": "El README declara que la genealogia incluye scripts originales del cliente antiguo extraidos y convertidos y relata filtraciones. La etiqueta AGPL-3.0 no demuestra por si sola los derechos sobre todos los materiales; verificar procedencia y condiciones con los titulares si se pretende reutilizar o distribuir.",
+        "verdict": "Candidato fuerte para validar un laboratorio de temporada 1, con ejemplos de codigo de reglas comunes mas desarrollado. No acredita completitud ni compatibilidad con el League 4.20 o actual."
+      },
+      {
+        "name": "Elyotna/IntWars",
+        "repository": "https://github.com/Elyotna/IntWars",
+        "revision": "42ac75549f9837022a532c7d8c30a067209fdd38",
+        "revision_date": "2015-01-12",
+        "game_version": "Protocolo definido Version 4.20.0.315 [PUBLIC] en gamed/include/Game.h:36; esto no prueba fidelidad de las reglas.",
+        "runtime_dependencies": "C++11, CMake, enlace Lua/enet/raf; gamed/src/main.cpp:38-43 y Champion.cpp:18 dependen de archivos RAF del cliente.",
+        "coverage_evidence": [
+          "17 directorios de campeones y 40 archivos Lua en lua/champions, incluidos archivos Passive; la presencia de un archivo no prueba funcionalidad ni completitud.",
+          "lua/champions/Teemo/W.lua incluye buff temporal de velocidad y lua/champions/Kassadin/R.lua contiene teletransporte, por lo que pueden servir como referencias parciales; hay que comprobar efectos y valores de 4.20.",
+          "Ezreal tiene Q/W/E/R/Passive.lua pero W.lua:12-13 contiene applyEffects vacio y Passive.lua solo callbacks vacios o de depuracion. No se identifica como campeon completo."
+        ],
+        "integration_limits": [
+          "Las habilidades usan el contrato Lua y bindings de C++ del proyecto, no el contrato C# actual de LeagueSandbox. Requieren traduccion o adaptador y ensayos funcionales.",
+          "El proyecto original se autodescribe como inacabado; Game.cpp usa bucle en tiempo real y no se identifico interfaz de entrenamiento con reset/step."
+        ],
+        "verdict": "Fuente secundaria de ideas o trozos de logica para 4.20; el inventario inspeccionado no demuestra un entorno mas completo que el servidor 2022."
+      },
+      {
+        "name": "Skinz3/Legends",
+        "repository": "https://github.com/Skinz3/Legends",
+        "revision": "10f853c3b06da6ffeb47a8b2f64bfbd2e3034d83",
+        "revision_date": "2021-09-30",
+        "game_version": "4.20, segun README y DatabaseSynchronizer/Program.cs:30-34",
+        "runtime_dependencies": ".NET Framework 4.6 en Legends.csproj, proyecto Visual Studio, datos RAF del cliente 4.20 y sincronizacion de base de datos.",
+        "coverage_evidence": [
+          "Sources/Legends/Legends.csproj:60 en adelante enumera muchos archivos de campeones bajo bin/Debug/Scripts, pero ninguno de esos archivos esta incluido en el arbol Git de la revision inspeccionada; no se puede tratar la lista como scripts disponibles.",
+          "World/Entities/Buildings/Turret.cs:21, World/Entities/AI/AIMinion.cs:73 y AITurret.cs:98 contienen NotImplementedException en las rutas indicadas; JungleManager.cs:20 marca spawn de grupos pendiente.",
+          "DatabaseSynchronizer/Program.cs:34, 52, 67 busca una ruta local de cliente y sincroniza los datos; esto no demuestra que el checkout tenga todos los recursos para una partida."
+        ],
+        "verdict": "Prototipo incompleto en la revision revisada; no hay evidencia de que sea mejor base para un 5v5 completo o un entorno RL."
+      },
+      {
+        "name": "mjssw/Pazi-s-League-of-Legends-Emulator / FoxEmu",
+        "repository": "https://github.com/mjssw/Pazi-s-League-of-Legends-Emulator",
+        "revision": "a083006bf9a6d19e1570cb2ac85ef3af6ffa002c",
+        "revision_date": "2015-04-16",
+        "game_version": "Protocolo Version 4.20.0.315 [PUBLIC] en src/game/Gamenode/Game.h:36; la etiqueta de protocolo no acredita fidelidad.",
+        "runtime_dependencies": "C++11/CMake/Boost; src/gamenode/main.cpp:39-43 exige filearchives del cliente.",
+        "coverage_evidence": [
+          "src/scripts/Champions solo contiene Ahri.cpp y ese archivo solo tiene cabecera de licencia; esto no excluye funcionalidad generica implementada en otras carpetas.",
+          "Game.cpp:106-126 crea un unico Ahri de prueba preconfigurado; el bucle de Game.cpp:133-191 avanza en tiempo real y gestiona red.",
+          "Handlers.cpp:646 marca pendiente validar legalidad de mejoras; no se ha acreditado juego completo 5v5."
+        ],
+        "verdict": "Fork temprano util para estudiar implementacion de red y ciertos sistemas; baja prioridad para adquirir una base de juego completa."
+      },
+      {
+        "name": "Nisalon/IntWars",
+        "repository": "https://github.com/Nisalon/IntWars",
+        "revision": "399e96a8cb28901dd9d061627fa0dc20669ec9fd",
+        "revision_date": "2012-07-19",
+        "game_version": "Anterior a 4.20; version exacta de reglas no verificada.",
+        "coverage_evidence": [
+          "El README describe un entorno de desarrollo de HeroWars; el arbol contiene 29 archivos .cpp/.h. No se revisaron todos sus mecanismos."
+        ],
+        "verdict": "Interes historico y de protocolo; no hay evidencia de superioridad para una partida completa o entrenamiento."
+      }
+    ]
+  },
+  "other_projects": {
+    "date": "2026-11-19",
+    "scope": "Inspeccion de codigo y metadatos; no se han ejecutado estos candidatos ni validado sus campeones en partidas.",
+    "candidates": [
+      {
+        "name": "LeagueOfLegendsV2",
+        "url": "https://github.com/Louisdelez/LeagueOfLegendsV2",
+        "head": "eae44f9e8cb8ac951622b6393de12ab2955f20c3",
+        "default_branch": "master",
+        "head_date_utc": "2026-04-18T16:59:36Z",
+        "evaluation": "La carpeta 4.20 incorpora una copia del servidor LeagueSandbox y no demuestra cobertura superior; de hecho el Config.cs de esa misma carpeta fija VERSION_STRING y VERSION a 7.13.192.6794. La linea 7.13 reutiliza los mismos arboles de cuatro componentes que 4.20. La linea 16.6 es un prototipo moderno con ruta de paquetes de juego incompleta y reglas simplificadas.",
+        "comparison": {
+          "baseline_repo": "https://github.com/LeagueSandbox/GameServer",
+          "baseline_commit": "b37c75483abf66048af7c914e7fab700efaa5e21",
+          "method": "Comparar los hashes SHA de blobs de git ls-tree en el servidor base con los de la API de arbol recursivo del repositorio objetivo para cada ruta equivalente.",
+          "champion_script_cs": {
+            "vendored_count": 95,
+            "identical_to_baseline": 95
+          },
+          "content_script_cs": {
+            "vendored_count": 248,
+            "identical_blob_sha_to_baseline": 244,
+            "different_blob_sha": 4,
+            "added": 0,
+            "changed": [
+              "Buffs/Yasuo/YasuoE.cs",
+              "Buffs/Yasuo/YasuoEBlock.cs",
+              "Buffs/Yasuo/YasuoQ1.cs",
+              "Buffs/Yasuo/YasuoQ2.cs"
+            ],
+            "verification": "Los 4 archivos con SHA distinto dan git diff --ignore-space-at-eol sin diferencias; los 248 coinciden bajo esa normalizacion."
+          },
+          "core_cs": {
+            "vendored_count": 157,
+            "identical_to_baseline": 157
+          },
+          "lib_cs": {
+            "vendored_count": 217,
+            "identical_to_baseline": 211,
+            "modified": 6,
+            "added": 0
+          },
+          "identical_4_20_and_7_13_tree_hashes": {
+            "GameServerLib": "5e34d0bc6d3215366e2efaa638b50e1d097d1eb7",
+            "GameServerCore": "2103b74e63a9057ffbd0ba2ece86b9ea533eb5d0",
+            "LeaguePackets": "768519f9b6312b06b9a36869bb1790bf862de00f",
+            "LeagueSandbox-Scripts": "de5ace41348ad4149cbf054c3e07260cbb5b99a3"
+          }
+        },
+        "sources": [
+          "https://github.com/Louisdelez/LeagueOfLegendsV2/blob/eae44f9e8cb8ac951622b6393de12ab2955f20c3/README.md",
+          "https://github.com/Louisdelez/LeagueOfLegendsV2/blob/eae44f9e8cb8ac951622b6393de12ab2955f20c3/7.13/README.md",
+          "https://github.com/Louisdelez/LeagueOfLegendsV2/blob/eae44f9e8cb8ac951622b6393de12ab2955f20c3/4.20/GameServer/GameServerLib/Config.cs#L29",
+          "https://github.com/Louisdelez/LeagueOfLegendsV2/blob/eae44f9e8cb8ac951622b6393de12ab2955f20c3/16.6/server/src/LoLServer.Core/Game/Spells/SpellManager.cs#L33"
+        ],
+        "example": "La funcion CastSpell aplica una ruta generica de dano a objetivo enemigo; la W de Lux se registra como dato de escudo pero el metodo no aplica el escudo. Ignite se declara simplificado como dano instantaneo. Resultado de lectura estatica."
+      },
+      {
+        "name": "League of Legends Mac Client Decompilation",
+        "url": "https://git.riotzed.lol/RiotZed/lol-decomp-mac",
+        "public_progress": "https://riotzed.lol/progress/",
+        "head": "14a9caf453c4f52116c632360a140e2b7ca86208",
+        "head_date_utc": "2026-11-09T23:09:20Z",
+        "target": "Cliente Mac 4.17.0.244",
+        "evaluation": "Su README y web declaran 67377 funciones recompiladas con coincidencia de instrucciones, pero no aseguran enlazado natural completo ni ejecucion ni jugabilidad. Es investigacion sobre el cliente, no prueba de un servidor de juego completo.",
+        "availability": "Git ls-remote y clon superficial con sparse checkout accesibles. La interfaz web del repositorio dio 403 al navegador de fuentes.",
+        "license": "El README del proyecto declara que aun no tiene licencia ni acuerdo de contribuciones. Ademas indica que incluye artefactos originales y SDK de terceros con limites propios.",
+        "build_limits": "Su README requiere host Linux x86-64, AVX-512 para el compilador registrado, 52 GiB para algunas fases, Git LFS y compiladores Apple antiguos fijados.",
+        "sources": [
+          "https://riotzed.lol/progress/",
+          "https://git.riotzed.lol/RiotZed/lol-decomp-mac"
+        ]
+      },
+      {
+        "name": "LeagueEmulatorJS",
+        "url": "https://github.com/Karmel0x/LeagueEmulatorJS",
+        "head": "5ddbe5fd54bb489440ae496f23e86d7c8e78cbbb",
+        "head_date_utc": "2026-11-14T15:10:00Z",
+        "target": "Servidor experimental 4.20 en Node/TypeScript",
+        "evaluation": "El README refiere ausencia de flujo de juego. El codigo base de hechizos devuelve cero para coste de mana y cooldown con TODO; Ezreal Q registra un dano fijo de 100 y comenta el coste y cooldown. Estos ejemplos no son una evaluacion exhaustiva y se basan en lectura estatica.",
+        "license": "GPL-3.0",
+        "sources": [
+          "https://github.com/Karmel0x/LeagueEmulatorJS/blob/5ddbe5fd54bb489440ae496f23e86d7c8e78cbbb/README.md",
+          "https://github.com/Karmel0x/LeagueEmulatorJS/blob/5ddbe5fd54bb489440ae496f23e86d7c8e78cbbb/packages/scripting/src/base/spell.ts#L98",
+          "https://github.com/Karmel0x/LeagueEmulatorJS/blob/5ddbe5fd54bb489440ae496f23e86d7c8e78cbbb/packages/gamedata/src/data/characters/Ezreal/spells/EzrealMysticShot.ts#L19"
+        ]
+      },
+      {
+        "name": "Fefeyt/League_sandbox",
+        "url": "https://github.com/Fefeyt/League_sandbox",
+        "head": "04b5d75411625667a7460d396cac352950600efc",
+        "head_date_utc": "2026-10-26T11:05:10Z",
+        "evaluation": "Un commit por delante de b37c: cuatro archivos modificados relacionados con rutas de contenido, autoinicio de cliente, ensamblado y direccion local. No se observaron cambios en scripts de campeones en esa comparacion.",
+        "source": "https://github.com/LeagueSandbox/GameServer/compare/b37c75483abf66048af7c914e7fab700efaa5e21...Fefeyt:indev"
+      },
+      {
+        "name": "cabeca1143/GameServer",
+        "url": "https://github.com/cabeca1143/GameServer",
+        "head": "8e6406ffa2889d1e383cc4b05f57f3e89a7d1b82",
+        "head_date_utc": "2024-12-04T21:14:17Z",
+        "evaluation": "Ocho commits por delante del upstream. Introduce ChampionDeathHandler y marcadores de asistencia, pero elimina los dos submodulos y las pruebas originales. La funcionalidad y fidelidad no se han verificado.",
+        "source": "https://github.com/LeagueSandbox/GameServer/compare/b37c75483abf66048af7c914e7fab700efaa5e21...cabeca1143:indev"
+      }
+    ]
+  },
+  "rl_adapters": {
+    "fecha_investigacion": "2026-11-19",
+    "metodo": "Revisión estática de copias Git y metadatos anónimos OCI. No se instalaron dependencias, ejecutaron los adaptadores, jugaron partidas ni midió rendimiento. Las observaciones de código se distinguen de los resultados declarados por los autores.",
+    "pylol": {
+      "url": "https://github.com/MiscellaneousStuff/pylol",
+      "commit": "29482c27753eb93720e1a227547b686686f836ce",
+      "fecha_commit": "2025-02-22",
+      "licencia_declarada": "MIT",
+      "servidor_requerido": "El fork LeagueSandbox-RL-Learning; el repositorio original LeagueSandbox/GameServer de 2022 no contiene ese puente Redis.",
+      "version_objetivo": "4.20",
+      "hallazgos": [
+        {
+          "tema": "API 1v1",
+          "detalle": "El espacio de acciones de alto nivel expone solo no_op, move y spell. La transformación de observaciones produce me_unit y un único enemy_unit y utiliza índices específicos para IDs 1 y 2. El código de ejemplo teletransporta dos jugadores y la condición de término detecta la muerte de cualquiera.",
+          "fuentes": [
+            "https://github.com/MiscellaneousStuff/pylol/blob/29482c27753eb93720e1a227547b686686f836ce/pylol/lib/actions.py#L250",
+            "https://github.com/MiscellaneousStuff/pylol/blob/29482c27753eb93720e1a227547b686686f836ce/pylol/lib/features.py#L327",
+            "https://github.com/MiscellaneousStuff/pylol/blob/29482c27753eb93720e1a227547b686686f836ce/pylol/env/run_loop.py#L49",
+            "https://github.com/MiscellaneousStuff/pylol/blob/29482c27753eb93720e1a227547b686686f836ce/pylol/env/lol_env.py#L378"
+          ]
+        },
+        {
+          "tema": "Acciones de bajo y alto nivel",
+          "detalle": "El controlador de bajo nivel define player_attack, pero la lista de acciones de alto nivel no lo expone. El wrapper envía target_player_id=2 en los hechizos; el servidor antiguo ignora ese campo al invocar UserSpell con target 0, por lo que la API revisada no ofrece selección general de unidades objetivo.",
+          "fuentes": [
+            "https://github.com/MiscellaneousStuff/pylol/blob/29482c27753eb93720e1a227547b686686f836ce/pylol/lib/remote_controller.py#L186",
+            "https://github.com/MiscellaneousStuff/pylol/blob/29482c27753eb93720e1a227547b686686f836ce/pylol/lib/remote_controller.py#L215",
+            "https://github.com/MiscellaneousStuff/LeagueSandbox-RL-Learning/blob/c5289e99a951bf8b779192706a41560f1ad5b793/GameServerLib/Game.cs#L1065"
+          ]
+        },
+        {
+          "tema": "Configuración y cliente",
+          "detalle": "Permite ejecutar sin cliente gráfico. Desactiva maná, enfriamientos y súbditos por defecto, aunque esos valores son configurables. Lanza Redis y depende del servidor modificado.",
+          "fuentes": [
+            "https://github.com/MiscellaneousStuff/pylol/blob/29482c27753eb93720e1a227547b686686f836ce/pylol/env/lol_env.py#L65",
+            "https://github.com/MiscellaneousStuff/pylol/blob/29482c27753eb93720e1a227547b686686f836ce/pylol/lib/remote_controller.py#L78"
+          ]
+        },
+        {
+          "tema": "Temporización y reinicio",
+          "detalle": "Envia acciones por Redis y recibe observaciones en un bucle de servidor que avanza continuamente; no se identifica un protocolo de paso sincronizado determinista. La condición por muerte y la recompensa dependen de me_unit y enemy_unit, no de la victoria sobre el nexo. El reset del servidor solo reaparece campeones.",
+          "fuentes": [
+            "https://github.com/MiscellaneousStuff/pylol/blob/29482c27753eb93720e1a227547b686686f836ce/pylol/env/lol_env.py#L187",
+            "https://github.com/MiscellaneousStuff/pylol/blob/29482c27753eb93720e1a227547b686686f836ce/pylol/env/lol_env.py#L268",
+            "https://github.com/MiscellaneousStuff/LeagueSandbox-RL-Learning/blob/c5289e99a951bf8b779192706a41560f1ad5b793/GameServerLib/Game.cs#L1077"
+          ]
+        }
+      ],
+      "valoracion": "Útil como ejemplo histórico de puente Python y del primer bucle de entrenamiento. No es un adaptador 5v5 reutilizable directamente. La integración con la base de 2022 requiere portar y corregir código."
+    },
+    "league_sandbox_rl_fork": {
+      "url": "https://github.com/MiscellaneousStuff/LeagueSandbox-RL-Learning",
+      "commit": "c5289e99a951bf8b779192706a41560f1ad5b793",
+      "fecha_commit": "2020-12-29",
+      "licencia_declarada": "AGPL-3.0",
+      "framework": ".NET Core 3.0",
+      "dependencias": [
+        "StackExchange.Redis 2.1.58",
+        "ENetSharpLeague 1.2.1-beta"
+      ],
+      "submodulos": {
+        "Content/LeagueSandbox-Default": "9121716e04ed25afb1bcdcb4f16860dfe1d15da1",
+        "LeaguePackets": "fbfcaabb93e1f2da638def87db9d5fc2f537bf9d"
+      },
+      "hallazgos": [
+        {
+          "tema": "Interfaz",
+          "detalle": "Redis incorpora acciones y observaciones en Game.cs; crea clientes artificiales para iniciar agentes sin cliente gráfico. Acelera multiplicando delta de tiempo, mientras el bucle toma medidas de reloj real: no constituye una demostración de pasos fijos reproducibles.",
+          "fuentes": [
+            "https://github.com/MiscellaneousStuff/LeagueSandbox-RL-Learning/blob/c5289e99a951bf8b779192706a41560f1ad5b793/GameServerLib/Game.cs#L156",
+            "https://github.com/MiscellaneousStuff/LeagueSandbox-RL-Learning/blob/c5289e99a951bf8b779192706a41560f1ad5b793/GameServerLib/Game.cs#L198",
+            "https://github.com/MiscellaneousStuff/LeagueSandbox-RL-Learning/blob/c5289e99a951bf8b779192706a41560f1ad5b793/GameServerLib/Game.cs#L313",
+            "https://github.com/MiscellaneousStuff/LeagueSandbox-RL-Learning/blob/c5289e99a951bf8b779192706a41560f1ad5b793/GameServerLib/Game.cs#L1222"
+          ]
+        },
+        {
+          "tema": "Observación incorrecta",
+          "detalle": "El filtro de visibilidad está comentado; el código entrega atributos de campeones no filtrados por equipo. El campo mr se rellena con armadura. La máscara se actualiza mientras recorre todos los campeones sin restringirse al observador; la posible máscara del último campeón requiere prueba dinámica.",
+          "fuentes": [
+            "https://github.com/MiscellaneousStuff/LeagueSandbox-RL-Learning/blob/c5289e99a951bf8b779192706a41560f1ad5b793/GameServerLib/Game.cs#L762",
+            "https://github.com/MiscellaneousStuff/LeagueSandbox-RL-Learning/blob/c5289e99a951bf8b779192706a41560f1ad5b793/GameServerLib/Game.cs#L804",
+            "https://github.com/MiscellaneousStuff/LeagueSandbox-RL-Learning/blob/c5289e99a951bf8b779192706a41560f1ad5b793/GameServerLib/Game.cs#L831"
+          ]
+        },
+        {
+          "tema": "Reinicio incompleto",
+          "detalle": "La acción reset solo llama Respawn para los campeones, sin reset completo de partida. Respawn asigna CurrentMana = HealthPoints.Total; la aparente confusión HP/MP se infiere directamente del código y no se ha ejecutado una prueba.",
+          "fuentes": [
+            "https://github.com/MiscellaneousStuff/LeagueSandbox-RL-Learning/blob/c5289e99a951bf8b779192706a41560f1ad5b793/GameServerLib/Game.cs#L1077",
+            "https://github.com/MiscellaneousStuff/LeagueSandbox-RL-Learning/blob/c5289e99a951bf8b779192706a41560f1ad5b793/GameServerLib/GameObjects/AttackableUnits/AI/Champion.cs#L363"
+          ]
+        },
+        {
+          "tema": "Contenido anterior potencialmente recuperable",
+          "detalle": "La W de Ezreal de 2020 crea proyectil y contiene lógica de efecto; el motor viejo sí invoca IGameScript.ApplyEffects. En la versión de 2022 consultada esa creación está comentada y el contrato de scripts cambió. Es una referencia para portar y probar, no una habilidad validada. La pasiva del fork 2020 existe como archivo pero sus métodos están vacíos.",
+          "fuentes": [
+            "https://github.com/MiscellaneousStuff/LeagueSandbox-RL-Learning/blob/c5289e99a951bf8b779192706a41560f1ad5b793/Content/LeagueSandbox-Scripts/Champions/Ezreal/W.cs#L22",
+            "https://github.com/MiscellaneousStuff/LeagueSandbox-RL-Learning/blob/c5289e99a951bf8b779192706a41560f1ad5b793/GameServerLib/GameObjects/Spells/Spell.cs#L216",
+            "https://github.com/MiscellaneousStuff/LeagueSandbox-RL-Learning/blob/c5289e99a951bf8b779192706a41560f1ad5b793/Content/LeagueSandbox-Scripts/Champions/Ezreal/Passive.cs#L10"
+          ]
+        }
+      ],
+      "valoracion": "Referencia de código antiguo con algunas rutas de habilidades que se pueden estudiar. No reemplazar automáticamente el servidor de 2022: cambió la API, arrastra defectos de observación/reset y no se ha validado la fidelidad."
+    },
+    "lolgym": {
+      "url": "https://github.com/MiscellaneousStuff/lolgym",
+      "commit": "3f72081cfb0ab61cc1c65406dca32b39247b57ce",
+      "fecha_commit": "2021-10-16",
+      "licencia_declarada": "MIT",
+      "hallazgo": "Es un wrapper Gym de PyLoL, no un servidor adicional. La documentación llama LoLGame al entorno, pero usa dos participantes y la semántica, datos y limitaciones subyacentes de PyLoL; el nombre no acredita un 5v5 completo.",
+      "fuentes": [
+        "https://github.com/MiscellaneousStuff/lolgym/blob/3f72081cfb0ab61cc1c65406dca32b39247b57ce/README.md#L50",
+        "https://github.com/MiscellaneousStuff/lolgym/blob/3f72081cfb0ab61cc1c65406dca32b39247b57ce/lolgym/envs/lol_game.py"
+      ]
+    },
+    "riftgym": {
+      "url": "https://github.com/MiscellaneousStuff/riftgym",
+      "commit": "d583a5dfb7109db936466c2c596e6cd7f954cec2",
+      "fecha_commit": "2026-05-31",
+      "licencia_declarada": "MIT para el repositorio Python; no presupone la licencia de su servidor o imagen",
+      "version_servidor": "Brokenwings 1.0.0.126 (temporada 1), no parche 4.20",
+      "hallazgos": [
+        {
+          "tema": "Contenido publicado",
+          "detalle": "Código Python 3.11+ con Gymnasium, puente TCP con JSON, entornos de duelo, autoarranque de servidor, entrenador MaskablePPO, self-play con instantáneas y pruebas. No se han localizado en el árbol examinado los motores fastsim en Rust o Numba ni el entrenamiento 5v5 descritos en el artículo de noviembre.",
+          "fuentes": [
+            "https://github.com/MiscellaneousStuff/riftgym/blob/d583a5dfb7109db936466c2c596e6cd7f954cec2/README.md#L3",
+            "https://github.com/MiscellaneousStuff/riftgym/tree/d583a5dfb7109db936466c2c596e6cd7f954cec2/src/riftgym",
+            "https://github.com/MiscellaneousStuff/riftgym/blob/d583a5dfb7109db936466c2c596e6cd7f954cec2/src/riftgym/sb3/trainer.py"
+          ]
+        },
+        {
+          "tema": "Bucle de paso asíncrono",
+          "detalle": "El propio código documenta que las observaciones avanzan por reloj libre y que reset/step pueden devolver un frame que aún no refleja la acción enviada. La implementación de mayo no demuestra el step-mode síncrono y siembra global descritos para septiembre en el artículo. reset(seed) siembra el RNG de la política/jitter de Python, no acredita que el servidor sea determinista.",
+          "fuentes": [
+            "https://github.com/MiscellaneousStuff/riftgym/blob/d583a5dfb7109db936466c2c596e6cd7f954cec2/src/riftgym/env/lol_env.py#L7",
+            "https://github.com/MiscellaneousStuff/riftgym/blob/d583a5dfb7109db936466c2c596e6cd7f954cec2/src/riftgym/env/lol_gym.py#L150"
+          ]
+        },
+        {
+          "tema": "Alcance de entrenamiento",
+          "detalle": "La API Gym compacta tiene 13 acciones discretas y 110 valores de observación para un par me/opp. Termina el episodio cuando muere uno de los dos. El ajuste por defecto distribuye cinco pares 1v1 en un mismo servidor, ambos lados opcionales; cuatro servidores por cinco pares por dos perspectivas producen 40 muestras de entorno, no cuatro partidas 5v5 coordinadas. No se han probado aislamiento ni simultaneidad real.",
+          "fuentes": [
+            "https://github.com/MiscellaneousStuff/riftgym/blob/d583a5dfb7109db936466c2c596e6cd7f954cec2/src/riftgym/lib/encoding.py#L7",
+            "https://github.com/MiscellaneousStuff/riftgym/blob/d583a5dfb7109db936466c2c596e6cd7f954cec2/src/riftgym/env/lol_gym.py#L182",
+            "https://github.com/MiscellaneousStuff/riftgym/blob/d583a5dfb7109db936466c2c596e6cd7f954cec2/src/riftgym/env/multilane.py#L1",
+            "https://github.com/MiscellaneousStuff/riftgym/blob/d583a5dfb7109db936466c2c596e6cd7f954cec2/README.md#L55"
+          ]
+        },
+        {
+          "tema": "Súbditos y visión",
+          "detalle": "La plantilla incluida enciende maná/enfriamientos pero desactiva súbditos. El README marca entrenamiento con súbditos y API multiagente N como trabajo pendiente. El encoder Python accede al oponente suministrado sin filtrar visibilidad; no se pudo auditar el filtrado del backend inaccesible, por lo que no se concluye si existe o no fuga de información en esta versión.",
+          "fuentes": [
+            "https://github.com/MiscellaneousStuff/riftgym/blob/d583a5dfb7109db936466c2c596e6cd7f954cec2/src/riftgym/_data/GameInfo-multilane5.json#L8",
+            "https://github.com/MiscellaneousStuff/riftgym/blob/d583a5dfb7109db936466c2c596e6cd7f954cec2/README.md#L151",
+            "https://github.com/MiscellaneousStuff/riftgym/blob/d583a5dfb7109db936466c2c596e6cd7f954cec2/src/riftgym/lib/encoding.py#L105"
+          ]
+        }
+      ],
+      "valoracion": "Mejor referencia abierta encontrada para diseñar protocolo y entrenamiento local de duelos. Su servidor de temporada 1 y su código publicado de mayo no equivalen al simulador 5v5 rápido de noviembre ni a League 4.20."
+    },
+    "riftgym_servidor_imagen": {
+      "fuente_referida": "https://github.com/MiscellaneousStuff/brokenwings",
+      "estado_fuente": "La URL devuelve 404 y git ls-remote informa Repository not found sin credenciales; podría ser privado, borrado o renombrado. No puede establecerse su causa.",
+      "imagen_referida": "ghcr.io/miscellaneousstuff/brokenwings:release",
+      "imagen_disponible_publicamente": true,
+      "verificacion": "Consulta anónima HTTP de manifiestos OCI, sin descargar ni ejecutar la imagen.",
+      "digest_indice": "sha256:d526532b55ca879387290c1b47a4f5ea67f06ac782c03d5911e4d104a4ab4caf",
+      "plataformas": [
+        "linux/amd64",
+        "linux/arm64"
+      ],
+      "imagen_amd64": {
+        "digest": "sha256:46d84e0af56a8cf736f9f9eaf0a67ec0782db26daa58a5027cc80d193471a0fc",
+        "fecha_creacion": "2026-05-14T17:22:20.323802277Z",
+        "revision_fuente_etiquetada": "090a38d5d5a08636f0c1f06dd5908ef96728912a",
+        "tamano_capas_comprimidas_bytes": 129969289
+      },
+      "tags_publicos": [
+        "release",
+        "release-1040d819",
+        "release-7b23fb00d73777f4443298ab7fc389cf28b9fb4b",
+        "release-29e7b21396ce35b5f9e2e65d9d60b64e2b927397",
+        "release-090a38d5d5a08636f0c1f06dd5908ef96728912a"
+      ],
+      "limite": "Las imágenes revisadas son de abril/mayo de 2026, previas al entorno 5v5 rápido descrito en noviembre. Un artefacto binario disponible no demuestra acceso al código fuente correspondiente ni capacidades experimentales posteriores."
+    },
+    "serie_autor_2026": {
+      "url_5v5": "https://miscellaneousstuff.github.io/2026/11/13/superhuman-league-of-legends-part-4-brokenwings-5v5.html",
+      "fecha": "2026-11-13",
+      "tipo_evidencia": "Informe auto-publicado por el autor; no se reprodujo el experimento ni se verificaron independientemente los resultados.",
+      "alcance": "Servidor de temporada 1. El autor seleccionó diez héroes de 38 que superaron tres rondas sin excepciones y disponían de bot; otros 51 fueron excluidos. La estabilidad indicada no equivale a completitud de kits ni cobertura de 4.20.",
+      "hallazgos_declarados": "El autor describe un simulador fastsim Rust, 566 veces tiempo real por núcleo, ~50 veces más decisiones/segundo que su servidor y un entrenamiento con 10 héroes; especifica GH200 y distintas condiciones de benchmark. El artículo documenta cuatro fallos graves de juegos largos, incluyendo dos heredados del servidor. No son cifras de este equipo y no se encontró el código fastsim publicado en el riftgym de mayo.",
+      "inferencias": "Es una demostración metodológica y una lista de hipótesis muy relevante. Para nuestro objetivo, la disponibilidad pública y la fidelidad a otra versión del juego siguen abiertas."
+    }
+  },
+  "named_repository_follow_up": {
+    "lolgym": {
+      "revised_on": "2026-11-19",
+      "scope": "Inspección estática de código descargado; no se instalaron dependencias ni se ejecutaron partidas o entrenamientos.",
+      "projects": [
+        {
+          "name": "LoLGym original",
+          "repo": "https://github.com/MiscellaneousStuff/lolgym",
+          "commit": "3f72081cfb0ab61cc1c65406dca32b39247b57ce",
+          "commit_date": "2021-10-16",
+          "purpose": "Envoltura Python con interfaz Gym para PyLoL; el simulador subyacente es el GameServer modificado LeagueSandbox-RL-Learning.",
+          "observed": [
+            "LoLGameEnv fija n_agents=2 y por defecto Ezreal.BLUE,Ezreal.PURPLE; representa el caso 1v1, sin acreditar partidas 5v5.",
+            "step(actions) transforma acciones y delega a PyLoL; reset delega a ese entorno. La API devuelve el formato antiguo de cuatro valores, y el README indica que LoLGame no declara action_space/observation_space estándares.",
+            "El minijuego Escape1D sí declara action_space Discrete(2) y observation_space Box con un único valor: distancia al oponente.",
+            "El manejador genérico de excepción de step registra el error y devuelve observaciones None con episodios terminados; puede ocultar errores de simulación en una ejecución de entrenamiento si no se vigilan los logs.",
+            "El cliente gráfico puede omitirse con human_observer=False. PyLoL lanza el GameServer y Redis, y escribe Settings en el directorio del GameServer configurado.",
+            "El bridge antiguo soporta acciones de no_op, movimiento y habilidad en la API de alto nivel; tiene una orden de ataque en el puente de bajo nivel, pero no figura entre esas funciones registradas."
+          ],
+          "primary_sources": [
+            "https://github.com/MiscellaneousStuff/lolgym/blob/3f72081cfb0ab61cc1c65406dca32b39247b57ce/lolgym/envs/lol_game.py#L42",
+            "https://github.com/MiscellaneousStuff/lolgym/blob/3f72081cfb0ab61cc1c65406dca32b39247b57ce/lolgym/envs/lol_game.py#L72",
+            "https://github.com/MiscellaneousStuff/lolgym/blob/3f72081cfb0ab61cc1c65406dca32b39247b57ce/lolgym/envs/escape_1d.py#L62",
+            "https://github.com/MiscellaneousStuff/lolgym/blob/3f72081cfb0ab61cc1c65406dca32b39247b57ce/README.md#L95",
+            "https://github.com/MiscellaneousStuff/pylol/blob/29482c27753eb93720e1a227547b686686f836ce/pylol/lib/lol_process.py#L94",
+            "https://github.com/MiscellaneousStuff/pylol/blob/29482c27753eb93720e1a227547b686686f836ce/pylol/lib/actions.py#L250"
+          ]
+        },
+        {
+          "name": "LoLGym fork jjlee0802cu",
+          "repo": "https://github.com/jjlee0802cu/lolgym",
+          "commit": "3dc1b8f07bec7da49fd40e38fe550744da30e0c8",
+          "date": "2022-04-25",
+          "readme_selfplay_revision": "5031243750aaeca52dd4f2d310681a90554cdeda",
+          "linked_pylol_fork": "https://github.com/jjlee0802cu/pylol/tree/d2fc3bd6eed7546ed06481dfe5b1e4a0ddabe8e5",
+          "observed": [
+            "Añade un ejemplo con dos políticas PPO entrenadas adversarialmente. El escenario configura Ezreal contra Ezreal y teletransporta a ambos al centro para un duelo; no mide estrategia de una partida 5v5.",
+            "El espacio de entrenamiento es Discrete(8): cuatro movimientos, Q, W, R y espera. Las ramas programadas para E usan índices 8, 9, 10 y 11, fuera del rango seleccionable 0–7; no aparece ataque básico como acción explícita.",
+            "El ejemplo construye vectores de observación de 45 valores e implementa recompensas centradas en cambios de vida y bajas; no acredita aprendizaje de macro, objetivos ni coordinación por equipos.",
+            "El README afirma que los agentes superan bots codificados y jugadores humanos en 1v1. En el árbol examinado no se encontró un informe, métricas reproducidas ni pesos; se conserva como declaración del repositorio, no como resultado validado.",
+            "El mismo rango Discrete(8) y las ramas E 8–11 están presentes en el commit de self-play indicado expresamente por el README."
+          ],
+          "primary_sources": [
+            "https://github.com/jjlee0802cu/lolgym/blob/3dc1b8f07bec7da49fd40e38fe550744da30e0c8/README.md#L5",
+            "https://github.com/jjlee0802cu/lolgym/blob/3dc1b8f07bec7da49fd40e38fe550744da30e0c8/examples/full_game_ppo.py#L61",
+            "https://github.com/jjlee0802cu/lolgym/blob/3dc1b8f07bec7da49fd40e38fe550744da30e0c8/examples/full_game_ppo.py#L242",
+            "https://github.com/jjlee0802cu/lolgym/blob/3dc1b8f07bec7da49fd40e38fe550744da30e0c8/examples/full_game_ppo.py#L304",
+            "https://github.com/jjlee0802cu/lolgym/blob/3dc1b8f07bec7da49fd40e38fe550744da30e0c8/examples/full_game_ppo.py#L342",
+            "https://github.com/jjlee0802cu/lolgym/blob/5031243750aaeca52dd4f2d310681a90554cdeda/examples/full_game_ppo.py#L61"
+          ]
+        },
+        {
+          "name": "PyLoL y servidor RL antiguo",
+          "pylol_commit": "29482c27753eb93720e1a227547b686686f836ce",
+          "server_commit": "c5289e99a951bf8b779192706a41560f1ad5b793",
+          "observed": [
+            "LoLEnv.reset llama restart y players_reset; el método restart está vacío y la orden reset del servidor solo hace Respawn a campeones, sin restablecer todo el mundo.",
+            "En la ruta de observación se comenta el filtro IsVisibleByTeam; por inspección el agente puede recibir datos de campeones ocultos. La resistencia mágica observada se rellena con armadura en esa misma ruta.",
+            "Respawn rellena maná actual con el valor de vida máxima. Se trata de evidencia estática; el impacto en una sesión concreta no se ha ejecutado.",
+            "El procesamiento de observaciones consulta el primer controlador para cada jugador y usa el primer codificador; no queda acreditada una perspectiva individual y aislada de cada agente."
+          ],
+          "primary_sources": [
+            "https://github.com/MiscellaneousStuff/pylol/blob/29482c27753eb93720e1a227547b686686f836ce/pylol/env/lol_env.py#L425",
+            "https://github.com/MiscellaneousStuff/pylol/blob/29482c27753eb93720e1a227547b686686f836ce/pylol/lib/remote_controller.py#L294",
+            "https://github.com/MiscellaneousStuff/LeagueSandbox-RL-Learning/blob/c5289e99a951bf8b779192706a41560f1ad5b793/GameServerLib/Game.cs#L805",
+            "https://github.com/MiscellaneousStuff/LeagueSandbox-RL-Learning/blob/c5289e99a951bf8b779192706a41560f1ad5b793/GameServerLib/Game.cs#L1077",
+            "https://github.com/MiscellaneousStuff/LeagueSandbox-RL-Learning/blob/c5289e99a951bf8b779192706a41560f1ad5b793/GameServerLib/GameObjects/AttackableUnits/AI/Champion.cs#L363"
+          ]
+        }
+      ],
+      "recommendation": "Usar LoLGym y su ejemplo de self-play como referencias para diseñar y probar la interfaz de entrenamiento, la definición de acciones y recompensas. Antes de integrarlo con el servidor 2022 o sus sucesores, construir un adaptador compatible y validar observaciones por equipo, reset de mundo, legalidad y sincronización; migrar a una API Gymnasium moderna si se elige esa infraestructura. El experimento 1v1 sirve como primer hito técnico, pero no demuestra juego competitivo completo ni 5v5."
+    },
+    "tlol_rl": {
+      "project": "TLoL-RL",
+      "repository": "https://github.com/MiscellaneousStuff/tlol-rl",
+      "revision": "8b143d3bea91b379acf902f951e3f8550538573b",
+      "head_commit_date": "2023-02-12",
+      "inspection": "Inspección estática; no se instalaron ni ejecutaron bibliotecas, clientes, servidores ni cuentas.",
+      "target": "Cliente oficial de la época de la temporada 13; compatibilidad con versiones actuales no comprobada.",
+      "role": "Adaptador Gym/RL, no simulador ni servidor de League Sandbox 4.20. Lanza o utiliza el cliente de Riot, crea una partida personalizada mediante LCU y se comunica por Redis con un puente LView externo.",
+      "source_of_bridge": {
+        "repository": "https://github.com/MiscellaneousStuff/tlol-scraper",
+        "revision": "21a4c68f8f9b268b887ad6dec1e553dd1bf19d66",
+        "source": "https://github.com/MiscellaneousStuff/tlol-scraper/blob/21a4c68f8f9b268b887ad6dec1e553dd1bf19d66/README.md",
+        "details": "El repositorio público del scraper contiene proyecto C++ y describe LView como proceso externo que lee memoria del juego. La compatibilidad de su ejecutable con TLoL-RL no se ha construido ni probado. El README recomienda una cuenta separada por riesgo de detección; no valida compatibilidad con el juego o el anticheat actuales."
+      },
+      "findings": [
+        {
+          "finding": "El constructor del entorno configura cliente y puente y llama a crear una partida personalizada; el perfil Windows espera LeagueClient.exe y ConsoleApplication.exe.",
+          "evidence": [
+            "https://github.com/MiscellaneousStuff/tlol-rl/blob/8b143d3bea91b379acf902f951e3f8550538573b/tlol_rl/env/lol_env.py#L108",
+            "https://github.com/MiscellaneousStuff/tlol-rl/blob/8b143d3bea91b379acf902f951e3f8550538573b/tlol_rl/run_configs/platforms.py#L95"
+          ]
+        },
+        {
+          "finding": "El actor examinado localiza por defecto al campeón Ezreal y, como posible rival, un muñeco de entrenamiento. Extrae tiempo, nombre, equipo y posiciones; marca como disponibles acciones y hechizos sin comprobar su disponibilidad real.",
+          "evidence": [
+            "https://github.com/MiscellaneousStuff/tlol-rl/blob/8b143d3bea91b379acf902f951e3f8550538573b/tlol_rl/rpc/actor.py#L80"
+          ]
+        },
+        {
+          "finding": "La transformación de observación que recibe el agente produce solo tiempo y acciones disponibles; no incorpora las posiciones contenidas en el JSON del actor. ChampUnit está vacío y las declaraciones Gym action_space y observation_space son objetos Box de una dimensión.",
+          "evidence": [
+            "https://github.com/MiscellaneousStuff/tlol-rl/blob/8b143d3bea91b379acf902f951e3f8550538573b/tlol_rl/lib/features.py#L280",
+            "https://github.com/MiscellaneousStuff/tlol-rl/blob/8b143d3bea91b379acf902f951e3f8550538573b/tlol_rl/lib/features.py#L34",
+            "https://github.com/MiscellaneousStuff/tlol-rl/blob/8b143d3bea91b379acf902f951e3f8550538573b/tlol_rl/envs/lol_game.py#L47"
+          ]
+        },
+        {
+          "finding": "La API de acciones expone no_op, movimiento y lanzamiento de habilidades; la configuración Gym crea un solo agente. No se ha localizado un controlador completo de equipo 5v5.",
+          "evidence": [
+            "https://github.com/MiscellaneousStuff/tlol-rl/blob/8b143d3bea91b379acf902f951e3f8550538573b/tlol_rl/lib/actions.py#L247",
+            "https://github.com/MiscellaneousStuff/tlol-rl/blob/8b143d3bea91b379acf902f951e3f8550538573b/tlol_rl/envs/lol_game.py#L53"
+          ]
+        },
+        {
+          "finding": "El actor atiende reset con un cuerpo vacío; el método restart del controlador también está vacío. El método de observación fija la recompensa en cero. La ruta inspeccionada no prueba reinicio de una partida completa ni entrenamiento autónomo significativo.",
+          "evidence": [
+            "https://github.com/MiscellaneousStuff/tlol-rl/blob/8b143d3bea91b379acf902f951e3f8550538573b/tlol_rl/rpc/actor.py#L167",
+            "https://github.com/MiscellaneousStuff/tlol-rl/blob/8b143d3bea91b379acf902f951e3f8550538573b/tlol_rl/lib/remote_controller.py#L160",
+            "https://github.com/MiscellaneousStuff/tlol-rl/blob/8b143d3bea91b379acf902f951e3f8550538573b/tlol_rl/env/lol_env.py#L199"
+          ]
+        },
+        {
+          "finding": "El actor configura 8 observaciones por segundo y limita la ejecución por tiempo de juego. Es una parametrización aproximada de frecuencia, no un benchmark de latencia ni prueba de simulación acelerada.",
+          "evidence": [
+            "https://github.com/MiscellaneousStuff/tlol-rl/blob/8b143d3bea91b379acf902f951e3f8550538573b/tlol_rl/rpc/actor.py#L57"
+          ]
+        }
+      ],
+      "recommendation": "Útil para estudiar organización Gym, protocolo de acciones/observaciones y una eventual integración con Riot. Su backend concreto debe reemplazarse o adaptarse para League Sandbox; por sí mismo no completa la simulación ni aporta los kits y las reglas del parche 4.20."
+    }
+  },
+  "projectile_migration_candidates": [
+    {
+      "champion": "Caitlyn",
+      "script": "R.cs",
+      "old": "spell.AddProjectileTarget(\"CaitlynAceintheHoleMissile\", target);",
+      "newer": "//spell.AddProjectileTarget(\"CaitlynAceintheHoleMissile\", spell.CastInfo.SpellCastLaunchPosition, spell.CastInfo.Targets[0].Unit);"
+    },
+    {
+      "champion": "Ezreal",
+      "script": "W.cs",
+      "old": "spell.AddProjectile(\"EzrealEssenceFluxMissile\", owner.X, owner.Y, trueCoords.X, trueCoords.Y);",
+      "newer": "//spell.AddProjectile(\"EzrealEssenceFluxMissile\", new Vector2(spell.CastInfo.SpellCastLaunchPosition.X, spell.CastInfo.SpellCastLaunchPosition.Z), trueCoords, trueCoords, overrideCastPosition: true);"
+    },
+    {
+      "champion": "Gangplank",
+      "script": "Q.cs",
+      "old": "spell.AddProjectileTarget(\"pirate_parley_mis\", target);",
+      "newer": "//spell.AddProjectileTarget(\"pirate_parley_mis\", spell.CastInfo.SpellCastLaunchPosition, target);"
+    },
+    {
+      "champion": "Kassadin",
+      "script": "Q.cs",
+      "old": "spell.AddProjectileTarget(\"NullLance\", target, true);",
+      "newer": "//spell.AddProjectileTarget(\"NullLance\", spell.CastInfo.SpellCastLaunchPosition, spell.CastInfo.Targets[0].Unit, HitResult.HIT_Normal, true);"
+    },
+    {
+      "champion": "Lucian",
+      "script": "W.cs",
+      "old": "spell.AddProjectile(\"LucianWMissile\", owner.X, owner.Y, trueCoords.X, trueCoords.Y);",
+      "newer": "//spell.AddProjectile(\"LucianWMissile\", current, current, trueCoords);"
+    },
+    {
+      "champion": "Lulu",
+      "script": "W.cs",
+      "old": "spell.AddProjectileTarget(\"LuluWTwo\", target);",
+      "newer": "//spell.AddProjectileTarget(\"LuluWTwo\", spell.CastInfo.SpellCastLaunchPosition, spell.CastInfo.Targets[0].Unit);"
+    },
+    {
+      "champion": "Nidalee",
+      "script": "Q.cs",
+      "old": "spell.AddProjectile(\"JavelinToss\", castcoords.X, castcoords.Y, trueCoords.X, trueCoords.Y, true);",
+      "newer": "//spell.AddProjectile(\"JavelinToss\", castcoords, castcoords, trueCoords, HitResult.HIT_Normal, true);"
+    },
+    {
+      "champion": "Olaf",
+      "script": "Q.cs",
+      "old": "spell.AddProjectile(\"OlafAxeThrowDamage\", owner.X, owner.Y, trueCoords.X, trueCoords.Y);",
+      "newer": "//spell.AddProjectile(\"OlafAxeThrowDamage\", new Vector2(spell.CastInfo.SpellCastLaunchPosition.X, spell.CastInfo.SpellCastLaunchPosition.Z), current, trueCoords);"
+    },
+    {
+      "champion": "Taric",
+      "script": "E.cs",
+      "old": "spell.AddProjectileTarget(\"Dazzle\", target, true);",
+      "newer": "//spell.AddProjectileTarget(\"Dazzle\", spell.CastInfo.SpellCastLaunchPosition, spell.CastInfo.Targets[0].Unit, HitResult.HIT_Normal, true);"
+    },
+    {
+      "champion": "Teemo",
+      "script": "Q.cs",
+      "old": "spell.AddProjectileTarget(\"ToxicShot\", target);",
+      "newer": "//spell.AddProjectileTarget(\"ToxicShot\", spell.CastInfo.SpellCastLaunchPosition, spell.CastInfo.Targets[0].Unit);"
+    },
+    {
+      "champion": "Yasuo",
+      "script": "Q3.cs",
+      "old": "spell.AddProjectile(\"YasuoQ3Mis\", owner.X, owner.Y, trueCoords.X, trueCoords.Y);",
+      "newer": "//spell.AddProjectile(\"YasuoQ3Mis\", spell.CastInfo.Owner.Position, spell.CastInfo.Owner.Position, trueCoords);"
+    }
+  ],
+  "runtime": {
+    "jorge_baseline_scenario": {
+      "mana_flag": {
+        "passed": true,
+        "observed": "EnableCooldowns, EnableManaCosts, EnableLaneMinions"
+      },
+      "cooldown_flag": {
+        "passed": true,
+        "observed": "EnableCooldowns, EnableManaCosts, EnableLaneMinions"
+      },
+      "minion_flag": {
+        "passed": true,
+        "observed": "EnableCooldowns, EnableManaCosts, EnableLaneMinions"
+      },
+      "cast_accepted": {
+        "passed": true,
+        "observed": {
+          "level": 1,
+          "spell": "EzrealMysticShot",
+          "state": "STATE_CASTING"
+        }
+      },
+      "mana_consumed": {
+        "passed": true,
+        "observed": {
+          "initialMana": 310.6,
+          "manaAfterCast": 282.6,
+          "expectedCost": 28
+        }
+      },
+      "cooldown_starts": {
+        "passed": true,
+        "observed": {
+          "state": "STATE_COOLDOWN",
+          "cooldown": 6,
+          "expectedSeconds": 6
+        }
+      },
+      "cast_blocked_during_cooldown": {
+        "passed": true,
+        "observed": {
+          "state": "STATE_COOLDOWN",
+          "remaining": 6
+        }
+      },
+      "cooldown_expires": {
+        "passed": true,
+        "observed": {
+          "state": "STATE_READY",
+          "remaining": -4.74602E-06,
+          "elapsedMs": 6000,
+          "gameTime": 6300
+        }
+      },
+      "cast_blocked_without_mana": {
+        "passed": true,
+        "observed": {
+          "mana": 0,
+          "cost": 28
+        }
+      },
+      "cast_allowed_after_cooldown": {
+        "passed": true,
+        "observed": {
+          "State": 1,
+          "CurrentMana": 282.6
+        }
+      },
+      "fixed_game_time_steps": {
+        "passed": true,
+        "observed": 6300
+      },
+      "lane_minions_spawn": {
+        "passed": true,
+        "observed": {
+          "before": 0,
+          "after": 18,
+          "byTeam": {
+            "TEAM_PURPLE": 9,
+            "TEAM_BLUE": 9
+          },
+          "gameTime": 92000
+        }
+      },
+      "first_wave_all_lanes": {
+        "passed": true,
+        "observed": {
+          "total": 36,
+          "byBarracks": {
+            "__P_Chaos_Spawn_Barracks__R01": 6,
+            "__P_Chaos_Spawn_Barracks__C01": 6,
+            "__P_Chaos_Spawn_Barracks__L01": 6,
+            "__P_Order_Spawn_Barracks__R01": 6,
+            "__P_Order_Spawn_Barracks__C01": 6,
+            "__P_Order_Spawn_Barracks__L01": 6
+          },
+          "correctTeams": true,
+          "gameTime": 95000
+        }
+      },
+      "lane_minions_move": {
+        "passed": true,
+        "observed": {
+          "moved": 36,
+          "expected": 36,
+          "gameTime": 96000
+        }
+      },
+      "failed_checks": [],
+      "passed_all": true
+    },
+    "original_jorge_spell_scenarios": {
+      "original-garen-r": {
+        "scenario": "garen-r",
+        "accepted": true,
+        "champion": "Garen",
+        "spell": "GarenR",
+        "scriptType": "Spells.GarenR",
+        "emptyScript": false,
+        "scriptMissileParameters": null,
+        "initialState": "STATE_CASTING",
+        "finalState": "STATE_COOLDOWN",
+        "initialHealth": 536.012,
+        "finalHealth": 536.012,
+        "missileMax": 0,
+        "gameTime": 5000,
+        "casterPosition": "<7000. 7000>",
+        "defenderPosition": "<7200. 7000>"
+      },
+      "jorge-garen-r": {
+        "scenario": "garen-r",
+        "accepted": true,
+        "champion": "Garen",
+        "spell": "GarenR",
+        "scriptType": "Spells.GarenR",
+        "emptyScript": false,
+        "scriptMissileParameters": null,
+        "initialState": "STATE_CASTING",
+        "finalState": "STATE_COOLDOWN",
+        "initialHealth": 536.012,
+        "finalHealth": 419.2486,
+        "missileMax": 0,
+        "gameTime": 5000,
+        "casterPosition": "<7000. 7000>",
+        "defenderPosition": "<7200. 7000>"
+      },
+      "original-ezreal-w": {
+        "scenario": "ezreal-w",
+        "accepted": true,
+        "champion": "Ezreal",
+        "spell": "EzrealEssenceFlux",
+        "scriptType": "Spells.EzrealEssenceFlux",
+        "emptyScript": false,
+        "scriptMissileParameters": null,
+        "initialState": "STATE_CASTING",
+        "finalState": "STATE_COOLDOWN",
+        "initialHealth": 536.012,
+        "finalHealth": 536.012,
+        "missileMax": 0,
+        "gameTime": 5000,
+        "casterPosition": "<7000. 7000>",
+        "defenderPosition": "<7200. 7000>"
+      },
+      "jorge-ezreal-w": {
+        "scenario": "ezreal-w",
+        "accepted": true,
+        "champion": "Ezreal",
+        "spell": "EzrealEssenceFlux",
+        "scriptType": "Spells.EzrealEssenceFlux",
+        "emptyScript": false,
+        "scriptMissileParameters": null,
+        "initialState": "STATE_CASTING",
+        "finalState": "STATE_COOLDOWN",
+        "initialHealth": 536.012,
+        "finalHealth": 536.012,
+        "missileMax": 0,
+        "gameTime": 5000,
+        "casterPosition": "<7000. 7000>",
+        "defenderPosition": "<7200. 7000>"
+      }
+    },
+    "chronobreak_invariant_culture_96_seconds": {
+      "log_capture_active": {
+        "passed": true,
+        "observed": 1
+      },
+      "one_player_initialized": {
+        "passed": true,
+        "observed": {
+          "count": 1
+        }
+      },
+      "correct_champion": {
+        "passed": true,
+        "observed": "Ezreal"
+      },
+      "q_resolved": {
+        "passed": true,
+        "observed": {
+          "spell": "EzrealMysticShot",
+          "type": "Spells.EzrealMysticShot"
+        }
+      },
+      "match_started": {
+        "passed": true,
+        "observed": "GAMELOOP"
+      },
+      "cast_accepted": {
+        "passed": true,
+        "observed": {
+          "state": "COOLDOWN",
+          "Name": "EzrealMysticShot",
+          "Level": 1,
+          "script": "Spells.EzrealMysticShot"
+        }
+      },
+      "mana_consumed": {
+        "passed": true,
+        "observed": {
+          "startMana": 310.6,
+          "manaAfter": 282.6,
+          "expectedCost": 28,
+          "configuredMana": 28
+        }
+      },
+      "cooldown_starts": {
+        "passed": true,
+        "observed": {
+          "state": "COOLDOWN",
+          "cooldown": 6,
+          "expectedSeconds": 6
+        }
+      },
+      "cast_blocked_during_cooldown": {
+        "passed": true,
+        "observed": {
+          "state": "COOLDOWN",
+          "remaining": 6
+        }
+      },
+      "cooldown_expires": {
+        "passed": true,
+        "observed": {
+          "state": "READY",
+          "remaining": 0,
+          "elapsedMs": 6000
+        }
+      },
+      "cast_blocked_without_mana": {
+        "passed": true,
+        "observed": {
+          "CurrentMana": 0,
+          "cost": 28
+        }
+      },
+      "cast_allowed_after_cooldown": {
+        "passed": true,
+        "observed": {
+          "state": "COOLDOWN",
+          "CurrentMana": 282.6
+        }
+      },
+      "lane_minions_spawn": {
+        "passed": true,
+        "observed": {
+          "before": 0,
+          "at92": 18,
+          "gameTimeMs": 92050
+        }
+      },
+      "first_wave_all_lanes": {
+        "passed": true,
+        "observed": {
+          "total": 36,
+          "byTeam": {
+            "TEAM_ORDER": 18,
+            "TEAM_CHAOS": 18
+          },
+          "byBarracks": {
+            "__P_Order_Spawn_Barracks__R01": 6,
+            "__P_Chaos_Spawn_Barracks__R01": 6,
+            "__P_Order_Spawn_Barracks__C01": 6,
+            "__P_Chaos_Spawn_Barracks__C01": 6,
+            "__P_Chaos_Spawn_Barracks__L01": 6,
+            "__P_Order_Spawn_Barracks__L01": 6
+          },
+          "gameTimeMs": 95050
+        }
+      },
+      "lane_minions_move": {
+        "passed": true,
+        "observed": {
+          "moved": 36,
+          "gameTimeMs": 96050
+        }
+      },
+      "no_runtime_error_logs": {
+        "passed": false,
+        "observed": {
+          "errorCount": 10,
+          "warningCount": 9926
+        }
+      },
+      "diagnostic_logs": {
+        "errors": [
+          {
+            "logger": "Chronobreak.GameServer.Content.ContentManager",
+            "message": "Could not find ParticleData for particle \"sru_junglebuff_bluebuff_marker.troy\"!",
+            "exception": ""
+          },
+          {
+            "logger": "Chronobreak.GameServer.Content.ContentManager",
+            "message": "Could not find ParticleData for particle \"sru_junglebuff_redbuff_marker.troy\"!",
+            "exception": ""
+          },
+          {
+            "logger": "Chronobreak.GameServer.Content.ContentManager",
+            "message": "Could not find CharData for Character \"sru_murkwolf\"!",
+            "exception": ""
+          },
+          {
+            "logger": "Chronobreak.GameServer.Content.ContentManager",
+            "message": "Could not find ParticleData for particle \"sru_junglebuff_razorbeak_marker.troy\"!",
+            "exception": ""
+          },
+          {
+            "logger": "Chronobreak.GameServer.Content.ContentManager",
+            "message": "Could not find ParticleData for particle \"sru_junglebuff_krug_marker.troy\"!",
+            "exception": ""
+          },
+          {
+            "logger": "Chronobreak.GameServer.Content.ContentManager",
+            "message": "Could not find ParticleData for particle \"SRU_JungleBuff_Gromp_Marker.troy\"!",
+            "exception": ""
+          },
+          {
+            "logger": "Chronobreak.GameServer.Content.ContentManager",
+            "message": "Could not find CharData for Character \"sru_murkwolf\"!",
+            "exception": ""
+          },
+          {
+            "logger": "Chronobreak.GameServer.Content.ContentManager",
+            "message": "Could not find CharData for Character \"sru_crab_burrowed\"!",
+            "exception": ""
+          },
+          {
+            "logger": "Chronobreak.GameServer.Scripting.Lua.LuaScriptEngine",
+            "message": "An attempt was made to access an uninitialized global variable \"orderTurret\"",
+            "exception": ""
+          },
+          {
+            "logger": "Chronobreak.GameServer.Scripting.Lua.LuaScriptEngine",
+            "message": "An attempt was made to access an uninitialized global variable \"chaosTurret\"",
+            "exception": ""
+          }
+        ],
+        "warningSamples": [
+          {
+            "logger": "Chronobreak.GameServer.Scripting.Lua.LuaScriptEngine",
+            "message": "Filename Collision: CharScriptCassiopeia.lua"
+          },
+          {
+            "logger": "Chronobreak.GameServer.Scripting.Lua.LuaScriptEngine",
+            "message": "Filename Collision: CharScriptCassiopeia.preload"
+          },
+          {
+            "logger": "Chronobreak.GameServer.Scripting.Lua.LuaScriptEngine",
+            "message": "Filename Collision: MaokaiEAggroSound.lua"
+          },
+          {
+            "logger": "Chronobreak.GameServer.Scripting.Lua.LuaScriptEngine",
+            "message": "Filename Collision: CharScriptMonkeyKing.lua"
+          },
+          {
+            "logger": "Chronobreak.GameServer.Scripting.Lua.LuaScriptEngine",
+            "message": "Filename Collision: CharScriptMonkeyKing.lua"
+          },
+          {
+            "logger": "Chronobreak.GameServer.Scripting.Lua.LuaScriptEngine",
+            "message": "Filename Collision: CharScriptMonkeyKing.preload"
+          },
+          {
+            "logger": "Chronobreak.GameServer.Scripting.Lua.LuaScriptEngine",
+            "message": "Filename Collision: CharScriptNidalee_Spear.lua"
+          },
+          {
+            "logger": "Chronobreak.GameServer.Scripting.Lua.LuaScriptEngine",
+            "message": "Filename Collision: CharScriptOrianna.lua"
+          },
+          {
+            "logger": "Chronobreak.GameServer.Scripting.Lua.LuaScriptEngine",
+            "message": "Filename Collision: CharScriptOrianna.preload"
+          },
+          {
+            "logger": "Chronobreak.GameServer.Scripting.Lua.LuaScriptEngine",
+            "message": "Filename Collision: CharScriptSwain.lua"
+          },
+          {
+            "logger": "Chronobreak.GameServer.Scripting.Lua.LuaScriptEngine",
+            "message": "Filename Collision: CharScriptWolf.lua"
+          },
+          {
+            "logger": "Chronobreak.GameServer.Scripting.Lua.LuaScriptEngine",
+            "message": "Filename Collision: CharScriptWolf.preload"
+          },
+          {
+            "logger": "Chronobreak.GameServer.Scripting.Lua.LuaScriptEngine",
+            "message": "Filename Collision: CharScriptTestCube.lua"
+          },
+          {
+            "logger": "Chronobreak.GameServer.Scripting.Lua.LuaScriptEngine",
+            "message": "Filename Collision: CharScriptZyraThornPlant.lua"
+          },
+          {
+            "logger": "Chronobreak.GameServer.Scripting.Lua.LuaScriptEngine",
+            "message": "Filename Collision: CharScriptZyraThornPlant.preload"
+          },
+          {
+            "logger": "Chronobreak.GameServer.Scripting.Lua.LuaScriptEngine",
+            "message": "Filename Collision: BraumE.lua"
+          },
+          {
+            "logger": "Chronobreak.GameServer.Scripting.Lua.LuaScriptEngine",
+            "message": "Filename Collision: BraumQ.lua"
+          },
+          {
+            "logger": "Chronobreak.GameServer.Scripting.Lua.LuaScriptEngine",
+            "message": "Filename Collision: BraumW.lua"
+          },
+          {
+            "logger": "Chronobreak.GameServer.Scripting.Lua.LuaScriptEngine",
+            "message": "Filename Collision: 4233.lua"
+          },
+          {
+            "logger": "Chronobreak.GameServer.Scripting.Lua.LuaScriptEngine",
+            "message": "Filename Collision: 4241.lua"
+          }
+        ],
+        "warningGroups": [
+          {
+            "count": 9168,
+            "message": "Chronobreak.GameServer.Scripting.CSharp.CSharpScriptEngine: Could not find script: Spells.BaseSpell"
+          },
+          {
+            "count": 61,
+            "message": "Chronobreak.GameServer.Scripting.CSharp.CSharpScriptEngine: Could not find script: Spells.TemplateFighterQ"
+          },
+          {
+            "count": 61,
+            "message": "Chronobreak.GameServer.Scripting.CSharp.CSharpScriptEngine: Could not find script: Spells.TemplateFighterW"
+          },
+          {
+            "count": 61,
+            "message": "Chronobreak.GameServer.Scripting.CSharp.CSharpScriptEngine: Could not find script: Spells.TemplateFighterE"
+          },
+          {
+            "count": 61,
+            "message": "Chronobreak.GameServer.Scripting.CSharp.CSharpScriptEngine: Could not find script: Spells.TemplateFighterR"
+          },
+          {
+            "count": 61,
+            "message": "Chronobreak.GameServer.Scripting.CSharp.CSharpScriptEngine: Could not find script: Spells.TemplateFighterPassive"
+          },
+          {
+            "count": 22,
+            "message": "Chronobreak.GameServer.Scripting.CSharp.CSharpScriptEngine: Could not find script: CharScripts.CharScriptsru_lizard"
+          },
+          {
+            "count": 22,
+            "message": "Chronobreak.GameServer.Scripting.CSharp.CSharpScriptEngine: Could not find script: CharScripts.CharScriptSRU_AntlerMouse"
+          },
+          {
+            "count": 17,
+            "message": "Chronobreak.GameServer.Scripting.CSharp.CSharpScriptEngine: Could not find script: CharScripts.CharScriptsru_gromp_prop"
+          },
+          {
+            "count": 15,
+            "message": "Chronobreak.GameServer.Scripting.CSharp.CSharpScriptEngine: Could not find script: CharScripts.CharScriptsru_snail"
+          },
+          {
+            "count": 9,
+            "message": "Chronobreak.GameServer.Scripting.CSharp.CSharpScriptEngine: Could not find script: CharScripts.CharScriptSRU_OrderMinionMelee"
+          },
+          {
+            "count": 9,
+            "message": "Chronobreak.GameServer.Scripting.CSharp.CSharpScriptEngine: Could not find script: CharScripts.CharScriptSRU_ChaosMinionMelee"
+          },
+          {
+            "count": 9,
+            "message": "Chronobreak.GameServer.Scripting.CSharp.CSharpScriptEngine: Could not find script: CharScripts.CharScriptSRU_OrderMinionRanged"
+          },
+          {
+            "count": 9,
+            "message": "Chronobreak.GameServer.Scripting.CSharp.CSharpScriptEngine: Could not find script: CharScripts.CharScriptSRU_ChaosMinionRanged"
+          },
+          {
+            "count": 8,
+            "message": "Chronobreak.GameServer.Scripting.CSharp.CSharpScriptEngine: Could not find script: CharScripts.CharScriptsru_bird"
+          },
+          {
+            "count": 6,
+            "message": "Chronobreak.GameServer.Scripting.CSharp.CSharpScriptEngine: Could not find script: Buffs.SRTurretSecondaryShielder"
+          },
+          {
+            "count": 4,
+            "message": "Chronobreak.GameServer.Scripting.CSharp.CSharpScriptEngine: Could not find script: CharScripts.CharScriptsru_dragon_prop"
+          },
+          {
+            "count": 3,
+            "message": "Chronobreak.GameServer.Scripting.CSharp.CSharpScriptEngine: Could not find script: Spells.SRUAP_Turret_Order1BasicAttack"
+          },
+          {
+            "count": 3,
+            "message": "Chronobreak.GameServer.Scripting.CSharp.CSharpScriptEngine: Could not find script: CharScripts.CharScriptSRUAP_Turret_Order1"
+          },
+          {
+            "count": 3,
+            "message": "Chronobreak.GameServer.Scripting.CSharp.CSharpScriptEngine: Could not find script: Spells.SRUAP_Turret_Order2BasicAttack"
+          }
+        ],
+        "totalErrorCount": 10,
+        "totalWarningCount": 9926
+      },
+      "failed_checks": [
+        "no_runtime_error_logs"
+      ],
+      "passed_all": false,
+      "stage": "done"
+    },
+    "chronobreak_invariant_culture_shop_and_skill_points": {
+      "log_capture_active": {
+        "passed": true,
+        "observed": 1
+      },
+      "one_player_initialized": {
+        "passed": true,
+        "observed": {
+          "count": 1
+        }
+      },
+      "correct_champion": {
+        "passed": true,
+        "observed": "Ezreal"
+      },
+      "q_resolved": {
+        "passed": true,
+        "observed": {
+          "spell": "EzrealMysticShot",
+          "type": "Spells.EzrealMysticShot"
+        }
+      },
+      "match_started": {
+        "passed": true,
+        "observed": "GAMELOOP"
+      },
+      "invalid_ultimate_upgrade_preserves_point": {
+        "passed": true,
+        "observed": {
+          "level": 1,
+          "pointsBefore": 1,
+          "pointsAfter": 1,
+          "rejected": true
+        }
+      },
+      "shop_tracks_fountain": {
+        "passed": true,
+        "observed": {
+          "shopAtSpawn": true,
+          "shopAway": false,
+          "shopOnReturn": true,
+          "shopForceEnabled": false,
+          "spawn": "<404.76892, 471.57095>",
+          "positionImmediatelyAway": "<7000, 7000>",
+          "positionAfterAway": "<7000, 7000>",
+          "positionOnReturn": "<404.76892, 471.57095>",
+          "distanceFromSpawn": 9279.949,
+          "pointsAtSpawn": [
+            {
+              "Name": "__Spawn_T2",
+              "team": "TEAM_CHAOS",
+              "position": "<14340.419, 14391.075>",
+              "timer": 250,
+              "tracked": 0,
+              "valueForChampion": null
+            },
+            {
+              "Name": "__Spawn_T1",
+              "team": "TEAM_ORDER",
+              "position": "<394.76892, 461.57095>",
+              "timer": 250,
+              "tracked": 1,
+              "valueForChampion": false
+            }
+          ],
+          "pointsAway": [
+            {
+              "Name": "__Spawn_T2",
+              "team": "TEAM_CHAOS",
+              "position": "<14340.419, 14391.075>",
+              "timer": 250,
+              "tracked": 0,
+              "valueForChampion": null
+            },
+            {
+              "Name": "__Spawn_T1",
+              "team": "TEAM_ORDER",
+              "position": "<394.76892, 461.57095>",
+              "timer": 250,
+              "tracked": 1,
+              "valueForChampion": false
+            }
+          ]
+        }
+      },
+      "no_runtime_error_logs": {
+        "passed": false,
+        "observed": {
+          "errorCount": 8,
+          "warningCount": 7614
+        }
+      },
+      "diagnostic_errors": [
+        {
+          "logger": "Chronobreak.GameServer.Content.ContentManager",
+          "message": "Could not find ParticleData for particle \"sru_junglebuff_bluebuff_marker.troy\"!"
+        },
+        {
+          "logger": "Chronobreak.GameServer.Content.ContentManager",
+          "message": "Could not find ParticleData for particle \"sru_junglebuff_redbuff_marker.troy\"!"
+        },
+        {
+          "logger": "Chronobreak.GameServer.Content.ContentManager",
+          "message": "Could not find CharData for Character \"sru_murkwolf\"!"
+        },
+        {
+          "logger": "Chronobreak.GameServer.Content.ContentManager",
+          "message": "Could not find ParticleData for particle \"sru_junglebuff_razorbeak_marker.troy\"!"
+        },
+        {
+          "logger": "Chronobreak.GameServer.Content.ContentManager",
+          "message": "Could not find ParticleData for particle \"sru_junglebuff_krug_marker.troy\"!"
+        },
+        {
+          "logger": "Chronobreak.GameServer.Content.ContentManager",
+          "message": "Could not find ParticleData for particle \"SRU_JungleBuff_Gromp_Marker.troy\"!"
+        },
+        {
+          "logger": "Chronobreak.GameServer.Content.ContentManager",
+          "message": "Could not find CharData for Character \"sru_murkwolf\"!"
+        },
+        {
+          "logger": "Chronobreak.GameServer.Content.ContentManager",
+          "message": "Could not find CharData for Character \"sru_crab_burrowed\"!"
+        }
+      ],
+      "failed_checks": [
+        "no_runtime_error_logs"
+      ],
+      "passed_all": false,
+      "stage": "rules_done"
+    },
+    "brokenwings_build_and_initialization": {
+      "repository": "https://gitgud.io/skelsoft/brokenwings",
+      "revision": "ea2c203afb329360c8ea81b084aab55fca6b48af",
+      "sdk_version": "10.0.404",
+      "sdk_integrity": "SHA512 verificado contra metadatos oficiales de Microsoft",
+      "build": {
+        "mode": "Release Rebuild",
+        "exit_code": 0,
+        "errors": 0,
+        "warnings": 2178,
+        "log": "brokenwings-build.log"
+      },
+      "startup": {
+        "map": 1,
+        "champion": "Ezreal",
+        "port": 55123,
+        "mana_enabled": true,
+        "cooldowns_enabled": true,
+        "minions_enabled": true,
+        "external_heartbeat_enabled": false,
+        "endgame_post_address": "",
+        "script_assemblies_loaded": [
+          "AvLua-Converted.dll",
+          "AvCsharp-Scripts.dll"
+        ],
+        "reported_ready": true,
+        "initialization_errors": 3,
+        "initialization_warnings": 186,
+        "error_messages": [
+          "[01:27:11] LUA ERROR ChildrenOfTheGrave.ChildrenOfTheGraveServer.Scripting.Lua.LuaScriptEngine - buildingblocksbase.opt.lua not found",
+          "[01:27:12] ERROR ChildrenOfTheGrave.ChildrenOfTheGraveServer.Content.ContentManager - Could not find directory for CharData for Character greatwraith!",
+          "[01:27:12] LUA ERROR ChildrenOfTheGrave.ChildrenOfTheGraveServer.Scripting.Lua.LuaScriptEngine - An attempt was made to access an uninitialized global variable \"CAMPTYPE_OWLBEAR\""
+        ],
+        "stop": "Proceso propio detenido despues de 25 segundos",
+        "listener_still_present": false,
+        "match_started": false,
+        "gameplay_tested": false,
+        "errors_interpreted": "El mensaje ready describe la inicializacion; no certifica una partida ni fidelidad.",
+        "stdout_log": "brokenwings-smoke.stdout.log",
+        "stderr_log": "brokenwings-smoke.stderr.log",
+        "profile": "brokenwings-smoke-map1.json"
+      }
+    }
+  },
+  "official_riot_spot_checks": [
+    {
+      "champion": "Sion",
+      "source_url": "https://ddragon.leagueoflegends.com/cdn/4.20.1/data/en_US/champion/Sion.json",
+      "spells": [
+        {
+          "id": "SionQ",
+          "name": "Decimating Smash",
+          "cooldownBurn": "10/9/8/7/6",
+          "costBurn": "45/50/55/60/65"
+        },
+        {
+          "id": "SionW",
+          "name": "Soul Furnace",
+          "cooldownBurn": "13",
+          "costBurn": "65/70/75/80/85"
+        },
+        {
+          "id": "SionE",
+          "name": "Roar of the Slayer",
+          "cooldownBurn": "12/11/10/9/8",
+          "costBurn": "35"
+        },
+        {
+          "id": "SionR",
+          "name": "Unstoppable Onslaught",
+          "cooldownBurn": "140/100/60",
+          "costBurn": "100"
+        }
+      ]
+    },
+    {
+      "champion": "Ezreal",
+      "source_url": "https://ddragon.leagueoflegends.com/cdn/4.20.1/data/en_US/champion/Ezreal.json",
+      "spells": [
+        {
+          "id": "EzrealMysticShot",
+          "name": "Mystic Shot",
+          "cooldownBurn": "6/5.5/5/4.5/4",
+          "costBurn": "28/31/34/37/40"
+        },
+        {
+          "id": "EzrealEssenceFlux",
+          "name": "Essence Flux",
+          "cooldownBurn": "9",
+          "costBurn": "50/60/70/80/90"
+        },
+        {
+          "id": "EzrealArcaneShift",
+          "name": "Arcane Shift",
+          "cooldownBurn": "19/17/15/13/11",
+          "costBurn": "90"
+        },
+        {
+          "id": "EzrealTrueshotBarrage",
+          "name": "Trueshot Barrage",
+          "cooldownBurn": "80",
+          "costBurn": "100"
+        }
+      ]
+    }
+  ],
+  "scope_limits": [
+    "No entrenamiento ni nube.",
+    "No comparacion de fuerza competitiva.",
+    "No certificacion de kits completos ni equivalencia de todas las reglas con Riot.",
+    "Los resultados anteriores con cultura incorrecta del montaje Chronobreak se excluyen de esta evidencia.",
+    "Los avisos repetidos no se cuentan como defectos independientes."
+  ]
+}

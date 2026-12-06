@@ -1,0 +1,365 @@
+{
+  "champion": "Janna",
+  "runtime": "R2",
+  "engine_sha256": "E63ED50F5F2C75997B5ADABB9A5D2EB6A428AD1FAD29C0816511D96F8602DE72",
+  "passed_all": false,
+  "processes": 29,
+  "total_checks": 132.0,
+  "cases": [
+    {
+      "case": "passive",
+      "port": 64550,
+      "exit": 1,
+      "passed_all": false,
+      "checks": 5,
+      "failures": [
+        "no_script_runtime_errors"
+      ],
+      "script_errors": [
+        "System.ArgumentException: Error: Tried to create Stackable Buff, but MaxStacks was less than 2.\r\n   at LeagueSandbox.GameServer.GameObjects.Buff..ctor(Game game, String buffName, Single duration, Int32 stacks, Spell originSpell, AttackableUnit onto, ObjAIBase from, Boolean infiniteDuration, IEventSource parent) in C:\\Users\\Rafa Pradillo\\Desktop\\lol_bots\\GameServer\\GameServerLib\\GameObjects\\Buff.cs:line 72\r\n   at LeagueSandbox.GameServer.API.ApiFunctionManager.AddBuff(String buffName, Single duration, Byte stacks, Spell originspell, AttackableUnit onto, ObjAIBase from, Boolean infiniteduration, IEventSource parent) in C:\\Users\\Rafa Pradillo\\Desktop\\lol_bots\\GameServer\\GameServerLib\\API\\ApiFunctionManager.cs:line 289 ",
+        "System.ArgumentException: Error: Tried to create Stackable Buff, but MaxStacks was less than 2.\r\n   at LeagueSandbox.GameServer.GameObjects.Buff..ctor(Game game, String buffName, Single duration, Int32 stacks, Spell originSpell, AttackableUnit onto, ObjAIBase from, Boolean infiniteDuration, IEventSource parent) in C:\\Users\\Rafa Pradillo\\Desktop\\lol_bots\\GameServer\\GameServerLib\\GameObjects\\Buff.cs:line 72\r\n   at LeagueSandbox.GameServer.API.ApiFunctionManager.AddBuff(String buffName, Single duration, Byte stacks, Spell originspell, AttackableUnit onto, ObjAIBase from, Boolean infiniteduration, IEventSource parent) in C:\\Users\\Rafa Pradillo\\Desktop\\lol_bots\\GameServer\\GameServerLib\\API\\ApiFunctionManager.cs:line 289 ",
+        "System.ArgumentException: Error: Tried to create Stackable Buff, but MaxStacks was less than 2.\r\n   at LeagueSandbox.GameServer.GameObjects.Buff..ctor(Game game, String buffName, Single duration, Int32 stacks, Spell originSpell, AttackableUnit onto, ObjAIBase from, Boolean infiniteDuration, IEventSource parent) in C:\\Users\\Rafa Pradillo\\Desktop\\lol_bots\\GameServer\\GameServerLib\\GameObjects\\Buff.cs:line 72\r\n   at LeagueSandbox.GameServer.API.ApiFunctionManager.AddBuff(String buffName, Single duration, Byte stacks, Spell originspell, AttackableUnit onto, ObjAIBase from, Boolean infiniteduration, IEventSource parent) in C:\\Users\\Rafa Pradillo\\Desktop\\lol_bots\\GameServer\\GameServerLib\\API\\ApiFunctionManager.cs:line 289 ",
+        "System.ArgumentException: Error: Tried to create Stackable Buff, but MaxStacks was less than 2.\r\n   at LeagueSandbox.GameServer.GameObjects.Buff..ctor(Game game, String buffName, Single duration, Int32 stacks, Spell originSpell, AttackableUnit onto, ObjAIBase from, Boolean infiniteDuration, IEventSource parent) in C:\\Users\\Rafa Pradillo\\Desktop\\lol_bots\\GameServer\\GameServerLib\\GameObjects\\Buff.cs:line 72\r\n   at LeagueSandbox.GameServer.API.ApiFunctionManager.AddBuff(String buffName, Single duration, Byte stacks, Spell originspell, AttackableUnit onto, ObjAIBase from, Boolean infiniteduration, IEventSource parent) in C:\\Users\\Rafa Pradillo\\Desktop\\lol_bots\\GameServer\\GameServerLib\\API\\ApiFunctionManager.cs:line 289 "
+      ],
+      "engine_sha256": "E63ED50F5F2C75997B5ADABB9A5D2EB6A428AD1FAD29C0816511D96F8602DE72"
+    },
+    {
+      "case": "q",
+      "port": 64551,
+      "exit": 0,
+      "passed_all": true,
+      "checks": 8,
+      "failures": [],
+      "script_errors": [],
+      "engine_sha256": "E63ED50F5F2C75997B5ADABB9A5D2EB6A428AD1FAD29C0816511D96F8602DE72"
+    },
+    {
+      "case": "q_full",
+      "port": 64552,
+      "exit": 0,
+      "passed_all": true,
+      "checks": 5,
+      "failures": [],
+      "script_errors": [],
+      "engine_sha256": "E63ED50F5F2C75997B5ADABB9A5D2EB6A428AD1FAD29C0816511D96F8602DE72"
+    },
+    {
+      "case": "q_cooldown",
+      "port": 64553,
+      "exit": 0,
+      "passed_all": true,
+      "checks": 5,
+      "failures": [],
+      "script_errors": [],
+      "engine_sha256": "E63ED50F5F2C75997B5ADABB9A5D2EB6A428AD1FAD29C0816511D96F8602DE72"
+    },
+    {
+      "case": "q_cooldown_cdr",
+      "port": 64554,
+      "exit": 0,
+      "passed_all": true,
+      "checks": 5,
+      "failures": [],
+      "script_errors": [],
+      "engine_sha256": "E63ED50F5F2C75997B5ADABB9A5D2EB6A428AD1FAD29C0816511D96F8602DE72"
+    },
+    {
+      "case": "q_geometry",
+      "port": 64555,
+      "exit": 0,
+      "passed_all": true,
+      "checks": 6,
+      "failures": [],
+      "script_errors": [],
+      "engine_sha256": "E63ED50F5F2C75997B5ADABB9A5D2EB6A428AD1FAD29C0816511D96F8602DE72"
+    },
+    {
+      "case": "q_geometry_full",
+      "port": 64556,
+      "exit": 1,
+      "passed_all": false,
+      "checks": 5,
+      "failures": [
+        "q_historical_speed900"
+      ],
+      "script_errors": [],
+      "engine_sha256": "E63ED50F5F2C75997B5ADABB9A5D2EB6A428AD1FAD29C0816511D96F8602DE72"
+    },
+    {
+      "case": "q_packet",
+      "port": 64557,
+      "exit": 0,
+      "passed_all": true,
+      "checks": 5,
+      "failures": [],
+      "script_errors": [],
+      "engine_sha256": "E63ED50F5F2C75997B5ADABB9A5D2EB6A428AD1FAD29C0816511D96F8602DE72"
+    },
+    {
+      "case": "q_ward",
+      "port": 64558,
+      "exit": 1,
+      "passed_all": false,
+      "checks": 4,
+      "failures": [
+        "q_ignores_ward_and_hits_champion"
+      ],
+      "script_errors": [],
+      "engine_sha256": "E63ED50F5F2C75997B5ADABB9A5D2EB6A428AD1FAD29C0816511D96F8602DE72"
+    },
+    {
+      "case": "multi_q",
+      "port": 64559,
+      "exit": 0,
+      "passed_all": true,
+      "checks": 7,
+      "failures": [],
+      "script_errors": [],
+      "engine_sha256": "E63ED50F5F2C75997B5ADABB9A5D2EB6A428AD1FAD29C0816511D96F8602DE72"
+    },
+    {
+      "case": "w",
+      "port": 64560,
+      "exit": 0,
+      "passed_all": true,
+      "checks": 7,
+      "failures": [],
+      "script_errors": [],
+      "engine_sha256": "E63ED50F5F2C75997B5ADABB9A5D2EB6A428AD1FAD29C0816511D96F8602DE72"
+    },
+    {
+      "case": "w_rank5",
+      "port": 64561,
+      "exit": 0,
+      "passed_all": true,
+      "checks": 7,
+      "failures": [],
+      "script_errors": [],
+      "engine_sha256": "E63ED50F5F2C75997B5ADABB9A5D2EB6A428AD1FAD29C0816511D96F8602DE72"
+    },
+    {
+      "case": "e",
+      "port": 64562,
+      "exit": 0,
+      "passed_all": true,
+      "checks": 7,
+      "failures": [],
+      "script_errors": [],
+      "engine_sha256": "E63ED50F5F2C75997B5ADABB9A5D2EB6A428AD1FAD29C0816511D96F8602DE72"
+    },
+    {
+      "case": "e_rank5",
+      "port": 64563,
+      "exit": 0,
+      "passed_all": true,
+      "checks": 7,
+      "failures": [],
+      "script_errors": [],
+      "engine_sha256": "E63ED50F5F2C75997B5ADABB9A5D2EB6A428AD1FAD29C0816511D96F8602DE72"
+    },
+    {
+      "case": "r",
+      "port": 64564,
+      "exit": 0,
+      "passed_all": true,
+      "checks": 6,
+      "failures": [],
+      "script_errors": [],
+      "engine_sha256": "E63ED50F5F2C75997B5ADABB9A5D2EB6A428AD1FAD29C0816511D96F8602DE72"
+    },
+    {
+      "case": "r_rank3",
+      "port": 64565,
+      "exit": 0,
+      "passed_all": true,
+      "checks": 6,
+      "failures": [],
+      "script_errors": [],
+      "engine_sha256": "E63ED50F5F2C75997B5ADABB9A5D2EB6A428AD1FAD29C0816511D96F8602DE72"
+    },
+    {
+      "case": "r_cancel",
+      "port": 64566,
+      "exit": 0,
+      "passed_all": true,
+      "checks": 4,
+      "failures": [],
+      "script_errors": [],
+      "engine_sha256": "E63ED50F5F2C75997B5ADABB9A5D2EB6A428AD1FAD29C0816511D96F8602DE72"
+    },
+    {
+      "case": "r_cc_cancel",
+      "port": 64567,
+      "exit": 0,
+      "passed_all": true,
+      "checks": 3,
+      "failures": [],
+      "script_errors": [],
+      "engine_sha256": "E63ED50F5F2C75997B5ADABB9A5D2EB6A428AD1FAD29C0816511D96F8602DE72"
+    },
+    {
+      "case": "r_structures",
+      "port": 64568,
+      "exit": 0,
+      "passed_all": true,
+      "checks": 5,
+      "failures": [],
+      "script_errors": [],
+      "engine_sha256": "E63ED50F5F2C75997B5ADABB9A5D2EB6A428AD1FAD29C0816511D96F8602DE72"
+    },
+    {
+      "case": "multi",
+      "port": 64569,
+      "exit": 0,
+      "passed_all": true,
+      "checks": 5,
+      "failures": [],
+      "script_errors": [],
+      "engine_sha256": "E63ED50F5F2C75997B5ADABB9A5D2EB6A428AD1FAD29C0816511D96F8602DE72"
+    },
+    {
+      "case": "death",
+      "port": 64570,
+      "exit": 0,
+      "passed_all": true,
+      "checks": 4,
+      "failures": [],
+      "script_errors": [],
+      "engine_sha256": "E63ED50F5F2C75997B5ADABB9A5D2EB6A428AD1FAD29C0816511D96F8602DE72"
+    },
+    {
+      "case": "negative_ally_w",
+      "port": 64571,
+      "exit": 0,
+      "passed_all": true,
+      "checks": 2,
+      "failures": [],
+      "script_errors": [],
+      "engine_sha256": "E63ED50F5F2C75997B5ADABB9A5D2EB6A428AD1FAD29C0816511D96F8602DE72"
+    },
+    {
+      "case": "negative_enemy_e",
+      "port": 64572,
+      "exit": 0,
+      "passed_all": true,
+      "checks": 2,
+      "failures": [],
+      "script_errors": [],
+      "engine_sha256": "E63ED50F5F2C75997B5ADABB9A5D2EB6A428AD1FAD29C0816511D96F8602DE72"
+    },
+    {
+      "case": "negative_range",
+      "port": 64573,
+      "exit": 0,
+      "passed_all": true,
+      "checks": 2,
+      "failures": [],
+      "script_errors": [],
+      "engine_sha256": "E63ED50F5F2C75997B5ADABB9A5D2EB6A428AD1FAD29C0816511D96F8602DE72"
+    },
+    {
+      "case": "negative_mana",
+      "port": 64574,
+      "exit": 0,
+      "passed_all": true,
+      "checks": 2,
+      "failures": [],
+      "script_errors": [],
+      "engine_sha256": "E63ED50F5F2C75997B5ADABB9A5D2EB6A428AD1FAD29C0816511D96F8602DE72"
+    },
+    {
+      "case": "negative_unlearned",
+      "port": 64575,
+      "exit": 0,
+      "passed_all": true,
+      "checks": 2,
+      "failures": [],
+      "script_errors": [],
+      "engine_sha256": "E63ED50F5F2C75997B5ADABB9A5D2EB6A428AD1FAD29C0816511D96F8602DE72"
+    },
+    {
+      "case": "negative_dead",
+      "port": 64576,
+      "exit": 0,
+      "passed_all": true,
+      "checks": 2,
+      "failures": [],
+      "script_errors": [],
+      "engine_sha256": "E63ED50F5F2C75997B5ADABB9A5D2EB6A428AD1FAD29C0816511D96F8602DE72"
+    },
+    {
+      "case": "negative_e_minion",
+      "port": 64577,
+      "exit": 0,
+      "passed_all": true,
+      "checks": 2,
+      "failures": [],
+      "script_errors": [],
+      "engine_sha256": "E63ED50F5F2C75997B5ADABB9A5D2EB6A428AD1FAD29C0816511D96F8602DE72"
+    },
+    {
+      "case": "negative_e_ward",
+      "port": 64578,
+      "exit": 0,
+      "passed_all": true,
+      "checks": 2,
+      "failures": [],
+      "script_errors": [],
+      "engine_sha256": "E63ED50F5F2C75997B5ADABB9A5D2EB6A428AD1FAD29C0816511D96F8602DE72"
+    }
+  ],
+  "component_sources_before": [
+    {
+      "Path": "C:\\Users\\Rafa Pradillo\\Desktop\\lol_bots\\GameServer\\Content\\LeagueSandbox-Scripts\\Characters\\Janna\\CharScriptJanna.cs",
+      "Hash": "B0DE2558F63BD12D2E1A9CEBC1AE4D2D44182799C5640FF862186C8F61FB762B"
+    },
+    {
+      "Path": "C:\\Users\\Rafa Pradillo\\Desktop\\lol_bots\\GameServer\\Content\\LeagueSandbox-Scripts\\Characters\\Janna\\E.cs",
+      "Hash": "98E22B2B6415A53AEB8EE15C65F0F3523BE94DDF3496D56B6E8DB27677D0DBED"
+    },
+    {
+      "Path": "C:\\Users\\Rafa Pradillo\\Desktop\\lol_bots\\GameServer\\Content\\LeagueSandbox-Scripts\\Characters\\Janna\\Q.cs",
+      "Hash": "B06461434B2CE2C2842593F1974293372DB5E3B2C4CB7509751BFE3E24A56FAE"
+    },
+    {
+      "Path": "C:\\Users\\Rafa Pradillo\\Desktop\\lol_bots\\GameServer\\Content\\LeagueSandbox-Scripts\\Characters\\Janna\\R.cs",
+      "Hash": "6132F799ED94C2A16B3224F12113DB9C1D231C935FE25B638F245C1BB0E636E6"
+    },
+    {
+      "Path": "C:\\Users\\Rafa Pradillo\\Desktop\\lol_bots\\GameServer\\Content\\LeagueSandbox-Scripts\\Characters\\Janna\\W.cs",
+      "Hash": "4741E347B4A8E0B5EAEB6F35B908EB870834E37D7134D2876F375F8B8E050E90"
+    },
+    {
+      "Path": "C:\\Users\\Rafa Pradillo\\Desktop\\lol_bots\\GameServer\\Content\\LeagueSandbox-Scripts\\Buffs\\Janna\\JannaBuffs.cs",
+      "Hash": "C586B911193773BE166098DB5EE2D220CD387F44CBA61EDE55FDECFD6B7899A1"
+    }
+  ],
+  "component_sources_after": [
+    {
+      "Path": "C:\\Users\\Rafa Pradillo\\Desktop\\lol_bots\\GameServer\\Content\\LeagueSandbox-Scripts\\Characters\\Janna\\CharScriptJanna.cs",
+      "Hash": "B0DE2558F63BD12D2E1A9CEBC1AE4D2D44182799C5640FF862186C8F61FB762B"
+    },
+    {
+      "Path": "C:\\Users\\Rafa Pradillo\\Desktop\\lol_bots\\GameServer\\Content\\LeagueSandbox-Scripts\\Characters\\Janna\\E.cs",
+      "Hash": "98E22B2B6415A53AEB8EE15C65F0F3523BE94DDF3496D56B6E8DB27677D0DBED"
+    },
+    {
+      "Path": "C:\\Users\\Rafa Pradillo\\Desktop\\lol_bots\\GameServer\\Content\\LeagueSandbox-Scripts\\Characters\\Janna\\Q.cs",
+      "Hash": "B06461434B2CE2C2842593F1974293372DB5E3B2C4CB7509751BFE3E24A56FAE"
+    },
+    {
+      "Path": "C:\\Users\\Rafa Pradillo\\Desktop\\lol_bots\\GameServer\\Content\\LeagueSandbox-Scripts\\Characters\\Janna\\R.cs",
+      "Hash": "6132F799ED94C2A16B3224F12113DB9C1D231C935FE25B638F245C1BB0E636E6"
+    },
+    {
+      "Path": "C:\\Users\\Rafa Pradillo\\Desktop\\lol_bots\\GameServer\\Content\\LeagueSandbox-Scripts\\Characters\\Janna\\W.cs",
+      "Hash": "4741E347B4A8E0B5EAEB6F35B908EB870834E37D7134D2876F375F8B8E050E90"
+    },
+    {
+      "Path": "C:\\Users\\Rafa Pradillo\\Desktop\\lol_bots\\GameServer\\Content\\LeagueSandbox-Scripts\\Buffs\\Janna\\JannaBuffs.cs",
+      "Hash": "C586B911193773BE166098DB5EE2D220CD387F44CBA61EDE55FDECFD6B7899A1"
+    }
+  ],
+  "component_changed": [],
+  "scope": "Component snapshot: other teams were completing unrelated Content. No global Content freeze asserted."
+}

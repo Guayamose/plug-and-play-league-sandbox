@@ -14,7 +14,7 @@ namespace Buffs
         public BuffScriptMetaData BuffMetaData { get; set; } = new BuffScriptMetaData
         {
             BuffType = BuffType.AURA,
-            BuffAddType = BuffAddType.STACKS_AND_RENEWS,
+            BuffAddType = BuffAddType.RENEW_EXISTING,
             MaxStacks = 1,
             IsHidden = true
         };

@@ -1,3 +1,17 @@
+# Plug & Play League Sandbox
+
+**by Guayamose**
+
+Entorno de investigación de League of Legends4.20 para experimentar con agentes de aprendizaje automático. Deriva de [LeagueSandbox/GameServer](https://github.com/LeagueSandbox/GameServer) y conserva su historial, créditos y licencias.
+
+La base local R5 cubre quince campeones, diez actores y un catálogo de74objetos, con ejecución sin cliente gráfico. La opción manual nativa es una herramienta adicional de inspección. Esta entrega captura el trabajo validado; la reconstrucción limpia y la interfaz Python simplificada se cierran después de este checkpoint.
+
+- [Alcance, versiones y estado de la base](ENTORNO_BASELINE.md)
+- [API del entorno](docs/ENVIRONMENT_API.md)
+- [Cliente manual nativo](docs/manual-native-420.md)
+- [Extracción con los bytes de Content validados](docs/validated-checkout-420.md)
+
+## Documentación original de League Sandbox
 # League Sandbox Game Server
 
 **This repository is now closed to further contributions**

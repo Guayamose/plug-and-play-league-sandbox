@@ -8,6 +8,7 @@ using LeagueSandbox.GameServer.Inventory;
 using LeagueSandbox.GameServer.API;
 using LeaguePackets.Game.Events;
 using System;
+using System.Linq;
 using GameServerLib.GameObjects.AttackableUnits;
 using GameServerCore.Scripting.CSharp;
 using LeagueSandbox.GameServer.Logging;
@@ -18,13 +19,16 @@ namespace LeagueSandbox.GameServer.GameObjects.AttackableUnits.AI
 {
     public class Champion : ObjAIBase
     {
-        private float _championHitFlagTimer;
+        private float _lastChampionHitTime = float.NegativeInfinity;
         private static ILog _logger = LoggerProvider.GetLogger();
         /// <summary>
         /// Player number ordered by the config file.
         /// </summary>
         public int ClientId { get; private set; }
         private uint _playerHitId;
+        private readonly Dictionary<Champion, float> _assistContributors = new Dictionary<Champion, float>();
+        private readonly Dictionary<Champion, float> _supportContributors = new Dictionary<Champion, float>();
+        private bool _deathProcessed;
         private List<ToolTipData> _tipsChanged;
         public Shop Shop { get; protected set; }
         public float RespawnTimer { get; private set; }
@@ -87,6 +91,7 @@ namespace LeagueSandbox.GameServer.GameObjects.AttackableUnits.AI
         public void AddGold(AttackableUnit source, float gold, bool notify = true)
         {
             Stats.Gold += gold;
+            if (gold > 0 && ChampStats != null) ChampStats.GoldEarned += gold;
             if (notify && source != null)
             {
                 _game.PacketNotifier.NotifyUnitAddGold(this, source, gold);
@@ -103,14 +108,7 @@ namespace LeagueSandbox.GameServer.GameObjects.AttackableUnits.AI
             Inventory.SetExtraItem(7, bluePill);
 
             // Runes
-            byte runeItemSlot = 14;
-            foreach (var rune in RuneList.Runes)
-            {
-                var runeItem = _itemManager.GetItemType(rune.Value);
-                var newRune = Inventory.SetExtraItem(runeItemSlot, runeItem);
-                AddStatModifier(runeItem);
-                runeItemSlot++;
-            }
+            RuneList.Initialize(this, _itemManager);
             Stats.SetSummonerSpellEnabled(0, true);
             Stats.SetSummonerSpellEnabled(1, true);
 
@@ -198,7 +196,14 @@ namespace LeagueSandbox.GameServer.GameObjects.AttackableUnits.AI
 
         public override Spell LevelUpSpell(byte slot)
         {
-            if (SkillPoints == 0)
+            if (SkillPoints == 0 || slot >= (byte)SpellSlotType.SummonerSpellSlots
+                || !Spells.TryGetValue(slot, out var spell) || spell == null)
+            {
+                return null;
+            }
+
+            // Validate before spending the point, including the configured rank cap.
+            if (spell.CastInfo == null || spell.CastInfo.SpellSlot != slot || !CanLevelUpSpell(spell))
             {
                 return null;
             }
@@ -225,6 +230,7 @@ namespace LeagueSandbox.GameServer.GameObjects.AttackableUnits.AI
         float _EXPTimer;
         public override void Update(float diff)
         {
+            var respawnCountdownWasActive = IsDead && RespawnTimer > 0;
             base.Update(diff);
 
             if (Stats.IsGeneratingGold && Stats.GoldPerGoldTick.Total > 0)
@@ -255,21 +261,12 @@ namespace LeagueSandbox.GameServer.GameObjects.AttackableUnits.AI
 
 
 
-            if (RespawnTimer > 0)
+            if (respawnCountdownWasActive && RespawnTimer > 0)
             {
                 RespawnTimer -= diff;
                 if (RespawnTimer <= 0)
                 {
                     Respawn();
-                }
-            }
-
-            if (_championHitFlagTimer > 0)
-            {
-                _championHitFlagTimer -= diff;
-                if (_championHitFlagTimer <= 0)
-                {
-                    _championHitFlagTimer = 0;
                 }
             }
 
@@ -293,12 +290,52 @@ namespace LeagueSandbox.GameServer.GameObjects.AttackableUnits.AI
                 parToRestore = Stats.ManaPoints.Total;
             }
             Stats.CurrentMana = parToRestore;
-            _game.PacketNotifier.NotifyHeroReincarnateAlive(this, parToRestore);
             Stats.CurrentHealth = Stats.HealthPoints.Total;
             IsDead = false;
+            _deathProcessed = false;
+            _assistContributors.Clear();
+            _supportContributors.Clear();
+            _lastChampionHitTime = float.NegativeInfinity;
+            _playerHitId = 0;
             RespawnTimer = -1;
             SetDashingState(false, MoveStopReason.HeroReincarnate);
+            _game.PacketNotifier.NotifyHeroReincarnateAlive(this, parToRestore);
             ApiEventManager.OnResurrect.Publish(this);
+        }
+
+        /// <summary>Records an enemy's actual damage or successfully applied hostile CC in simulation time.</summary>
+        public void RecordAssistContribution(Champion contributor)
+        {
+            if (_deathProcessed || contributor == null || contributor == this || contributor.Team == Team
+                || (contributor.Team != TeamId.TEAM_BLUE && contributor.Team != TeamId.TEAM_PURPLE)) return;
+            _assistContributors[contributor] = _game.GameTime;
+            var cutoff = _game.GameTime - GlobalData.ChampionVariables.TimerForAssist * 1000f;
+            foreach (var support in contributor._supportContributors)
+                if (support.Value >= cutoff) _assistContributors[support.Key] = support.Value;
+        }
+
+        /// <summary>Records an allied heal/shield/buff. Shield and utility scripts must call this on their beneficiary.</summary>
+        public void RecordSupportContribution(Champion contributor)
+        {
+            if (IsDead || contributor == null || contributor == this || contributor.Team != Team) return;
+            _supportContributors[contributor] = _game.GameTime;
+        }
+
+        private List<Champion> GetAssistContributors(Champion killer)
+        {
+            var cutoff = _game.GameTime - GlobalData.ChampionVariables.TimerForAssist * 1000f;
+            var contributors = new HashSet<Champion>();
+            void Include(Champion participant)
+            {
+                if (participant == null || participant.Team != killer.Team || !contributors.Add(participant)) return;
+                foreach (var support in participant._supportContributors)
+                    if (support.Value >= cutoff) Include(support.Key);
+            }
+            Include(killer);
+            foreach (var contribution in _assistContributors)
+                if (contribution.Value >= cutoff) Include(contribution.Key);
+            contributors.Remove(killer);
+            return contributors.OrderBy(c => c.NetId).ToList();
         }
 
         public bool OnDisconnect()
@@ -318,7 +355,7 @@ namespace LeagueSandbox.GameServer.GameObjects.AttackableUnits.AI
 
         public void AddExperience(float experience, bool notify = true)
         {
-            if (experience > 0)
+            if (float.IsFinite(experience) && experience > 0)
             {
                 Stats.Experience += experience;
 
@@ -389,120 +426,138 @@ namespace LeagueSandbox.GameServer.GameObjects.AttackableUnits.AI
             }
         }
 
+        public float GetRespawnDelayMilliseconds()
+        {
+            var mapData = _game.Map.MapData;
+            var index = Math.Max(0, Math.Min(Stats.Level - 1, mapData.DeathTimes.Count - 1));
+            var seconds = mapData.DeathTimes[index];
+            var multiplier = 1f;
+            if (mapData.DeathScalingIncrementSeconds > 0)
+            {
+                var increments = Math.Max(0, Math.Floor((_game.GameTime / 1000f - mapData.DeathScalingStartSeconds)
+                    / mapData.DeathScalingIncrementSeconds));
+                multiplier = (float)Math.Min(mapData.DeathScalingPercentCap,
+                    1 + increments * mapData.DeathScalingPercentIncrease);
+            }
+            return seconds * multiplier * 1000f;
+        }
+
+        private float GetKillExperienceFor(Champion recipient)
+        {
+            var map = _game.Map.MapData;
+            var experience = map.ExpCurve[Stats.Level - 1] * map.BaseExpMultiple;
+            var difference = Math.Abs(recipient.Stats.Level - Stats.Level);
+            var adjustment = experience * Math.Min(map.LevelDifferenceExpMultiple * difference, map.MinimumExpMultiple);
+            return experience + (recipient.Stats.Level > Stats.Level ? -adjustment : adjustment);
+        }
+
+        private float GetAssistGoldRatio()
+        {
+            var seconds = _game.GameTime / 1000f;
+            if (seconds < 300f)
+                return 0.25f + 0.25f * Math.Clamp((seconds - 90f) / 210f, 0f, 1f);
+            return 0.5f + 0.3f * Math.Clamp((seconds - 1200f) / 900f, 0f, 1f);
+        }
+
         public override void Die(DeathData data)
         {
+            if (_deathProcessed) return;
+            _deathProcessed = true;
             var mapScript = _game.Map.MapScript;
-            var mapScriptMetaData = mapScript.MapScriptMetadata;
-            var mapData = _game.Map.MapData;
+            var metadata = mapScript.MapScriptMetadata;
+            var deathTimeReduction = float.IsFinite(Stats.DeathTimeReduction) ? Math.Clamp(Stats.DeathTimeReduction, 0, 1) : 0;
+            RespawnTimer = Math.Max(1, GetRespawnDelayMilliseconds() * (1 - deathTimeReduction));
+            data.DeathDuration = RespawnTimer / 1000f;
+            ChampStats.Deaths++;
+            IsDead = true;
+            Stats.CurrentHealth = 0;
 
-            ApiEventManager.OnDeath.Publish(data.Unit, data);
+            ApiEventManager.PublishDeath(_game, this, data);
+            // Deactivate each instance, including overlapping stacks, without creating
+            // replacement stacks through RemoveBuff. Normal update removes dead entries.
+            foreach (var buff in GetBuffs().ToArray())
+                if (!buff.BuffScript.BuffMetaData.PersistsThroughDeath) buff.DeactivateBuff();
+            ClearShields();
+            StopMovement();
+            SetTargetUnit(null, true);
+            SetDashingState(false, MoveStopReason.Death);
+            _game.ObjectManager.StopTargeting(this);
 
-            RespawnTimer = _game.Map.MapData.DeathTimes[Stats.Level] * 1000.0f;
-            ChampStats.Deaths += 1;
-
-            var cKiller = data.Killer as Champion;
-
-            if (cKiller == null && _championHitFlagTimer > 0)
+            var killer = data.Killer as Champion;
+            if (killer != null && (killer == this || killer.Team == Team)) killer = null;
+            if (killer == null && _game.GameTime - _lastChampionHitTime <= 15000f)
+                killer = _game.ObjectManager.GetObjectById(_playerHitId) as Champion;
+            if (killer != null && (killer == this || killer.Team == Team)) killer = null;
+            if (killer == null)
             {
-                cKiller = _game.ObjectManager.GetObjectById(_playerHitId) as Champion;
-                _logger.Debug("Killed by turret, minion or monster, but still  give gold to the enemy.");
-            }
-
-            if (cKiller == null)
-            {
-                _game.PacketNotifier.NotifyNPC_Hero_Die(data);
+                KillSpree = 0;
+                DeathSpree++;
+                _assistContributors.Clear();
+                _supportContributors.Clear();
                 EventHistory.Clear();
+                _game.PacketNotifier.NotifyNPC_Hero_Die(data);
                 return;
             }
 
-            ApiEventManager.OnKill.Publish(data.Killer, data);
-
-            // TODO: Find out if we can unhardcode some of the fractions used here.
-            var gold = mapScriptMetaData.ChampionBaseGoldValue;
+            // The attributed champion must be used by events as well as rewards.
+            data.Killer = killer;
+            var assists = GetAssistContributors(killer);
+            var bountyGold = metadata.ChampionBaseGoldValue;
             if (KillSpree > 1)
+                bountyGold = Math.Min(bountyGold * (float)Math.Pow(7f / 6f, KillSpree - 1), metadata.ChampionMaxGoldValue);
+            else if (KillSpree == 0 && DeathSpree >= 1)
             {
-                gold = Math.Min(gold * (float)Math.Pow(7f / 6f, KillSpree - 1), mapScriptMetaData.ChampionMaxGoldValue);
-            }
-            else if (KillSpree == 0 & DeathSpree >= 1)
-            {
-                gold *= (11f / 12f);
-
+                bountyGold *= 11f / 12f;
                 if (DeathSpree > 1)
-                {
-                    gold = Math.Max(gold * (float)Math.Pow(0.8f, DeathSpree / 2), mapScriptMetaData.ChampionMinGoldValue);
-                }
-                DeathSpree++;
+                    bountyGold = Math.Max(bountyGold * (float)Math.Pow(0.8f, DeathSpree / 2), metadata.ChampionMinGoldValue);
             }
-
+            var gold = bountyGold;
             if (!mapScript.HasFirstBloodHappened)
             {
-                gold += mapScript.MapScriptMetadata.FirstBloodExtraGold;
+                gold += metadata.FirstBloodExtraGold;
                 mapScript.HasFirstBloodHappened = true;
-
             }
-
-            var EXP = (mapData.ExpCurve[Stats.Level - 1]) * mapData.BaseExpMultiple;
-            if (cKiller.Stats.Level != Stats.Level)
+            var dieEvent = new OnChampionDie
             {
-                var levelDifference = Math.Abs(cKiller.Stats.Level - Stats.Level);
-                float EXPDiff = EXP * Math.Min(mapData.LevelDifferenceExpMultiple * levelDifference, mapData.MinimumExpMultiple);
-                if (cKiller.Stats.Level > Stats.Level)
+                OtherNetID = killer.NetId, GoldGiven = gold, AssistCount = assists.Count
+            };
+            for (var i = 0; i < assists.Count && i < dieEvent.Assists.Length; i++)
+                dieEvent.Assists[i] = assists[i].NetId;
+            _game.PacketNotifier.NotifyOnEvent(dieEvent, this);
+            _game.PacketNotifier.NotifyOnEvent(new OnChampionKill { OtherNetID = NetId }, killer);
+
+            killer.AddExperience(GetKillExperienceFor(killer) / (assists.Count + 1));
+            killer.AddGold(this, gold);
+            killer.GoldFromMinions = 0;
+            killer.ChampStats.Kills++;
+            killer.KillSpree++;
+            killer.DeathSpree = 0;
+            killer.OnKill(data);
+            ApiEventManager.OnKill.Publish(killer, data);
+
+            foreach (var assistant in assists)
+            {
+                assistant.ChampStats.Assists++;
+                var difference = assistant.ChampStats.Assists - assistant.ChampStats.Kills;
+                var bonus = difference >= 2 ? 15f * Math.Min(difference, 4) : 0f;
+                var assistGold = Math.Min(bountyGold,
+                    bountyGold * GetAssistGoldRatio() / assists.Count + bonus);
+                assistant.AddGold(this, assistGold);
+                assistant.AddExperience(GetKillExperienceFor(assistant) / (assists.Count + 1));
+                _game.PacketNotifier.NotifyOnEvent(new OnDeathAssist
                 {
-                    EXPDiff = -EXPDiff;
-                }
-                EXP += EXPDiff;
+                    AtTime = _game.GameTime, PercentageOfAssist = 1f / assists.Count,
+                    OrginalGoldReward = bountyGold, KillerNetID = killer.NetId, OtherNetID = NetId
+                }, assistant);
+                ApiEventManager.OnAssist.Publish(assistant, data);
             }
-
-            /*foreach(var unit in data.Assists)
-            {
-                var deathAssist = new OnDeathAssist
-                {
-                    AtTime = _game.GameTime,
-                    PhysicalDamage = 0.0f,
-                    MagicalDamage = 0.0f,
-                    TrueDamage = 0.0f,
-                    PercentageOfAssist = 1 / data.AssistCount,
-                    OrginalGoldReward = gold,
-                    KillerNetID = data.Killer.NetId,
-                    OtherNetID = data.Unit.NetId
-                };
-                _game.PacketNotifier.NotifyOnEvent(deathAssist, unit.NetId)
-            }*/
-
-            var championDie = new OnChampionDie 
-            { 
-                OtherNetID = data.Killer.NetId, 
-                GoldGiven = gold, 
-                //TODO: Implement Assists here;
-            };
-
-            var championKill = new OnChampionKill
-            {
-                OtherNetID = data.Unit.NetId
-            };
-
-            _game.PacketNotifier.NotifyOnEvent(championDie, this);
-            _game.PacketNotifier.NotifyOnEvent(championKill, data.Killer);
-
-            cKiller.AddExperience(EXP);
-            cKiller.AddGold(this, gold);
-
-            cKiller.GoldFromMinions = 0;
-            cKiller.ChampStats.Kills++;
-            cKiller.KillSpree++;
-            cKiller.DeathSpree = 0;
 
             KillSpree = 0;
             DeathSpree++;
-
-            //Remove all buffs that should be removed on death here.
-
-            //CORE_INFO("After: getGoldFromChamp: %f Killer: %i Victim: %i", gold, cKiller.killDeathCounter,this.killDeathCounter);
-            _game.PacketNotifier.NotifyNPC_Hero_Die(data);
+            _assistContributors.Clear();
+            _supportContributors.Clear();
             EventHistory.Clear();
-            
-            SetDashingState(false, MoveStopReason.Death);
-            _game.ObjectManager.StopTargeting(this);
+            _game.PacketNotifier.NotifyNPC_Hero_Die(data);
         }
 
         private T CreateEventForHistory<T>(AttackableUnit source, IEventSource sourceScript) where T: ArgsForClient, new()
@@ -557,21 +612,30 @@ namespace LeagueSandbox.GameServer.GameObjects.AttackableUnits.AI
 
         public override void TakeHeal(AttackableUnit caster, float amount, IEventSource sourceScript = null)
         {
+            var healthBefore = Stats.CurrentHealth;
             base.TakeHeal(caster, amount, sourceScript);
+            if (Stats.CurrentHealth > healthBefore && caster is Champion supporter)
+                RecordSupportContribution(supporter);
 
             var e = CreateEventForHistory<OnCastHeal>(caster, sourceScript);
             if(e != null)
             {
-                e.HealAmmount = amount;
+                e.HealAmmount = Math.Max(0, Stats.CurrentHealth - healthBefore);
             }
         }
 
         public override void TakeDamage(DamageData damageData, DamageResultType damageText, IEventSource sourceScript = null)
         {
+            var wasDead = IsDead;
             base.TakeDamage(damageData, damageText, sourceScript);
 
-            _championHitFlagTimer = 15 * 1000; //15 seconds timer, so when you get executed the last enemy champion who hit you gets the gold
-            _playerHitId = damageData.Attacker.NetId;
+            if (!wasDead && damageData.HealthDamage + damageData.AbsorbedDamage > 0
+                && damageData.Attacker is Champion attacker && attacker.Team != Team)
+            {
+                RecordAssistContribution(attacker);
+                _lastChampionHitTime = _game.GameTime;
+                _playerHitId = attacker.NetId;
+            }
             //CORE_INFO("15 second execution timer on you. Do not get killed by a minion, turret or monster!");
 
             var e = CreateEventForHistory<OnDamageGiven>(damageData.Attacker, sourceScript);

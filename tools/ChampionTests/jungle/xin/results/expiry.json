@@ -1,0 +1,35 @@
+{
+  "passed_all": true,
+  "failures": [],
+  "checks": {
+    "q_timeout_no_empowerment": {
+      "passed": true,
+      "observed": {
+        "combo": false
+      }
+    },
+    "challenge_applied": {
+      "passed": true,
+      "observed": {
+        "mark": true
+      }
+    },
+    "challenge_expires": {
+      "passed": true,
+      "observed": {
+        "mark": false
+      }
+    },
+    "q_repeated_cast_no_listener_multiplication": {
+      "passed": true,
+      "observed": {
+        "damage": 159,
+        "combo": true
+      }
+    },
+    "no_script_runtime_errors": {
+      "passed": true,
+      "observed": []
+    }
+  }
+}

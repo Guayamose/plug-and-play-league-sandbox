@@ -1,0 +1,15 @@
+{
+  "date": "2026-12-02",
+  "component": "XinZhao",
+  "passedAll": true,
+  "cases": 17,
+  "checks": 136,
+  "engineSha256": "E63ED50F5F2C75997B5ADABB9A5D2EB6A428AD1FAD29C0816511D96F8602DE72",
+  "harnessSha256": "6E892E62468D7FBD0595A9B51B175D905AD24D7BFDBF47AD0E72F0C4DD1F80E5",
+  "championScriptsStable": true,
+  "scriptLogErrors": 0,
+  "scope": "Component snapshot: champion-owned scripts pinned; unrelated Content may change during root coordinated work.",
+  "summaryPath": "C:\\Users\\Rafa Pradillo\\Documents\\Codex\\2026-11-19\\una\\work\\league-sandbox\\kit-fidelity-R2-20261202\\xin\\summary.json",
+  "summarySha256": "808C517B39A333A96EF169BE146936D0FFC9D10E7E98A2307DF98C1532B66FB9",
+  "historicalLimits": "Coefficient uses explicit later primary Riot7.19 predecessor wording with continuity inference; Q cooldown end-anchor is donor-reconciled, not an original4.20 runtime trace. Q3airtime remains provisional1s."
+}

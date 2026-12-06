@@ -202,6 +202,16 @@ namespace LeagueSandbox.GameServer.GameObjects
             CollisionRadius = newRadius;
         }
 
+        /// <summary>Sets this object's sight radius in world units. Zero disables area sight.</summary>
+        public void SetVisionRadius(float radius)
+        {
+            if (!float.IsFinite(radius) || radius < 0)
+            {
+                throw new ArgumentOutOfRangeException(nameof(radius), "Vision radius must be finite and non-negative.");
+            }
+            VisionRadius = radius;
+        }
+
         /// <summary>
         /// Sets this GameObject's current orientation (only X and Z are used in movement).
         /// </summary>

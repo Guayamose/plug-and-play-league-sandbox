@@ -212,6 +212,10 @@ public class MapData
     /// Amount of time death should last depending on level.
     /// </summary>
     public List<float> DeathTimes { get; private set; }
+    public float DeathScalingStartSeconds { get; set; }
+    public float DeathScalingIncrementSeconds { get; set; }
+    public float DeathScalingPercentIncrease { get; set; }
+    public float DeathScalingPercentCap { get; set; } = 1f;
     /// <summary>
     /// Potential progression of stats per-level of jungle monsters.
     /// </summary>

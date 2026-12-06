@@ -58,6 +58,8 @@ namespace LeagueSandbox.GameServer.GameObjects.SpellNS
         /// Spell data for this spell used for interactions between units, cooldown, channeling time, etc. Refer to SpellData class.
         /// </summary>
         public SpellData SpellData { get; }
+        private readonly bool _hasSpellData;
+        public SpellScriptIntegrityEntry ScriptIntegrity { get; private set; }
         /// <summary>
         /// Internal name of this spell.
         /// </summary>
@@ -109,7 +111,8 @@ namespace LeagueSandbox.GameServer.GameObjects.SpellNS
 
             try
             {
-                SpellData = game.Config.ContentManager.GetSpellData(spellName);
+                SpellData = game.Config.ContentManager.GetSpellData(spellName).Clone();
+                _hasSpellData = true;
             }
             catch (ContentNotFoundException)
             {
@@ -146,7 +149,17 @@ namespace LeagueSandbox.GameServer.GameObjects.SpellNS
             {
                 nameSpace = "ItemSpells";
             }
-            Script = CSharpScriptEngine.CreateObjectStatic<ISpellScript>(nameSpace, SpellName) ?? new SpellScriptEmpty();
+            ScriptIntegrity = _game.ScriptEngine.SpellIntegrity.Record(nameSpace, SpellName,
+                CSharpScriptEngine.FindStaticScriptType(nameSpace, SpellName), _hasSpellData, CastInfo.IsAutoAttack);
+            try
+            {
+                Script = CSharpScriptEngine.CreateObjectStatic<ISpellScript>(nameSpace, SpellName, warnIfMissing: false) ?? new SpellScriptEmpty();
+            }
+            catch (Exception e)
+            {
+                ScriptIntegrity.RecordFailure(SpellScriptExecutionStage.Construction, e);
+                throw;
+            }
 
             if (Script.ScriptMetadata.TriggersSpellCasts)
             {
@@ -168,6 +181,7 @@ namespace LeagueSandbox.GameServer.GameObjects.SpellNS
             }
             catch(Exception e)
             {
+                ScriptIntegrity.RecordFailure(SpellScriptExecutionStage.Activation, e);
                 _logger.Error(null, e);
             }
         }
@@ -186,9 +200,10 @@ namespace LeagueSandbox.GameServer.GameObjects.SpellNS
                 }
             }
 
-            if (CastInfo.IsAutoAttack)
+            if (m?.IsAutoAttack ?? s?.IsAutoAttack ?? CastInfo.IsAutoAttack)
             {
                 ApiEventManager.OnBeingHit.Publish(u, CastInfo.Owner);
+                if (m != null) ApiEventManager.OnSpellMissileHit.Publish(m, u);
             }
             else
             {
@@ -229,9 +244,7 @@ namespace LeagueSandbox.GameServer.GameObjects.SpellNS
 
                 var spellTarget = CastInfo.Targets[0].Unit;
 
-                if (!spellTarget.IsVisibleByTeam(CastInfo.Owner.Team)
-                || !spellTarget.Status.HasFlag(StatusFlags.Targetable)
-                || spellTarget.IsDead)
+                if (!CanKeepCastTarget(spellTarget))
                 {
                     if (CastInfo.IsAutoAttack)
                     {
@@ -261,6 +274,14 @@ namespace LeagueSandbox.GameServer.GameObjects.SpellNS
                     CastInfo.Owner.CancelAutoAttack(true);
                     return true;
                 }
+                // Untarget removes a dead unit from the cast target list. A
+                // cancellable unit-targeted cast must not keep winding up with
+                // an empty list; location casts legitimately have no unit.
+                if (SpellData.TargetingType == TargetingType.Target && !SpellData.CantCancelWhileWindingUp)
+                {
+                    ResetSpellCast();
+                    return true;
+                }
             }
 
 
@@ -281,8 +302,136 @@ namespace LeagueSandbox.GameServer.GameObjects.SpellNS
             return false;
         }
 
+        private static bool IsFinite(float value) => !float.IsNaN(value) && !float.IsInfinity(value);
+
+        public bool AllowsRetainedAllyTurret(BaseTurret turret)
+        {
+            return turret != null && turret.Team == CastInfo.Owner.Team && turret.IsDead
+                && SpellData.Flags.HasFlag(SpellDataFlags.AffectDead)
+                && SpellData.Flags.HasFlag(SpellDataFlags.AffectTurrets);
+        }
+
+        private bool CanKeepCastTarget(AttackableUnit target)
+        {
+            bool retainedAnchor = target is BaseTurret turret && AllowsRetainedAllyTurret(turret);
+            bool usable = target.CharData.IsUseable && SpellData.Flags.HasFlag(SpellDataFlags.AffectUseable);
+            return (retainedAnchor || target.IsVisibleByTeam(CastInfo.Owner.Team) || SpellData.Flags.HasFlag(SpellDataFlags.IgnoreVisibilityCheck))
+                && (!target.IsDead || SpellData.Flags.HasFlag(SpellDataFlags.AffectDead))
+                && (target.GetIsTargetableToTeam(CastInfo.Owner.Team) || usable || SpellData.Flags.HasFlag(SpellDataFlags.AffectUntargetable));
+        }
+
+        private float GetCastManaCost(CastInfo info)
+        {
+            // Turning an active toggle off never pays its activation/upkeep cost.
+            // In particular, an exhausted aura must still be switchable off.
+            return SpellData.IsToggleSpell && Toggle ? 0
+                : SpellData.ManaCost[info.SpellLevel] * (1 - info.Owner.Stats.SpellCostReduction);
+        }
+
+        private bool TryScriptRecast(Vector2 start, Vector2 end, AttackableUnit unit, out bool handled)
+        {
+            handled = false;
+            if (!(Script is ISpellRecastScript recast)) return false;
+            try
+            {
+                handled = recast.CanRecast(this);
+                if (!handled) return false;
+                var owner = CastInfo.Owner;
+                if (!ApiEventManager.OnCanCast.Publish(owner, this) || owner.IsDead
+                    || owner.Status.HasFlag(StatusFlags.Stasis) || owner.Status.HasFlag(StatusFlags.Suppressed)) return false;
+                // The explicit script predicate admits only its own live recast
+                // state, so the owner's current channel/cast is not a new-cast lock.
+                if (!SpellData.CanCastWhileDisabled && (owner.Status.HasFlag(StatusFlags.Charmed)
+                    || owner.Status.HasFlag(StatusFlags.Feared) || owner.Status.HasFlag(StatusFlags.Pacified)
+                    || owner.Status.HasFlag(StatusFlags.Silenced) || owner.Status.HasFlag(StatusFlags.Sleep)
+                    || owner.Status.HasFlag(StatusFlags.Stunned) || owner.Status.HasFlag(StatusFlags.Taunted))) return false;
+                return recast.OnRecast(this, unit, start, end);
+            }
+            catch (Exception error)
+            {
+                handled = true;
+                _logger.Error(null, error);
+                return false;
+            }
+        }
+
+        private bool ValidateCastInput(CastInfo info, Vector2 start, Vector2 end, AttackableUnit unit, bool cast)
+        {
+            if (info == null || info.Owner == null || info.Owner != CastInfo.Owner
+                || info.SpellSlot != CastInfo.SpellSlot
+                || (info.IsAutoAttack && info.SpellSlot < 64 && (info.SpellSlot < 45 || info.SpellSlot > 60))
+                || !IsFinite(start.X) || !IsFinite(start.Y) || !IsFinite(end.X) || !IsFinite(end.Y)
+                || info.SpellLevel >= SpellData.ManaCost.Length || info.SpellLevel >= SpellData.ChannelDuration.Length
+                || info.SpellLevel >= SpellData.Cooldown.Length || info.SpellLevel >= SpellData.CastRange.Length)
+            {
+                return false;
+            }
+
+            // fireWithoutCasting is a trusted script-emission path (for example,
+            // an auxiliary missile launched while its parent ability is casting).
+            // It deliberately bypasses orders, learned-rank and resource checks.
+            if (!cast)
+            {
+                return true;
+            }
+
+            var owner = info.Owner;
+            if (owner is Champion && info.SpellSlot < (byte)SpellSlotType.SummonerSpellSlots
+                && info.SpellLevel == 0)
+            {
+                return false;
+            }
+            if ((owner.IsDead && SpellData.IsDisabledWhileDead && !SpellData.CanOnlyCastWhileDead)
+                || (!owner.IsDead && SpellData.CanOnlyCastWhileDead)
+                || (owner.MovementParameters != null && !SpellData.CanCastWhileDisabled)
+                || (SpellData.CantCastWhileRooted && owner.Status.HasFlag(StatusFlags.Rooted))
+                || (info.IsAutoAttack ? !owner.CanAttack() : !owner.CanCast(this)))
+            {
+                return false;
+            }
+            if (Script is ISpellCastValidator validator && !validator.CanCast(this, unit, start, end)) return false;
+            if (State != SpellState.STATE_READY || CurrentAmmo <= 0)
+            {
+                return false;
+            }
+            var cost = GetCastManaCost(info);
+            if (!IsFinite(cost) || cost < 0 || !IsFinite(owner.Stats.CurrentMana)
+                || (_game.Config.GameFeatures.HasFlag(FeatureFlags.EnableManaCosts)
+                    && !info.IsAutoAttack && cost > owner.Stats.CurrentMana))
+            {
+                return false;
+            }
+
+            // For location/self abilities these flags describe their future hit
+            // victims, not a cast target (notably a charging ability's self recast).
+            bool targeted = SpellData.TargetingType == TargetingType.Target
+                || (SpellData.TargetingType == TargetingType.TargetOrLocation && unit != null);
+            if (targeted)
+            {
+                if (unit == null || !SpellData.IsValidTarget(owner, unit, 0, info.IsAutoAttack)
+                    || (unit == owner && SpellData.Flags.HasFlag(SpellDataFlags.NotAffectSelf))
+                    || (unit != owner && SpellData.Flags.HasFlag(SpellDataFlags.AlwaysSelf)))
+                {
+                    return false;
+                }
+            }
+            return true;
+        }
+
         public bool Cast(Vector2 start, Vector2 end, AttackableUnit unit = null)
         {
+            if (!ValidateCastInput(CastInfo, start, end, unit, false)) return false;
+            var recastResult = TryScriptRecast(start, end, unit, out var handledRecast);
+            if (handledRecast) return recastResult;
+            // Reject invalid casts before allocating network IDs, queuing movement,
+            // calling scripts, or spending mana/ammunition. Main champion abilities
+            // require a learned rank; rank-zero attacks, items and auxiliary spells
+            // are valid engine objects and must not be rejected indiscriminately.
+            if (!ValidateCastInput(CastInfo, start, end, unit, true))
+            {
+                return false;
+            }
+
             if ((unit == null && SpellData.TargetingType == TargetingType.Target)
                 || (CastInfo.Owner.MovementParameters != null && !SpellData.CanCastWhileDisabled))
             {
@@ -299,8 +448,9 @@ namespace LeagueSandbox.GameServer.GameObjects.SpellNS
 
             _attackType = AttackType.ATTACK_TYPE_RADIAL;
             var stats = CastInfo.Owner.Stats;
+            var manaCost = GetCastManaCost(CastInfo);
 
-            if ((SpellData.ManaCost[CastInfo.SpellLevel] * (1 - stats.SpellCostReduction) > stats.CurrentMana && !CastInfo.IsAutoAttack) || State != SpellState.STATE_READY || CurrentAmmo <= 0)
+            if (State != SpellState.STATE_READY || CurrentAmmo <= 0)
             {
                 return false;
             }
@@ -444,7 +594,7 @@ namespace LeagueSandbox.GameServer.GameObjects.SpellNS
 
             if (_game.Config.GameFeatures.HasFlag(FeatureFlags.EnableManaCosts))
             {
-                stats.CurrentMana -= SpellData.ManaCost[CastInfo.SpellLevel] * (1 - stats.SpellCostReduction);
+                stats.CurrentMana -= manaCost;
             }
 
             if (!CastInfo.IsAutoAttack && !SpellData.IsToggleSpell
@@ -581,9 +731,25 @@ namespace LeagueSandbox.GameServer.GameObjects.SpellNS
 
         public bool Cast(CastInfo castInfo, bool cast)
         {
+            if (castInfo == null || castInfo.Targets == null || castInfo.Targets.Count == 0 || castInfo.Targets[0] == null)
+            {
+                return false;
+            }
+            var start = new Vector2(castInfo.TargetPosition.X, castInfo.TargetPosition.Z);
+            var end = new Vector2(castInfo.TargetPositionEnd.X, castInfo.TargetPositionEnd.Z);
+            if (!ValidateCastInput(castInfo, start, end, castInfo.Targets[0].Unit, false)
+                || !IsFinite(castInfo.TargetPosition.Y) || !IsFinite(castInfo.TargetPositionEnd.Y))
+            {
+                return false;
+            }
+            if (cast)
+            {
+                var recastResult = TryScriptRecast(start, end, castInfo.Targets[0].Unit, out var handledRecast);
+                if (handledRecast) return recastResult;
+                if (!ValidateCastInput(castInfo, start, end, castInfo.Targets[0].Unit, true)) return false;
+            }
             CastInfo = castInfo;
-            var start = new Vector2(CastInfo.TargetPosition.X, CastInfo.TargetPosition.Z);
-            var end = new Vector2(CastInfo.TargetPositionEnd.X, CastInfo.TargetPositionEnd.Z);
+            var manaCost = GetCastManaCost(CastInfo);
 
             try
             {
@@ -598,14 +764,14 @@ namespace LeagueSandbox.GameServer.GameObjects.SpellNS
 
             if (cast)
             {
-                if ((SpellData.ManaCost[CastInfo.SpellLevel] * (1 - stats.SpellCostReduction) > stats.CurrentMana && !CastInfo.IsAutoAttack) || State != SpellState.STATE_READY)
+                if (State != SpellState.STATE_READY)
                 {
                     return false;
                 }
 
                 if (_game.Config.GameFeatures.HasFlag(FeatureFlags.EnableManaCosts))
                 {
-                    stats.CurrentMana -= SpellData.ManaCost[CastInfo.SpellLevel] * (1 - stats.SpellCostReduction);
+                    stats.CurrentMana -= manaCost;
                 }
             }
 
@@ -819,6 +985,8 @@ namespace LeagueSandbox.GameServer.GameObjects.SpellNS
             {
                 CurrentChannelDuration = Script.ScriptMetadata.ChannelDuration;
             }
+            if (CastInfo.SpellSlot == (byte)SpellSlotType.BluePillSlot)
+                CurrentChannelDuration = Math.Max(0, CurrentChannelDuration - CastInfo.Owner.Stats.RecallChannelReduction);
 
             if (CurrentChannelDuration > 0)
             {
@@ -862,6 +1030,7 @@ namespace LeagueSandbox.GameServer.GameObjects.SpellNS
             if (CastInfo.Targets.Count <= 0 || CastInfo.Targets[0].Unit == null)
             {
                 CastInfo.Owner.StopChanneling(ChannelingStopCondition.Cancel, ChannelingStopSource.LostTarget);
+                return;
             }
 
             // Uncancellable
@@ -874,10 +1043,7 @@ namespace LeagueSandbox.GameServer.GameObjects.SpellNS
             {
                 var spellTarget = CastInfo.Targets[0].Unit;
 
-                if (spellTarget != null && (!spellTarget.IsVisibleByTeam(CastInfo.Owner.Team) || (!spellTarget.Status.HasFlag(StatusFlags.Targetable) && !spellTarget.CharData.IsUseable) || spellTarget.IsDead))
-
-
-
+                if (!CanKeepCastTarget(spellTarget))
                 {
                     CastInfo.Owner.StopChanneling(ChannelingStopCondition.Cancel, ChannelingStopSource.LostTarget);
                     return;
@@ -924,28 +1090,33 @@ namespace LeagueSandbox.GameServer.GameObjects.SpellNS
 
         public void StopChanneling(ChannelingStopCondition condition, ChannelingStopSource reason)
         {
+            if (State != SpellState.STATE_CHANNELING && CastInfo.Owner.ChannelSpell != this)
+            {
+                return;
+            }
             if (condition == ChannelingStopCondition.Cancel)
             {
-                ApiEventManager.OnSpellChannelCancel.Publish(this, reason);
-
-                // For some reason this is the packet used for manually cancelling channels.
-                _game.PacketNotifier.NotifyNPC_InstantStop_Attack(CastInfo.Owner, false);
-
                 if (CastInfo.Owner.ChannelSpell == this)
                 {
                     CastInfo.Owner.SetChannelSpell(null);
                 }
-
+                CurrentChannelDuration = 0;
+                State = SpellState.STATE_COOLDOWN;
+                CurrentCooldown = GetCooldown();
                 CastInfo.Owner.UpdateMoveOrder(OrderType.Hold, true);
-                // TODO: Find out how League calculates cooldown reduction for incomplete channels (assuming it isn't done in-script).
+                _game.PacketNotifier.NotifyNPC_InstantStop_Attack(CastInfo.Owner, false);
+                if (CastInfo.SpellSlot < (byte)SpellSlotType.SummonerSpellSlots)
+                {
+                    _game.PacketNotifier.NotifyCHAR_SetCooldown(CastInfo.Owner, CastInfo.SpellSlot, CurrentCooldown, GetCooldown());
+                }
+                // Settle the state first so cancellation callbacks cannot re-enter
+                // the same active channel. An explicit script refund can override
+                // this default cooldown through SetCooldown.
+                ApiEventManager.OnSpellChannelCancel.Publish(this, reason);
+                return;
             }
 
-            State = SpellState.STATE_READY;
-
-            if (reason == ChannelingStopSource.TimeCompleted)
-            {
-                FinishChanneling();
-            }
+            FinishChanneling();
         }
 
         public void FinishCasting()
@@ -975,7 +1146,7 @@ namespace LeagueSandbox.GameServer.GameObjects.SpellNS
                 else
                 {
                     ApplyEffects(CastInfo.Targets[0].Unit);
-                    CastInfo.Owner.AutoAttackHit(CastInfo.Targets[0].Unit);
+                    CastInfo.Owner.AutoAttackHit(CastInfo.Targets[0].Unit, CastInfo.Targets[0].HitResult == HitResult.HIT_Critical);
                 }
 
                 State = SpellState.STATE_READY;
@@ -1094,6 +1265,15 @@ namespace LeagueSandbox.GameServer.GameObjects.SpellNS
         /// <param name="parameters">Parameters of the missile.</param>
         public SpellMissile CreateSpellMissile(MissileParameters parameters)
         {
+            // A target can die during an uncancellable windup. Complete the
+            // cast's normal resource/cooldown path without a targetless homing
+            // missile. Circle/line missiles still use their location endpoint.
+            if (parameters.Type == MissileType.Target && (CastInfo.Targets == null
+                || CastInfo.Targets.Count == 0 || CastInfo.Targets[0].Unit == null
+                || CastInfo.Targets[0].Unit.IsDead || CastInfo.Targets[0].Unit.IsToRemove()))
+            {
+                return null;
+            }
             if (CastInfo.MissileNetID == 0)
             {
                 return null;
@@ -1284,10 +1464,7 @@ namespace LeagueSandbox.GameServer.GameObjects.SpellNS
             if (_game.Config.GameFeatures.HasFlag(FeatureFlags.EnableCooldowns))
             {
                 var cd = SpellData.Cooldown[CastInfo.SpellLevel];
-                if (Script.ScriptMetadata.CooldownIsAffectedByCDR)
-                {
-                    cd *= 1 + CastInfo.Owner.Stats.CooldownReduction.Total;
-                }
+                cd *= GetCooldownMultiplier();
                 return cd;
             }
 
@@ -1298,12 +1475,20 @@ namespace LeagueSandbox.GameServer.GameObjects.SpellNS
         {
             var cd = SpellData.AmmoRechargeTime[CastInfo.SpellLevel - 1];
 
-            if (Script.ScriptMetadata.CooldownIsAffectedByCDR)
-            {
-                cd *= 1 + CastInfo.Owner.Stats.CooldownReduction.Total;
-            }
+            cd *= GetCooldownMultiplier();
 
             return cd;
+        }
+
+        // Cooldown reduction is stored as a positive fraction. Summoners and
+        // activated inventory items have their own reduction, not ability CDR.
+        private float GetCooldownMultiplier()
+        {
+            var slot = CastInfo.SpellSlot;
+            var stats = CastInfo.Owner.Stats;
+            if (slot == 4 || slot == 5) return 1 - Math.Clamp(stats.SummonerCooldownReduction, 0, 1);
+            if (slot >= 6 && slot <= 12) return 1 - Math.Clamp(stats.ItemCooldownReduction, 0, 1);
+            return Script.ScriptMetadata.CooldownIsAffectedByCDR ? 1 - stats.EffectiveCooldownReduction : 1;
         }
 
         public void AddAmmo(int ammount = 1)
@@ -1319,14 +1504,14 @@ namespace LeagueSandbox.GameServer.GameObjects.SpellNS
         {
             if (_overrrideCastRange > 0)
             {
-                return _overrrideCastRange;
+                return _overrrideCastRange * (CastInfo.SpellSlot == 12 ? 1 + CastInfo.Owner.Stats.TrinketCastRangeBonus : 1);
             }
 
             float castRange = SpellData.CastRange[0];
 
             if (CastInfo.SpellLevel == 0)
             {
-                return castRange;
+                return castRange * (CastInfo.SpellSlot == 12 ? 1 + CastInfo.Owner.Stats.TrinketCastRangeBonus : 1);
             }
 
             if (CastInfo.SpellLevel > 0)
@@ -1340,7 +1525,7 @@ namespace LeagueSandbox.GameServer.GameObjects.SpellNS
                 }
             }
 
-            return castRange;
+            return castRange * (CastInfo.SpellSlot == 12 ? 1 + CastInfo.Owner.Stats.TrinketCastRangeBonus : 1);
         }
 
         public string GetStringForSlot()
@@ -1372,7 +1557,7 @@ namespace LeagueSandbox.GameServer.GameObjects.SpellNS
 
         public void LowerCooldown(float lowerValue)
         {
-            SetCooldown(CurrentCooldown - lowerValue);
+            SetCooldown(CurrentCooldown - lowerValue, true);
         }
 
         public void ResetSpellCast()
@@ -1480,9 +1665,13 @@ namespace LeagueSandbox.GameServer.GameObjects.SpellNS
 
             if (CastInfo.Owner is Champion champion)
             {
+                var peer = _game.PlayerManager?.GetClientInfoByChampion(champion);
+                // OnActivate runs during Champion construction, before the
+                // player manager attaches that exact champion to its peer.
+                if (peer == null || peer.Champion != champion) return;
                 _game.PacketNotifier.NotifyChangeSlotSpellData
                 (
-                    _game.PlayerManager.GetClientInfoByChampion(champion).ClientId,
+                    peer.ClientId,
                     champion,
                     (byte)CastInfo.SpellSlot,
                     ChangeSlotSpellDataType.Range,
@@ -1512,7 +1701,7 @@ namespace LeagueSandbox.GameServer.GameObjects.SpellNS
             {
                 if (!ignoreCDR)
                 {
-                    newCd *= 1 + CastInfo.Owner.Stats.CooldownReduction.Total;
+                    newCd *= GetCooldownMultiplier();
                 }
 
                 _game.PacketNotifier.NotifyCHAR_SetCooldown(CastInfo.Owner, CastInfo.SpellSlot, newCd, GetCooldown());
@@ -1630,7 +1819,7 @@ namespace LeagueSandbox.GameServer.GameObjects.SpellNS
                     {
                         CurrentChannelDuration -= diff / 1000.0f;
                         ChannelCancelCheck();
-                        if (CurrentChannelDuration <= 0)
+                        if (State == SpellState.STATE_CHANNELING && CurrentChannelDuration <= 0)
                         {
                             FinishChanneling();
                         }

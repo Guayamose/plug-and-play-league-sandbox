@@ -1,0 +1,22 @@
+{
+  "test": "ecrit",
+  "passed_all": true,
+  "checks": {
+    "ecrit_cast": {
+      "passed": true,
+      "observed": {}
+    },
+    "ecrit_six_ticks": {
+      "passed": true,
+      "observed": {
+        "actual": 405,
+        "expected": 405
+      }
+    },
+    "no_script_runtime_errors": {
+      "passed": true,
+      "observed": []
+    }
+  },
+  "failures": []
+}

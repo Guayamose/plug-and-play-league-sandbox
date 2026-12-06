@@ -11,6 +11,7 @@ namespace LeagueSandbox.GameServer.Inventory
     {
         public Dictionary<string, Talent> Talents { get; } = new Dictionary<string, Talent>(80);
         private static ILog _logger = LoggerProvider.GetLogger();
+        private ObjAIBase _initializedOwner;
 
         public void Add(string talentId, byte level)
         {
@@ -26,6 +27,9 @@ namespace LeagueSandbox.GameServer.Inventory
 
         public void Initialize(ObjAIBase owner)
         {
+            if (_initializedOwner == owner) return;
+            if (_initializedOwner != null) throw new System.InvalidOperationException("A mastery page cannot be shared across champions.");
+            _initializedOwner = owner;
             foreach (var talent in Talents.Values)
             {
                 if(talent.Rank > 0)

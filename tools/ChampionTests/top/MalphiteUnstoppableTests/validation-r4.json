@@ -1,0 +1,48 @@
+{
+  "date": "2026-12-02",
+  "runtime": "R4 Release",
+  "engineSha256": "3AE91AEC584B9572AEAE43BFC5FC8DE091C05A6253AFD9CB8DC8AC012B9711AB",
+  "passedAll": true,
+  "worldCount": 2,
+  "checks": 28,
+  "contentBeforeSha256": "6d37a6afa556de611cc1544f6ce3feecbe29ae8f63a741fb2cd4948f3df34bb6",
+  "contentAfterSha256": "6d37a6afa556de611cc1544f6ce3feecbe29ae8f63a741fb2cd4948f3df34bb6",
+  "contentFileCount": 6304,
+  "wholeContentStable": true,
+  "contentIdentityPath": "C:\\Users\\Rafa Pradillo\\Documents\\Codex\\2026-11-19\\una\\work\\league-sandbox\\critical\\final-r4\\content-identity.json",
+  "scope": "Selected passing Janna/Leona cases from the fully Content-attested four-world batch. The unrelated initial Annie fixture assertions in that batch failed and are preserved; Annie passed separately after fixture-only fixes.",
+  "sourceBatchAttestation": "C:\\Users\\Rafa Pradillo\\Documents\\Codex\\2026-11-19\\una\\work\\league-sandbox\\critical\\final-r4\\annie-and-unstoppable\\summary.json",
+  "sourceBatchSha256": "DA51354D56DA14311E8B5BC959208BED2321862F7E4AA0621D1FE5A2E571F1B1",
+  "cases": [
+    {
+      "scenario": "janna",
+      "port": 64647,
+      "exitCode": 0,
+      "passed": true,
+      "checks": 14,
+      "failures": [],
+      "core": "3AE91AEC584B9572AEAE43BFC5FC8DE091C05A6253AFD9CB8DC8AC012B9711AB",
+      "harnessSha256": "44E303CF2F094D84FE5390A3BBFEB68504744AF7AD8909189C114C0773CC9BF1",
+      "result": "C:\\Users\\Rafa Pradillo\\Documents\\Codex\\2026-11-19\\una\\work\\league-sandbox\\critical\\final-r4\\annie-and-unstoppable\\janna.json",
+      "resultSha256": "BD34C684E1BC3793CF85A9A51E5279AB592618F4EB88B921991064E030B9424F",
+      "log": "C:\\Users\\Rafa Pradillo\\Documents\\Codex\\2026-11-19\\una\\work\\league-sandbox\\critical\\final-r4\\annie-and-unstoppable\\janna.log",
+      "logSha256": "D8D4A8DEAD7B0DC16A2FFCDBE5A54953F9F65A6AC4AC3C239A6DA1987665BD95",
+      "errorLineCount": 0
+    },
+    {
+      "scenario": "leona",
+      "port": 64648,
+      "exitCode": 0,
+      "passed": true,
+      "checks": 14,
+      "failures": [],
+      "core": "3AE91AEC584B9572AEAE43BFC5FC8DE091C05A6253AFD9CB8DC8AC012B9711AB",
+      "harnessSha256": "44E303CF2F094D84FE5390A3BBFEB68504744AF7AD8909189C114C0773CC9BF1",
+      "result": "C:\\Users\\Rafa Pradillo\\Documents\\Codex\\2026-11-19\\una\\work\\league-sandbox\\critical\\final-r4\\annie-and-unstoppable\\leona.json",
+      "resultSha256": "9DE2D6E3EB02FED497827D4C3073F3F7B996A73F804E9BE6378CE4D75767AA77",
+      "log": "C:\\Users\\Rafa Pradillo\\Documents\\Codex\\2026-11-19\\una\\work\\league-sandbox\\critical\\final-r4\\annie-and-unstoppable\\leona.log",
+      "logSha256": "B8179B6631A8BC34CDA1F786A8838CAF27349CBDACC441C65873A1FCC6058E67",
+      "errorLineCount": 0
+    }
+  ]
+}

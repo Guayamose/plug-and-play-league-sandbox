@@ -1,0 +1,8 @@
+{
+  "url": "https://ddragon.leagueoflegends.com/cdn/4.20.1/data/en_US/champion/Darius.json",
+  "sha256": "BB5AECAEF89235FE90C71DF4AB18EE560BC1E969E0342F235498C8B7D2C4BA69",
+  "consulted": "2026-11-19",
+  "note": "Official Data Dragon 4.20.1; contains rank tables and tooltips, not full game logic.",
+  "additional_historical_evidence": "historical-evidence.json",
+  "reviewed": "2026-12-02"
+}

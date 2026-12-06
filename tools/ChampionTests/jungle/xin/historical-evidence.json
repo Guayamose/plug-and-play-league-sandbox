@@ -1,0 +1,33 @@
+{
+  "retrievedUtc": "2026-12-02",
+  "sources": [
+    {
+      "kind": "archived_original_Riot_patch_notes",
+      "patch": "7.19",
+      "url": "https://web.archive.org/web/20170929081904id_/http://na.leagueoflegends.com/en/news/game-updates/patch/patch-719-notes",
+      "local": "riot-patch-7.19-20170929081904.html",
+      "sha256": "CB4456CDAB135A434F47D79999AFA4F218954E970EB638B6A302E5698F58718B",
+      "establishes": "Three Talon Strike ratio changes FROM0.2 total attack damage TO0.4 bonus attack damage. Prechange base values15/30/45/60/75 match4.20.",
+      "limit": "Later primary evidence. Applying the old ratio to4.20 is a historical inference, not an observed4.20 server trace."
+    },
+    {
+      "kind": "historical_server_donor",
+      "revision": "6dcac298fb641547f69d4a9d8c5160165484e7a2",
+      "paths": ["CBProject-Converted/Spells/XenZhaoComboTarget.cs", "CBProject-Converted/Spells/XenZhaoComboAuto.cs", "CBProject-Converted/Spells/XenZhaoComboAutoFinish.cs"],
+      "establishes": "Q sealed during empowerment; cooldown set at expired first/second empowerment or final empowerment removal.",
+      "limit": "Older server behavior; cooldown numbers10 at all ranks and missing20%ratio are stale. Only lifecycle is reconciled, rank values come from4.20 primary JSON."
+    },
+    {
+      "kind": "historical_server_donor",
+      "revision": "74f9720dd1873385ecf3cf56cfaedad516b180f7",
+      "path": "Content/LeagueSandbox-Scripts/Buffs/XinZhao/XenZhaoComboAutoFinish.cs",
+      "establishes": "OnDeactivate sets rank cooldown9/8/7/6/5; Q is sealed while empowered.",
+      "limit": "Donor also has incorrect bonus-AD scaling and crit multiplication, not adopted."
+    }
+  ],
+  "decisions": {
+    "qCoefficient": "Retain0.2 totalAD; independently tested with base/bonus splits. Supported by explicit later Riot original; exact4.20 primary runtime still unobserved, DDragon coeff1.25 remains a metadata inconsistency.",
+    "qCooldown": "Correct activation-anchored timer to combo-end-anchored timer, donor-reconciled not exact4.20 primary-certified. End occurs at third landed empowered hit, five-second timeout refreshed per hit, or death cleanup. Canonical4.20 rank/CDR cooldown applied once.",
+    "qKnockup": "Current1s remains provisional; no silent change to secondary0.75s because original4.20 runtime duration not established."
+  }
+}

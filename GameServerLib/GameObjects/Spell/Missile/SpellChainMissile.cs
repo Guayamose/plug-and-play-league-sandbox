@@ -78,9 +78,9 @@ namespace LeagueSandbox.GameServer.GameObjects.SpellNS.Missile
                 SpellOrigin.ApplyEffects(TargetUnit, this);
             }
 
-            if (CastInfo.Owner is ObjAIBase ai && SpellOrigin.CastInfo.IsAutoAttack)
+            if (CastInfo.Owner is ObjAIBase ai && IsAutoAttack)
             {
-                ai.AutoAttackHit(TargetUnit);
+                ai.AutoAttackHit(TargetUnit, IsCriticalAttack);
             }
 
             if (!GetNextTarget())

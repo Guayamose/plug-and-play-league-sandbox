@@ -1,0 +1,68 @@
+{
+  "champion": "Janna",
+  "testCase": "w_rank5",
+  "runtime": {
+    "GameServerLib": {
+      "path": "C:\\Users\\Rafa Pradillo\\Desktop\\lol_bots\\GameServer\\tools\\ChampionTests\\support\\JannaTests\\bin\\Release\\net6.0\\GameServerLib.dll",
+      "sha256": "E63ED50F5F2C75997B5ADABB9A5D2EB6A428AD1FAD29C0816511D96F8602DE72"
+    },
+    "GameServerCore": {
+      "path": "C:\\Users\\Rafa Pradillo\\Desktop\\lol_bots\\GameServer\\tools\\ChampionTests\\support\\JannaTests\\bin\\Release\\net6.0\\GameServerCore.dll",
+      "sha256": "E638A4F6E8DD3E1790607940506563C0BF2A4410CD527B870ACB23A7DE35DDBC"
+    },
+    "JannaTests": {
+      "path": "C:\\Users\\Rafa Pradillo\\Desktop\\lol_bots\\GameServer\\tools\\ChampionTests\\support\\JannaTests\\bin\\Release\\net6.0\\JannaTests.dll",
+      "sha256": "0EC0E78ECF0CEDD97FB71800E7A5317396EF097CBB0A8FE948914402F255DB30"
+    }
+  },
+  "passed_all": true,
+  "failures": [],
+  "checks": {
+    "w_passive_plus_tailwind_ghost": {
+      "passed": true,
+      "observed": {
+        "bonus": 0.18999998,
+        "Status": 536872990
+      }
+    },
+    "w_target_cast": {
+      "passed": true,
+      "observed": {}
+    },
+    "w_damage_slow_cost": {
+      "passed": true,
+      "observed": {
+        "damage": 330,
+        "speed": 175.5,
+        "expectedSpeed": 175.5,
+        "cost": 80
+      }
+    },
+    "w_passive_lost_during_cooldown": {
+      "passed": true,
+      "observed": {
+        "bonus": 0.049999997,
+        "Status": 536870942,
+        "CurrentCooldown": 11.750004
+      }
+    },
+    "w_slow_expires": {
+      "passed": true,
+      "observed": {
+        "speed": 325,
+        "expected": 325
+      }
+    },
+    "w_passive_returns": {
+      "passed": true,
+      "observed": {
+        "bonus": 0.18999998,
+        "State": 0
+      }
+    },
+    "no_script_runtime_errors": {
+      "passed": true,
+      "observed": []
+    }
+  }
+}

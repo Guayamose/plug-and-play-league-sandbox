@@ -1,0 +1,56 @@
+{
+  "champion": "Amumu",
+  "scenario": "w",
+  "passed_all": true,
+  "checks": {
+    "w_on": {
+      "passed": true,
+      "observed": true
+    },
+    "w_damage_two_half_ticks": {
+      "passed": true,
+      "observed": {
+        "dealt": 208,
+        "expected": 208
+      }
+    },
+    "w_drain8_per_second": {
+      "passed": true,
+      "observed": {
+        "spent": 16,
+        "expected": 16
+      }
+    },
+    "w_off": {
+      "passed": true,
+      "observed": true
+    },
+    "w_off_free": {
+      "passed": true,
+      "observed": {
+        "before": 9984,
+        "after": 9984
+      }
+    },
+    "w_off_stops_damage": {
+      "passed": true,
+      "observed": 9792
+    },
+    "w_last_mana_on": {
+      "passed": true,
+      "observed": true
+    },
+    "w_exhaustion_stops": {
+      "passed": true,
+      "observed": {
+        "CurrentMana": 0,
+        "Toggle": false
+      }
+    },
+    "no_script_runtime_errors": {
+      "passed": true,
+      "observed": []
+    }
+  },
+  "failures": []
+}

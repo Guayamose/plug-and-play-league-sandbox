@@ -1,0 +1,34 @@
+{
+  "champion": "Malphite",
+  "testCase": "death",
+  "requestedCase": "death",
+  "rank": 1,
+  "ultimateRank": 1,
+  "passed_all": true,
+  "failures": [],
+  "checks": {
+    "death_w_cast": {
+      "passed": true,
+      "observed": {}
+    },
+    "death_clears_shield_and_w": {
+      "passed": true,
+      "observed": {
+        "IsDead": true,
+        "shield": 0,
+        "ad": 100,
+        "armor": 100
+      }
+    },
+    "death_keeps_other_passive": {
+      "passed": true,
+      "observed": {
+        "shield": 1000
+      }
+    },
+    "no_script_runtime_errors": {
+      "passed": true,
+      "observed": []
+    }
+  }
+}

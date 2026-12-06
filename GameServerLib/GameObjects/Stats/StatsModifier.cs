@@ -15,6 +15,7 @@ namespace LeagueSandbox.GameServer.GameObjects.StatsNS
         public StatModifier CriticalChance { get; } = new StatModifier();
         public StatModifier CriticalDamage { get; } = new StatModifier();
         public StatModifier GoldGivenOnDeath { get; } = new StatModifier();
+        /// <summary>Gold per second; converted to the configured ambient-gold tick by Stats.</summary>
         public StatModifier GoldPerSecond { get; } = new StatModifier();
         public StatModifier HealthPoints { get; } = new StatModifier();
         public StatModifier HealthRegeneration { get; } = new StatModifier();
@@ -28,7 +29,20 @@ namespace LeagueSandbox.GameServer.GameObjects.StatsNS
         public StatModifier Size { get; } = new StatModifier();
         public StatModifier SpellVamp { get; } = new StatModifier();
         public StatModifier Tenacity { get; } = new StatModifier();
+        /// <summary>Optional UNIQUE name: only the strongest tenacity source in a group applies.</summary>
+        public string TenacityGroup { get; set; }
         public float MultiplicativeSpeedBonus { get; set; }
         public float SlowResistPercent { get; set; }
+        /// <summary>Fraction of healing prevented; overlapping reductions use the strongest.</summary>
+        public float HealingReductionPercent { get; set; }
+        // Positive fractions reduce cooldown/death timers or increase range/healing.
+        public float DeathTimeReduction { get; set; }
+        public float SummonerCooldownReduction { get; set; }
+        public float ItemCooldownReduction { get; set; }
+        public float TrinketCastRangeBonus { get; set; }
+        public float RecallChannelReduction { get; set; }
+        public float LowHealthSelfHealingBonus { get; set; }
+        public float CrowdControlDurationReduction { get; set; }
+        public int HealthPotionUpgradeItemId { get; set; }
     }
 }

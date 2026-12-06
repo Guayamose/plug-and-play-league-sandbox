@@ -1,0 +1,40 @@
+{
+  "champion": "Malphite",
+  "testCase": "q_overlap",
+  "requestedCase": "q_overlap",
+  "rank": 1,
+  "ultimateRank": 1,
+  "passed_all": true,
+  "failures": [],
+  "checks": {
+    "q_overlap_cast": {
+      "passed": true,
+      "observed": {}
+    },
+    "q_weaker_does_not_replace_stronger": {
+      "passed": true,
+      "observed": {
+        "slowed": 195.00002,
+        "speed": 195.00002,
+        "haste": 362.3
+      }
+    },
+    "q_remains_after_stronger_removed": {
+      "passed": true,
+      "observed": {
+        "speed": 279.5
+      }
+    },
+    "q_overlap_expires": {
+      "passed": true,
+      "observed": {
+        "speed": 325,
+        "ownerSpeed": 335
+      }
+    },
+    "no_script_runtime_errors": {
+      "passed": true,
+      "observed": []
+    }
+  }
+}

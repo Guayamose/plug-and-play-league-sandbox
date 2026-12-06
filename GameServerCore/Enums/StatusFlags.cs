@@ -39,6 +39,8 @@ namespace GameServerCore.Enums
         SuppressCallForHelp = 1 << 27,
         Suppressed = 1 << 28,
         Targetable = 1 << 29,
-        Taunted = 1 << 30
+        Taunted = 1 << 30,
+        // Server-only action lock, independent of invulnerability or ordinary CC.
+        Stasis = unchecked((int)0x80000000)
     }
 }

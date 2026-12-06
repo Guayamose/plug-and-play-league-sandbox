@@ -1,0 +1,62 @@
+{
+  "champion": "Amumu",
+  "scenario": "rank5",
+  "passed_all": true,
+  "checks": {
+    "q5_cast": {
+      "passed": true,
+      "observed": true
+    },
+    "q5_damage_cost_cd": {
+      "passed": true,
+      "observed": {
+        "damage": 350,
+        "cost": 120,
+        "cd": 7.6499987
+      }
+    },
+    "w5_on": {
+      "passed": true,
+      "observed": true
+    },
+    "w5_damage_drain": {
+      "passed": true,
+      "observed": {
+        "damage": 424,
+        "spent": 16
+      }
+    },
+    "w5_off": {
+      "passed": true,
+      "observed": true
+    },
+    "e5_cast": {
+      "passed": true,
+      "observed": true
+    },
+    "e5_damage_cost": {
+      "passed": true,
+      "observed": {
+        "damage": 225,
+        "spent": 35
+      }
+    },
+    "r3_cast": {
+      "passed": true,
+      "observed": true
+    },
+    "r3_damage_cost_cd": {
+      "passed": true,
+      "observed": {
+        "damage": 430,
+        "spent": 200,
+        "cd": 109.95
+      }
+    },
+    "no_script_runtime_errors": {
+      "passed": true,
+      "observed": []
+    }
+  },
+  "failures": []
+}

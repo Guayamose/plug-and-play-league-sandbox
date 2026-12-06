@@ -16,6 +16,9 @@ namespace LeagueSandbox.GameServer.GameObjects.SpellNS.Missile
         /// Information about this missile's path.
         /// </summary>
         public CastInfo CastInfo { get; protected set; }
+        // CastInfo is reused by later casts, so keep the attack result per missile.
+        public bool IsAutoAttack { get; }
+        public bool IsCriticalAttack { get; }
         /// <summary>
         /// What kind of behavior this missile has.
         /// </summary>
@@ -53,9 +56,11 @@ namespace LeagueSandbox.GameServer.GameObjects.SpellNS.Missile
             SpellOrigin = originSpell;
 
             CastInfo = castInfo;
+            IsAutoAttack = castInfo.IsAutoAttack;
+            IsCriticalAttack = castInfo.Targets != null && castInfo.Targets.Count > 0 && castInfo.Targets[0].HitResult == HitResult.HIT_Critical;
 
             // TODO: Implement full support for multiple targets.
-            if (castInfo.Targets[0].Unit != null)
+            if (castInfo.Targets != null && castInfo.Targets.Count > 0 && castInfo.Targets[0].Unit != null)
             {
                 TargetUnit = castInfo.Targets[0].Unit;
             }
@@ -105,6 +110,13 @@ namespace LeagueSandbox.GameServer.GameObjects.SpellNS.Missile
         public float GetSpeed()
         {
             return _moveSpeed;
+        }
+
+        /// <summary>Overrides this missile instance without changing shared spell data.</summary>
+        public void SetSpeed(float speed)
+        {
+            if (!float.IsFinite(speed) || speed <= 0) throw new ArgumentOutOfRangeException(nameof(speed));
+            _moveSpeed = speed;
         }
 
         /// <summary>
@@ -176,7 +188,7 @@ namespace LeagueSandbox.GameServer.GameObjects.SpellNS.Missile
 
         public virtual void CheckFlagsForUnit(AttackableUnit unit)
         {
-            if (unit == null || !HasTarget() || !SpellOrigin.SpellData.IsValidTarget(CastInfo.Owner, unit) || TargetUnit != unit)
+            if (unit == null || !HasTarget() || !SpellOrigin.SpellData.IsValidTarget(CastInfo.Owner, unit, 0, IsAutoAttack) || TargetUnit != unit)
             {
                 return;
             }
@@ -187,9 +199,9 @@ namespace LeagueSandbox.GameServer.GameObjects.SpellNS.Missile
                 SpellOrigin.ApplyEffects(TargetUnit, this);
             }
 
-            if (CastInfo.Owner is ObjAIBase ai && SpellOrigin.CastInfo.IsAutoAttack)
+            if (CastInfo.Owner is ObjAIBase ai && IsAutoAttack)
             {
-                ai.AutoAttackHit(TargetUnit);
+                ai.AutoAttackHit(TargetUnit, IsCriticalAttack);
             }
 
             SetToRemove();

@@ -1,0 +1,34 @@
+{
+  "champion": "Malphite",
+  "testCase": "e",
+  "requestedCase": "e5",
+  "rank": 5,
+  "ultimateRank": 3,
+  "passed_all": true,
+  "failures": [],
+  "checks": {
+    "e_cast": {
+      "passed": true,
+      "observed": {}
+    },
+    "e_damage_as_cost": {
+      "passed": true,
+      "observed": {
+        "damage": 270,
+        "attackSpeed": 0.5,
+        "before": 1,
+        "cost": 70
+      }
+    },
+    "e_as_expires": {
+      "passed": true,
+      "observed": {
+        "attackSpeed": 1
+      }
+    },
+    "no_script_runtime_errors": {
+      "passed": true,
+      "observed": []
+    }
+  }
+}

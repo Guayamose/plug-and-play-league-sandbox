@@ -1,0 +1,108 @@
+{
+  "champion": "Malphite",
+  "testCase": "w_launch",
+  "requestedCase": "w_launch5",
+  "rank": 5,
+  "ultimateRank": 3,
+  "passed_all": true,
+  "failures": [],
+  "checks": {
+    "w_launch_cast": {
+      "passed": true,
+      "observed": {}
+    },
+    "w_launch_ready_False": {
+      "passed": true,
+      "observed": {
+        "canAttack": true,
+        "status": "CanAttack, CanCast, CanMove, CanMoveEver, Targetable",
+        "autoState": "STATE_READY",
+        "autoName": "MalphiteBasicAttack2",
+        "IsAutoAttack": true,
+        "visible": true,
+        "distance": 150,
+        "range": 125,
+        "radius": 30,
+        "x": 7000,
+        "y": 7000
+      }
+    },
+    "w_launch_end_False": {
+      "passed": true,
+      "observed": {
+        "launches": 1,
+        "IsAttacking": false,
+        "autoState": "STATE_READY",
+        "autoName": "MalphiteBasicAttack",
+        "IsAutoAttack": true,
+        "CurrentAmmo": 1,
+        "status": "CanAttack, CanCast, CanMove, CanMoveEver, Targetable",
+        "target": 1073743759,
+        "distance": 150,
+        "elapsed": 425
+      }
+    },
+    "w_ordered_normal_and_cleave": {
+      "passed": true,
+      "observed": {
+        "launches": 1,
+        "capturedCrit": false,
+        "primary": 140,
+        "splash": 86.799805,
+        "outside": 0
+      }
+    },
+    "w_launch_ready_True": {
+      "passed": true,
+      "observed": {
+        "canAttack": true,
+        "status": "CanAttack, CanCast, CanMove, CanMoveEver, Targetable",
+        "autoState": "STATE_READY",
+        "autoName": "MalphiteBasicAttack",
+        "IsAutoAttack": true,
+        "visible": true,
+        "distance": 150,
+        "range": 125,
+        "radius": 30,
+        "x": 7000,
+        "y": 7000
+      }
+    },
+    "w_launch_end_True": {
+      "passed": true,
+      "observed": {
+        "launches": 2,
+        "IsAttacking": false,
+        "autoState": "STATE_READY",
+        "autoName": "MalphiteCritAttack",
+        "IsAutoAttack": true,
+        "CurrentAmmo": 1,
+        "status": "CanAttack, CanCast, CanMove, CanMoveEver, Targetable",
+        "target": 1073743759,
+        "distance": 150,
+        "elapsed": 425
+      }
+    },
+    "w_ordered_critical_and_cleave": {
+      "passed": true,
+      "observed": {
+        "launches": 2,
+        "capturedCrit": true,
+        "primary": 280,
+        "splash": 173.59961,
+        "multiplier": 2
+      }
+    },
+    "w_stop_prevents_extra_attacks": {
+      "passed": true,
+      "observed": {
+        "launches": 2,
+        "damageAfterStop": 0
+      }
+    },
+    "no_script_runtime_errors": {
+      "passed": true,
+      "observed": []
+    }
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "passed_all": true,
+  "checks": {
+    "e_default_enabled_under50": {
+      "passed": true,
+      "observed": 0.2
+    },
+    "e_exact50_excluded": {
+      "passed": true,
+      "observed": {
+        "CurrentHealth": 5000
+      }
+    },
+    "e_rank1_outside1500": {
+      "passed": true,
+      "observed": {
+        "Position": {}
+      }
+    },
+    "e_rank2_range2300": {
+      "passed": true,
+      "observed": 0.25
+    },
+    "e_toggleoff_accepted": {
+      "passed": true,
+      "observed": 2
+    },
+    "e_toggleoff_cleans": {
+      "passed": true,
+      "observed": {
+        "active": false
+      }
+    },
+    "e_ignores_ally_and_monster": {
+      "passed": true,
+      "observed": {
+        "active": false
+      }
+    },
+    "e_rank5_range_and_speed": {
+      "passed": true,
+      "observed": 0.4
+    },
+    "no_script_runtime_errors": {
+      "passed": true,
+      "observed": []
+    }
+  },
+  "failed": []
+}

@@ -1,0 +1,47 @@
+{
+  "w_armed": {
+    "passed": true,
+    "observed": {
+      "accepted": true,
+      "range": 175,
+      "manaSpent": 50
+    }
+  },
+  "w_damage": {
+    "passed": true,
+    "observed": {
+      "rank": 5,
+      "actual": 300,
+      "expected": 300
+    }
+  },
+  "w_cooldown_per_prior_stack": {
+    "passed": true,
+    "observed": {
+      "prior": 2,
+      "CurrentCooldown": 6
+    }
+  },
+  "w_slow_attack_speed": {
+    "passed": true,
+    "observed": {
+      "expected": -0.4,
+      "moveRatio": 0.6,
+      "attackDelta": -0.4
+    }
+  },
+  "w_slow_expires": {
+    "passed": true,
+    "observed": {
+      "buff": false,
+      "PercentBonus": 0
+    }
+  },
+  "case": "w5",
+  "no_script_runtime_errors": {
+    "passed": true,
+    "observed": []
+  },
+  "failed_checks": [],
+  "passed_all": true
+}

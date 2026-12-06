@@ -30,6 +30,27 @@ namespace LeagueSandbox.GameServer.GameObjects.AttackableUnits
         private float _statUpdateTimer;
         private object _buffsLock;
         private DeathData _death;
+        private readonly List<DamageShield> _shields = new List<DamageShield>();
+        public IReadOnlyList<DamageShield> Shields => _shields.AsReadOnly();
+        private readonly List<CrowdControlImmunity> _crowdControlImmunities = new List<CrowdControlImmunity>();
+        private readonly List<AirborneMovement> _airborneMovements = new List<AirborneMovement>();
+        public bool IsAirborne => _airborneMovements != null && _airborneMovements.Count > 0;
+        public float AirborneHeight => !IsAirborne ? 0 : _airborneMovements.Max(a => a.Height);
+
+        private sealed class AirborneMovement
+        {
+            public double DurationMilliseconds;
+            public double ElapsedMilliseconds;
+            public float MaximumHeight;
+            public float Height
+            {
+                get
+                {
+                    var progress = (float)Math.Clamp(ElapsedMilliseconds / DurationMilliseconds, 0, 1);
+                    return 4 * MaximumHeight * progress * (1 - progress);
+                }
+            }
+        }
         private static ILog _logger = LoggerProvider.GetLogger();
 
         //TODO: Find out where this variable came from and if it can be unhardcoded
@@ -42,7 +63,18 @@ namespace LeagueSandbox.GameServer.GameObjects.AttackableUnits
         /// <summary>
         /// Whether or not this Unit is dead. Refer to TakeDamage() and Die().
         /// </summary>
-        public bool IsDead { get; protected set; }
+        private bool _isDead;
+        private bool _genericDeathProcessed;
+        protected bool DeathProcessed => _genericDeathProcessed;
+        public bool IsDead
+        {
+            get => _isDead;
+            protected set
+            {
+                _isDead = value;
+                if (!value) _genericDeathProcessed = false;
+            }
+        }
         /// <summary>
         /// Number of minions this Unit has killed. Unused besides in replication which is used for packets, refer to NotifyOnReplication in PacketNotifier.
         /// </summary>
@@ -236,6 +268,8 @@ namespace LeagueSandbox.GameServer.GameObjects.AttackableUnits
 
         public override void Update(float diff)
         {
+            UpdateAirborneMovement(diff);
+            UpdateShields(diff);
             UpdateBuffs(diff);
 
             // TODO: Rework stat management.
@@ -243,7 +277,7 @@ namespace LeagueSandbox.GameServer.GameObjects.AttackableUnits
             while (_statUpdateTimer >= 500)
             {
                 // update Stats (hpregen, manaregen) every 0.5 seconds
-                Stats.Update(_statUpdateTimer);
+                Stats.Update(500);
                 _statUpdateTimer -= 500;
                 API.ApiEventManager.OnUpdateStats.Publish(this, diff);
             }
@@ -289,6 +323,7 @@ namespace LeagueSandbox.GameServer.GameObjects.AttackableUnits
 
                 if (MovementParameters != null)
                 {
+                    if (MovementParameters.StopOnTerrainCollision) SetDashingState(false, MoveStopReason.WallCollision);
                     return;
                 }
 
@@ -299,6 +334,12 @@ namespace LeagueSandbox.GameServer.GameObjects.AttackableUnits
             else
             {
                 ApiEventManager.OnCollision.Publish(this, collider);
+
+                if (MovementParameters != null && MovementParameters.StopOnUnitCollision && collider is AttackableUnit blockingUnit && !blockingUnit.IsDead)
+                {
+                    SetDashingState(false, MoveStopReason.UnitCollision);
+                    return;
+                }
 
                 if (MovementParameters != null || Status.HasFlag(StatusFlags.Ghosted)
                     || (collider is AttackableUnit unit &&
@@ -402,7 +443,7 @@ namespace LeagueSandbox.GameServer.GameObjects.AttackableUnits
         public virtual bool CanMove()
         {
             // Only case where AttackableUnit should move is if it is forced.
-            return MovementParameters != null;
+            return !Status.HasFlag(StatusFlags.Stasis) && MovementParameters != null;
         }
 
         /// <summary>
@@ -457,6 +498,80 @@ namespace LeagueSandbox.GameServer.GameObjects.AttackableUnits
             return true;
         }
 
+        public override float GetHeight() => base.GetHeight() + AirborneHeight;
+
+        public CrowdControlImmunity BeginCrowdControlImmunity(CrowdControlImmunityType type = CrowdControlImmunityType.All)
+        {
+            if (!Enum.IsDefined(typeof(CrowdControlImmunityType), type)) throw new ArgumentOutOfRangeException(nameof(type));
+            CrowdControlImmunity immunity = null;
+            immunity = new CrowdControlImmunity(type, () => _crowdControlImmunities.Remove(immunity));
+            _crowdControlImmunities.Add(immunity);
+            return immunity;
+        }
+
+        public bool IsCrowdControlImmune(BuffType type)
+        {
+            if (!IsCrowdControlBuff(type)) return false;
+            return _crowdControlImmunities.Any(i => i.Type == CrowdControlImmunityType.All
+                || type == BuffType.KNOCKUP || type == BuffType.KNOCKBACK);
+        }
+
+        /// <summary>
+        /// Applies a vertical displacement without changing the ground-plane position.
+        /// Height is a presentation parameter; the default is not a historical balance value.
+        /// Knockups are not shortened by tenacity and remain distinct from stun buffs.
+        /// </summary>
+        public bool ApplyKnockup(float durationSeconds, ObjAIBase source = null, float height = 300)
+        {
+            if (!float.IsFinite(durationSeconds) || durationSeconds < 0) throw new ArgumentOutOfRangeException(nameof(durationSeconds));
+            if (!float.IsFinite(height) || height < 0) throw new ArgumentOutOfRangeException(nameof(height));
+            if (IsDead || durationSeconds == 0 || IsCrowdControlImmune(BuffType.KNOCKUP)) return false;
+            if (MovementParameters != null) SetDashingState(false, MoveStopReason.CrowdControl);
+            StopMovement();
+            _airborneMovements.Add(new AirborneMovement
+            {
+                DurationMilliseconds = durationSeconds * 1000.0,
+                MaximumHeight = height
+            });
+            SetStatus(StatusFlags.None, true);
+            if (this is ObjAIBase ai)
+            {
+                if (ai.IsAttacking && ai.AutoAttackSpell != null) ai.CancelAutoAttack(!ai.HasAutoAttacked, true);
+                ai.StopChanneling(ChannelingStopCondition.Cancel, ChannelingStopSource.StunnedOrSilencedOrTaunted);
+            }
+            if (this is Champion victim && source is Champion contributor) victim.RecordAssistContribution(contributor);
+            ApiEventManager.OnUnitCrowdControlled.Publish(this);
+            return true;
+        }
+
+        /// <summary>Applies an interruptible hostile displacement, ignoring tenacity.</summary>
+        public bool ApplyKnockback(Vector2 destination, float durationSeconds, ObjAIBase source = null, float height = 0)
+        {
+            if (!float.IsFinite(durationSeconds) || durationSeconds <= 0) throw new ArgumentOutOfRangeException(nameof(durationSeconds));
+            if (!float.IsFinite(destination.X) || !float.IsFinite(destination.Y)) throw new ArgumentOutOfRangeException(nameof(destination));
+            if (IsDead || IsCrowdControlImmune(BuffType.KNOCKBACK)) return false;
+            var distance = Vector2.Distance(Position, destination);
+            if (distance <= Extensions.COMPARE_EPSILON) return false;
+            if (this is ObjAIBase ai)
+            {
+                if (ai.IsAttacking && ai.AutoAttackSpell != null) ai.CancelAutoAttack(!ai.HasAutoAttacked, true);
+                ai.StopChanneling(ChannelingStopCondition.Cancel, ChannelingStopSource.StunnedOrSilencedOrTaunted);
+            }
+            if (MovementParameters != null) SetDashingState(false, MoveStopReason.CrowdControl);
+            DashToLocation(destination, distance / durationSeconds, leapGravity: height);
+            if (this is Champion victim && source is Champion contributor) victim.RecordAssistContribution(contributor);
+            ApiEventManager.OnUnitCrowdControlled.Publish(this);
+            return true;
+        }
+
+        private void UpdateAirborneMovement(float diff)
+        {
+            if (!IsAirborne) return;
+            foreach (var movement in _airborneMovements) movement.ElapsedMilliseconds += diff;
+            _airborneMovements.RemoveAll(a => a.ElapsedMilliseconds >= a.DurationMilliseconds);
+            SetStatus(StatusFlags.None, true);
+        }
+
         /// <summary>
         /// Adds a modifier to this unit's stats, ex: Armor, Attack Damage, Movespeed, etc.
         /// </summary>
@@ -475,9 +590,59 @@ namespace LeagueSandbox.GameServer.GameObjects.AttackableUnits
             Stats.RemoveModifier(statModifier);
         }
 
+        /// <summary>Adds a shield lasting for durationSeconds of simulated time.</summary>
+        public DamageShield AddShield(float amount, float durationSeconds, ShieldType type = ShieldType.Universal)
+        {
+            var shield = new DamageShield(amount, durationSeconds, type);
+            if (!IsDead && amount > 0 && durationSeconds > 0)
+            {
+                _shields.Add(shield);
+            }
+            else shield.Remove();
+            return shield;
+        }
+
+        public bool RemoveShield(DamageShield shield)
+        {
+            if (!_shields.Remove(shield)) return false;
+            shield.Remove();
+            return true;
+        }
+
+        public void ClearShields()
+        {
+            foreach (var shield in _shields) shield.Remove();
+            _shields.Clear();
+        }
+
+        public float GetShieldAmount(ShieldType type = ShieldType.Universal)
+        {
+            return _shields.Where(s => s.Type == type).Sum(s => s.RemainingAmount);
+        }
+
+        private void UpdateShields(float diff)
+        {
+            foreach (var shield in _shields) shield.Update(diff);
+            _shields.RemoveAll(s => s.IsExpired);
+        }
+
+        private float ConsumeShields(float damage, DamageType type)
+        {
+            var remaining = damage;
+            // Instances retain their own remaining strength and expiration time.
+            foreach (var shield in _shields)
+            {
+                remaining -= shield.Absorb(remaining, type);
+                if (remaining <= 0) break;
+            }
+            _shields.RemoveAll(s => s.IsExpired);
+            return damage - remaining;
+        }
+
         public virtual void TakeHeal(AttackableUnit caster, float amount, IEventSource sourceScript = null)
         {
-            Stats.CurrentHealth = Math.Clamp(Stats.CurrentHealth + amount, 0, Stats.HealthPoints.Total);
+            if (IsDead || Stats.CurrentHealth <= 0 || !float.IsFinite(amount) || amount <= 0) return;
+            Stats.CurrentHealth = Math.Min(Stats.CurrentHealth + amount * Stats.GetHealingReceivedMultiplier(caster == this) * (caster == this ? Stats.SelfHealingMultiplier : 1), Stats.HealthPoints.Total);
         }
 
         /// <summary>
@@ -530,7 +695,7 @@ namespace LeagueSandbox.GameServer.GameObjects.AttackableUnits
 
         public void TakeDamage(DamageData damageData, bool isCrit, IEventSource sourceScript = null)
         {
-            this.TakeDamage(damageData, Bool2Crit(isCrit));
+            this.TakeDamage(damageData, Bool2Crit(isCrit), sourceScript);
         }
 
         /// <summary>
@@ -543,16 +708,29 @@ namespace LeagueSandbox.GameServer.GameObjects.AttackableUnits
         /// <param name="damageText">Type of damage the damage text should be.</param>
         public virtual void TakeDamage(DamageData damageData, DamageResultType damageText, IEventSource sourceScript = null)
         {
+            damageData.Target = this;
+            damageData.DamageResultType = damageText;
+            damageData.AbsorbedDamage = 0;
+            damageData.HealthDamage = 0;
+            if (IsDead) return;
             float healRatio = 0.0f;
             var attacker = damageData.Attacker;
-            var attackerStats = damageData.Attacker.Stats;
+            var attackerStats = attacker?.Stats;
+            var originalDamage = damageData.Damage;
+            var originalType = damageData.DamageType;
+            if (attacker != null) ApiEventManager.OnPreDealDamage.Publish(attacker, damageData);
+            if (damageData.Damage != originalDamage || damageData.DamageType != originalType)
+            {
+                damageData.PostMitigationDamage = Stats.GetPostMitigationDamage(damageData.Damage, damageData.DamageType, attacker);
+            }
+            ApiEventManager.OnPreTakeDamage.Publish(this, damageData);
             var type = damageData.DamageType;
             var source = damageData.DamageSource;
-            var postMitigationDamage = damageData.PostMitigationDamage;
+            var postMitigationDamage = float.IsFinite(damageData.PostMitigationDamage)
+                ? Math.Max(0, damageData.PostMitigationDamage) : 0;
+            damageData.PostMitigationDamage = postMitigationDamage;
 
-            ApiEventManager.OnPreTakeDamage.Publish(damageData.Target, damageData);
-
-            if (GlobalData.SpellVampVariables.SpellVampRatios.TryGetValue(source, out float ratio) || source == DamageSource.DAMAGE_SOURCE_ATTACK)
+            if (attackerStats != null && !Stats.IsLifestealImmune && (GlobalData.SpellVampVariables.SpellVampRatios.TryGetValue(source, out float ratio) || source == DamageSource.DAMAGE_SOURCE_ATTACK))
             {
                 switch (source)
                 {
@@ -574,16 +752,22 @@ namespace LeagueSandbox.GameServer.GameObjects.AttackableUnits
 
             if (!CanTakeDamage(type))
             {
+                damageData.PostMitigationDamage = 0;
                 return;
             }
 
-            Stats.CurrentHealth = Math.Max(0.0f, Stats.CurrentHealth - postMitigationDamage);
+            damageData.AbsorbedDamage = ConsumeShields(postMitigationDamage, type);
+            var healthDamage = postMitigationDamage - damageData.AbsorbedDamage;
+            damageData.HealthDamage = Math.Min(Stats.CurrentHealth, healthDamage);
+            Stats.CurrentHealth = Math.Max(0.0f, Stats.CurrentHealth - healthDamage);
 
             ApiEventManager.OnTakeDamage.Publish(damageData.Target, damageData);
+            if (attacker != null) ApiEventManager.OnDealDamage.Publish(attacker, damageData);
 
             if (!IsDead && Stats.CurrentHealth <= 0)
             {
                 IsDead = true;
+                ClearShields();
                 _death = new DeathData
                 {
                     BecomeZombie = false, // TODO: Unhardcode
@@ -596,7 +780,7 @@ namespace LeagueSandbox.GameServer.GameObjects.AttackableUnits
                 };
             }
 
-            if (attacker.Team != Team)
+            if (attacker != null && attacker.Team != Team)
             {
                 _game.PacketNotifier.NotifyUnitApplyDamage(damageData, _game.Config.IsDamageTextGlobal);
             }
@@ -604,11 +788,8 @@ namespace LeagueSandbox.GameServer.GameObjects.AttackableUnits
             // Get health from lifesteal/spellvamp
             if (healRatio > 0)
             {
-                attackerStats.CurrentHealth = Math.Min
-                (
-                    attackerStats.HealthPoints.Total,
-                    attackerStats.CurrentHealth + healRatio * postMitigationDamage
-                );
+                var damageForHealing = float.IsFinite(damageData.PostMitigationDamage) ? Math.Max(0, damageData.PostMitigationDamage) : 0;
+                attacker.TakeHeal(attacker, healRatio * damageForHealing, sourceScript);
             }
         }
 
@@ -628,6 +809,11 @@ namespace LeagueSandbox.GameServer.GameObjects.AttackableUnits
         /// <param name="data">Data of the death.</param>
         public virtual void Die(DeathData data)
         {
+            // Set the guard before events: a death listener may re-enter Die.
+            if (_genericDeathProcessed) return;
+            _genericDeathProcessed = true;
+            IsDead = true;
+            Stats.CurrentHealth = 0;
             _game.ObjectManager.StopTargeting(this);
 
             if (!IsToRemove())
@@ -637,7 +823,7 @@ namespace LeagueSandbox.GameServer.GameObjects.AttackableUnits
 
             SetToRemove();
 
-            ApiEventManager.OnDeath.Publish(data.Unit, data);
+            ApiEventManager.PublishDeath(_game, this, data);
             if (data.Unit is ObjAIBase obj)
             {
                 if (!(obj is Monster))
@@ -721,7 +907,8 @@ namespace LeagueSandbox.GameServer.GameObjects.AttackableUnits
                 )
                 | _buffEffectsToEnable
             )
-            & ~_dashEffectsToDisable;
+            & ~_dashEffectsToDisable
+            & ~(IsAirborne ? StatusFlags.CanAttack | StatusFlags.CanCast | StatusFlags.CanMove : StatusFlags.None);
 
             UpdateActionState();
         }
@@ -799,10 +986,6 @@ namespace LeagueSandbox.GameServer.GameObjects.AttackableUnits
 
         void UpdateBuffs(float diff)
         {
-            // Combine the status effects of all the buffs
-            _buffEffectsToEnable = 0;
-            _buffEffectsToDisable = 0;
-
             var tempBuffs = new List<Buff>(BuffList);
             foreach (Buff buff in tempBuffs)
             {
@@ -813,10 +996,29 @@ namespace LeagueSandbox.GameServer.GameObjects.AttackableUnits
                 else
                 {
                     buff.Update(diff);
-
-                    _buffEffectsToEnable |= buff.StatusEffectsToEnable;
-                    _buffEffectsToDisable |= buff.StatusEffectsToDisable;
+                    if (buff.Elapsed())
+                    {
+                        RemoveBuff(buff);
+                    }
                 }
+            }
+
+            RefreshBuffStatusEffects();
+        }
+
+        /// <summary>
+        /// Rebuilds active buff masks immediately, without updating any buff or
+        /// advancing its timer. Direct status, dash and airborne masks are kept.
+        /// </summary>
+        public void RefreshBuffStatusEffects()
+        {
+            _buffEffectsToEnable = StatusFlags.None;
+            _buffEffectsToDisable = StatusFlags.None;
+            foreach (var buff in BuffList.ToArray())
+            {
+                if (buff.Elapsed()) continue;
+                _buffEffectsToEnable |= buff.StatusEffectsToEnable;
+                _buffEffectsToDisable |= buff.StatusEffectsToDisable;
             }
 
             // If the effect should be enabled, it overrides disable.
@@ -869,7 +1071,7 @@ namespace LeagueSandbox.GameServer.GameObjects.AttackableUnits
             if (MP.FollowNetID > 0)
             {
                 GameObject unitToFollow = _game.ObjectManager.GetObjectById(MP.FollowNetID);
-                if (unitToFollow == null)
+                if (unitToFollow == null || unitToFollow.IsToRemove() || (unitToFollow is AttackableUnit followed && followed.IsDead))
                 {
                     SetDashingState(false, MoveStopReason.LostTarget);
                     return frameTime;
@@ -879,11 +1081,11 @@ namespace LeagueSandbox.GameServer.GameObjects.AttackableUnits
                 distToDest = Math.Max(0, dir.Length() - combinedRadius);
                 if (MP.FollowDistance > 0)
                 {
-                    distRemaining = MP.FollowDistance - MP.PassedDistance;
+                    distRemaining = Math.Max(0, MP.FollowDistance - MP.PassedDistance);
                 }
                 if (MP.FollowTravelTime > 0)
                 {
-                    timeRemaining = MP.FollowTravelTime - MP.ElapsedTime;
+                    timeRemaining = Math.Max(0, MP.FollowTravelTime * 1000.0f - MP.ElapsedTime);
                 }
             }
             else
@@ -895,12 +1097,39 @@ namespace LeagueSandbox.GameServer.GameObjects.AttackableUnits
 
             float time = Math.Min(frameTime, timeRemaining);
             float speed = MP.PathSpeedOverride * 0.001f;
+            if (!float.IsFinite(speed) || speed <= 0)
+            {
+                SetDashingState(false, MoveStopReason.ForceMovement);
+                return frameTime;
+            }
             float distPerFrame = speed * time;
             float dist = Math.Min(distPerFrame, distRemaining);
             if (dir != Vector2.Zero)
             {
-                Position += Vector2.Normalize(dir) * dist;
+                var next = Position + Vector2.Normalize(dir) * dist;
+                if (MP.StopOnTerrainCollision && _game.Map.NavigationGrid.CastCircle(Position, next, PathfindingRadius))
+                {
+                    // A swept query prevents tunneling through thin walls in a large tick.
+                    var start = Position;
+                    float low = 0, high = 1;
+                    for (var i = 0; i < 24; i++)
+                    {
+                        var middle = (low + high) * 0.5f;
+                        if (_game.Map.NavigationGrid.CastCircle(start, Vector2.Lerp(start, next, middle), PathfindingRadius)) high = middle;
+                        else low = middle;
+                    }
+                    Position = Vector2.Lerp(start, next, low);
+                    MP.PassedDistance += dist * low;
+                    MP.ElapsedTime += dist * low / speed;
+                    SetDashingState(false, MoveStopReason.WallCollision);
+                    _movementUpdated = true;
+                    return Math.Max(0, frameTime - dist * low / speed);
+                }
+                Position = next;
             }
+
+            MP.PassedDistance += dist;
+            MP.ElapsedTime += dist / speed;
 
             if (distRemaining <= distPerFrame)
             {
@@ -912,9 +1141,6 @@ namespace LeagueSandbox.GameServer.GameObjects.AttackableUnits
                 SetDashingState(false);
                 return frameTime - timeRemaining;
             }
-            MP.PassedDistance += dist;
-            MP.ElapsedTime += time;
-
             return 0;
         }
 
@@ -1053,8 +1279,14 @@ namespace LeagueSandbox.GameServer.GameObjects.AttackableUnits
         /// TODO: Probably needs a refactor to lessen thread usage. Make sure to stick very closely to the current method; just optimize it.
         public virtual bool AddBuff(Buff b)
         {
+            if (IsCrowdControlImmune(b.BuffType))
+            {
+                if (BuffSlots[b.Slot] == b) BuffSlots[b.Slot] = null;
+                return false;
+            }
             if (ApiEventManager.OnAllowAddBuff.Publish(this, (b.SourceUnit, b)))
             {
+                b.ApplyTenacity();
                 // If this is the first buff of this name to be added, then add it to the parent buffs list (regardless of its add type).
                 if (!ParentBuffs.ContainsKey(b.Name))
                 {
@@ -1116,7 +1348,7 @@ namespace LeagueSandbox.GameServer.GameObjects.AttackableUnits
                     }
 
                     // Reset the already existing buff's timer.
-                    ParentBuffs[b.Name].ResetTimeElapsed();
+                    ParentBuffs[b.Name].ResetTimeElapsed(b.Duration);
 
                     // Update the visual buff in-game (just resets the time on the icon).
                     if (!b.IsHidden)
@@ -1223,7 +1455,7 @@ namespace LeagueSandbox.GameServer.GameObjects.AttackableUnits
                     RemoveBuffSlot(b);
 
                     // Refresh the time of the parent buff and adds a stack if Max Stacks wasn't reached.
-                    ParentBuffs[b.Name].ResetTimeElapsed();
+                    ParentBuffs[b.Name].ResetTimeElapsed(b.Duration);
                     if (ParentBuffs[b.Name].IncrementStackCount())
                     {
                         ParentBuffs[b.Name].ActivateBuff();
@@ -1242,9 +1474,24 @@ namespace LeagueSandbox.GameServer.GameObjects.AttackableUnits
                     }
                     // TODO: Unload and reload all data of buff script here.
                 }
+                if (this is Champion victim && b.SourceUnit is Champion contributor && IsCrowdControlBuff(b.BuffType))
+                {
+                    victim.RecordAssistContribution(contributor);
+                }
                 return true;
             }
+            if (BuffSlots[b.Slot] == b) BuffSlots[b.Slot] = null;
             return false;
+        }
+
+        private static bool IsCrowdControlBuff(BuffType type)
+        {
+            return type == BuffType.STUN || type == BuffType.SILENCE || type == BuffType.TAUNT
+                || type == BuffType.POLYMORPH || type == BuffType.SLOW || type == BuffType.SNARE
+                || type == BuffType.SLEEP || type == BuffType.NEAR_SIGHT || type == BuffType.FEAR
+                || type == BuffType.CHARM || type == BuffType.SUPPRESSION || type == BuffType.BLIND
+                || type == BuffType.FLEE || type == BuffType.KNOCKUP || type == BuffType.KNOCKBACK
+                || type == BuffType.DISARM;
         }
 
         /// <summary>
@@ -1296,11 +1543,11 @@ namespace LeagueSandbox.GameServer.GameObjects.AttackableUnits
         /// <returns>Slot of the given buff or an empty slot.</returns>
         private byte GetBuffSlot(Buff buffToLookFor = null)
         {
-            for (byte i = 1; i < BuffSlots.Length; i++) // Find the first open slot or the slot corresponding to buff
+            for (int i = 1; i < BuffSlots.Length; i++) // Find the first open slot or the slot corresponding to buff
             {
                 if (BuffSlots[i] == buffToLookFor)
                 {
-                    return i;
+                    return (byte)i;
                 }
             }
 
@@ -1411,40 +1658,36 @@ namespace LeagueSandbox.GameServer.GameObjects.AttackableUnits
             // If the buff is supposed to be applied alongside other buffs of the same name, and their are more than one already present.
             else if (b.BuffAddType == BuffAddType.STACKS_AND_OVERLAPS && b.StackCount > 1)
             {
-                // Remove one stack and update the other buff instances of the same name
-                b.DecrementStackCount();
-
-                // TODO: Unload and reload all data of buff scripts here.
-
-                RemoveBuff(b.Name, true);
-
+                // Remove this exact overlap instance, not whichever instance is
+                // currently the parent. A later-expiring/canceled child must
+                // never remove another caster's still-active protection or CC.
+                var slot = ParentBuffs[b.Name].Slot;
+                BuffList.Remove(b);
                 var tempbuffs = GetBuffsWithName(b.Name);
-
-                tempbuffs.ForEach(tempbuff => tempbuff.SetStacks(b.StackCount));
-
-                // Next oldest buff takes the place of the removed oldest buff; becomes parent buff.
-                BuffSlots[b.Slot] = tempbuffs[0];
-                ParentBuffs.Add(b.Name, tempbuffs[0]);
-
-                // Used in packets to maintain the visual buff icon's timer, as removing a stack from the icon can reset the timer.
-                var newestBuff = tempbuffs[tempbuffs.Count - 1];
-
+                if (tempbuffs.Count > 0)
+                {
+                    tempbuffs.ForEach(tempbuff => tempbuff.SetStacks(tempbuffs.Count));
+                    BuffSlots[slot] = tempbuffs[0];
+                    ParentBuffs[b.Name] = tempbuffs[0];
+                }
+                else
+                {
+                    BuffSlots[slot] = null;
+                    ParentBuffs.Remove(b.Name);
+                }
+                // Detach before callbacks, so a reentrant removal sees the exact
+                // instance as already removed. Its own modifier/callback runs once.
+                if (!b.Elapsed()) b.DeactivateBuff();
                 if (!b.IsHidden)
                 {
-                    if (b.BuffType == BuffType.COUNTER)
-                    {
-                        _game.PacketNotifier.NotifyNPC_BuffUpdateNumCounter(ParentBuffs[b.Name]);
-                    }
+                    var remaining = GetBuffsWithName(b.Name);
+                    if (remaining.Count == 0) _game.PacketNotifier.NotifyNPC_BuffRemove2(b);
+                    else if (b.BuffType == BuffType.COUNTER) _game.PacketNotifier.NotifyNPC_BuffUpdateNumCounter(remaining[0]);
                     else
                     {
-                        if (b.StackCount == 1)
-                        {
-                            _game.PacketNotifier.NotifyNPC_BuffUpdateCount(newestBuff, b.Duration - newestBuff.TimeElapsed, newestBuff.TimeElapsed);
-                        }
-                        else
-                        {
-                            _game.PacketNotifier.NotifyNPC_BuffUpdateCountGroup(this, tempbuffs, b.Duration - newestBuff.TimeElapsed, newestBuff.TimeElapsed);
-                        }
+                        var newestBuff = remaining[remaining.Count - 1];
+                        if (remaining.Count == 1) _game.PacketNotifier.NotifyNPC_BuffUpdateCount(newestBuff, newestBuff.Duration - newestBuff.TimeElapsed, newestBuff.TimeElapsed);
+                        else _game.PacketNotifier.NotifyNPC_BuffUpdateCountGroup(this, remaining, newestBuff.Duration - newestBuff.TimeElapsed, newestBuff.TimeElapsed);
                     }
                 }
             }
@@ -1463,6 +1706,7 @@ namespace LeagueSandbox.GameServer.GameObjects.AttackableUnits
                     _game.PacketNotifier.NotifyNPC_BuffRemove2(b);
                 }
             }
+            RefreshBuffStatusEffects();
         }
 
         /// <summary>
@@ -1498,13 +1742,14 @@ namespace LeagueSandbox.GameServer.GameObjects.AttackableUnits
         /// <param name="buffName">Internal buff name to remove.</param>
         public void RemoveBuffsWithName(string buffName)
         {
-            foreach (Buff b in BuffList)
+            foreach (Buff b in BuffList.ToArray())
             {
                 if (b.IsBuffSame(buffName))
                 {
                     b.DeactivateBuff();
                 }
             }
+            RefreshBuffStatusEffects();
         }
 
         /// <summary>
@@ -1524,7 +1769,10 @@ namespace LeagueSandbox.GameServer.GameObjects.AttackableUnits
             var newCoords = _game.Map.NavigationGrid.GetClosestTerrainExit(endPos, PathfindingRadius + 1.0f);
 
             // False because we don't want this to be networked as a normal movement.
-            SetWaypoints(new List<Vector2> { Position, newCoords });
+            // Forced movement must replace a cast-locked path as well.
+            Waypoints = new List<Vector2> { Position, newCoords };
+            CurrentWaypointKey = 1;
+            PathHasTrueEnd = false;
 
             // TODO: Take into account the rest of the arguments
             MovementParameters = new ForceMovementParameters

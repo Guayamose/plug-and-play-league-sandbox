@@ -48,12 +48,15 @@ namespace LeagueSandbox.GameServer.Content
                 }
             }
 
-            foreach (var dataPackage in contentManager._dataPackageNames)
+            game.ScriptEngine.ExecuteRegistryTransaction(() =>
             {
-                contentManager.LoadPackage(dataPackage);
-
-                _logger.Debug($"Loaded package with name: {dataPackage}");
-            }
+                foreach (var dataPackage in contentManager._dataPackageNames)
+                {
+                    contentManager.LoadPackage(dataPackage);
+                    _logger.Debug($"Loaded package with name: {dataPackage}");
+                }
+                return true;
+            });
 
             return contentManager;
         }
@@ -112,14 +115,16 @@ namespace LeagueSandbox.GameServer.Content
 
         public bool LoadScripts()
         {
-            bool packageLoadingResults = true;
-
-            foreach (var dataPackage in _loadedPackages)
+            return _game.ScriptEngine.ExecuteRegistryTransaction(() =>
             {
-                packageLoadingResults = packageLoadingResults && dataPackage.LoadScripts();
-            }
-
-            return packageLoadingResults;
+                bool packageLoadingResults = true;
+                foreach (var dataPackage in _loadedPackages)
+                {
+                    // Inspect every package even when an earlier one failed.
+                    packageLoadingResults = dataPackage.LoadScripts() && packageLoadingResults;
+                }
+                return packageLoadingResults;
+            });
         }
 
         public MapData GetMapData(int mapId)

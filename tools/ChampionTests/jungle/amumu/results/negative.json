@@ -1,0 +1,28 @@
+{
+  "champion": "Amumu",
+  "scenario": "negative",
+  "passed_all": true,
+  "checks": {
+    "no_mana_cast_rejected": {
+      "passed": true,
+      "observed": 0
+    },
+    "unlearned_cast_rejected": {
+      "passed": true,
+      "observed": 100
+    },
+    "cancelled_attack_no_passive": {
+      "passed": true,
+      "observed": 10000
+    },
+    "dead_cast_rejected": {
+      "passed": true,
+      "observed": true
+    },
+    "no_script_runtime_errors": {
+      "passed": true,
+      "observed": []
+    }
+  },
+  "failures": []
+}

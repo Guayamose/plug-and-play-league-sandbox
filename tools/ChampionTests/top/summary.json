@@ -1,0 +1,28 @@
+{
+  "passed_all": true,
+  "processes": 68,
+  "checks": 386,
+  "captured_script_errors": 0,
+  "engine_sha256": "D1E5240386C3D22DCD5E00BC7EE66DE362075496DDB60705F02750B9E00C9B16",
+  "champions": [
+    {
+      "name": "Garen",
+      "cases": 23,
+      "checks": 146,
+      "summary": "GarenTests/summary.json"
+    },
+    {
+      "name": "Malphite",
+      "cases": 23,
+      "checks": 129,
+      "summary": "MalphiteTests/results/summary.json"
+    },
+    {
+      "name": "Darius",
+      "cases": 22,
+      "checks": 111,
+      "summary": "DariusTests/scratch/summary.json"
+    }
+  ],
+  "scope": "Real server quantitative kit cases. Full5v5 and all historical interactions remain separate gates."
+}

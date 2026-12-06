@@ -149,10 +149,13 @@ namespace LeagueSandbox.GameServer.Content
             IsTower = file.GetBool("Minion", "IsTower", IsTower);
             AlwaysUpdatePAR = file.GetBool("Minion", "AlwaysUpdatePAR", AlwaysUpdatePAR);
 
-            foreach (var tag in file.GetString("Data", "UnitTags").Split(" | "))
+            UnitTags = UnitTag.None;
+            foreach (var tag in file.GetString("Data", "UnitTags").Split('|', StringSplitOptions.RemoveEmptyEntries))
             {
-                Enum.TryParse(tag, out UnitTag unitTag);
-                UnitTags |= unitTag;
+                if (Enum.TryParse(tag.Trim(), out UnitTag unitTag) && Enum.IsDefined(typeof(UnitTag), unitTag))
+                {
+                    UnitTags |= unitTag;
+                }
             }
 
             Enum.TryParse<PrimaryAbilityResourceType>(file.GetString("Data", "PARType", ParType.ToString()),

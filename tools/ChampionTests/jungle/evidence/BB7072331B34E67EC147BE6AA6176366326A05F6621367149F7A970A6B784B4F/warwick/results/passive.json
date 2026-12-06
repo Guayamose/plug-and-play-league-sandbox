@@ -1,0 +1,62 @@
+{
+  "passed_all": true,
+  "checks": {
+    "passive_stack1": {
+      "passed": true,
+      "observed": {
+        "damage": 3,
+        "impacts": 1
+      }
+    },
+    "passive_stack2": {
+      "passed": true,
+      "observed": {
+        "damage": 6,
+        "impacts": 2
+      }
+    },
+    "passive_stack3": {
+      "passed": true,
+      "observed": {
+        "damage": 9,
+        "impacts": 3
+      }
+    },
+    "passive_stack4": {
+      "passed": true,
+      "observed": {
+        "damage": 9,
+        "impacts": 4
+      }
+    },
+    "passive_expires_4sec": {
+      "passed": true,
+      "observed": 3
+    },
+    "passive_level18": {
+      "passed": true,
+      "observed": 16
+    },
+    "passive_mr_damage_and_heal": {
+      "passed": true,
+      "observed": {
+        "damage": 8,
+        "heal": 8
+      }
+    },
+    "passive_excludes_turret": {
+      "passed": true,
+      "observed": {
+        "impacts": 8,
+        "beforeTurretHit": 7,
+        "turretMagic": 0,
+        "CurrentHealth": 1000
+      }
+    },
+    "no_script_runtime_errors": {
+      "passed": true,
+      "observed": []
+    }
+  },
+  "failed": []
+}

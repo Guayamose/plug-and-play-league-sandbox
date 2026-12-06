@@ -79,6 +79,18 @@ namespace MapScripts.Map11
 
         public static void UpdateStats(Monster monster)
         {
+            if (monster.Model == "SRU_Dragon")
+            {
+                UpdateDragonStats(monster);
+                monster.Stats.CurrentHealth = monster.Stats.HealthPoints.Total;
+                return;
+            }
+            if (monster.Model == "SRU_Baron")
+            {
+                UpdateBaronStats(monster, LeagueSandbox.GameServer.API.ApiMapFunctionManager.GameTime());
+                monster.Stats.CurrentHealth = monster.Stats.HealthPoints.Total;
+                return;
+            }
             var level = monster.Stats.Level;
             //Taking into account URF's max level cap at 30
             if(level > 19)
@@ -88,9 +100,42 @@ namespace MapScripts.Map11
 
             //The Attack damage doesn't get updated on the Monster's HUD, i already double checked and the value is right though.
             monster.Stats.AttackDamage.BaseValue *= AttackDamage[level];
-            monster.Stats.GoldGivenOnDeath.BaseValue *= Gold[level];
+            // Epic-monster last-hit bounties are fixed client-data rewards, not
+            // the ordinary camp gold multiplier.
+            if (monster.Model != "SRU_Dragon" && monster.Model != "SRU_Baron")
+                monster.Stats.GoldGivenOnDeath.BaseValue *= Gold[level];
             monster.Stats.HealthPoints.BaseValue *= Health[level];
             monster.Stats.CurrentHealth = monster.Stats.HealthPoints.Total;
+        }
+        public static void UpdateBaronStats(Monster monster, float gameTimeMilliseconds)
+        {
+            // 5.1 records the previous 4.20 values: 8800 HP +140/minute,
+            // with 500 attack damage and no per-minute AD growth.
+            var minutes = System.Math.Max(0f, (float)System.Math.Floor(gameTimeMilliseconds / 60000f));
+            var healthBefore = monster.Stats.HealthPoints.Total;
+            monster.Stats.HealthPoints.BaseValue = monster.CharData.BaseHp + 140f * minutes;
+            monster.Stats.CurrentHealth += monster.Stats.HealthPoints.Total - healthBefore;
+            monster.Stats.AttackDamage.BaseValue = monster.CharData.BaseDamage;
+            monster.Stats.HealthRegeneration.BaseValue = monster.CharData.BaseStaticHpRegen + .375f * minutes;
+            monster.Stats.GoldGivenOnDeath.BaseValue = monster.CharData.GoldGivenOnDeath;
+        }
+
+        public static void UpdateDragonStats(Monster monster)
+        {
+            // 3.14: continually-updated level, minimum 6 and maximum 15.
+            // The 4.20 map data supplies the multipliers; recompute from base
+            // instead of repeatedly multiplying an already-scaled monster.
+            int level = System.Math.Max(6, System.Math.Min(15, LeagueSandbox.GameServer.API.ApiMapFunctionManager.GetPlayerAverageLevel()));
+            monster.Stats.Level = (byte)level;
+            float previous = monster.Stats.HealthPoints.Total;
+            monster.Stats.HealthPoints.BaseValue = monster.CharData.BaseHp * Health[level];
+            monster.Stats.CurrentHealth += monster.Stats.HealthPoints.Total - previous;
+            monster.Stats.AttackDamage.BaseValue = monster.CharData.BaseDamage * AttackDamage[level];
+            // Riot 4.5: resistance growth starts after level nine.
+            monster.Stats.Armor.BaseValue = monster.CharData.Armor + 13f * System.Math.Max(0, level - 9);
+            monster.Stats.MagicResist.BaseValue = monster.CharData.SpellBlock + 5.85f * System.Math.Max(0, level - 9);
+            monster.Stats.ExpGivenOnDeath.BaseValue = ObjectiveRewards.DragonExperiencePool(level);
+            monster.Stats.GoldGivenOnDeath.BaseValue = monster.CharData.GoldGivenOnDeath;
         }
     }
 }

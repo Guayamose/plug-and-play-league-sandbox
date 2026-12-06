@@ -1,0 +1,152 @@
+{
+  "schemaVersion": 1,
+  "patch": "4.20",
+  "purpose": "Historical scope corrections over Data Dragon's legacy map-1 candidate set; preserve every excluded ID in audit arrays.",
+  "primarySource": {
+    "title": "Riot Games Patch 4.20 Notes, archived 2014-11-21",
+    "originalUrl": "http://na.leagueoflegends.com/en/news/game-updates/patch/patch-420-notes",
+    "archiveUrl": "https://web.archive.org/web/20141121185809/http://na.leagueoflegends.com:80/en/news/game-updates/patch/patch-420-notes",
+    "archiveTimestamp": "20141121185809",
+    "htmlSha256": "93223ce32f018a7f2ccadffb4eada5ace4d03f5f5c0af8a8f6ee615f45335471",
+    "htmlBytes": 256284,
+    "evidencePath": "work/league-sandbox/shared-content/patch-4.20-official-20141121.html"
+  },
+  "overrides": [
+    {
+      "id": "1057",
+      "name": "Negatron Cloak",
+      "decision": "retired-confirmed",
+      "confidence": "explicit-primary-removal",
+      "sourceSection": "patch-magic-resistance-build-paths",
+      "reason": "Official notes remove Negatron Cloak and replace it with Null-Magic Mantle in recipes."
+    },
+    {
+      "id": "3005",
+      "name": "Atma's Impaler",
+      "decision": "retired-confirmed",
+      "confidence": "explicit-primary-removal",
+      "sourceSection": "patch-removed-items",
+      "reason": "Named in the official Removed Items list despite remaining purchasable in Data Dragon."
+    },
+    {
+      "id": "3123",
+      "name": "Executioner's Calling",
+      "decision": "retired-confirmed",
+      "confidence": "explicit-primary-removal",
+      "sourceSection": "patch-removed-items",
+      "reason": "Named in the official Removed Items list despite remaining purchasable in Data Dragon."
+    },
+    {
+      "id": "3131",
+      "name": "Sword of the Divine",
+      "decision": "retired-confirmed",
+      "confidence": "explicit-primary-removal",
+      "sourceSection": "patch-removed-items",
+      "reason": "Named in the official Removed Items list despite remaining purchasable in Data Dragon."
+    },
+    {
+      "id": "2037",
+      "name": "Elixir of Fortitude",
+      "decision": "retired-confirmed",
+      "confidence": "primary-family-replacement",
+      "sourceSection": "patch-elixirs",
+      "reason": "Official Elixirs section replaces the previous elixirs with Iron/Ruin/Sorcery/Wrath; this is the old Fortitude entry, not a new preseason elixir."
+    },
+    {
+      "id": "2039",
+      "name": "Elixir of Brilliance",
+      "decision": "retired-confirmed",
+      "confidence": "primary-family-replacement",
+      "sourceSection": "patch-elixirs",
+      "reason": "Official Elixirs section replaces the previous elixirs with Iron/Ruin/Sorcery/Wrath; this is the old Brilliance entry, not a new preseason elixir."
+    },
+    {
+      "id": "1080",
+      "name": "Spirit Stone",
+      "decision": "legacy-replaced",
+      "confidence": "inferred-jungle-overhaul",
+      "sourceSection": "patch-jungle-items",
+      "reason": "Old jungle tree superseded by the documented four new Machete upgrades. The primary notes describe the overhaul but do not enumerate this retired ID; retain that uncertainty."
+    },
+    {
+      "id": "3106",
+      "name": "Madred's Razors",
+      "decision": "legacy-replaced",
+      "confidence": "inferred-jungle-overhaul",
+      "sourceSection": "patch-jungle-items",
+      "reason": "Old jungle tree, outside the new four-upgrade Machete tree; primary notes do not individually name this retirement."
+    },
+    {
+      "id": "3154",
+      "name": "Wriggle's Lantern",
+      "decision": "legacy-replaced",
+      "confidence": "inferred-jungle-overhaul",
+      "sourceSection": "patch-jungle-items",
+      "reason": "Old jungle tree, outside the new four-upgrade Machete tree; primary notes discuss the former Lantern design but do not individually enumerate the retirement."
+    },
+    {
+      "id": "3160",
+      "name": "Feral Flare",
+      "decision": "legacy-replaced",
+      "confidence": "inferred-jungle-overhaul",
+      "sourceSection": "patch-jungle-items",
+      "reason": "Transformation of old Wriggle's Lantern. Not a new Machete enchantment; primary notes do not individually enumerate the retirement."
+    },
+    {
+      "id": "3205",
+      "name": "Quill Coat",
+      "decision": "legacy-replaced",
+      "confidence": "inferred-jungle-overhaul",
+      "sourceSection": "patch-jungle-items",
+      "reason": "Old jungle tree, outside the new four-upgrade Machete tree; primary notes do not individually name this retirement."
+    },
+    {
+      "id": "3206",
+      "name": "Spirit of the Spectral Wraith",
+      "decision": "legacy-replaced",
+      "confidence": "inferred-jungle-overhaul",
+      "sourceSection": "patch-jungle-items",
+      "reason": "Old Spirit Stone upgrade, outside the new four-upgrade Machete tree; primary notes do not individually name this retirement."
+    },
+    {
+      "id": "3207",
+      "name": "Spirit of the Ancient Golem",
+      "decision": "legacy-replaced",
+      "confidence": "inferred-jungle-overhaul",
+      "sourceSection": "patch-jungle-items",
+      "reason": "Old Quill Coat upgrade, outside the new four-upgrade Machete tree; primary notes do not individually name this retirement."
+    },
+    {
+      "id": "3209",
+      "name": "Spirit of the Elder Lizard",
+      "decision": "legacy-replaced",
+      "confidence": "inferred-jungle-overhaul",
+      "sourceSection": "patch-jungle-items",
+      "reason": "Old Spirit Stone upgrade, outside the new four-upgrade Machete tree; primary notes do not individually name this retirement."
+    },
+    {
+      "id": "2009",
+      "name": "Total Biscuit of Rejuvenation (80 HP/50 mana)",
+      "decision": "scope-uncertain",
+      "confidence": "no-confirmed-sr-acquisition",
+      "sourceSection": "Data Dragon item/mastery 4.20.1",
+      "reason": "Non-purchasable legacy biscuit. Its 80 HP/50 mana effect differs from official Culinary Master and item 2010; no Map11 acquisition has been confirmed. Preserve outside the required denominator pending stronger evidence."
+    },
+    {
+      "id": "2050",
+      "name": "Explorer's Ward",
+      "decision": "scope-uncertain",
+      "confidence": "no-confirmed-sr-acquisition",
+      "sourceSection": "Data Dragon item/mastery 4.20.1",
+      "reason": "Non-purchasable ward with no confirmed 4.20 Map11 grant; Scout's official effect is trinket range, not granting this ward. Default map inheritance is insufficient."
+    },
+    {
+      "id": "2052",
+      "name": "Poro-Snax",
+      "decision": "scope-uncertain",
+      "confidence": "no-confirmed-sr-acquisition",
+      "sourceSection": "Data Dragon item 4.20.1",
+      "reason": "Non-purchasable special-mode consumable with no confirmed Map11 acquisition. The inherited map-1 flag alone does not establish Summoner's Rift availability."
+    }
+  ]
+}

@@ -1,0 +1,466 @@
+{
+  "champion": "Janna",
+  "runtime": "FINAL R4",
+  "started_at_utc": "2026-12-02T16:15:15.5003435Z",
+  "ended_at_utc": "2026-12-02T16:17:31.1770046Z",
+  "engine_sha256": "3AE91AEC584B9572AEAE43BFC5FC8DE091C05A6253AFD9CB8DC8AC012B9711AB",
+  "tests_passed": true,
+  "passed_all": true,
+  "pending_post_content_identity": false,
+  "processes": 29,
+  "total_checks": 132.0,
+  "cases": [
+    {
+      "champion": "Janna",
+      "case": "passive",
+      "port": 64550,
+      "exit": 0,
+      "passed_all": true,
+      "checks": 5,
+      "failures": [],
+      "script_errors": [],
+      "engine_sha256": "3AE91AEC584B9572AEAE43BFC5FC8DE091C05A6253AFD9CB8DC8AC012B9711AB",
+      "fixture_sha256": "EA9D76737704FEE14F9F7E12D38F183E5E4851BB6868C55935DE41A1660E501D"
+    },
+    {
+      "champion": "Janna",
+      "case": "q",
+      "port": 64551,
+      "exit": 0,
+      "passed_all": true,
+      "checks": 8,
+      "failures": [],
+      "script_errors": [],
+      "engine_sha256": "3AE91AEC584B9572AEAE43BFC5FC8DE091C05A6253AFD9CB8DC8AC012B9711AB",
+      "fixture_sha256": "EA9D76737704FEE14F9F7E12D38F183E5E4851BB6868C55935DE41A1660E501D"
+    },
+    {
+      "champion": "Janna",
+      "case": "q_full",
+      "port": 64552,
+      "exit": 0,
+      "passed_all": true,
+      "checks": 5,
+      "failures": [],
+      "script_errors": [],
+      "engine_sha256": "3AE91AEC584B9572AEAE43BFC5FC8DE091C05A6253AFD9CB8DC8AC012B9711AB",
+      "fixture_sha256": "EA9D76737704FEE14F9F7E12D38F183E5E4851BB6868C55935DE41A1660E501D"
+    },
+    {
+      "champion": "Janna",
+      "case": "q_geometry",
+      "port": 64555,
+      "exit": 0,
+      "passed_all": true,
+      "checks": 6,
+      "failures": [],
+      "script_errors": [],
+      "engine_sha256": "3AE91AEC584B9572AEAE43BFC5FC8DE091C05A6253AFD9CB8DC8AC012B9711AB",
+      "fixture_sha256": "EA9D76737704FEE14F9F7E12D38F183E5E4851BB6868C55935DE41A1660E501D"
+    },
+    {
+      "champion": "Janna",
+      "case": "q_cooldown_cdr",
+      "port": 64554,
+      "exit": 0,
+      "passed_all": true,
+      "checks": 5,
+      "failures": [],
+      "script_errors": [],
+      "engine_sha256": "3AE91AEC584B9572AEAE43BFC5FC8DE091C05A6253AFD9CB8DC8AC012B9711AB",
+      "fixture_sha256": "EA9D76737704FEE14F9F7E12D38F183E5E4851BB6868C55935DE41A1660E501D"
+    },
+    {
+      "champion": "Janna",
+      "case": "q_cooldown",
+      "port": 64553,
+      "exit": 0,
+      "passed_all": true,
+      "checks": 5,
+      "failures": [],
+      "script_errors": [],
+      "engine_sha256": "3AE91AEC584B9572AEAE43BFC5FC8DE091C05A6253AFD9CB8DC8AC012B9711AB",
+      "fixture_sha256": "EA9D76737704FEE14F9F7E12D38F183E5E4851BB6868C55935DE41A1660E501D"
+    },
+    {
+      "champion": "Janna",
+      "case": "q_geometry_full",
+      "port": 64556,
+      "exit": 0,
+      "passed_all": true,
+      "checks": 5,
+      "failures": [],
+      "script_errors": [],
+      "engine_sha256": "3AE91AEC584B9572AEAE43BFC5FC8DE091C05A6253AFD9CB8DC8AC012B9711AB",
+      "fixture_sha256": "EA9D76737704FEE14F9F7E12D38F183E5E4851BB6868C55935DE41A1660E501D"
+    },
+    {
+      "champion": "Janna",
+      "case": "q_packet",
+      "port": 64557,
+      "exit": 0,
+      "passed_all": true,
+      "checks": 5,
+      "failures": [],
+      "script_errors": [],
+      "engine_sha256": "3AE91AEC584B9572AEAE43BFC5FC8DE091C05A6253AFD9CB8DC8AC012B9711AB",
+      "fixture_sha256": "EA9D76737704FEE14F9F7E12D38F183E5E4851BB6868C55935DE41A1660E501D"
+    },
+    {
+      "champion": "Janna",
+      "case": "q_ward",
+      "port": 64558,
+      "exit": 0,
+      "passed_all": true,
+      "checks": 4,
+      "failures": [],
+      "script_errors": [],
+      "engine_sha256": "3AE91AEC584B9572AEAE43BFC5FC8DE091C05A6253AFD9CB8DC8AC012B9711AB",
+      "fixture_sha256": "EA9D76737704FEE14F9F7E12D38F183E5E4851BB6868C55935DE41A1660E501D"
+    },
+    {
+      "champion": "Janna",
+      "case": "multi_q",
+      "port": 64559,
+      "exit": 0,
+      "passed_all": true,
+      "checks": 7,
+      "failures": [],
+      "script_errors": [],
+      "engine_sha256": "3AE91AEC584B9572AEAE43BFC5FC8DE091C05A6253AFD9CB8DC8AC012B9711AB",
+      "fixture_sha256": "EA9D76737704FEE14F9F7E12D38F183E5E4851BB6868C55935DE41A1660E501D"
+    },
+    {
+      "champion": "Janna",
+      "case": "w",
+      "port": 64560,
+      "exit": 0,
+      "passed_all": true,
+      "checks": 7,
+      "failures": [],
+      "script_errors": [],
+      "engine_sha256": "3AE91AEC584B9572AEAE43BFC5FC8DE091C05A6253AFD9CB8DC8AC012B9711AB",
+      "fixture_sha256": "EA9D76737704FEE14F9F7E12D38F183E5E4851BB6868C55935DE41A1660E501D"
+    },
+    {
+      "champion": "Janna",
+      "case": "w_rank5",
+      "port": 64561,
+      "exit": 0,
+      "passed_all": true,
+      "checks": 7,
+      "failures": [],
+      "script_errors": [],
+      "engine_sha256": "3AE91AEC584B9572AEAE43BFC5FC8DE091C05A6253AFD9CB8DC8AC012B9711AB",
+      "fixture_sha256": "EA9D76737704FEE14F9F7E12D38F183E5E4851BB6868C55935DE41A1660E501D"
+    },
+    {
+      "champion": "Janna",
+      "case": "e",
+      "port": 64562,
+      "exit": 0,
+      "passed_all": true,
+      "checks": 7,
+      "failures": [],
+      "script_errors": [],
+      "engine_sha256": "3AE91AEC584B9572AEAE43BFC5FC8DE091C05A6253AFD9CB8DC8AC012B9711AB",
+      "fixture_sha256": "EA9D76737704FEE14F9F7E12D38F183E5E4851BB6868C55935DE41A1660E501D"
+    },
+    {
+      "champion": "Janna",
+      "case": "e_rank5",
+      "port": 64563,
+      "exit": 0,
+      "passed_all": true,
+      "checks": 7,
+      "failures": [],
+      "script_errors": [],
+      "engine_sha256": "3AE91AEC584B9572AEAE43BFC5FC8DE091C05A6253AFD9CB8DC8AC012B9711AB",
+      "fixture_sha256": "EA9D76737704FEE14F9F7E12D38F183E5E4851BB6868C55935DE41A1660E501D"
+    },
+    {
+      "champion": "Janna",
+      "case": "r",
+      "port": 64564,
+      "exit": 0,
+      "passed_all": true,
+      "checks": 6,
+      "failures": [],
+      "script_errors": [],
+      "engine_sha256": "3AE91AEC584B9572AEAE43BFC5FC8DE091C05A6253AFD9CB8DC8AC012B9711AB",
+      "fixture_sha256": "EA9D76737704FEE14F9F7E12D38F183E5E4851BB6868C55935DE41A1660E501D"
+    },
+    {
+      "champion": "Janna",
+      "case": "r_rank3",
+      "port": 64565,
+      "exit": 0,
+      "passed_all": true,
+      "checks": 6,
+      "failures": [],
+      "script_errors": [],
+      "engine_sha256": "3AE91AEC584B9572AEAE43BFC5FC8DE091C05A6253AFD9CB8DC8AC012B9711AB",
+      "fixture_sha256": "EA9D76737704FEE14F9F7E12D38F183E5E4851BB6868C55935DE41A1660E501D"
+    },
+    {
+      "champion": "Janna",
+      "case": "r_cancel",
+      "port": 64566,
+      "exit": 0,
+      "passed_all": true,
+      "checks": 4,
+      "failures": [],
+      "script_errors": [],
+      "engine_sha256": "3AE91AEC584B9572AEAE43BFC5FC8DE091C05A6253AFD9CB8DC8AC012B9711AB",
+      "fixture_sha256": "EA9D76737704FEE14F9F7E12D38F183E5E4851BB6868C55935DE41A1660E501D"
+    },
+    {
+      "champion": "Janna",
+      "case": "r_cc_cancel",
+      "port": 64567,
+      "exit": 0,
+      "passed_all": true,
+      "checks": 3,
+      "failures": [],
+      "script_errors": [],
+      "engine_sha256": "3AE91AEC584B9572AEAE43BFC5FC8DE091C05A6253AFD9CB8DC8AC012B9711AB",
+      "fixture_sha256": "EA9D76737704FEE14F9F7E12D38F183E5E4851BB6868C55935DE41A1660E501D"
+    },
+    {
+      "champion": "Janna",
+      "case": "r_structures",
+      "port": 64568,
+      "exit": 0,
+      "passed_all": true,
+      "checks": 5,
+      "failures": [],
+      "script_errors": [],
+      "engine_sha256": "3AE91AEC584B9572AEAE43BFC5FC8DE091C05A6253AFD9CB8DC8AC012B9711AB",
+      "fixture_sha256": "EA9D76737704FEE14F9F7E12D38F183E5E4851BB6868C55935DE41A1660E501D"
+    },
+    {
+      "champion": "Janna",
+      "case": "multi",
+      "port": 64569,
+      "exit": 0,
+      "passed_all": true,
+      "checks": 5,
+      "failures": [],
+      "script_errors": [],
+      "engine_sha256": "3AE91AEC584B9572AEAE43BFC5FC8DE091C05A6253AFD9CB8DC8AC012B9711AB",
+      "fixture_sha256": "EA9D76737704FEE14F9F7E12D38F183E5E4851BB6868C55935DE41A1660E501D"
+    },
+    {
+      "champion": "Janna",
+      "case": "death",
+      "port": 64570,
+      "exit": 0,
+      "passed_all": true,
+      "checks": 4,
+      "failures": [],
+      "script_errors": [],
+      "engine_sha256": "3AE91AEC584B9572AEAE43BFC5FC8DE091C05A6253AFD9CB8DC8AC012B9711AB",
+      "fixture_sha256": "EA9D76737704FEE14F9F7E12D38F183E5E4851BB6868C55935DE41A1660E501D"
+    },
+    {
+      "champion": "Janna",
+      "case": "negative_ally_w",
+      "port": 64571,
+      "exit": 0,
+      "passed_all": true,
+      "checks": 2,
+      "failures": [],
+      "script_errors": [],
+      "engine_sha256": "3AE91AEC584B9572AEAE43BFC5FC8DE091C05A6253AFD9CB8DC8AC012B9711AB",
+      "fixture_sha256": "EA9D76737704FEE14F9F7E12D38F183E5E4851BB6868C55935DE41A1660E501D"
+    },
+    {
+      "champion": "Janna",
+      "case": "negative_enemy_e",
+      "port": 64572,
+      "exit": 0,
+      "passed_all": true,
+      "checks": 2,
+      "failures": [],
+      "script_errors": [],
+      "engine_sha256": "3AE91AEC584B9572AEAE43BFC5FC8DE091C05A6253AFD9CB8DC8AC012B9711AB",
+      "fixture_sha256": "EA9D76737704FEE14F9F7E12D38F183E5E4851BB6868C55935DE41A1660E501D"
+    },
+    {
+      "champion": "Janna",
+      "case": "negative_range",
+      "port": 64573,
+      "exit": 0,
+      "passed_all": true,
+      "checks": 2,
+      "failures": [],
+      "script_errors": [],
+      "engine_sha256": "3AE91AEC584B9572AEAE43BFC5FC8DE091C05A6253AFD9CB8DC8AC012B9711AB",
+      "fixture_sha256": "EA9D76737704FEE14F9F7E12D38F183E5E4851BB6868C55935DE41A1660E501D"
+    },
+    {
+      "champion": "Janna",
+      "case": "negative_unlearned",
+      "port": 64575,
+      "exit": 0,
+      "passed_all": true,
+      "checks": 2,
+      "failures": [],
+      "script_errors": [],
+      "engine_sha256": "3AE91AEC584B9572AEAE43BFC5FC8DE091C05A6253AFD9CB8DC8AC012B9711AB",
+      "fixture_sha256": "EA9D76737704FEE14F9F7E12D38F183E5E4851BB6868C55935DE41A1660E501D"
+    },
+    {
+      "champion": "Janna",
+      "case": "negative_mana",
+      "port": 64574,
+      "exit": 0,
+      "passed_all": true,
+      "checks": 2,
+      "failures": [],
+      "script_errors": [],
+      "engine_sha256": "3AE91AEC584B9572AEAE43BFC5FC8DE091C05A6253AFD9CB8DC8AC012B9711AB",
+      "fixture_sha256": "EA9D76737704FEE14F9F7E12D38F183E5E4851BB6868C55935DE41A1660E501D"
+    },
+    {
+      "champion": "Janna",
+      "case": "negative_dead",
+      "port": 64576,
+      "exit": 0,
+      "passed_all": true,
+      "checks": 2,
+      "failures": [],
+      "script_errors": [],
+      "engine_sha256": "3AE91AEC584B9572AEAE43BFC5FC8DE091C05A6253AFD9CB8DC8AC012B9711AB",
+      "fixture_sha256": "EA9D76737704FEE14F9F7E12D38F183E5E4851BB6868C55935DE41A1660E501D"
+    },
+    {
+      "champion": "Janna",
+      "case": "negative_e_ward",
+      "port": 64578,
+      "exit": 0,
+      "passed_all": true,
+      "checks": 2,
+      "failures": [],
+      "script_errors": [],
+      "engine_sha256": "3AE91AEC584B9572AEAE43BFC5FC8DE091C05A6253AFD9CB8DC8AC012B9711AB",
+      "fixture_sha256": "EA9D76737704FEE14F9F7E12D38F183E5E4851BB6868C55935DE41A1660E501D"
+    },
+    {
+      "champion": "Janna",
+      "case": "negative_e_minion",
+      "port": 64577,
+      "exit": 0,
+      "passed_all": true,
+      "checks": 2,
+      "failures": [],
+      "script_errors": [],
+      "engine_sha256": "3AE91AEC584B9572AEAE43BFC5FC8DE091C05A6253AFD9CB8DC8AC012B9711AB",
+      "fixture_sha256": "EA9D76737704FEE14F9F7E12D38F183E5E4851BB6868C55935DE41A1660E501D"
+    }
+  ],
+  "runtime_hashes": [
+    {
+      "Path": "C:\\Users\\Rafa Pradillo\\Desktop\\lol_bots\\GameServer\\tools\\ChampionTests\\support\\JannaTests\\bin\\Release\\net6.0\\Crc32.NET.dll",
+      "Hash": "3F0BC7DAC6B74EBF5C97CE58D35D61457DC84915023F625DBEACB9D84BDD6E24"
+    },
+    {
+      "Path": "C:\\Users\\Rafa Pradillo\\Desktop\\lol_bots\\GameServer\\tools\\ChampionTests\\support\\JannaTests\\bin\\Release\\net6.0\\GameMaths.dll",
+      "Hash": "7E3C872FEA6F6675D1513521EE7F7CAE24C8AA68435B883E68C7B0FE908EC7D0"
+    },
+    {
+      "Path": "C:\\Users\\Rafa Pradillo\\Desktop\\lol_bots\\GameServer\\tools\\ChampionTests\\support\\JannaTests\\bin\\Release\\net6.0\\GameServerCore.dll",
+      "Hash": "E638A4F6E8DD3E1790607940506563C0BF2A4410CD527B870ACB23A7DE35DDBC"
+    },
+    {
+      "Path": "C:\\Users\\Rafa Pradillo\\Desktop\\lol_bots\\GameServer\\tools\\ChampionTests\\support\\JannaTests\\bin\\Release\\net6.0\\GameServerLib.dll",
+      "Hash": "3AE91AEC584B9572AEAE43BFC5FC8DE091C05A6253AFD9CB8DC8AC012B9711AB"
+    },
+    {
+      "Path": "C:\\Users\\Rafa Pradillo\\Desktop\\lol_bots\\GameServer\\tools\\ChampionTests\\support\\JannaTests\\bin\\Release\\net6.0\\JannaTests.dll",
+      "Hash": "EA9D76737704FEE14F9F7E12D38F183E5E4851BB6868C55935DE41A1660E501D"
+    },
+    {
+      "Path": "C:\\Users\\Rafa Pradillo\\Desktop\\lol_bots\\GameServer\\tools\\ChampionTests\\support\\JannaTests\\bin\\Release\\net6.0\\LeaguePackets.dll",
+      "Hash": "325DABE686E6095856612E37D12F47ECCE72A5F0EC6686BCB91D024CFB0723EB"
+    },
+    {
+      "Path": "C:\\Users\\Rafa Pradillo\\Desktop\\lol_bots\\GameServer\\tools\\ChampionTests\\support\\JannaTests\\bin\\Release\\net6.0\\LENet.dll",
+      "Hash": "FA3072117729045C70F9D787F79A8DA39723CA5674EC1F6421DFDC58D22FADB9"
+    },
+    {
+      "Path": "C:\\Users\\Rafa Pradillo\\Desktop\\lol_bots\\GameServer\\tools\\ChampionTests\\support\\JannaTests\\bin\\Release\\net6.0\\log4net.dll",
+      "Hash": "A6E31101159213B66AE88F722468830E3EEEAD269EFBCF3471A607215068F550"
+    },
+    {
+      "Path": "C:\\Users\\Rafa Pradillo\\Desktop\\lol_bots\\GameServer\\tools\\ChampionTests\\support\\JannaTests\\bin\\Release\\net6.0\\Microsoft.CodeAnalysis.CSharp.dll",
+      "Hash": "E39E962775915C4A74B1B29ED664F352D7EDACD3E8F798F11A482F0057C08820"
+    },
+    {
+      "Path": "C:\\Users\\Rafa Pradillo\\Desktop\\lol_bots\\GameServer\\tools\\ChampionTests\\support\\JannaTests\\bin\\Release\\net6.0\\Microsoft.CodeAnalysis.dll",
+      "Hash": "DE51F515D2D8D7515DB4C60F1F40FAE351FAF14A4EEEA68635F19F9EF11EFC92"
+    },
+    {
+      "Path": "C:\\Users\\Rafa Pradillo\\Desktop\\lol_bots\\GameServer\\tools\\ChampionTests\\support\\JannaTests\\bin\\Release\\net6.0\\Newtonsoft.Json.dll",
+      "Hash": "72CF291D4BAB0EDD08A9B07C6173E1E7AD1ABB7AB727FD7044BF6305D7515661"
+    },
+    {
+      "Path": "C:\\Users\\Rafa Pradillo\\Desktop\\lol_bots\\GameServer\\tools\\ChampionTests\\support\\JannaTests\\bin\\Release\\net6.0\\PriorityQueue.dll",
+      "Hash": "0130B50F093864AF1722BD40EE241F0CCC32D0F88A06FF042892564CA4E8DFC0"
+    },
+    {
+      "Path": "C:\\Users\\Rafa Pradillo\\Desktop\\lol_bots\\GameServer\\tools\\ChampionTests\\support\\JannaTests\\bin\\Release\\net6.0\\QuadTree.dll",
+      "Hash": "76AA78751F19D9DE2BFA8794E78ED57DB240E7D80D15543C0A077D2045A05A7A"
+    },
+    {
+      "Path": "C:\\Users\\Rafa Pradillo\\Desktop\\lol_bots\\GameServer\\tools\\ChampionTests\\support\\JannaTests\\bin\\Release\\net6.0\\Roy-T.AStar.dll",
+      "Hash": "919FF723B43C3464E593FB4A2B83B5CBF3413F09D242371038FDA8C513F197C2"
+    },
+    {
+      "Path": "C:\\Users\\Rafa Pradillo\\Desktop\\lol_bots\\GameServer\\tools\\ChampionTests\\support\\JannaTests\\bin\\Release\\net6.0\\System.Configuration.ConfigurationManager.dll",
+      "Hash": "E814B79F175ECDE855C7AE003CD8BC5ED88EDEA4AB4089D055ED7B63DA7BBEC9"
+    },
+    {
+      "Path": "C:\\Users\\Rafa Pradillo\\Desktop\\lol_bots\\GameServer\\tools\\ChampionTests\\support\\JannaTests\\bin\\Release\\net6.0\\System.Security.Cryptography.ProtectedData.dll",
+      "Hash": "80566F0839ECE5946E66BF9F00D723E59E371BA1341A18E00C7C7A7C49298E1D"
+    },
+    {
+      "Path": "C:\\Users\\Rafa Pradillo\\Desktop\\lol_bots\\GameServer\\tools\\ChampionTests\\support\\JannaTests\\bin\\Release\\net6.0\\System.Security.Permissions.dll",
+      "Hash": "8CA99B4D76D2708D27040D82D87C9F2BEB26987E283146AEA6BC275D92E895CE"
+    }
+  ],
+  "fixture_source": {
+    "Path": "C:\\Users\\Rafa Pradillo\\Desktop\\lol_bots\\GameServer\\tools\\ChampionTests\\support\\JannaTests\\Program.cs",
+    "Hash": "501A56130BE576E719E63CAD25450E8BA171DA6507B12F1F0138B0A510DB805F"
+  },
+  "build": {
+    "configuration": "Release",
+    "BuildProjectReferences": false,
+    "warnings": 0,
+    "errors": 0,
+    "log": "build.log"
+  },
+  "content_before": "tools/ChampionTests/support/JannaTests/results/R4/content-check-before.json",
+  "scope": "Complete owned champion suites; no historical geometry or continuous legal 5v5 certification.",
+  "content_after": "tools/ChampionTests/support/JannaTests/results/R4/content-check-after.json",
+  "frozen_content_identity": {
+    "declared_count": 6304,
+    "fingerprint": "6d37a6afa556de611cc1544f6ce3feecbe29ae8f63a741fb2cd4948f3df34bb6",
+    "before_matches": true,
+    "after_matches": false,
+    "whole_manifest_stable": false,
+    "owned_sources_stable": true,
+    "exact_path_set_after": true,
+    "post_run_fingerprint": "ede06674083d8b4d2f62fae9977175a98b71a3050960ed02e1153d281a3ec101",
+    "changed_files": [
+      {
+        "path": "LeagueSandbox-Scripts/Characters/SRU_Baron/CharScriptSRU_Baron.cs",
+        "before_sha256": "fab448583ca2e3cc12bee21e85803beed02207c15ebdb80e5c425220c9bdf5b7",
+        "after_sha256": "e0ae297edd76d46e2bfbdd49866cecbc27383d8f053f3b24eb102e88ebff0e59"
+      }
+    ]
+  },
+  "dependency_bundle_unchanged": true,
+  "dependency_bundle_difference": [],
+  "acceptance_scope": "R4 component regression snapshot only. Root requested hold after this sweep pending further Baron Content and worker changes; this is not final environment acceptance."
+}

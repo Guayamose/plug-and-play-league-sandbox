@@ -1,115 +1,56 @@
+// Adapted from LeagueSandbox/Jorge E.cs, commit74f9720dd1873385ecf3cf56cfaedad516b180f7.
+// Radius750: Chronobreak converted EzrealArcaneShift.cs, commit6dcac298fb641547f69d4a9d8c5160165484e7a2.
+// Damage and blink range: pinned data/Riot Data Dragon4.20.1. See docs/champions/adc.md.
+using System.Linq;
 using System.Numerics;
 using GameServerCore.Enums;
-using static LeagueSandbox.GameServer.API.ApiFunctionManager;
-using LeagueSandbox.GameServer.Scripting.CSharp;
-using LeagueSandbox.GameServer.API;
 using GameServerCore.Scripting.CSharp;
 using LeagueSandbox.GameServer.GameObjects.AttackableUnits;
-using LeagueSandbox.GameServer.GameObjects.AttackableUnits.AI;
 using LeagueSandbox.GameServer.GameObjects.SpellNS;
 using LeagueSandbox.GameServer.GameObjects.SpellNS.Missile;
 using LeagueSandbox.GameServer.GameObjects.SpellNS.Sector;
-
+using LeagueSandbox.GameServer.Scripting.CSharp;
+using static LeagueSandbox.GameServer.API.ApiFunctionManager;
 namespace Spells
 {
     public class EzrealArcaneShift : ISpellScript
     {
-        private ObjAIBase _owner;
-        private Spell _spell;
-        private SpellSector _sector;
-
-        private const float CAST_RANGE = 475;
-        
-        private const string CAST_PARTICLE = "Ezreal_arcaneshift_cas";
-        private const string CAST_FLASH_PARTICLE = "Ezreal_arcaneshift_flash";
-
-        public SpellScriptMetadata ScriptMetadata => new SpellScriptMetadata()
-        {
-            CastingBreaksStealth = true,
-            DoesntBreakShields = true,
-            TriggersSpellCasts = true,
-            IsDamagingSpell = true,
-        };
-
-        public void OnActivate(ObjAIBase owner, Spell spell)
-        {
-            ApiEventManager.OnSpellHit.AddListener(this, spell, TargetExecute, false);
-        }
-
+        public SpellScriptMetadata ScriptMetadata { get; } = new SpellScriptMetadata { TriggersSpellCasts = true, IsDamagingSpell = true, CastingBreaksStealth = true };
         public void OnSpellPostCast(Spell spell)
         {
-            _owner = spell.CastInfo.Owner;
-            _spell = spell;
-            var startPos = _owner.Position;
-            var trueCoords = new Vector2(_spell.CastInfo.TargetPosition.X, _spell.CastInfo.TargetPosition.Z);
-
-            var to = trueCoords - startPos;
-            if (to.Length() > CAST_RANGE)
+            var owner = spell.CastInfo.Owner;
+            var destination = new Vector2(spell.CastInfo.TargetPosition.X, spell.CastInfo.TargetPosition.Z);
+            var delta = destination - owner.Position;
+            if (delta.LengthSquared() > 475 * 475) destination = owner.Position + Vector2.Normalize(delta) * 475;
+            TeleportTo(owner, destination.X, destination.Y);
+            var target = GetUnitsInRange(owner.Position, 750, true).Where(u => EzrealKit.Enemy(owner, u))
+                .OrderBy(u => Vector2.DistanceSquared(u.Position, owner.Position)).ThenBy(u => u.NetId).FirstOrDefault();
+            if (target == null) return;
+            AddUnitPerceptionBubble(target, 100, 1, owner.Team);
+            // A zero-distance target has no flight segment; the engine rejects such a missile.
+            if (Vector2.DistanceSquared(owner.Position, target.Position) < 0.01f)
             {
-                trueCoords = GetPointFromUnit(_owner, CAST_RANGE);
+                target.TakeDamage(owner, 25 + 50 * spell.CastInfo.SpellLevel + 0.75f * owner.Stats.AbilityPower.Total,
+                    DamageType.DAMAGE_TYPE_MAGICAL, DamageSource.DAMAGE_SOURCE_SPELL, false, spell);
+                EzrealKit.Passive(spell);
             }
-
-            var sectorParams = new SectorParameters
-            {
-                Length = CAST_RANGE,
-                Type = SectorType.Area,
-                SingleTick = true,
-                CanHitSameTarget = false,
-                CanHitSameTargetConsecutively = false,
-                MaximumHits = 0
-            };
-            _sector = _spell.CreateSpellSector(sectorParams);
-
-            AddParticle(_owner, null, CAST_PARTICLE, startPos);
-            AddParticleTarget(_owner, _owner, CAST_FLASH_PARTICLE, _owner);
-
-            TeleportTo(_owner, trueCoords.X, trueCoords.Y);
-        }
-
-        public void TargetExecute(Spell spell, AttackableUnit target, SpellMissile missile, SpellSector sector)
-        {
-            if (_owner == null || _sector == null) 
-                return;
-            
-            if (_sector.ObjectsHit.Count == 0)
-                return;
-            
-            _sector.ExecuteTick();
-            
-            foreach (var targetObj in _sector.ObjectsHit)
-            {
-                var targetUnit = targetObj as AttackableUnit;
-                if (targetUnit == null)
-                    continue;
-                    
-                var castPosition = new Vector2(_spell.CastInfo.TargetPosition.X, _spell.CastInfo.TargetPosition.Z);
-                SpellCast(_owner, 1, SpellSlotType.ExtraSlots, true, targetUnit, castPosition);
-                break;
-                
-            }
-            _sector.ObjectsHit.Clear();
+            else SpellCast(owner, 1, SpellSlotType.ExtraSlots, true, target, owner.Position,
+                overrideForceLevel: spell.CastInfo.SpellLevel);
         }
     }
-    public class EzrealArcaneShiftMissile : ISpellScript
+    public class EzrealArcaneShiftMissile : EzrealMissileScript
     {
-        public SpellScriptMetadata ScriptMetadata => new SpellScriptMetadata()
+        public override SpellScriptMetadata ScriptMetadata { get; } = new SpellScriptMetadata
         {
-            MissileParameters = new MissileParameters
-            {
-                Type = MissileType.Target
-            }
+            IsDamagingSpell = true, MissileParameters = new MissileParameters { Type = MissileType.Target }
         };
-
-        public void OnActivate(ObjAIBase owner, Spell spell)
+        protected override void Hit(Spell spell, AttackableUnit target, SpellMissile missile, SpellSector sector)
         {
-            ApiEventManager.OnSpellHit.AddListener(this, spell, TargetExecute, false);
-        }
-
-        public void TargetExecute(Spell spell, AttackableUnit target, SpellMissile missile, SpellSector sector)
-        {
-            target.TakeDamage(spell.CastInfo.Owner, 75f + ((spell.CastInfo.SpellLevel - 1) * 50f) + spell.CastInfo.Owner.Stats.AbilityPower.Total * 0.75f,
-                DamageType.DAMAGE_TYPE_MAGICAL, DamageSource.DAMAGE_SOURCE_SPELL, false);
-            missile.SetToRemove();
+            if (missile == null || !EzrealKit.Enemy(Owner, target) || !Casts.TryGetValue(missile, out var cast)
+                || cast.Level < 1 || cast.Level > 5 || !cast.Hit.Add(target.NetId)) return;
+            target.TakeDamage(Owner, 25 + 50 * cast.Level + 0.75f * cast.AbilityPower,
+                DamageType.DAMAGE_TYPE_MAGICAL, DamageSource.DAMAGE_SOURCE_SPELL, false, spell);
+            EzrealKit.Passive(spell);
         }
     }
 }

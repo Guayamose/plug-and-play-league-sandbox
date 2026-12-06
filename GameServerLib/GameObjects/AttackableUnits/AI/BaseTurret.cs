@@ -64,6 +64,7 @@ namespace LeagueSandbox.GameServer.GameObjects.AttackableUnits.AI
         /// <param name="killer">Unit that killed this unit.</param>
         public override void Die(DeathData data)
         {
+            if (DeathProcessed) return;
             var announce = new OnTurretDie
             {
                 AssistCount = 0,

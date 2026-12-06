@@ -1,0 +1,35 @@
+{
+  "test": "cancel",
+  "passed_all": true,
+  "checks": {
+    "cancel_e_cast": {
+      "passed": true,
+      "observed": {}
+    },
+    "cancel_recast": {
+      "passed": true,
+      "observed": {
+        "SpellName": "GarenE"
+      }
+    },
+    "cancel_restores": {
+      "passed": true,
+      "observed": {
+        "SpellName": "GarenE"
+      }
+    },
+    "cancel_stops_ticks": {
+      "passed": true,
+      "observed": {
+        "hp": 9910,
+        "after": 9910,
+        "current": 9910
+      }
+    },
+    "no_script_runtime_errors": {
+      "passed": true,
+      "observed": []
+    }
+  },
+  "failures": []
+}

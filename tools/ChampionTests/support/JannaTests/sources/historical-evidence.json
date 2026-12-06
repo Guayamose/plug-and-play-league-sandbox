@@ -1,0 +1,68 @@
+{
+  "reviewed_on": "2026-12-02",
+  "champion": "Janna",
+  "target": "4.20.0.315 / Data Dragon 4.20.1",
+  "method": "Expected values below come from preserved Riot announcements and extracted client data, independently of the current script. Later patch pre-change values are historical triangulation, not surviving 4.20 server code.",
+  "sources": [
+    {
+      "id": "riot-4.13",
+      "file": "riot-patch-4.13.html",
+      "url": "https://web.archive.org/web/20140806161457id_/http://na.leagueoflegends.com:80/en/news/game-updates/patch/patch-413-notes",
+      "sha256": "41DAFA08C4EFD1462734F260589221AB1C2DDE3A9D936062ABA59EF3A8978671",
+      "facts": { "tailwind_range_before": 800, "tailwind_range_after": 1000, "q_cooldown_start_after": "first cast", "maximum_knockup_after_seconds": 1.25 }
+    },
+    {
+      "id": "riot-5.17",
+      "file": "riot-patch-5.17.html",
+      "url": "https://web.archive.org/web/20150904011253id_/http://na.leagueoflegends.com:80/en/news/game-updates/patch/patch-517-notes",
+      "sha256": "14C34A2CC822C91D43F048710A8E4CF06D02B95AAC81CCB90A6C487C1136CEB3",
+      "facts": { "q_minimum_range_before": 1100, "q_minimum_range_after": 850, "q_bonus_range_percent_per_second_before": 20, "q_bonus_range_percent_per_second_after": 35 }
+    },
+    {
+      "id": "riot-5.1",
+      "file": "riot-patch-5.1.html",
+      "url": "https://web.archive.org/web/20150115120011id_/http://na.leagueoflegends.com/en/news/game-updates/patch/patch-51-notes",
+      "sha256": "409585B831CFEE027189CF6F9F8143B30DEB1A544C54D91467A2416BF967CFC5",
+      "facts": { "q_missile_width_before": 150, "q_missile_width_after": 120 }
+    },
+    {
+      "id": "client-character",
+      "file": "Content/LeagueSandbox-Default/Stats/Janna/Janna.json",
+      "sha256": "8B81EB1B41F2E001E24CD5A29F91508D08FE086991C774556C6431F4F0C08C10",
+      "facts": { "Values.CharData.passive1range": 1000 }
+    },
+    {
+      "id": "client-q-projectile",
+      "file": "Content/LeagueSandbox-Default/Spells/HowlingGaleSpell/HowlingGaleSpell.json",
+      "sha256": "5FCB07D08BBB44E92B280CD469428BFF20E1D39497CE8E0B371D323B2ED672D9",
+      "facts": { "Values.SpellData.MissileSpeed": 900, "Values.SpellData.LineWidth": 150 },
+      "corroborating_extraction": "Chronobreak@6dcac298fb641547f69d4a9d8c5160165484e7a2 Content/GameClient/DATA/Characters/Janna/Spells/HowlingGaleSpell.ini",
+      "corroborating_sha256": "9B1AE094E03796308475FEDBDBD5ED1EF14AF19D197306CB06F12B68345D44D6"
+    },
+    {
+      "id": "client-r",
+      "file": "Content/LeagueSandbox-Default/Spells/ReapTheWhirlwind/ReapTheWhirlwind.json",
+      "sha256": "B65CDA9B911868C3AFCDC689C2228A535457C0E6DC6450406C56DE500EF088A7",
+      "facts": { "Values.SpellData.CastRange": 725, "Values.SpellData.CastRadius": 600 },
+      "limitation": "Cast/display fields alone do not prove the server healing or knockback area."
+    }
+  ],
+  "independent_expectations": {
+    "tailwind_range": 1000,
+    "tailwind_bonus_percent": 5,
+    "q_range_zero_charge": 1100,
+    "q_range_three_second_charge": 1760,
+    "q_client_missile_speed": 900,
+    "q_distance_travelled_in_250ms": 225,
+    "q_client_linewidth": 150,
+    "q_rank_one_cooldown_from_first_cast_seconds": 14,
+    "q_rank_one_cooldown_with_40percent_cdr_seconds": 8.4
+  },
+  "limitations": [
+    "Client fields do not rule out a missing server-side override of missile speed or collision extent. Tests prove translation of the pinned fields into this runtime, not a captured 4.20 match trajectory.",
+    "The engine uses LineWidth as missile collision radius. Exact historical boundary inclusion, target bounding radius and terrain behavior have not been independently measured.",
+    "Current R uses area725, radial endpoint875 and duration0.5. No located 4.20 primary server source proves that geometry.",
+    "Season-one extracted server logic, preserved by Chronobreak, uses R area700, MoveAway distance1000 and speed1200 (0.75s buff). It also has obsolete healing/channel constants; its geometry cannot be promoted to 4.20 without more evidence.",
+    "R tests remain current-behavior checks and do not certify its exact 4.20 knockback path."
+  ]
+}

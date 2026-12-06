@@ -14,41 +14,19 @@ namespace Buffs
         public BuffScriptMetaData BuffMetaData { get; set; } = new BuffScriptMetaData
         {
             BuffType = BuffType.DAMAGE,
+            BuffAddType = BuffAddType.REPLACE_EXISTING,
         };
 
         public StatsModifier StatsModifier { get; private set; } = new StatsModifier();
 
         Buff thisBuff;
         AttackableUnit Unit;
-        float damageTimer = 0;
+        double elapsedMilliseconds;
+        double nextTick = 1000;
         public void OnActivate(AttackableUnit unit, Buff buff, Spell ownerSpell)
         {
             thisBuff  = buff;
             Unit = unit;
-            float slowAmount = 0;
-            if (buff.SourceUnit != null)
-            {
-                if (buff.SourceUnit.Stats.Level < 6)
-                {
-                    slowAmount = 0.05f;
-                }
-                else if (buff.SourceUnit.Stats.Level < 11)
-                {
-                    slowAmount = 0.075f;
-                }
-                else
-                {
-                    slowAmount = 0.1f;
-                }
-
-                if (!buff.SourceUnit.IsMelee)
-                {
-                    slowAmount /= 2;
-                }
-  
-                StatsModifier.MoveSpeed.PercentBonus -= slowAmount;
-                unit.AddStatModifier(StatsModifier);
-            }
         }
 
         public void OnDeactivate(AttackableUnit unit, Buff buff, Spell ownerSpell)
@@ -58,12 +36,26 @@ namespace Buffs
 
         public void OnUpdate(float diff)
         {
-            damageTimer -= diff;
-            if(thisBuff != null && thisBuff.SourceUnit != null && Unit != null && damageTimer <= 0)
+            if(thisBuff == null || thisBuff.SourceUnit == null || Unit == null) return;
+            var beforeUpdate = thisBuff.TimeElapsed - diff / 1000f;
+            elapsedMilliseconds += System.Math.Max(0, System.Math.Min(diff, (thisBuff.Duration - beforeUpdate) * 1000));
+            while (elapsedMilliseconds >= nextTick)
             {
-                Unit.TakeDamage(thisBuff.SourceUnit, 0.67f + thisBuff.SourceUnit.Stats.Level, DamageType.DAMAGE_TYPE_TRUE, DamageSource.DAMAGE_SOURCE_PERIODIC, false);
-                damageTimer = 1000.0f;
+                nextTick += 1000;
+                Unit.TakeDamage(thisBuff.SourceUnit, (2f + 3f * thisBuff.SourceUnit.Stats.Level) / 3f, DamageType.DAMAGE_TYPE_TRUE, DamageSource.DAMAGE_SOURCE_PERIODIC, false);
             }
+        }
+    }
+    internal class CrestOfCindersSlow420 : IBuffGameScript
+    {
+        public BuffScriptMetaData BuffMetaData { get; } = new BuffScriptMetaData { BuffType = BuffType.SLOW, BuffAddType = BuffAddType.REPLACE_EXISTING };
+        public StatsModifier StatsModifier { get; } = new StatsModifier();
+        public void OnActivate(AttackableUnit unit, Buff buff, Spell spell)
+        {
+            var source = buff.SourceUnit;
+            var slow = source.Stats.Level < 6 ? .05f : source.Stats.Level < 11 ? .075f : .1f;
+            StatsModifier.MoveSpeed.PercentBonus = -(source.IsMelee ? slow : slow / 2);
+            unit.AddStatModifier(StatsModifier);
         }
     }
 }

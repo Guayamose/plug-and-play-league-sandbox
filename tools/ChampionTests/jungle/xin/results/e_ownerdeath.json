@@ -1,0 +1,36 @@
+{
+  "passed_all": true,
+  "failures": [],
+  "checks": {
+    "e_cast": {
+      "passed": true,
+      "observed": {
+        "distance": 600
+      }
+    },
+    "e_follow_timeout_is_seconds": {
+      "passed": true,
+      "observed": {
+        "duration": 1.5
+      }
+    },
+    "e_death_stops_follow": {
+      "passed": true,
+      "observed": {
+        "IsDead": true,
+        "moving": false
+      }
+    },
+    "e_death_no_late_damage_or_slow": {
+      "passed": true,
+      "observed": {
+        "magic": 0,
+        "slow": false
+      }
+    },
+    "no_script_runtime_errors": {
+      "passed": true,
+      "observed": []
+    }
+  }
+}

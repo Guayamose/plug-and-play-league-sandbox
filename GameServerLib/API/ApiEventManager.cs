@@ -110,11 +110,29 @@ namespace LeagueSandbox.GameServer.API
                 = new DataOnlyDispatcher<AttackableUnit, DamageData>();
         public static DataOnlyDispatcher<AttackableUnit, DeathData> OnDeath
                 = new DataOnlyDispatcher<AttackableUnit, DeathData>();
+        /// <summary>Published once to each living champion within 1100 units of a death.</summary>
+        public static Dispatcher<Champion, DeathData> OnNearbyDeath
+                = new Dispatcher<Champion, DeathData>();
+        /// <summary>Published after sale validation and before removing the sold item.</summary>
+        public static Dispatcher<ObjAIBase, int> OnItemSold
+                = new Dispatcher<ObjAIBase, int>();
+
+        internal static void PublishDeath(Game game, AttackableUnit unit, DeathData data)
+        {
+            // Capture eligibility before listeners can move or kill nearby champions.
+            var nearby = game.ObjectManager.GetChampionsInRange(unit.Position, 1100, true);
+            OnDeath.Publish(unit, data);
+            foreach (var champion in nearby)
+                OnNearbyDeath.Publish(champion, data);
+        }
+
         public static DataOnlyDispatcher<ObjAIBase, DamageData> OnHitUnit
                 = new DataOnlyDispatcher<ObjAIBase, DamageData>();
         public static DataOnlyDispatcher<Champion, ScoreData> OnIncrementChampionScore
                 = new DataOnlyDispatcher<Champion, ScoreData>();
         public static DataOnlyDispatcher<AttackableUnit, DeathData> OnKill
+                = new DataOnlyDispatcher<AttackableUnit, DeathData>();
+        public static DataOnlyDispatcher<AttackableUnit, DeathData> OnAssist
                 = new DataOnlyDispatcher<AttackableUnit, DeathData>();
         public static DataOnlyDispatcher<AttackableUnit, DeathData> OnKillUnit
                 = new DataOnlyDispatcher<AttackableUnit, DeathData>();
@@ -269,8 +287,10 @@ namespace LeagueSandbox.GameServer.API
             protected Data _data;
             public void Publish(Source source, Data data)
             {
+                var previousData = _data;
                 _data = data;
-                base.Publish(source);
+                try { base.Publish(source); }
+                finally { _data = previousData; }
             }
         }
 
@@ -280,35 +300,32 @@ namespace LeagueSandbox.GameServer.API
             protected abstract void Call(CBType callback);
             protected void Publish(Source source)
             {
+                var previousSource = _source;
                 IncrementNestingLevel();
                 _source = source;
-
-                int i;
-                for (
-                    _stack[_nestingLevel] = _listeners.Count - 1;
-                    (i = _stack[_nestingLevel]) >= 0;
-                    _stack[_nestingLevel]--
-                )
+                try
                 {
-                    var listener = _listeners[i];
-                    if (listener.Source.Equals(source))
+                    int i;
+                    for (
+                        _stack[_nestingLevel] = _listeners.Count - 1;
+                        (i = _stack[_nestingLevel]) >= 0;
+                        _stack[_nestingLevel]--
+                    )
                     {
-                        if (listener.SingleInstance)
+                        var listener = _listeners[i];
+                        if (listener.Source.Equals(source))
                         {
-                            CarefulRemoval(i);
-                        }
-
-                        try
-                        {
-                            Call(listener.Callback);
-                        }
-                        catch (Exception e)
-                        {
-                            _logger.Error(e);
+                            if (listener.SingleInstance) CarefulRemoval(i);
+                            try { Call(listener.Callback); }
+                            catch (Exception e) { _logger.Error(e); }
                         }
                     }
                 }
-                _nestingLevel--;
+                finally
+                {
+                    _source = previousSource;
+                    _nestingLevel--;
+                }
             }
         }
 
@@ -319,38 +336,37 @@ namespace LeagueSandbox.GameServer.API
             protected abstract bool Call(CBType callback);
             public bool Publish(Source source, Data data)
             {
+                var previousSource = _source;
+                var previousData = _data;
                 IncrementNestingLevel();
                 _source = source;
                 _data = data;
-
-                bool returnVal = true;
-                int i;
-                for (
-                    _stack[_nestingLevel] = _listeners.Count - 1;
-                    (i = _stack[_nestingLevel]) >= 0;
-                    _stack[_nestingLevel]--
-                )
+                try
                 {
-                    var listener = _listeners[i];
-                    if (listener.Source.Equals(source))
+                    bool returnVal = true;
+                    int i;
+                    for (
+                        _stack[_nestingLevel] = _listeners.Count - 1;
+                        (i = _stack[_nestingLevel]) >= 0;
+                        _stack[_nestingLevel]--
+                    )
                     {
-                        if (listener.SingleInstance)
+                        var listener = _listeners[i];
+                        if (listener.Source.Equals(source))
                         {
-                            CarefulRemoval(i);
-                        }
-
-                        try
-                        {
-                            returnVal = returnVal && Call(listener.Callback);
-                        }
-                        catch (Exception e)
-                        {
-                            _logger.Error(e);
+                            if (listener.SingleInstance) CarefulRemoval(i);
+                            try { returnVal = returnVal && Call(listener.Callback); }
+                            catch (Exception e) { _logger.Error(e); }
                         }
                     }
+                    return returnVal;
                 }
-                _nestingLevel--;
-                return returnVal;
+                finally
+                {
+                    _source = previousSource;
+                    _data = previousData;
+                    _nestingLevel--;
+                }
             }
         }
 

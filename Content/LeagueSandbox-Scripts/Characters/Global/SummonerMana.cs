@@ -12,6 +12,7 @@ namespace Spells
     {
         public SpellScriptMetadata ScriptMetadata { get; private set; } = new SpellScriptMetadata()
         {
+            CooldownIsAffectedByCDR = false,
             // TODO
         };
 
@@ -23,7 +24,7 @@ namespace Spells
             {
                 if (unit.Team == owner.Team)
                 {
-                    RestoreMana(owner);
+                    RestoreMana(unit);
                 }
             }
         }

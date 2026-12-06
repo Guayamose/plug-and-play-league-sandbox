@@ -1,0 +1,62 @@
+{
+  "schema_version": 1,
+  "patch": "4.20.1",
+  "runtime_label": "root-approved R2",
+  "runtime_sha256": "e63ed50f5f2c75997b5adabb9a5d2eb6a428ad1fad29c0816511d96f8602de72",
+  "configuration": "Release",
+  "build": "ChampionReferenceStats.csproj --no-dependencies --no-restore -p:BuildProjectReferences=false; 0 warnings, 0 errors",
+  "levels": [
+    1,
+    6,
+    11,
+    18
+  ],
+  "selected_champions": [
+    "Garen",
+    "Malphite",
+    "Darius",
+    "Amumu",
+    "Warwick",
+    "XinZhao",
+    "Annie",
+    "Brand",
+    "Veigar",
+    "Ezreal",
+    "Ashe",
+    "Tristana",
+    "Leona",
+    "Janna",
+    "Blitzcrank"
+  ],
+  "passed_all": true,
+  "check_count": 831,
+  "failed_check_count": 0,
+  "script_error_count": 0,
+  "world_count": 3,
+  "groups": [
+    {
+      "group": 0,
+      "check_count": 277,
+      "passed_all": true,
+      "exit_code": 0
+    },
+    {
+      "group": 1,
+      "check_count": 277,
+      "passed_all": true,
+      "exit_code": 0
+    },
+    {
+      "group": 2,
+      "check_count": 277,
+      "passed_all": true,
+      "exit_code": 0
+    }
+  ],
+  "maximum_regeneration_difference_per_second": 0.0008004150390621412,
+  "regeneration_tolerance_per_second": 0.0011,
+  "material_runtime_discrepancies": [],
+  "runtime_or_content_changes_required": false,
+  "result_directory": "C:/Users/Rafa Pradillo/Documents/Codex/2026-11-19/una/work/league-sandbox/critical420/champion-reference-stats-r2-final",
+  "evidence_scope": "Champion normal-data component snapshot plus approved common Release runtime. No global content-tree freeze claimed."
+}

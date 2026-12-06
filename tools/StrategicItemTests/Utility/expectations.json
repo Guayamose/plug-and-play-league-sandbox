@@ -1,0 +1,42 @@
+{
+  "source": "sources/riot-items-4.20.1-selected.json",
+  "sourceSha256": "e88fa70a4f342d3dcbb50b0661be9131fa29da114ae4a18e135f11d4e524bf29",
+  "items": {
+    "3157": {
+      "gold": {
+        "base": 500,
+        "purchasable": true,
+        "total": 3300,
+        "sell": 2310
+      },
+      "stats": {
+        "FlatArmorMod": 50.0,
+        "FlatMagicDamageMod": 120.0
+      },
+      "effect": {
+        "Effect2Amount": "2.5",
+        "Effect3Amount": "90"
+      }
+    },
+    "3190": {
+      "gold": {
+        "base": 50,
+        "purchasable": true,
+        "total": 2800,
+        "sell": 1960
+      },
+      "stats": {
+        "FlatHPPoolMod": 400.0,
+        "FlatSpellBlockMod": 20.0
+      },
+      "effect": {
+        "Effect1Amount": "20",
+        "Effect2Amount": "0.75",
+        "Effect3Amount": "5",
+        "Effect4Amount": "50",
+        "Effect5Amount": "10",
+        "Effect6Amount": "60"
+      }
+    }
+  }
+}

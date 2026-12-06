@@ -1,0 +1,60 @@
+{
+  "champion": "Janna",
+  "testCase": "passive",
+  "runtime": {
+    "GameServerLib": {
+      "path": "C:\\Users\\Rafa Pradillo\\Desktop\\lol_bots\\GameServer\\tools\\ChampionTests\\support\\JannaTests\\bin\\Release\\net6.0\\GameServerLib.dll",
+      "sha256": "E63ED50F5F2C75997B5ADABB9A5D2EB6A428AD1FAD29C0816511D96F8602DE72"
+    },
+    "GameServerCore": {
+      "path": "C:\\Users\\Rafa Pradillo\\Desktop\\lol_bots\\GameServer\\tools\\ChampionTests\\support\\JannaTests\\bin\\Release\\net6.0\\GameServerCore.dll",
+      "sha256": "E638A4F6E8DD3E1790607940506563C0BF2A4410CD527B870ACB23A7DE35DDBC"
+    },
+    "JannaTests": {
+      "path": "C:\\Users\\Rafa Pradillo\\Desktop\\lol_bots\\GameServer\\tools\\ChampionTests\\support\\JannaTests\\bin\\Release\\net6.0\\JannaTests.dll",
+      "sha256": "0EC0E78ECF0CEDD97FB71800E7A5317396EF097CBB0A8FE948914402F255DB30"
+    }
+  },
+  "passed_all": false,
+  "failures": [
+    "no_script_runtime_errors"
+  ],
+  "checks": {
+    "tailwind_nearby_five_percent_nonstacking": {
+      "passed": true,
+      "observed": {
+        "bonus": 0.05,
+        "speed": 351.74997
+      }
+    },
+    "tailwind_inside_1000": {
+      "passed": true,
+      "observed": {
+        "bonus": 0.05,
+        "distance": 950
+      }
+    },
+    "tailwind_outside_1000_expires": {
+      "passed": true,
+      "observed": {
+        "bonus": 0,
+        "distance": 1100
+      }
+    },
+    "tailwind_not_global": {
+      "passed": true,
+      "observed": {
+        "bonus": 0
+      }
+    },
+    "no_script_runtime_errors": {
+      "passed": false,
+      "observed": [
+        "System.ArgumentException: Error: Tried to create Stackable Buff, but MaxStacks was less than 2.\r\n   at LeagueSandbox.GameServer.GameObjects.Buff..ctor(Game game, String buffName, Single duration, Int32 stacks, Spell originSpell, AttackableUnit onto, ObjAIBase from, Boolean infiniteDuration, IEventSource parent) in C:\\Users\\Rafa Pradillo\\Desktop\\lol_bots\\GameServer\\GameServerLib\\GameObjects\\Buff.cs:line 72\r\n   at LeagueSandbox.GameServer.API.ApiFunctionManager.AddBuff(String buffName, Single duration, Byte stacks, Spell originspell, AttackableUnit onto, ObjAIBase from, Boolean infiniteduration, IEventSource parent) in C:\\Users\\Rafa Pradillo\\Desktop\\lol_bots\\GameServer\\GameServerLib\\API\\ApiFunctionManager.cs:line 289 ",
+        "System.ArgumentException: Error: Tried to create Stackable Buff, but MaxStacks was less than 2.\r\n   at LeagueSandbox.GameServer.GameObjects.Buff..ctor(Game game, String buffName, Single duration, Int32 stacks, Spell originSpell, AttackableUnit onto, ObjAIBase from, Boolean infiniteDuration, IEventSource parent) in C:\\Users\\Rafa Pradillo\\Desktop\\lol_bots\\GameServer\\GameServerLib\\GameObjects\\Buff.cs:line 72\r\n   at LeagueSandbox.GameServer.API.ApiFunctionManager.AddBuff(String buffName, Single duration, Byte stacks, Spell originspell, AttackableUnit onto, ObjAIBase from, Boolean infiniteduration, IEventSource parent) in C:\\Users\\Rafa Pradillo\\Desktop\\lol_bots\\GameServer\\GameServerLib\\API\\ApiFunctionManager.cs:line 289 ",
+        "System.ArgumentException: Error: Tried to create Stackable Buff, but MaxStacks was less than 2.\r\n   at LeagueSandbox.GameServer.GameObjects.Buff..ctor(Game game, String buffName, Single duration, Int32 stacks, Spell originSpell, AttackableUnit onto, ObjAIBase from, Boolean infiniteDuration, IEventSource parent) in C:\\Users\\Rafa Pradillo\\Desktop\\lol_bots\\GameServer\\GameServerLib\\GameObjects\\Buff.cs:line 72\r\n   at LeagueSandbox.GameServer.API.ApiFunctionManager.AddBuff(String buffName, Single duration, Byte stacks, Spell originspell, AttackableUnit onto, ObjAIBase from, Boolean infiniteduration, IEventSource parent) in C:\\Users\\Rafa Pradillo\\Desktop\\lol_bots\\GameServer\\GameServerLib\\API\\ApiFunctionManager.cs:line 289 ",
+        "System.ArgumentException: Error: Tried to create Stackable Buff, but MaxStacks was less than 2.\r\n   at LeagueSandbox.GameServer.GameObjects.Buff..ctor(Game game, String buffName, Single duration, Int32 stacks, Spell originSpell, AttackableUnit onto, ObjAIBase from, Boolean infiniteDuration, IEventSource parent) in C:\\Users\\Rafa Pradillo\\Desktop\\lol_bots\\GameServer\\GameServerLib\\GameObjects\\Buff.cs:line 72\r\n   at LeagueSandbox.GameServer.API.ApiFunctionManager.AddBuff(String buffName, Single duration, Byte stacks, Spell originspell, AttackableUnit onto, ObjAIBase from, Boolean infiniteduration, IEventSource parent) in C:\\Users\\Rafa Pradillo\\Desktop\\lol_bots\\GameServer\\GameServerLib\\API\\ApiFunctionManager.cs:line 289 "
+      ]
+    }
+  }
+}

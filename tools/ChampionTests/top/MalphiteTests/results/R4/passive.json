@@ -1,0 +1,47 @@
+{
+  "champion": "Malphite",
+  "testCase": "passive",
+  "requestedCase": "passive",
+  "rank": 1,
+  "ultimateRank": 1,
+  "passed_all": true,
+  "failures": [],
+  "checks": {
+    "passive_shield10pct_two_instances": {
+      "passed": true,
+      "observed": {
+        "first": 1000,
+        "second": 1000
+      }
+    },
+    "passive_absorbs_damage": {
+      "passed": true,
+      "observed": {
+        "hp": 10000,
+        "shield": 900
+      }
+    },
+    "passive_waits10s": {
+      "passed": true,
+      "observed": {
+        "shield": 900
+      }
+    },
+    "passive_repeated_damage_resets_timer": {
+      "passed": true,
+      "observed": {
+        "shield": 850
+      }
+    },
+    "passive_refresh10s": {
+      "passed": true,
+      "observed": {
+        "shield": 1000
+      }
+    },
+    "no_script_runtime_errors": {
+      "passed": true,
+      "observed": []
+    }
+  }
+}

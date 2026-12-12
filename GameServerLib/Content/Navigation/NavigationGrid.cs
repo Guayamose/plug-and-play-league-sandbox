@@ -210,6 +210,56 @@ namespace LeagueSandbox.GameServer.Content.Navigation
         // nor reversing a sweep preserves all of the existing corner rules.
         private readonly CircleCacheEntry[] _circleCache = new CircleCacheEntry[32768];
         private readonly PathCacheEntry[] _pathCache = new PathCacheEntry[128];
+        private readonly RouteRemainderEntry[] _routeRemainderCache = new RouteRemainderEntry[128];
+
+        // After the exact arbitrary-origin sweeps, the first expansion's seen
+        // cells are fixed by the starting cell, and its frontier is fixed by
+        // the enqueued directions. All later edges and smoothing use centers.
+        private readonly struct RouteRemainderKey : IEquatable<RouteRemainderKey>
+        {
+            private readonly int _cell, _directions, _toX, _toY, _radius;
+            public readonly int Hash;
+
+            public RouteRemainderKey(int cell, int directions, Vector2 to, float radius)
+            {
+                _cell = cell;
+                _directions = directions;
+                _toX = BitConverter.SingleToInt32Bits(to.X);
+                _toY = BitConverter.SingleToInt32Bits(to.Y);
+                _radius = BitConverter.SingleToInt32Bits(radius);
+                Hash = HashCode.Combine(_cell, _directions, _toX, _toY, _radius);
+            }
+
+            public bool Equals(RouteRemainderKey other) => _cell == other._cell && _directions == other._directions
+                && _toX == other._toX && _toY == other._toY && _radius == other._radius;
+        }
+
+        private sealed class RouteRemainderEntry
+        {
+            public readonly RouteRemainderKey Key;
+            public readonly long TerrainVersion;
+            public readonly Vector2[] Result;
+
+            public RouteRemainderEntry(RouteRemainderKey key, long terrainVersion, Vector2[] result)
+            {
+                Key = key;
+                TerrainVersion = terrainVersion;
+                Result = result;
+            }
+        }
+
+        private List<Vector2> CacheRouteRemainder(RouteRemainderKey key, long version, List<Vector2> result)
+        {
+            // Bound waypoint storage as well as entry count. Null is a cached
+            // exhausted search, distinct from an absent entry.
+            if (result == null || result.Count <= 256)
+            {
+                var entry = new RouteRemainderEntry(key, version, result?.ToArray());
+                if (NavigationGridCell.TerrainVersion == version)
+                    Volatile.Write(ref _routeRemainderCache[key.Hash & (_routeRemainderCache.Length - 1)], entry);
+            }
+            return result;
+        }
 
         private readonly struct QueryKey : IEquatable<QueryKey>
         {
@@ -354,6 +404,8 @@ namespace LeagueSandbox.GameServer.Content.Navigation
                 return null;
             }
             
+            long version = NavigationGridCell.TerrainVersion;
+            var requestedDestination = to;
             var fromNav = TranslateToNavGrid(from);
             var cellFrom = GetCell(fromNav, false);
             //var goal = GetClosestWalkableCell(to, distanceThreshold, true);
@@ -379,17 +431,54 @@ namespace LeagueSandbox.GameServer.Content.Navigation
             int height = (int)CellCountY;
             bool dense = width > 0 && height > 0 && (long)width * height == Cells.Length;
             search.Seen[cellFrom.ID] = stamp;
-            search.Queue.Enqueue((cellFrom.ID, 0), Vector2.Distance(fromNav, toNav));
+
+            // Expand the sole initial queue item before consulting the cache.
+            // Keep the original sweep, seen-on-discovery and insertion order;
+            // quantizing the origin before these sweeps changes corner rules.
+            int firstX = cellFrom.Locator.X, firstY = cellFrom.Locator.Y;
+            int directions = 0;
+            for (int dy = -1; dy <= 1; dy++)
+            for (int dx = -1; dx <= 1; dx++)
+            {
+                var next = GetCell((short)(firstX + dx), (short)(firstY + dy));
+                if (next == null || search.Seen[next.ID] == stamp)
+                    continue;
+
+                search.Seen[next.ID] = stamp;
+                var destination = toNav;
+                if (next.ID != cellTo.ID)
+                {
+                    destination = next.GetCenter();
+                    if (CastCircle(fromNav, destination, distanceThreshold, false))
+                        continue;
+                }
+                directions |= 1 << ((dy + 1) * 3 + dx + 1);
+                search.Parent[next.ID] = cellFrom.ID;
+                float cost = 1f + next.ArrivalCost + next.AdditionalCost;
+                search.Queue.Enqueue((next.ID, cost),
+                    cost + next.Heuristic + Vector2.Distance(destination, toNav));
+            }
+
+            var remainderKey = new RouteRemainderKey(cellFrom.ID, directions, requestedDestination, distanceThreshold);
+            var remainder = Volatile.Read(ref _routeRemainderCache[remainderKey.Hash & (_routeRemainderCache.Length - 1)]);
+            if (remainder != null && remainder.TerrainVersion == version && remainder.Key.Equals(remainderKey)
+                && NavigationGridCell.TerrainVersion == version)
+            {
+                if (remainder.Result == null) return null;
+                var cached = new List<Vector2>(remainder.Result);
+                cached[0] = from;
+                return cached;
+            }
 
             while (true)
             {
                 if (!search.Queue.TryDequeue(out var current, out _))
-                    return null;
+                    return CacheRouteRemainder(remainderKey, version, null);
                 if (current.Cell == cellTo.ID)
                     break;
 
                 var cell = Cells[current.Cell];
-                var origin = current.Cell == cellFrom.ID ? fromNav : cell.GetCenter();
+                var origin = cell.GetCenter();
                 int x = cell.Locator.X, y = cell.Locator.Y;
                 // Use the locator, not the cell ID, to match GetCell even on
                 // grids whose serialized locators differ from their indexes.
@@ -411,7 +500,7 @@ namespace LeagueSandbox.GameServer.Content.Navigation
                     if (next.ID != cellTo.ID)
                     {
                         destination = next.GetCenter();
-                        bool blocked = current.Cell == cellFrom.ID || edges == null
+                        bool blocked = edges == null
                             ? CastCircle(origin, destination, distanceThreshold, false)
                             : EdgeBlocked(edges, current.Cell, (dy + 1) * 3 + dx + 1,
                                 origin, destination, distanceThreshold);
@@ -444,7 +533,7 @@ namespace LeagueSandbox.GameServer.Content.Navigation
             }
             returnList.Add(to);
 
-            return returnList;
+            return CacheRouteRemainder(remainderKey, version, returnList);
         }
 
         /// <summary>

@@ -1,6 +1,7 @@
 using System;
 using System.IO;
 using System.Numerics;
+using System.Reflection;
 using System.Security.Cryptography;
 using System.Threading.Tasks;
 using GameServerCore.Enums;
@@ -20,6 +21,175 @@ namespace LeagueSandbox.GameServerTests.Tests
                 if (File.Exists(file)) return new NavigationGrid(file);
             }
             throw new FileNotFoundException("Map 11 navigation fixture not found.");
+        }
+
+        private static NavigationGrid CreateRouteGrid()
+        {
+            // Small, deterministic version-3 grid with a wall and one gap.
+            // Its first-step neighborhood is open, but the final route bends.
+            using var buffer = new MemoryStream();
+            using var writer = new BinaryWriter(buffer);
+            writer.Write((byte)3);
+            writer.Write((ushort)0);
+            for (int i = 0; i < 3; i++) writer.Write(0f);
+            writer.Write(1200f); writer.Write(0f); writer.Write(1200f);
+            writer.Write(50f);
+            writer.Write(24u); writer.Write(24u);
+            for (short y = 0; y < 24; y++)
+            for (short x = 0; x < 24; x++)
+            {
+                writer.Write(0f); // Height.
+                writer.Write(0); writer.Write(0f); // Session and arrival cost.
+                writer.Write(1u); writer.Write(0f); writer.Write(0u); // Open, heuristic, actors.
+                writer.Write(x); writer.Write(y);
+                writer.Write(0f); writer.Write(0f); writer.Write(0u); // Additional cost and hints.
+                writer.Write(0); writer.Write(0f); writer.Write((short)9);
+                writer.Write((ushort)(x == 12 && y >= 2 && y <= 20 && y != 14
+                    ? NavigationGridCellFlags.NOT_PASSABLE : 0));
+                writer.Write(short.MinValue); writer.Write(short.MinValue);
+            }
+            writer.Write(0u); writer.Write(0u); // No sampled heights.
+            writer.Write(0f); writer.Write(0f);
+            writer.Write(new byte[900 * (900 * sizeof(float) + 2 * sizeof(short))]);
+            writer.Flush();
+            return new NavigationGrid(buffer.ToArray());
+        }
+
+        private static object[] RouteRemainders(NavigationGrid grid) => (object[])typeof(NavigationGrid)
+            .GetField("_routeRemainderCache", BindingFlags.Instance | BindingFlags.NonPublic).GetValue(grid);
+
+        private static void AssertPathBits(System.Collections.Generic.List<Vector2> expected,
+            System.Collections.Generic.List<Vector2> actual)
+        {
+            if (expected == null)
+            {
+                Assert.IsNull(actual);
+                return;
+            }
+            Assert.IsNotNull(actual);
+            Assert.AreEqual(expected.Count, actual.Count);
+            for (int i = 0; i < expected.Count; i++)
+            {
+                Assert.AreEqual(BitConverter.SingleToInt32Bits(expected[i].X), BitConverter.SingleToInt32Bits(actual[i].X));
+                Assert.AreEqual(BitConverter.SingleToInt32Bits(expected[i].Y), BitConverter.SingleToInt32Bits(actual[i].Y));
+            }
+        }
+
+        [TestMethod]
+        public void MovingOriginsReuseExactRemaindersWithIndependentWaypoints()
+        {
+            var grid = CreateRouteGrid();
+            var reference = CreateRouteGrid();
+            var to = new Vector2(18.25f, 17.75f) * 50;
+            var first = grid.GetPath(new Vector2(6.5f, 6.5f) * 50, to, 10);
+            Assert.IsNotNull(first);
+            Assert.IsTrue(first.Count > 2);
+            var entries = (object[])RouteRemainders(grid).Clone();
+            Assert.IsTrue(Array.Exists(entries, entry => entry != null));
+            first.Clear();
+
+            var offsets = new[] { new Vector2(6.2f, 6.3f), new Vector2(6.8f, 6.7f), new Vector2(6.25f, 6.75f) };
+            foreach (var offset in offsets)
+            {
+                var from = offset * 50;
+                // Force the control to perform the remainder for every new
+                // origin, while leaving its exact sweep/edge caches intact.
+                Array.Clear(RouteRemainders(reference));
+                var expected = reference.GetPath(from, to, 10);
+                var actual = grid.GetPath(from, to, 10);
+                AssertPathBits(expected, actual);
+                CollectionAssert.AreEqual(entries, RouteRemainders(grid)); // A hit did not publish a replacement.
+                actual[0] = Vector2.Zero;
+                actual.Clear();
+                AssertPathBits(expected, grid.GetPath(from, to, 10));
+            }
+        }
+
+        [TestMethod]
+        public void RouteRemaindersKeepFirstSweepMasksAndExactFloatBits()
+        {
+            var grid = CreateRouteGrid();
+            var reference = CreateRouteGrid();
+            grid.GetCell(7, 6).SetFlags(NavigationGridCellFlags.NOT_PASSABLE);
+            reference.GetCell(7, 6).SetFlags(NavigationGridCellFlags.NOT_PASSABLE);
+            var to = new Vector2(18.25f, 17.75f) * 50;
+            var nearWall = new Vector2(6.95f, 6.5f) * 50;
+            // The origin circle overlaps the east wall: all first sweeps fail.
+            Assert.IsNull(grid.GetPath(nearWall, to, 12.5f));
+            var entries = (object[])RouteRemainders(grid).Clone();
+            Assert.IsTrue(Array.Exists(entries, entry => entry != null));
+            Assert.IsNull(grid.GetPath(new Vector2(6.9f, 6.4f) * 50, to, 12.5f));
+            CollectionAssert.AreEqual(entries, RouteRemainders(grid));
+
+            var from = new Vector2(6.5f, 6.5f) * 50;
+            var expected = reference.GetPath(from, to, 12.5f);
+            Assert.IsNotNull(expected);
+            AssertPathBits(expected, grid.GetPath(from, to, 12.5f));
+
+            grid.GetPath(from, to, 0f);
+            entries = (object[])RouteRemainders(grid).Clone();
+            float negativeZero = BitConverter.Int32BitsToSingle(int.MinValue);
+            AssertPathBits(reference.GetPath(from, to, negativeZero), grid.GetPath(from, to, negativeZero));
+            CollectionAssert.AreNotEqual(entries, RouteRemainders(grid));
+
+            entries = (object[])RouteRemainders(grid).Clone();
+            var exactTo = new Vector2(MathF.BitIncrement(to.X), to.Y);
+            AssertPathBits(reference.GetPath(from, exactTo, negativeZero), grid.GetPath(from, exactTo, negativeZero));
+            CollectionAssert.AreNotEqual(entries, RouteRemainders(grid));
+            Assert.AreEqual(BitConverter.SingleToInt32Bits(exactTo.X),
+                BitConverter.SingleToInt32Bits(grid.GetPath(from, exactTo, negativeZero)[^1].X));
+        }
+
+        [TestMethod]
+        public void MovingOriginRemaindersInvalidateOnTerrainChangesIncludingNullPaths()
+        {
+            var grid = CreateRouteGrid();
+            var reference = CreateRouteGrid();
+            var to = new Vector2(18.25f, 17.75f) * 50;
+            Assert.IsNotNull(grid.GetPath(new Vector2(6.5f, 6.5f) * 50, to, 10));
+            // Close the distant gap without changing the first frontier. The
+            // new route must go around an end of the wall, not reuse its gap.
+            grid.GetCell(12, 14).SetFlags(NavigationGridCellFlags.NOT_PASSABLE);
+            reference.GetCell(12, 14).SetFlags(NavigationGridCellFlags.NOT_PASSABLE);
+            var moved = new Vector2(6.45f, 6.55f) * 50;
+            AssertPathBits(reference.GetPath(moved, to, 10), grid.GetPath(moved, to, 10));
+            for (short dy = -1; dy <= 1; dy++)
+            for (short dx = -1; dx <= 1; dx++)
+                if (dx != 0 || dy != 0)
+                    grid.GetCell((short)(6 + dx), (short)(6 + dy)).SetFlags(NavigationGridCellFlags.NOT_PASSABLE);
+            Assert.IsNull(grid.GetPath(new Vector2(6.4f, 6.4f) * 50, to, 10));
+            var entries = (object[])RouteRemainders(grid).Clone();
+            Assert.IsNull(grid.GetPath(new Vector2(6.6f, 6.6f) * 50, to, 10));
+            CollectionAssert.AreEqual(entries, RouteRemainders(grid));
+            var sameCell = new Vector2(6.7f, 6.7f) * 50;
+            Assert.IsNull(grid.GetPath(sameCell, sameCell, 10));
+            CollectionAssert.AreEqual(new[] { sameCell, new Vector2(6.3f, 6.3f) * 50 },
+                grid.GetPath(sameCell, new Vector2(6.3f, 6.3f) * 50, 10));
+        }
+
+        [TestMethod]
+        public void ConcurrentMovingOriginsKeepExactRemainderEndpoints()
+        {
+            var grid = CreateRouteGrid();
+            var reference = CreateRouteGrid();
+            var to = new Vector2(18.25f, 17.75f) * 50;
+            var origins = new[] { new Vector2(6.2f, 6.3f) * 50, new Vector2(6.8f, 6.7f) * 50,
+                new Vector2(6.25f, 6.75f) * 50 };
+            var expected = new System.Collections.Generic.List<Vector2>[origins.Length];
+            for (int i = 0; i < origins.Length; i++)
+            {
+                Array.Clear(RouteRemainders(reference));
+                expected[i] = reference.GetPath(origins[i], to, 10);
+                Assert.IsNotNull(expected[i]);
+            }
+            grid.GetPath(new Vector2(6.5f, 6.5f) * 50, to, 10);
+            Parallel.For(0, 48, iteration =>
+            {
+                int index = iteration % origins.Length;
+                var actual = grid.GetPath(origins[index], to, 10);
+                AssertPathBits(expected[index], actual);
+                actual.Clear();
+            });
         }
 
         [TestMethod]

@@ -129,14 +129,22 @@ class ReferencePolicy:
     def forward(self, entities, visible, actors, memory):
         width = self.width
         np, w, b = self.np, self.weights, self.biases
-        encoded = np.maximum(entities @ w["entity1"] + b["entity1"], np.float32(0))
-        encoded = np.maximum(encoded @ w["entity2"] + b["entity2"], np.float32(0))
+        # Both intermediates are local products. Reuse their storage for
+        # activations and attention without mutating caller data or weights.
+        hidden = entities @ w["entity1"]
+        hidden += b["entity1"]
+        np.maximum(hidden, np.float32(0), out=hidden)
+        encoded = hidden @ w["entity2"]
+        encoded += b["entity2"]
+        np.maximum(encoded, np.float32(0), out=encoded)
         query = actors @ w["queryActor"] + memory @ w["queryMemory"]
-        scores = np.sum(encoded * query[:, None, :], axis=2) * np.float32(1 / math.sqrt(width))
+        np.multiply(encoded, query[:, None, :], out=hidden)
+        scores = np.sum(hidden, axis=2) * np.float32(1 / math.sqrt(width))
         scores = np.where(visible, scores, np.float32(-np.inf))
         attention = np.exp(scores - scores.max(axis=1, keepdims=True))
         attention /= attention.sum(axis=1, keepdims=True)
-        pooled = np.sum(encoded * attention[:, :, None], axis=1)
+        np.multiply(encoded, attention[:, :, None], out=hidden)
+        pooled = np.sum(hidden, axis=1)
         recurrent_input = np.concatenate((actors, pooled), axis=1)
         projected = recurrent_input @ w["gruInput"] + b["gru"]
         gate_values = projected[:, :2 * width] + memory @ w["gruGatesMemory"]

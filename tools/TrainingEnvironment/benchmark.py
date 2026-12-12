@@ -21,8 +21,10 @@ def measure(args, rotation, variant):
     runtime = getattr(args, variant)
     blue, purple = COMPOSITIONS[rotation]
     seed = 420 + rotation
-    steps, orders = [], []
-    digest = hashlib.sha256()
+    steps = []
+    orders = [] if mode == "actions" else None
+    digest = None if getattr(args, "no_hash", False) else hashlib.sha256()
+    hashing = 0.0
     # Temporary directories are private to this benchmark. Never delete or
     # truncate retained runs, and do not leave hundreds of MB per comparison.
     with tempfile.TemporaryDirectory(prefix="league-benchmark-") as root:
@@ -32,17 +34,24 @@ def measure(args, rotation, variant):
             response = env.reset(seed=seed, blue_roster=blue, purple_roster=purple)
             policy = Policy(env.ready["roster"], env.catalog["itemIds"])
             initialized = time.perf_counter()
-            record(digest, response)
+            if digest is not None:
+                record(digest, response)
+                hashing += time.perf_counter() - initialized
             for _ in range(args.seconds * 20 // args.ticks):
                 actions = [policy.next_action(o) for o in response["observations"]]
-                orders.append(dict(op="step", actions=actions, ticks=args.ticks))
+                if orders is not None:
+                    orders.append(dict(op="step", actions=actions, ticks=args.ticks))
                 before = time.perf_counter()
                 response = env.step(actions, ticks=args.ticks)
                 steps.append(time.perf_counter() - before)
-                record(digest, response)
+                if digest is not None:
+                    before_hash = time.perf_counter()
+                    record(digest, response)
+                    hashing += time.perf_counter() - before_hash
                 if (response.get("ticksAdvanced") != args.ticks or response["invalid"]
                         or response["terminated"] or response["truncated"]):
                     raise RuntimeError(f"Unexpected stop in benchmark prefix: {response['status']}")
+            played = time.perf_counter() - initialized - hashing
         elapsed = time.perf_counter() - start
         if env.last_returncode != 0:
             raise RuntimeError(f"Worker exited with code {env.last_returncode}")
@@ -57,7 +66,9 @@ def measure(args, rotation, variant):
         cut = 90 * 20 // args.ticks
         return dict(variant=variant, mode=mode, rotation=rotation, seed=seed,
                     engineSha256=env.manifest["engineSha256"], workerSha256=env.manifest["workerSha256"],
-                    responseSha256=digest.hexdigest(), jointSteps=len(steps),
+                    responseSha256=digest.hexdigest() if digest is not None else None,
+                    jointSteps=len(steps), simulatedSeconds=len(steps) * args.ticks / 20,
+                    playSeconds=played, hashingSeconds=hashing,
                     warnings=response["status"]["errorStats"]["warnings"],
                     startupSeconds=initialized - start, lifecycleSeconds=elapsed,
                     stepSeconds=sum(steps), simulatedSpeed=args.seconds / sum(steps),

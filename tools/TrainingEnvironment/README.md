@@ -156,9 +156,22 @@ step response, verifies the compact action log, and fails on unexpected
 stops or divergent responses. Set `--baseline-mode actions --candidate-mode
 actions` to isolate the runtime from logging. `stepSeconds` excludes the
 controller, hashing and startup. `lifecycleSeconds` includes those costs.
-The parallel test runs the same three matches in independent processes.
-It reports total simulated time divided by wall time including startup,
-hashing and cleanup. Select `--workers 1` for the sequential reference.
+The parallel test runs independent processes. Select `--workers 1` for the
+sequential reference or 2 through 16 for a scaling test. Set `--episodes`
+to at least the number of workers. It defaults to the larger of three and the
+worker count. Keep the episode count fixed across runs for a fair comparison.
+Each worker holds its controller locally. Only hashes and small summaries cross
+process boundaries. More than three episodes repeat the same lineup/seed pairs
+to measure performance under load. This does not create independent data.
+
+`aggregateSpeed` divides total simulated time by actual wall time including
+startup, controller, hashing and cleanup. `workloadSetSha256` ignores repeated
+copies of the same workload. The benchmark fails if their responses differ.
+Use `--no-hash` for timing only after validating the exact run with hashes.
+This skips the extra Python response serialization used for verification.
+It does not change policy inputs or simulation. A timing-only run provides
+no equivalence evidence. Worker-second rates describe per-worker cost and
+must not be interpreted as aggregate throughput.
 Both benchmarks use temporary episode directories and print results to stdout.
 Neither benchmark performs inference or model training.
 

@@ -14,6 +14,7 @@ def main():
     parser.add_argument("--runtime-dir", required=True)
     parser.add_argument("--dotnet")
     parser.add_argument("--pwsh")
+    parser.add_argument("--decoder", choices=["stdlib", "msgspec"], default="stdlib")
     parser.add_argument("--run-root")
     parser.add_argument("--seed", type=int, default=420)
     parser.add_argument("--episode-max-ms", type=int, default=DEFAULT_EPISODE_MAX_MS)
@@ -28,7 +29,7 @@ def main():
         parser.error("--ticks must be in 1..200")
     with LocalEnvironment(runtime_dir=args.runtime_dir, dotnet=args.dotnet, pwsh=args.pwsh,
                           run_root=args.run_root, episode_max_ms=args.episode_max_ms,
-                          trace_mode=args.trace_mode, observer_ids=args.observer_ids) as env:
+                          trace_mode=args.trace_mode, observer_ids=args.observer_ids, decoder=args.decoder) as env:
         response = env.reset(seed=args.seed)
         pid = env.pid
         count = 0

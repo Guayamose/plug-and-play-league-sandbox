@@ -1,4 +1,4 @@
-"""Standard-library JSONL client. A reset ALWAYS creates a new OS process."""
+"""JSONL client. A reset ALWAYS creates a new OS process."""
 import argparse
 import copy
 import hashlib
@@ -10,9 +10,24 @@ import subprocess
 import threading
 
 
+def response_loader(decoder):
+    """Keep the base installation dependency-free and fail early on missing extras."""
+    if decoder == "stdlib":
+        return json.loads
+    if decoder == "msgspec":
+        try:
+            import msgspec
+        except ImportError as exc:
+            raise RuntimeError("The msgspec response decoder requires the optional msgspec package") from exc
+        return msgspec.json.decode
+    raise ValueError("decoder must be 'stdlib' or 'msgspec'")
+
+
 class WorkerClient:
     def __init__(self, dotnet, dll, config, *, seed=123, port=55201,
-                 fixed_step_ms=50, episode_max_ms=20000, timeout=45, log_path=None, trace_path=None, telemetry_path=None, item_catalog=None):
+                 fixed_step_ms=50, episode_max_ms=20000, timeout=45, log_path=None, trace_path=None, telemetry_path=None, item_catalog=None,
+                 decoder="stdlib"):
+        loads = response_loader(decoder)
         self.timeout = timeout
         self.responses = queue.Queue()
         self.sequence = 0
@@ -26,12 +41,14 @@ class WorkerClient:
             command.extend(["--telemetry", str(telemetry_path)])
         if item_catalog:
             command.extend(["--item-catalog", str(item_catalog)])
+        # Read UTF-8 bytes directly. A batch can exceed 100 KiB, so leave
+        # room for it without repeated small text reads and newline decoding.
         self.process = subprocess.Popen(command, stdin=subprocess.PIPE, stdout=subprocess.PIPE,
-                                        stderr=self.log, text=True, encoding="utf-8", bufsize=1)
+                                        stderr=self.log, bufsize=131072)
         def read_responses():
             try:
                 for line in self.process.stdout:
-                    self.responses.put(json.loads(line))
+                    self.responses.put(loads(line))
             except Exception as exc:
                 self.responses.put(exc)
             finally:
@@ -59,7 +76,8 @@ class WorkerClient:
     def request(self, op, **fields):
         self.sequence += 1
         request = dict(op=op, id=self.sequence, **fields)
-        self.process.stdin.write(json.dumps(request, allow_nan=False, separators=(",", ":")) + "\n")
+        line = json.dumps(request, allow_nan=False, separators=(",", ":"))
+        self.process.stdin.write(line.encode("utf-8") + b"\n")
         self.process.stdin.flush()
         response = self.receive()
         if response.get("id") != self.sequence:

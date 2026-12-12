@@ -48,7 +48,8 @@ def measure(args, rotation, variant):
     # truncate retained runs, and do not leave hundreds of MB per comparison.
     with tempfile.TemporaryDirectory(prefix="league-benchmark-") as root:
         start = time.perf_counter()
-        with LocalEnvironment(runtime_dir=runtime, trace_mode=mode, dotnet=args.dotnet,
+        decoder = getattr(args, "decoder", "stdlib")
+        with LocalEnvironment(runtime_dir=runtime, trace_mode=mode, decoder=decoder, dotnet=args.dotnet,
                               pwsh=args.pwsh, run_root=root, timeout=90) as env:
             response = env.reset(seed=seed, blue_roster=blue, purple_roster=purple)
             policy = Policy(env.ready["roster"], env.catalog["itemIds"])
@@ -85,7 +86,7 @@ def measure(args, rotation, variant):
                 if [json.loads(line) for line in stream] != orders:
                     raise RuntimeError("Action log differs from submitted commands")
         cut = 90 * 20 // args.ticks
-        return dict(variant=variant, mode=mode, rotation=rotation, seed=seed,
+        return dict(variant=variant, mode=mode, decoder=decoder, rotation=rotation, seed=seed,
                     engineSha256=env.manifest["engineSha256"], workerSha256=env.manifest["workerSha256"],
                     responseSha256=digest.hexdigest() if digest is not None else None,
                     jointSteps=len(steps), simulatedSeconds=len(steps) * args.ticks / 20,
@@ -110,6 +111,7 @@ def main():
         parser.add_argument("--" + variant + "-mode", choices=["full", "actions", "none"], default=default)
     parser.add_argument("--dotnet")
     parser.add_argument("--pwsh")
+    parser.add_argument("--decoder", choices=["stdlib", "msgspec"], default="stdlib")
     parser.add_argument("--seconds", type=int, default=160)
     parser.add_argument("--ticks", type=int, choices=[1, 2, 4, 8], default=4)
     parser.add_argument("--rotations", type=int, nargs="+", choices=[0, 1, 2], default=[0, 1, 2])

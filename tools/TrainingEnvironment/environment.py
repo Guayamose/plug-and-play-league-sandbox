@@ -72,11 +72,18 @@ def _expand_units(response):
     table = response.pop("unitTableV1", None)
     if not isinstance(table, list):
         raise RuntimeError("Missing indexed unit table")
+    # The table is private to this function. Transfer each original row
+    # to its first owner and only clone it for additional actor views.
+    assigned = bytearray(len(table))
     for view in response["observations"]:
         rows = []
         for index in view["visibleUnits"]:
             if type(index) is not int or not 0 <= index < len(table):
                 raise RuntimeError("Invalid visible unit index")
+            if not assigned[index]:
+                assigned[index] = 1
+                rows.append(table[index])
+                continue
             # The worker has already applied each player's sight and cast
             # redaction. Avoid passing table indices or shared mutable state to
             # a controller. These are all nested fields in unit schema v1.
@@ -84,7 +91,7 @@ def _expand_units(response):
             row["position"] = row["position"].copy()
             row["direction"] = row["direction"].copy()
             row["shields"] = row["shields"].copy()
-            row["buffs"] = [buff.copy() for buff in row["buffs"]]
+            row["buffs"] = [buff.copy() for buff in row["buffs"]] if row["buffs"] else []
             if row["cast"] is not None:
                 row["cast"] = row["cast"].copy()
             rows.append(row)
@@ -111,7 +118,9 @@ class LocalEnvironment:
 
     def __init__(self, *, runtime_dir, dotnet=None, pwsh=None, run_root=None,
                  repository_path=None, episode_max_ms=DEFAULT_EPISODE_MAX_MS,
-                 timeout=45, port=None, trace_mode="full", observer_ids=None):
+                 timeout=45, port=None, trace_mode="full", observer_ids=None, decoder="stdlib"):
+        _module.response_loader(decoder)
+        self.decoder = decoder
         if trace_mode not in ("full", "actions", "none"):
             raise ValueError("trace_mode must be 'full', 'actions' or 'none'")
         self.trace_mode = trace_mode
@@ -275,7 +284,7 @@ class LocalEnvironment:
         trace_path = self.run_directory / "commands-responses.jsonl" if self.trace_mode == "full" else None
         actions_path = self.run_directory / "actions.jsonl" if self.trace_mode == "actions" else None
         log_path = self.run_directory / "worker.stderr.log"
-        launch.update(traceMode=self.trace_mode, observerIds=self.observer_ids,
+        launch.update(traceMode=self.trace_mode, observerIds=self.observer_ids, decoder=self.decoder,
                       tracePath=str(trace_path) if trace_path is not None else None,
                       actionsPath=str(actions_path) if actions_path is not None else None,
                       workerLogPath=str(log_path),
@@ -288,7 +297,7 @@ class LocalEnvironment:
             self._worker = WorkerClient(
                 self.dotnet, self.worker_path, config, seed=seed, port=port,
                 fixed_step_ms=50, episode_max_ms=self.episode_max_ms, timeout=self.timeout,
-                log_path=log_path, trace_path=trace_path, item_catalog=pinned_catalog)
+                log_path=log_path, trace_path=trace_path, item_catalog=pinned_catalog, decoder=self.decoder)
             self.ready = self._worker.ready
             self._validate_ready(blue + purple)
             initialized = self._request("init")

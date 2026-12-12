@@ -41,3 +41,15 @@ class UnitTableTests(unittest.TestCase):
         r = dict(unitTableV1=[], observations=[dict(visibleUnits=[])])
         _expand_units(r)
         self.assertEqual(r, dict(observations=[dict(visibleUnits=[])]))
+
+    def test_single_owner_and_repeated_rows_are_independent(self):
+        original = unit(9)
+        original["buffs"] = []
+        r = dict(unitTableV1=[original], observations=[dict(visibleUnits=[0, 0])])
+        _expand_units(r)
+        a, b = r["observations"][0]["visibleUnits"]
+        self.assertIs(a, original)
+        a["buffs"].append({"stacks": 2})
+        a["position"]["x"] = 0
+        self.assertEqual(b["buffs"], [])
+        self.assertEqual(b["position"]["x"], 1)

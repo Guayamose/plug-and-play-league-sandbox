@@ -5,6 +5,7 @@ Run with: python -m unittest tools.TrainingEnvironment.tests.test_trace_modes
 import io
 import json
 import pathlib
+import sys
 import tempfile
 import types
 import unittest
@@ -98,6 +99,20 @@ class TraceModeTests(unittest.TestCase):
         self.addCleanup(env.close)
         return env
 
+    def test_decoder_is_explicit_and_recorded(self):
+        with self.assertRaises(ValueError):
+            self.make_environment(decoder="unspecified")
+        with mock.patch.dict(sys.modules, {"msgspec": None}), self.assertRaisesRegex(RuntimeError, "msgspec"):
+            self.make_environment(decoder="msgspec")
+        self.assertFalse(self.workers)
+        fake = types.SimpleNamespace(json=types.SimpleNamespace(decode=json.loads))
+        with mock.patch.dict(sys.modules, {"msgspec": fake}):
+            env = self.make_environment(decoder="msgspec")
+            env.reset()
+        self.assertEqual(self.workers[-1].options["decoder"], "msgspec")
+        launch = json.loads((env.run_directory / "launch.json").read_text(encoding="utf-8"))
+        self.assertEqual(launch["decoder"], "msgspec")
+
     @staticmethod
     def records(directory):
         return [json.loads(line) for line in (directory / "actions.jsonl").read_text(encoding="utf-8").splitlines()]
@@ -110,6 +125,7 @@ class TraceModeTests(unittest.TestCase):
                 directory = env.run_directory
                 manifest = json.loads((directory / "launch.json").read_text(encoding="utf-8"))
                 self.assertEqual(manifest["traceMode"], mode)
+                self.assertEqual(manifest["decoder"], "stdlib")
                 self.assertEqual(manifest["observerIds"], list(range(10)))
                 self.assertEqual(manifest["seed"], 27)
                 self.assertEqual(manifest["runtimeManifest"], env.manifest)

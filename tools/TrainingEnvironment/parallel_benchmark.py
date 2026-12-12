@@ -19,6 +19,7 @@ def parse_args(argv=None):
     parser.add_argument("--runtime-dir", dest="candidate", type=Path, required=True)
     parser.add_argument("--dotnet")
     parser.add_argument("--pwsh")
+    parser.add_argument("--decoder", choices=["stdlib", "msgspec"], default="stdlib")
     parser.add_argument("--trace-mode", dest="candidate_mode", choices=["none", "actions"], default="actions")
     parser.add_argument("--seconds", type=int, default=160)
     parser.add_argument("--ticks", type=int, choices=[1, 2, 4, 8], default=4)

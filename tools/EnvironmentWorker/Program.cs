@@ -20,11 +20,14 @@ CultureInfo.DefaultThreadCurrentUICulture = CultureInfo.InvariantCulture;
 // Large actor batches otherwise go through many small console writes.
 using var protocol = new StreamWriter(Console.OpenStandardOutput(), new System.Text.UTF8Encoding(false), 65536);
 Console.SetOut(Console.Error); // Includes scripts and third-party console logging.
-return new Worker(protocol).Run(args);
+return new Worker(protocol, protocol.BaseStream).Run(args);
 
 sealed class Worker
 {
     readonly TextWriter output;
+    readonly Stream? stdout;
+    readonly System.Buffers.ArrayBufferWriter<byte> encoded = new(65536);
+    Utf8JsonWriter? writer;
     readonly JsonSerializerOptions json = new() { PropertyNamingPolicy = JsonNamingPolicy.CamelCase };
     readonly ErrorCounter errors = new();
     Game game = null!;
@@ -38,6 +41,7 @@ sealed class Worker
     int exceptions, seed, maxTicks = 200;
     float fixedStep = 50, episodeMax = 1800000;
     public Worker(TextWriter output) => this.output = output;
+    public Worker(TextWriter output, Stream stdout) : this(output) => this.stdout = stdout;
 
     public int Run(string[] args)
     {
@@ -157,7 +161,7 @@ sealed class Worker
                         var actions = ValidateActions(request); // Validate the entire batch before dispatching anything.
                         engineCall = true;
                         stepSequence++;
-                        var results = new List<object>();
+                        var results = new List<object>(actions.Count);
                         foreach (var action in actions)
                         {
                             results.Add(Apply(action));
@@ -266,7 +270,8 @@ sealed class Worker
         public readonly Particle[] Particles;
         public readonly object[] Roster;
         public readonly List<object>? Table;
-        readonly Dictionary<(uint, TeamId, bool, PublicCastCue?), int>? indexes;
+        readonly Dictionary<(uint, TeamId, bool, PublicCastCue?), object> projections;
+        readonly Dictionary<TeamId, bool?[]> teamSight = new(2);
 
         public ObservationFrame(Game game, object[] roster, bool indexed)
         {
@@ -275,31 +280,52 @@ sealed class Worker
             Missiles = objects.OfType<SpellMissile>().ToArray();
             Particles = objects.OfType<Particle>().ToArray();
             Roster = roster;
-            if (indexed)
-            {
-                Table = new(Units.Length);
-                indexes = new(Units.Length);
-            }
+            projections = new(Units.Length);
+            if (indexed) Table = new(Units.Length);
         }
 
-        public object Unit(Game game, ClientInfo p, AttackableUnit u)
+        // A frame spans just one synchronous projection. Ordinary teammates
+        // share sight, but private units, self and nearsight are player-specific.
+        // Always resolve cast redaction separately for each observer.
+        public List<object> VisibleUnits(Game game, ClientInfo p)
+        {
+            var observer = p.Champion;
+            bool?[]? shared = null;
+            if (!observer.Status.HasFlag(StatusFlags.NearSighted)
+                && !teamSight.TryGetValue(observer.Team, out shared))
+                teamSight[observer.Team] = shared = new bool?[Units.Length];
+
+            var result = new List<object>(Units.Length);
+            for (int i = 0; i < Units.Length; i++)
+            {
+                var unit = Units[i];
+                bool visible;
+                if (shared == null || unit == observer || unit is Minion { VisibilityOwner: not null })
+                    visible = game.ObjectManager.PlayerHasVisionOn(observer, unit);
+                else
+                    visible = shared[i] ??= game.ObjectManager.PlayerHasVisionOn(observer, unit);
+                if (visible) result.Add(Unit(game, p, unit));
+            }
+            return result;
+        }
+
+        object Unit(Game game, ClientInfo p, AttackableUnit u)
         {
             // Callers filter visibility first. Of the fields below, only the
             // targetability flag and redacted cast depend on the observer.
             bool targetable = u.Status.HasFlag(StatusFlags.Targetable) && u.GetIsTargetableToTeam(p.Team);
             var cast = CombatObservation.VisibleCast(game, p.Champion, u);
             var key = (u.NetId, p.Team, targetable, cast);
-            if (indexes != null && indexes.TryGetValue(key, out int known)) return known;
+            if (projections.TryGetValue(key, out var known)) return known;
             var row = new { netId = u.NetId, team = (int)u.Team, model = u.Model, kind = u.GetType().Name, position = XY(u.Position),
                 direction = new { x = u.Direction.X, y = u.Direction.Y, z = u.Direction.Z }, status = u.Status.ToString(),
                 targetableToObserver = targetable, buffs = CombatObservation.Buffs(u), cast,
                 shields = new { universal = u.GetShieldAmount(ShieldType.Universal), physical = u.GetShieldAmount(ShieldType.Physical), magical = u.GetShieldAmount(ShieldType.Magical) }, health = u.Stats.CurrentHealth,
                 maxHealth = u.Stats.HealthPoints.Total, mana = u.Stats.CurrentMana, maxMana = u.Stats.ManaPoints.Total, level = u.Stats.Level, dead = u.IsDead };
-            if (Table == null) return row;
-            int index = Table.Count;
-            Table.Add(row);
-            indexes!.Add(key, index);
-            return index;
+            object projection = Table == null ? row : Table.Count;
+            Table?.Add(row);
+            projections.Add(key, projection);
+            return projection;
         }
     }
 
@@ -308,8 +334,7 @@ sealed class Worker
     object ProjectView(ClientInfo p, ObservationFrame frame)
     {
         var c = p.Champion;
-        var visible = frame.Units.Where(u => game.ObjectManager.PlayerHasVisionOn(c, u))
-            .Select(u => frame.Unit(game, p, u)).ToArray();
+        var visible = frame.VisibleUnits(game, p);
         return new { clientId = p.ClientId, gameTimeMs = game.GameTime, roster = frame.Roster,
             self = new { netId = c.NetId, position = XY(c.Position), direction = new { x = c.Direction.X, y = c.Direction.Y, z = c.Direction.Z }, health = c.Stats.CurrentHealth, maxHealth = c.Stats.HealthPoints.Total,
                 mana = c.Stats.CurrentMana, maxMana = c.Stats.ManaPoints.Total, gold = c.Stats.Gold, experience = c.Stats.Experience, level = c.Stats.Level, skillPoints = c.SkillPoints, dead = c.IsDead,
@@ -355,7 +380,7 @@ sealed class Worker
             var p = Client(a, true);
             Require(seen.Add(p.ClientId), "Duplicate actor action.");
             var kind = Text(a, "type");
-            Require(new[] { "noop", "move", "stop", "attack", "cast", "upgrade", "buy", "sell" }.Contains(kind), "Unknown action type.");
+            Require(kind is "noop" or "move" or "stop" or "attack" or "cast" or "upgrade" or "buy" or "sell", "Unknown action type.");
             var command = new ActionCommand(p, kind);
             if (kind is "move" or "cast") command.Position = Point(a.GetProperty("position"));
             if (kind == "cast") command.End = a.TryGetProperty("endPosition", out var end) ? Point(end) : command.Position;
@@ -399,7 +424,7 @@ sealed class Worker
         bool handlerAccepted = false;
         // A no-op dispatches no game callback and no tick runs inside Apply.
         // The two identical spell, inventory and path snapshots can be skipped.
-        var before = a.Kind == "noop" ? null : Fingerprint(c);
+        var before = a.Kind == "noop" ? null : CaptureActionState(c);
         switch (a.Kind)
         {
             case "noop": handlerAccepted = true; break;
@@ -411,7 +436,7 @@ sealed class Worker
             case "buy": handlerAccepted = game.RequestHandler.OnMessage(p.ClientId, new BuyItemRequest(a.Item)); break;
             case "sell": handlerAccepted = game.RequestHandler.OnMessage(p.ClientId, new SellItemRequest(a.Slot, true)); break;
         }
-        var changed = before != null && before != Fingerprint(c);
+        var changed = before != null && !before.SameAs(CaptureActionState(c));
         // Movement and shop handlers can return true for a no-op. Report facts separately.
         return new { clientId = p.ClientId, type = a.Kind, dispatched = true, handlerAccepted, immediateStateChanged = changed,
             outcome = a.Kind == "noop" ? "noop" : changed ? "state_changed" : "no_immediate_change" };
@@ -421,9 +446,35 @@ sealed class Worker
         var middle = game.Map.NavigationGrid.MiddleOfMap;
         return new MovementRequest(order, to, target, 0, false, new List<Vector2> { (from - middle) / 2, (to - middle) / 2 });
     }
-    string Fingerprint(Champion c) => JsonSerializer.Serialize(new { position = XY(c.Position), c.MoveOrder, target = c.TargetUnit?.NetId, c.Stats.CurrentMana, c.Stats.Gold, c.SkillPoints,
-        path = c.Waypoints.Select(XY), spells = c.Spells.Where(s => s.Value != null).Select(s => new { s.Key, s.Value.State, s.Value.CurrentCooldown, s.Value.CastInfo.SpellLevel }),
-        items = c.Inventory.GetAllItems().Select(i => new { i.ItemData.ItemId, i.StackCount }) }, json);
+    static ActionStateSnapshot CaptureActionState(Champion c) => new(
+        ActionPosition(c.Position), c.MoveOrder, c.TargetUnit?.NetId,
+        ActionFloatBits(c.Stats.CurrentMana), ActionFloatBits(c.Stats.Gold), c.SkillPoints,
+        c.Waypoints.Select(ActionPosition).ToArray(),
+        c.Spells.Where(s => s.Value != null).Select(s => new ActionSpellState(
+            s.Key, s.Value.State, ActionFloatBits(s.Value.CurrentCooldown), s.Value.CastInfo.SpellLevel)).ToArray(),
+        c.Inventory.GetAllItems().Select(i => new ActionItemState(i.ItemData.ItemId, i.StackCount)).ToArray());
+
+    static ActionPositionState ActionPosition(Vector2 position) => new(ActionFloatBits(position.X), ActionFloatBits(position.Y));
+    static int ActionFloatBits(float value)
+    {
+        // JSON rejected nonfinite values and distinguished -0 from +0. Preserve both rules.
+        if (!float.IsFinite(value))
+            _ = JsonSerializer.Serialize(value); // Preserve the serializer's exception for invalid state.
+        return BitConverter.SingleToInt32Bits(value);
+    }
+
+    readonly record struct ActionPositionState(int XBits, int YBits);
+    readonly record struct ActionSpellState(short Slot, SpellState State, int CooldownBits, byte Level);
+    readonly record struct ActionItemState(int ItemId, int StackCount);
+    sealed record ActionStateSnapshot(ActionPositionState Position, OrderType MoveOrder, uint? Target,
+        int ManaBits, int GoldBits, byte SkillPoints, ActionPositionState[] Path,
+        ActionSpellState[] Spells, ActionItemState[] Items)
+    {
+        public bool SameAs(ActionStateSnapshot other) =>
+            Position == other.Position && MoveOrder == other.MoveOrder && Target == other.Target &&
+            ManaBits == other.ManaBits && GoldBits == other.GoldBits && SkillPoints == other.SkillPoints &&
+            Path.SequenceEqual(other.Path) && Spells.SequenceEqual(other.Spells) && Items.SequenceEqual(other.Items);
+    }
     void CheckErrors() { if (errors.Errors > 0) { invalid = true; invalidReason = errors.Errors >= 100 ? "engine_error_budget" : "engine_logged_error"; } }
     ClientInfo Client(JsonElement request, bool required = false)
     {
@@ -444,6 +495,21 @@ sealed class Worker
     static void Require(bool test, string message) { if (!test) throw new ArgumentException(message); }
     void Emit(object response)
     {
+        if (stdout != null && trace == null)
+        {
+            // Commit a complete JSON line in one write. Failed serialization
+            // must leave no partial line in the pipe before the error reply.
+            encoded.Clear();
+            if (writer == null) writer = new Utf8JsonWriter(encoded);
+            else writer.Reset(encoded);
+            JsonSerializer.Serialize(writer, response, json);
+            writer.Flush();
+            encoded.GetSpan(1)[0] = (byte)'\n';
+            encoded.Advance(1);
+            stdout.Write(encoded.WrittenSpan);
+            stdout.Flush();
+            return;
+        }
         var line = JsonSerializer.Serialize(response, json);
         output.WriteLine(line);
         output.Flush();

@@ -8,11 +8,16 @@ using LeagueSandbox.GameServer.GameObjects.SpellNS;
 // script objects, hidden source identities, enemy cooldowns or cast endpoints.
 internal static class CombatObservation
 {
-    public static PublicBuff[] Buffs(AttackableUnit unit) => unit.GetBuffs()
+    public static PublicBuff[] Buffs(AttackableUnit unit)
+    {
+        var buffs = unit.GetBuffs();
+        if (buffs.Count == 0) return Array.Empty<PublicBuff>();
+        return buffs
         .Where(b => !b.Elapsed() && !b.IsHidden && b.BuffType != BuffType.INTERNAL)
         .OrderBy(b => b.Slot).ThenBy(b => b.Name, StringComparer.Ordinal)
         .Select(b => new PublicBuff(b.Name, b.BuffType.ToString(), b.StackCount,
             b.IsBuffInfinite() ? null : Math.Max(0, b.Duration - b.TimeElapsed), b.IsBuffInfinite())).ToArray();
+    }
 
     public static OwnCombat Own(Game game, Champion owner) => new(
         KnownTarget(game, owner, owner.TargetUnit), owner.IsAttacking,

@@ -86,6 +86,34 @@ namespace LeagueSandbox.GameServerTests.Tests
         }
 
         [TestMethod]
+        public void InteriorEdgesRespectRadiusDirectionAndTerrainChanges()
+        {
+            var grid = LoadMap();
+            var control = LoadMap();
+            var a = new Vector2(2800, 2800);
+            var b = new Vector2(7800, 7600);
+            // More radii than direct slots. The control queries each set in
+            // reverse order, exercising direct hits versus the fallback.
+            int[] radii = { 0, 5, 15, 20, 25, 30, 35, 40, 45, 50, 55 };
+            foreach (int radius in radii) grid.GetPath(a, b, radius);
+            for (int i = radii.Length - 1; i >= 0; i--)
+                control.GetPath(b, a, radii[i]);
+            var wall = grid.GetCell(new Vector2(5300, 5300)).Locator;
+            for (short dy = -4; dy <= 4; dy++)
+            {
+                grid.GetCell(wall.X, (short)(wall.Y + dy)).SetFlags(NavigationGridCellFlags.NOT_PASSABLE);
+                control.GetCell(wall.X, (short)(wall.Y + dy)).SetFlags(NavigationGridCellFlags.NOT_PASSABLE);
+            }
+            for (int i = radii.Length - 1; i >= 0; i--)
+                control.GetPath(b, a, radii[i]);
+            foreach (int radius in radii)
+            {
+                CollectionAssert.AreEqual(control.GetPath(a, b, radius), grid.GetPath(a, b, radius));
+                CollectionAssert.AreEqual(control.GetPath(b, a, radius), grid.GetPath(b, a, radius));
+            }
+        }
+
+        [TestMethod]
         public void ConcurrentRoutesAndSweepsKeepTheirOwnResults()
         {
             var grid = LoadMap();

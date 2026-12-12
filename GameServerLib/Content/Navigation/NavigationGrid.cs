@@ -294,6 +294,59 @@ namespace LeagueSandbox.GameServer.Content.Navigation
             return result;
         }
 
+        // Interior A* edges use exact cell centers. Index them directly by
+        // origin cell and ordered neighbor direction. The first step has an
+        // arbitrary world origin and must always use the general sweep path.
+        // At most eight 32-bit words per cell, shared across searches.
+        private sealed class EdgeTable
+        {
+            public readonly int RadiusBits;
+            public readonly long TerrainVersion;
+            public readonly int[] Rows;
+
+            public EdgeTable(int bits, long version, int cellCount)
+            {
+                RadiusBits = bits;
+                TerrainVersion = version;
+                Rows = new int[cellCount];
+            }
+        }
+
+        private readonly EdgeTable[] _edges = new EdgeTable[8];
+
+        private EdgeTable EdgesFor(float radius)
+        {
+            int bits = BitConverter.SingleToInt32Bits(radius);
+            long version = NavigationGridCell.TerrainVersion;
+            for (int i = 0; i < _edges.Length; i++)
+            {
+                var table = Volatile.Read(ref _edges[i]);
+                if (table == null || table.TerrainVersion != version)
+                {
+                    table = new EdgeTable(bits, version, Cells.Length);
+                    Volatile.Write(ref _edges[i], table);
+                }
+                if (table.RadiusBits == bits) return table;
+            }
+            return null; // Uncommon radii still use the general exact query.
+        }
+
+        private bool EdgeBlocked(EdgeTable table, int cell, int direction, Vector2 a, Vector2 b, float radius)
+        {
+            if (table.TerrainVersion != NavigationGridCell.TerrainVersion)
+                return CastCircle(a, b, radius, false);
+
+            // One bit for computed and one for blocked, per direction.
+            var edges = table.Rows;
+            int mask = 1 << (direction * 2);
+            int row = Volatile.Read(ref edges[cell]);
+            if ((row & mask) != 0) return (row & (mask << 1)) != 0;
+            bool blocked = CastCircleUncached(a, b, radius);
+            if (table.TerrainVersion == NavigationGridCell.TerrainVersion)
+                Interlocked.Or(ref edges[cell], blocked ? mask | (mask << 1) : mask);
+            return blocked;
+        }
+
         private List<Vector2> FindPath(Vector2 from, Vector2 to, float distanceThreshold)
         {
             if(from == to)
@@ -321,6 +374,7 @@ namespace LeagueSandbox.GameServer.Content.Navigation
                 _scratch = new PathScratch(Cells.Length);
             var search = _scratch;
             int stamp = search.Begin();
+            var edges = EdgesFor(distanceThreshold);
             search.Seen[cellFrom.ID] = stamp;
             search.Queue.Enqueue((cellFrom.ID, 0), Vector2.Distance(fromNav, toNav));
 
@@ -347,8 +401,11 @@ namespace LeagueSandbox.GameServer.Content.Navigation
                     if (next.ID != cellTo.ID)
                     {
                         destination = next.GetCenter();
-                        if (CastCircle(origin, destination, distanceThreshold, false))
-                            continue;
+                        bool blocked = current.Cell == cellFrom.ID || edges == null
+                            ? CastCircle(origin, destination, distanceThreshold, false)
+                            : EdgeBlocked(edges, current.Cell, (dy + 1) * 3 + dx + 1,
+                                origin, destination, distanceThreshold);
+                        if (blocked) continue;
                     }
                     search.Parent[next.ID] = current.Cell;
                     float cost = current.Cost + 1 + next.ArrivalCost + next.AdditionalCost;
@@ -357,7 +414,9 @@ namespace LeagueSandbox.GameServer.Content.Navigation
                 }
             }
 
-            var path = new List<NavigationGridCell>();
+            int minLength = 1 + Math.Max(Math.Abs(cellFrom.Locator.X - cellTo.Locator.X),
+                                         Math.Abs(cellFrom.Locator.Y - cellTo.Locator.Y));
+            var path = new List<NavigationGridCell>(minLength);
             for (int id = cellTo.ID; id != cellFrom.ID; id = search.Parent[id])
                 path.Add(Cells[id]);
             path.Add(cellFrom);

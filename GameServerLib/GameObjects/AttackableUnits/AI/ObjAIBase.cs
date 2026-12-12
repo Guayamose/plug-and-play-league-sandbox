@@ -29,6 +29,9 @@ namespace LeagueSandbox.GameServer.GameObjects.AttackableUnits.AI
         private bool _skipNextAutoAttack;
         private Spell _castingSpell;
         private Spell _lastAutoAttack;
+        private const int MaxCachedSpellSnapshotSize = 128;
+        private Spell[] _spellUpdateSnapshot;
+        private bool _spellUpdateSnapshotInUse;
         private readonly Random _random;
         protected ItemManager _itemManager;
         protected AIState _aiState = AIState.AI_IDLE;
@@ -1117,10 +1120,42 @@ namespace LeagueSandbox.GameServer.GameObjects.AttackableUnits.AI
                 }
             }
 
-            // bit of a hack
-            foreach (var s in new List<Spell>(Spells.Values))
+            // Snapshot before callbacks, which may change the spell dictionary or reenter Update.
+            var spellCount = Spells.Count;
+            if (spellCount > 0)
             {
-                s.Update(diff);
+                var useCachedSnapshot = !_spellUpdateSnapshotInUse && spellCount <= MaxCachedSpellSnapshotSize;
+                Spell[] snapshot;
+                if (useCachedSnapshot)
+                {
+                    if (_spellUpdateSnapshot == null || _spellUpdateSnapshot.Length < spellCount)
+                    {
+                        _spellUpdateSnapshot = new Spell[spellCount];
+                    }
+                    snapshot = _spellUpdateSnapshot;
+                    _spellUpdateSnapshotInUse = true;
+                }
+                else
+                {
+                    snapshot = new Spell[spellCount];
+                }
+
+                try
+                {
+                    Spells.Values.CopyTo(snapshot, 0);
+                    for (var i = 0; i < spellCount; i++)
+                    {
+                        snapshot[i].Update(diff);
+                    }
+                }
+                finally
+                {
+                    Array.Clear(snapshot, 0, spellCount);
+                    if (useCachedSnapshot)
+                    {
+                        _spellUpdateSnapshotInUse = false;
+                    }
+                }
             }
 
             if (Inventory != null)

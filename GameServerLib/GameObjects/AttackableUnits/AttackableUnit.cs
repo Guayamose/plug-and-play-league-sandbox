@@ -29,6 +29,9 @@ namespace LeagueSandbox.GameServer.GameObjects.AttackableUnits
         // Crucial Vars.
         private float _statUpdateTimer;
         private object _buffsLock;
+        private const int MaxCachedBuffSnapshotSize = 64;
+        private Buff[] _buffSnapshot;
+        private bool _buffSnapshotInUse;
         private DeathData _death;
         private readonly List<DamageShield> _shields = new List<DamageShield>();
         public IReadOnlyList<DamageShield> Shields => _shields.AsReadOnly();
@@ -984,23 +987,76 @@ namespace LeagueSandbox.GameServer.GameObjects.AttackableUnits
             );
         }
 
+        private Buff[] CaptureBuffSnapshot(out int count)
+        {
+            count = BuffList.Count;
+            if (count == 0)
+            {
+                return Array.Empty<Buff>();
+            }
+
+            // A callback may reenter while an outer snapshot still needs its references.
+            Buff[] snapshot;
+            if (!_buffSnapshotInUse && count <= MaxCachedBuffSnapshotSize)
+            {
+                if (_buffSnapshot == null || _buffSnapshot.Length < count)
+                {
+                    _buffSnapshot = new Buff[count];
+                }
+                snapshot = _buffSnapshot;
+                _buffSnapshotInUse = true;
+            }
+            else
+            {
+                snapshot = new Buff[count];
+            }
+
+            try
+            {
+                BuffList.CopyTo(snapshot);
+                return snapshot;
+            }
+            catch
+            {
+                ReleaseBuffSnapshot(snapshot, count);
+                throw;
+            }
+        }
+
+        private void ReleaseBuffSnapshot(Buff[] snapshot, int count)
+        {
+            Array.Clear(snapshot, 0, count);
+            if (ReferenceEquals(snapshot, _buffSnapshot))
+            {
+                _buffSnapshotInUse = false;
+            }
+        }
+
         void UpdateBuffs(float diff)
         {
-            var tempBuffs = new List<Buff>(BuffList);
-            foreach (Buff buff in tempBuffs)
+            var snapshot = CaptureBuffSnapshot(out var count);
+            try
             {
-                if (buff.Elapsed())
+                for (var i = 0; i < count; i++)
                 {
-                    RemoveBuff(buff);
-                }
-                else
-                {
-                    buff.Update(diff);
+                    var buff = snapshot[i];
                     if (buff.Elapsed())
                     {
                         RemoveBuff(buff);
                     }
+                    else
+                    {
+                        buff.Update(diff);
+                        if (buff.Elapsed())
+                        {
+                            RemoveBuff(buff);
+                        }
+                    }
                 }
+            }
+            finally
+            {
+                ReleaseBuffSnapshot(snapshot, count);
             }
 
             RefreshBuffStatusEffects();
@@ -1014,11 +1070,20 @@ namespace LeagueSandbox.GameServer.GameObjects.AttackableUnits
         {
             _buffEffectsToEnable = StatusFlags.None;
             _buffEffectsToDisable = StatusFlags.None;
-            foreach (var buff in BuffList.ToArray())
+            var snapshot = CaptureBuffSnapshot(out var count);
+            try
             {
-                if (buff.Elapsed()) continue;
-                _buffEffectsToEnable |= buff.StatusEffectsToEnable;
-                _buffEffectsToDisable |= buff.StatusEffectsToDisable;
+                for (var i = 0; i < count; i++)
+                {
+                    var buff = snapshot[i];
+                    if (buff.Elapsed()) continue;
+                    _buffEffectsToEnable |= buff.StatusEffectsToEnable;
+                    _buffEffectsToDisable |= buff.StatusEffectsToDisable;
+                }
+            }
+            finally
+            {
+                ReleaseBuffSnapshot(snapshot, count);
             }
 
             // If the effect should be enabled, it overrides disable.

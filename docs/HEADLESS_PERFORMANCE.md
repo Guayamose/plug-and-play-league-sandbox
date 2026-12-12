@@ -1,5 +1,8 @@
 # Headless 5v5 performance
 
+These measurements use four ticks per decision. See the [one-tick measurements](DECISION_LATENCY.md)
+for a decision every 50 ms and separate neural inference timings.
+
 On a Windows 11 PC with an i7-12700K and 64 GiB of RAM, advancing 480 simulated seconds took **22.28 s with full traces** after optimization, down from 117.41 s. The same calls took **18.58 s with action logs**. These measurements include all ten actor views.
 
 [Machine-readable results](baseline/headless-performance-420.json) include per-episode timings, seeds, response digests and binary identities. This is a local CPU benchmark from 2026-12-12. It uses a deterministic diagnostic controller. It measures neither model inference nor training.

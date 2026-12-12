@@ -1,9 +1,10 @@
 # Local Python environment
 
-`LocalEnvironment` is a synchronous, standard-library Python API over the real
-`EnvironmentWorker` JSONL process. Python 3.9+ and PowerShell 7 are required. The
-worker requires the .NET runtime used to build the prepared runtime directory.
-No Gym, policy, training architecture or reward function is provided.
+`LocalEnvironment` is a synchronous Python API over the real
+`EnvironmentWorker` JSONL process. The default client uses only the standard
+library. Python 3.9+, PowerShell 7 and the matching .NET runtime are required.
+The [20 Hz latency probes](../../docs/DECISION_LATENCY.md) use an optional
+untrained network for timing. No learning or reward design is included.
 
 From the repository root:
 
@@ -35,7 +36,8 @@ acts on the child process owned by that environment. Keep the environment in a
 context manager or explicitly close it; methods are single-owner, not thread-safe.
 
 The constructor accepts keyword arguments `runtime_dir` (required), `dotnet`,
-`pwsh`, `run_root`, `repository_path`, `episode_max_ms`, `timeout`, `port`, `trace_mode` and `observer_ids`.
+`pwsh`, `run_root`, `repository_path`, `episode_max_ms`, `timeout`, `port`,
+`trace_mode`, `observer_ids` and `decoder`.
 Executable defaults use `shutil.which`; no machine-specific path is assumed.
 `repository_path` defaults to this API's checkout and determines the explicit
 `CONTENT_PATH`. An omitted port is selected from a free local UDP port; an
@@ -139,6 +141,14 @@ do not change the world but can shift response sequence IDs. The full response
 digest comparison below covers a fixed request schedule.
 
 ### Comparing two builds
+
+Set `ticks=1` for one decision every 50 ms of simulated time. Both comparison
+commands below default to the older four-tick workload. Pass `--ticks 1`
+explicitly for the [20 Hz results](../../docs/DECISION_LATENCY.md).
+The default JSON decoder is `stdlib`. Install the optional `msgspec` package
+and select `decoder="msgspec"` or `--decoder msgspec` to use its UTF-8 reader.
+The selection is recorded in `launch.json`. Both modes retain the JSONL
+protocol, trace options and independent player views.
 
 See [headless 5v5 measurements](../../docs/HEADLESS_PERFORMANCE.md) for a
 reference workload digest, runtime identities and local CPU scaling results.

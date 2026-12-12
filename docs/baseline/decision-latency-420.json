@@ -1,0 +1,1714 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-12",
+  "host": {
+    "cpu": "Intel Core i7-12700K",
+    "ramGiB": 64,
+    "os": "Windows 11 x64",
+    "python": "3.15.2",
+    "numpy": "2.5.5",
+    "msgspec": "0.23.0",
+    "dotnetSdk": "6.0.428",
+    "powerShell": "7.6.9"
+  },
+  "previous": {
+    "revision": "e5d2ef54550315546e00b7658faba8c9646397cc",
+    "content": {
+      "kind": "content-path-sha256-v1",
+      "fingerprintSha256": "ede06674083d8b4d2f62fae9977175a98b71a3050960ed02e1153d281a3ec101",
+      "fileCount": 6304
+    },
+    "engineSha256": "a86d9a06369b07c08861957c56eea26ee731e04cae7cfa53c70ecf699395773e",
+    "workerSha256": "f1a1462f8acdfdbe2565486b78d3da5b86e241da33c162a3d3c93c47a8839c48",
+    "catalogSha256": "14a637ca89a9f1cf78f82e2434248763d7463bc0ec8424256683267036a17b6a"
+  },
+  "headless20Hz": {
+    "revision": "7fee30a1e44df3c56f4bedc75584a2920ad942a0",
+    "content": {
+      "kind": "content-path-sha256-v1",
+      "fingerprintSha256": "ede06674083d8b4d2f62fae9977175a98b71a3050960ed02e1153d281a3ec101",
+      "fileCount": 6304
+    },
+    "engineSha256": "2a5c3768e6d4727ebadbb4a3edfb6ab742283bffafa18e62b87182ca5352ffa5",
+    "workerSha256": "2d99ce9803932f86ad242d63ccc0b294b8ed000652b1e8f569563159c27720b6",
+    "catalogSha256": "99418c29b88d27db4e438bc7d3af984b78feb6955907011759a861fd6c2e2cdc"
+  },
+  "workload": {
+    "tickMs": 50,
+    "ticksPerStep": 1,
+    "observations": 10,
+    "controller": "Deterministic diagnostic Policy, no learning or neural action execution",
+    "prefixesSeconds": 160,
+    "seededRotations": [
+      {
+        "rotation": 0,
+        "seed": 420,
+        "responseSha256": "28121dc5ff2b2be15ebc6d447b6b59a944c85f52414964b8c0775dad1ff06bfc",
+        "repetitions": 1
+      },
+      {
+        "rotation": 1,
+        "seed": 421,
+        "responseSha256": "1c32fa93dadd1fe245e223f5da95303efd62fce7b8c2a8ca01b860f4d6823a2a",
+        "repetitions": 1
+      },
+      {
+        "rotation": 2,
+        "seed": 422,
+        "responseSha256": "ac1ce85f4808e56b19011b36f69bbf7c6eb873676d4a60b724ccb8e65ca25768",
+        "repetitions": 1
+      }
+    ],
+    "warningsPerPrefix": 312
+  },
+  "throughput": [
+    {
+      "actionVerification": "retained",
+      "runtime": "e5d2ef54",
+      "decoder": "stdlib",
+      "workers": 1,
+      "prefixes": 3,
+      "measurementMode": "response-hashed",
+      "simulatedSeconds": 480.0,
+      "elapsedSeconds": 77.43729609999991,
+      "stepWorkerSeconds": 35.83442370000466,
+      "stepSpeedPerWorker": 13.394941244720995,
+      "post90StepSpeedPerWorker": 9.009166582463807,
+      "aggregateSpeed": 6.198563536879493,
+      "playerDecisionsPerSecond": 1239.7127073758984,
+      "workloadSetSha256": "a27c60a7ac442dc8e1d4d0a049a7b8d62ef0269a457e402bc204b6bcc05490b7"
+    },
+    {
+      "actionVerification": "retained",
+      "runtime": "7fee30a1",
+      "decoder": "msgspec",
+      "workers": 1,
+      "prefixes": 3,
+      "measurementMode": "response-hashed",
+      "simulatedSeconds": 480.0,
+      "elapsedSeconds": 59.26671709999937,
+      "stepWorkerSeconds": 28.996075699961693,
+      "stepSpeedPerWorker": 16.553964231809278,
+      "post90StepSpeedPerWorker": 11.267396336829627,
+      "aggregateSpeed": 8.09898073466946,
+      "playerDecisionsPerSecond": 1619.796146933892,
+      "workloadSetSha256": "a27c60a7ac442dc8e1d4d0a049a7b8d62ef0269a457e402bc204b6bcc05490b7",
+      "slowestEpisodeP99Ms": 12.656100000640436,
+      "atLeast50MsCount": 4,
+      "diagnosticDecisionWorkerSeconds": 2.2488647000127457
+    },
+    {
+      "actionVerification": "retained",
+      "runtime": "e5d2ef54",
+      "decoder": "stdlib",
+      "workers": 12,
+      "prefixes": 12,
+      "measurementMode": "response-hashed",
+      "simulatedSeconds": 1920.0,
+      "elapsedSeconds": 48.45298120000007,
+      "stepWorkerSeconds": 236.76085349984805,
+      "stepSpeedPerWorker": 8.109448718477577,
+      "post90StepSpeedPerWorker": 5.419130308411117,
+      "aggregateSpeed": 39.62604472312629,
+      "playerDecisionsPerSecond": 7925.208944625258,
+      "workloadSetSha256": "a27c60a7ac442dc8e1d4d0a049a7b8d62ef0269a457e402bc204b6bcc05490b7",
+      "slowestEpisodeP99Ms": 28.52179999990767,
+      "atLeast50MsCount": 32,
+      "diagnosticDecisionWorkerSeconds": 106.59460800004763
+    },
+    {
+      "actionVerification": "retained",
+      "runtime": "7fee30a1",
+      "decoder": "msgspec",
+      "workers": 12,
+      "prefixes": 12,
+      "measurementMode": "response-hashed",
+      "simulatedSeconds": 1920.0,
+      "elapsedSeconds": 37.50645149999946,
+      "stepWorkerSeconds": 199.47893379987727,
+      "stepSpeedPerWorker": 9.625076510215342,
+      "post90StepSpeedPerWorker": 6.539272249534501,
+      "aggregateSpeed": 51.19119306714547,
+      "playerDecisionsPerSecond": 10238.238613429094,
+      "workloadSetSha256": "a27c60a7ac442dc8e1d4d0a049a7b8d62ef0269a457e402bc204b6bcc05490b7",
+      "slowestEpisodeP99Ms": 21.88269999987824,
+      "atLeast50MsCount": 28,
+      "diagnosticDecisionWorkerSeconds": 17.610983499985196
+    },
+    {
+      "actionVerification": "retained",
+      "runtime": "7fee30a1",
+      "decoder": "msgspec",
+      "workers": 12,
+      "prefixes": 12,
+      "measurementMode": "timing-only",
+      "simulatedSeconds": 1920.0,
+      "elapsedSeconds": 30.388475700000527,
+      "stepWorkerSeconds": 219.50284270001794,
+      "stepSpeedPerWorker": 8.747039338456108,
+      "post90StepSpeedPerWorker": 6.007473696344993,
+      "aggregateSpeed": 63.181846268122186,
+      "playerDecisionsPerSecond": 12636.369253624436,
+      "workloadSetSha256": null,
+      "slowestEpisodeP99Ms": 27.176200000212702,
+      "atLeast50MsCount": 77,
+      "diagnosticDecisionWorkerSeconds": 17.332367699951647
+    },
+    {
+      "actionVerification": "streaming",
+      "runtime": "7fee30a1",
+      "decoder": "msgspec",
+      "workers": 1,
+      "prefixes": 3,
+      "measurementMode": "response-hashed",
+      "simulatedSeconds": 480.0,
+      "elapsedSeconds": 55.742589999999836,
+      "stepWorkerSeconds": 27.223870999981045,
+      "stepSpeedPerWorker": 17.631585162901125,
+      "post90StepSpeedPerWorker": 12.193521781626117,
+      "aggregateSpeed": 8.611010001508745,
+      "playerDecisionsPerSecond": 1722.2020003017492,
+      "workloadSetSha256": "a27c60a7ac442dc8e1d4d0a049a7b8d62ef0269a457e402bc204b6bcc05490b7",
+      "actionLogSha256ByRotation": {
+        "0": "30466865903380eee892897252cd40263d38a15bd9ae79c25bfa13c801615197",
+        "1": "e2e96de978a680a0c7f39808a6a64010d45be8c08c78f057bded13fcc974c8f0",
+        "2": "8ab6fdde34fdbca900d6dcfe79574962172fff1a85225b6438b7d86d5352ff1b"
+      },
+      "slowestEpisodeP99Ms": 11.420400000133668,
+      "atLeast50MsCount": 5,
+      "diagnosticDecisionWorkerSeconds": 2.0483292000044457
+    },
+    {
+      "actionVerification": "streaming",
+      "runtime": "7fee30a1",
+      "decoder": "msgspec",
+      "workers": 12,
+      "prefixes": 12,
+      "measurementMode": "response-hashed",
+      "simulatedSeconds": 1920.0,
+      "elapsedSeconds": 36.732638999999836,
+      "stepWorkerSeconds": 187.440421199939,
+      "stepSpeedPerWorker": 10.243254831101632,
+      "post90StepSpeedPerWorker": 6.867356954647632,
+      "aggregateSpeed": 52.26959054044575,
+      "playerDecisionsPerSecond": 10453.918108089149,
+      "workloadSetSha256": "a27c60a7ac442dc8e1d4d0a049a7b8d62ef0269a457e402bc204b6bcc05490b7",
+      "actionLogSha256ByRotation": {
+        "0": "30466865903380eee892897252cd40263d38a15bd9ae79c25bfa13c801615197",
+        "1": "e2e96de978a680a0c7f39808a6a64010d45be8c08c78f057bded13fcc974c8f0",
+        "2": "8ab6fdde34fdbca900d6dcfe79574962172fff1a85225b6438b7d86d5352ff1b"
+      },
+      "slowestEpisodeP99Ms": 19.965399999819056,
+      "atLeast50MsCount": 29,
+      "diagnosticDecisionWorkerSeconds": 16.704821100074696
+    }
+  ],
+  "neuralProbe": {
+    "device": "CPU",
+    "dtype": "float32",
+    "requestedBlasThreads": 1,
+    "decoder": "msgspec",
+    "seed": 420,
+    "scope": "One batch of ten. Illustrative public features from all visible units. Independent recurrent states. Discarded logits.",
+    "budgetMs": {
+      "forward": 5,
+      "featureAndForward": 5,
+      "completeCycle": 50
+    },
+    "cycles": "Packing, forward pass, scripted decisions, environment step, bookkeeping and output checks. Excludes response hashing and startup.",
+    "beforeBufferReuse": [
+      {
+        "width": 64,
+        "parameterCount": 44888,
+        "jointSteps": 3200,
+        "entitySlots": {
+          "min": 22,
+          "max": 102,
+          "median": 26.0
+        },
+        "visibleUnitsPerActor": {
+          "min": 21,
+          "max": 101,
+          "totalRows": 1279170
+        },
+        "responseSha256": "28121dc5ff2b2be15ebc6d447b6b59a944c85f52414964b8c0775dad1ff06bfc",
+        "actionLogVerified": true,
+        "neuralActionsDispatched": 0,
+        "warmup": 20,
+        "all": {
+          "featurization": {
+            "samples": 3200,
+            "totalSeconds": 1.6242748,
+            "medianMs": 0.34435,
+            "p95Ms": 1.0714,
+            "p99Ms": 1.3038,
+            "maxMs": 2.1576,
+            "percentileMethod": "nearest-rank",
+            "budgetMs": 5,
+            "atOrAboveBudgetCount": 0,
+            "p99BelowBudget": true
+          },
+          "forward": {
+            "samples": 3200,
+            "totalSeconds": 0.979692,
+            "medianMs": 0.2638,
+            "p95Ms": 0.5333,
+            "p99Ms": 0.6429,
+            "maxMs": 1.5788,
+            "percentileMethod": "nearest-rank",
+            "budgetMs": 5,
+            "atOrAboveBudgetCount": 0,
+            "p99BelowBudget": true
+          },
+          "featureAndForward": {
+            "samples": 3200,
+            "totalSeconds": 2.6039668000000002,
+            "medianMs": 0.62315,
+            "p95Ms": 1.5914,
+            "p99Ms": 1.8876,
+            "maxMs": 2.8771,
+            "percentileMethod": "nearest-rank",
+            "budgetMs": 5,
+            "atOrAboveBudgetCount": 0,
+            "p99BelowBudget": true
+          },
+          "diagnosticDecision": {
+            "samples": 3200,
+            "totalSeconds": 0.5908922999999999,
+            "medianMs": 0.1525,
+            "p95Ms": 0.3334,
+            "p99Ms": 0.4264,
+            "maxMs": 3.0677,
+            "percentileMethod": "nearest-rank",
+            "budgetMs": 50,
+            "atOrAboveBudgetCount": 0,
+            "p99BelowBudget": true
+          },
+          "environmentStep": {
+            "samples": 3200,
+            "totalSeconds": 7.928019900000001,
+            "medianMs": 1.59835,
+            "p95Ms": 5.7699,
+            "p99Ms": 9.8526,
+            "maxMs": 61.5434,
+            "percentileMethod": "nearest-rank",
+            "budgetMs": 50,
+            "atOrAboveBudgetCount": 1,
+            "p99BelowBudget": true
+          },
+          "completeCycle": {
+            "samples": 3200,
+            "totalSeconds": 11.184294900000001,
+            "medianMs": 2.4103000000000003,
+            "p95Ms": 7.6841,
+            "p99Ms": 11.5396,
+            "maxMs": 62.1364,
+            "percentileMethod": "nearest-rank",
+            "budgetMs": 50,
+            "atOrAboveBudgetCount": 1,
+            "p99BelowBudget": true
+          }
+        },
+        "post90": {
+          "featurization": {
+            "samples": 1400,
+            "totalSeconds": 1.0832061000000002,
+            "medianMs": 0.8184,
+            "p95Ms": 1.1929,
+            "p99Ms": 1.5037,
+            "maxMs": 2.1576,
+            "percentileMethod": "nearest-rank",
+            "budgetMs": 5,
+            "atOrAboveBudgetCount": 0,
+            "p99BelowBudget": true
+          },
+          "forward": {
+            "samples": 1400,
+            "totalSeconds": 0.5464637999999999,
+            "medianMs": 0.376,
+            "p95Ms": 0.5849,
+            "p99Ms": 0.7107,
+            "maxMs": 1.5788,
+            "percentileMethod": "nearest-rank",
+            "budgetMs": 5,
+            "atOrAboveBudgetCount": 0,
+            "p99BelowBudget": true
+          },
+          "featureAndForward": {
+            "samples": 1400,
+            "totalSeconds": 1.6296699000000001,
+            "medianMs": 1.2070500000000002,
+            "p95Ms": 1.7323,
+            "p99Ms": 2.1082,
+            "maxMs": 2.8771,
+            "percentileMethod": "nearest-rank",
+            "budgetMs": 5,
+            "atOrAboveBudgetCount": 0,
+            "p99BelowBudget": true
+          },
+          "diagnosticDecision": {
+            "samples": 1400,
+            "totalSeconds": 0.3416801,
+            "medianMs": 0.24130000000000001,
+            "p95Ms": 0.3707,
+            "p99Ms": 0.4845,
+            "maxMs": 0.8875,
+            "percentileMethod": "nearest-rank",
+            "budgetMs": 50,
+            "atOrAboveBudgetCount": 0,
+            "p99BelowBudget": true
+          },
+          "environmentStep": {
+            "samples": 1400,
+            "totalSeconds": 5.1498048,
+            "medianMs": 3.6319,
+            "p95Ms": 7.1925,
+            "p99Ms": 11.2979,
+            "maxMs": 21.7636,
+            "percentileMethod": "nearest-rank",
+            "budgetMs": 50,
+            "atOrAboveBudgetCount": 0,
+            "p99BelowBudget": true
+          },
+          "completeCycle": {
+            "samples": 1400,
+            "totalSeconds": 7.1511501,
+            "medianMs": 5.1914,
+            "p95Ms": 9.0746,
+            "p99Ms": 13.0275,
+            "maxMs": 23.6087,
+            "percentileMethod": "nearest-rank",
+            "budgetMs": 50,
+            "atOrAboveBudgetCount": 0,
+            "p99BelowBudget": true
+          }
+        },
+        "firstOverruns": {
+          "completeCycle": [
+            1
+          ],
+          "featureAndForward": [],
+          "forward": []
+        }
+      },
+      {
+        "width": 128,
+        "parameterCount": 155288,
+        "jointSteps": 3200,
+        "entitySlots": {
+          "min": 22,
+          "max": 102,
+          "median": 26.0
+        },
+        "visibleUnitsPerActor": {
+          "min": 21,
+          "max": 101,
+          "totalRows": 1279170
+        },
+        "responseSha256": "28121dc5ff2b2be15ebc6d447b6b59a944c85f52414964b8c0775dad1ff06bfc",
+        "actionLogVerified": true,
+        "neuralActionsDispatched": 0,
+        "warmup": 20,
+        "all": {
+          "featurization": {
+            "samples": 3200,
+            "totalSeconds": 1.6297589000000001,
+            "medianMs": 0.327,
+            "p95Ms": 1.0828,
+            "p99Ms": 1.316,
+            "maxMs": 1.898,
+            "percentileMethod": "nearest-rank",
+            "budgetMs": 5,
+            "atOrAboveBudgetCount": 0,
+            "p99BelowBudget": true
+          },
+          "forward": {
+            "samples": 3200,
+            "totalSeconds": 1.9497338,
+            "medianMs": 0.4759,
+            "p95Ms": 1.1625,
+            "p99Ms": 1.3184,
+            "maxMs": 1.7484,
+            "percentileMethod": "nearest-rank",
+            "budgetMs": 5,
+            "atOrAboveBudgetCount": 0,
+            "p99BelowBudget": true
+          },
+          "featureAndForward": {
+            "samples": 3200,
+            "totalSeconds": 3.5794927,
+            "medianMs": 0.80885,
+            "p95Ms": 2.2301,
+            "p99Ms": 2.534,
+            "maxMs": 3.3826,
+            "percentileMethod": "nearest-rank",
+            "budgetMs": 5,
+            "atOrAboveBudgetCount": 0,
+            "p99BelowBudget": true
+          },
+          "diagnosticDecision": {
+            "samples": 3200,
+            "totalSeconds": 0.61323,
+            "medianMs": 0.1558,
+            "p95Ms": 0.3705,
+            "p99Ms": 0.469,
+            "maxMs": 3.4172,
+            "percentileMethod": "nearest-rank",
+            "budgetMs": 50,
+            "atOrAboveBudgetCount": 0,
+            "p99BelowBudget": true
+          },
+          "environmentStep": {
+            "samples": 3200,
+            "totalSeconds": 8.082950499999999,
+            "medianMs": 1.6865,
+            "p95Ms": 5.7878,
+            "p99Ms": 9.8551,
+            "maxMs": 58.3138,
+            "percentileMethod": "nearest-rank",
+            "budgetMs": 50,
+            "atOrAboveBudgetCount": 1,
+            "p99BelowBudget": true
+          },
+          "completeCycle": {
+            "samples": 3200,
+            "totalSeconds": 12.338917799999999,
+            "medianMs": 2.72385,
+            "p95Ms": 8.3516,
+            "p99Ms": 11.6555,
+            "maxMs": 59.048,
+            "percentileMethod": "nearest-rank",
+            "budgetMs": 50,
+            "atOrAboveBudgetCount": 2,
+            "p99BelowBudget": true
+          }
+        },
+        "post90": {
+          "featurization": {
+            "samples": 1400,
+            "totalSeconds": 1.1060535,
+            "medianMs": 0.8424499999999999,
+            "p95Ms": 1.1948,
+            "p99Ms": 1.4429,
+            "maxMs": 1.898,
+            "percentileMethod": "nearest-rank",
+            "budgetMs": 5,
+            "atOrAboveBudgetCount": 0,
+            "p99BelowBudget": true
+          },
+          "forward": {
+            "samples": 1400,
+            "totalSeconds": 1.1909163,
+            "medianMs": 0.93375,
+            "p95Ms": 1.2372,
+            "p99Ms": 1.3662,
+            "maxMs": 1.7484,
+            "percentileMethod": "nearest-rank",
+            "budgetMs": 5,
+            "atOrAboveBudgetCount": 0,
+            "p99BelowBudget": true
+          },
+          "featureAndForward": {
+            "samples": 1400,
+            "totalSeconds": 2.2969698,
+            "medianMs": 1.7856,
+            "p95Ms": 2.405,
+            "p99Ms": 2.6806,
+            "maxMs": 3.3826,
+            "percentileMethod": "nearest-rank",
+            "budgetMs": 5,
+            "atOrAboveBudgetCount": 0,
+            "p99BelowBudget": true
+          },
+          "diagnosticDecision": {
+            "samples": 1400,
+            "totalSeconds": 0.3648573,
+            "medianMs": 0.25075000000000003,
+            "p95Ms": 0.4159,
+            "p99Ms": 0.5567,
+            "maxMs": 0.7709,
+            "percentileMethod": "nearest-rank",
+            "budgetMs": 50,
+            "atOrAboveBudgetCount": 0,
+            "p99BelowBudget": true
+          },
+          "environmentStep": {
+            "samples": 1400,
+            "totalSeconds": 5.2441895,
+            "medianMs": 3.71705,
+            "p95Ms": 7.1484,
+            "p99Ms": 10.9459,
+            "maxMs": 19.4843,
+            "percentileMethod": "nearest-rank",
+            "budgetMs": 50,
+            "atOrAboveBudgetCount": 0,
+            "p99BelowBudget": true
+          },
+          "completeCycle": {
+            "samples": 1400,
+            "totalSeconds": 7.9388413,
+            "medianMs": 5.8595,
+            "p95Ms": 9.689,
+            "p99Ms": 13.1887,
+            "maxMs": 21.9441,
+            "percentileMethod": "nearest-rank",
+            "budgetMs": 50,
+            "atOrAboveBudgetCount": 0,
+            "p99BelowBudget": true
+          }
+        },
+        "firstOverruns": {
+          "completeCycle": [
+            1,
+            4
+          ],
+          "featureAndForward": [],
+          "forward": []
+        }
+      },
+      {
+        "width": 256,
+        "parameterCount": 572696,
+        "jointSteps": 3200,
+        "entitySlots": {
+          "min": 22,
+          "max": 102,
+          "median": 26.0
+        },
+        "visibleUnitsPerActor": {
+          "min": 21,
+          "max": 101,
+          "totalRows": 1279170
+        },
+        "responseSha256": "28121dc5ff2b2be15ebc6d447b6b59a944c85f52414964b8c0775dad1ff06bfc",
+        "actionLogVerified": true,
+        "neuralActionsDispatched": 0,
+        "warmup": 20,
+        "all": {
+          "featurization": {
+            "samples": 3200,
+            "totalSeconds": 1.6578783000000001,
+            "medianMs": 0.34365,
+            "p95Ms": 1.175,
+            "p99Ms": 1.4329,
+            "maxMs": 3.0495,
+            "percentileMethod": "nearest-rank",
+            "budgetMs": 5,
+            "atOrAboveBudgetCount": 0,
+            "p99BelowBudget": true
+          },
+          "forward": {
+            "samples": 3200,
+            "totalSeconds": 5.1736081,
+            "medianMs": 1.2696,
+            "p95Ms": 2.9539,
+            "p99Ms": 3.8124,
+            "maxMs": 7.1276,
+            "percentileMethod": "nearest-rank",
+            "budgetMs": 5,
+            "atOrAboveBudgetCount": 4,
+            "p99BelowBudget": true
+          },
+          "featureAndForward": {
+            "samples": 3200,
+            "totalSeconds": 6.8314864,
+            "medianMs": 1.61295,
+            "p95Ms": 4.1338,
+            "p99Ms": 5.0782,
+            "maxMs": 9.829,
+            "percentileMethod": "nearest-rank",
+            "budgetMs": 5,
+            "atOrAboveBudgetCount": 37,
+            "p99BelowBudget": false
+          },
+          "diagnosticDecision": {
+            "samples": 3200,
+            "totalSeconds": 0.6676867,
+            "medianMs": 0.1636,
+            "p95Ms": 0.4435,
+            "p99Ms": 0.5614,
+            "maxMs": 3.6345,
+            "percentileMethod": "nearest-rank",
+            "budgetMs": 50,
+            "atOrAboveBudgetCount": 0,
+            "p99BelowBudget": true
+          },
+          "environmentStep": {
+            "samples": 3200,
+            "totalSeconds": 8.2255987,
+            "medianMs": 1.6943,
+            "p95Ms": 6.1445,
+            "p99Ms": 10.0514,
+            "maxMs": 65.2736,
+            "percentileMethod": "nearest-rank",
+            "budgetMs": 50,
+            "atOrAboveBudgetCount": 1,
+            "p99BelowBudget": true
+          },
+          "completeCycle": {
+            "samples": 3200,
+            "totalSeconds": 15.793022,
+            "medianMs": 3.58045,
+            "p95Ms": 10.5961,
+            "p99Ms": 14.6875,
+            "maxMs": 66.7474,
+            "percentileMethod": "nearest-rank",
+            "budgetMs": 50,
+            "atOrAboveBudgetCount": 2,
+            "p99BelowBudget": true
+          }
+        },
+        "post90": {
+          "featurization": {
+            "samples": 1400,
+            "totalSeconds": 1.1157195999999998,
+            "medianMs": 0.7988999999999999,
+            "p95Ms": 1.3144,
+            "p99Ms": 1.5951,
+            "maxMs": 3.0495,
+            "percentileMethod": "nearest-rank",
+            "budgetMs": 5,
+            "atOrAboveBudgetCount": 0,
+            "p99BelowBudget": true
+          },
+          "forward": {
+            "samples": 1400,
+            "totalSeconds": 3.1295113999999997,
+            "medianMs": 2.1732500000000003,
+            "p95Ms": 3.2773,
+            "p99Ms": 4.0595,
+            "maxMs": 7.1276,
+            "percentileMethod": "nearest-rank",
+            "budgetMs": 5,
+            "atOrAboveBudgetCount": 4,
+            "p99BelowBudget": true
+          },
+          "featureAndForward": {
+            "samples": 1400,
+            "totalSeconds": 4.2452309999999995,
+            "medianMs": 2.9917499999999997,
+            "p95Ms": 4.5891,
+            "p99Ms": 5.7307,
+            "maxMs": 9.829,
+            "percentileMethod": "nearest-rank",
+            "budgetMs": 5,
+            "atOrAboveBudgetCount": 37,
+            "p99BelowBudget": false
+          },
+          "diagnosticDecision": {
+            "samples": 1400,
+            "totalSeconds": 0.4050313,
+            "medianMs": 0.2642,
+            "p95Ms": 0.4912,
+            "p99Ms": 0.6213,
+            "maxMs": 1.0776,
+            "percentileMethod": "nearest-rank",
+            "budgetMs": 50,
+            "atOrAboveBudgetCount": 0,
+            "p99BelowBudget": true
+          },
+          "environmentStep": {
+            "samples": 1400,
+            "totalSeconds": 5.4249404000000006,
+            "medianMs": 3.67485,
+            "p95Ms": 7.5542,
+            "p99Ms": 10.7275,
+            "maxMs": 22.3567,
+            "percentileMethod": "nearest-rank",
+            "budgetMs": 50,
+            "atOrAboveBudgetCount": 0,
+            "p99BelowBudget": true
+          },
+          "completeCycle": {
+            "samples": 1400,
+            "totalSeconds": 10.1092316,
+            "medianMs": 7.13705,
+            "p95Ms": 12.1775,
+            "p99Ms": 16.3742,
+            "maxMs": 26.7032,
+            "percentileMethod": "nearest-rank",
+            "budgetMs": 50,
+            "atOrAboveBudgetCount": 0,
+            "p99BelowBudget": true
+          }
+        },
+        "firstOverruns": {
+          "completeCycle": [
+            1,
+            4
+          ],
+          "featureAndForward": [
+            2618,
+            2624,
+            2633,
+            3008,
+            3018,
+            3036,
+            3067,
+            3085,
+            3086,
+            3089,
+            3090,
+            3097,
+            3098,
+            3099,
+            3100,
+            3101
+          ],
+          "forward": [
+            3085,
+            3097,
+            3169,
+            3170
+          ]
+        }
+      }
+    ],
+    "afterBufferReuse": [
+      {
+        "width": 64,
+        "parameterCount": 44888,
+        "jointSteps": 3200,
+        "entitySlots": {
+          "min": 22,
+          "max": 102,
+          "median": 26.0
+        },
+        "visibleUnitsPerActor": {
+          "min": 21,
+          "max": 101,
+          "totalRows": 1279170
+        },
+        "responseSha256": "28121dc5ff2b2be15ebc6d447b6b59a944c85f52414964b8c0775dad1ff06bfc",
+        "actionLogVerified": true,
+        "neuralActionsDispatched": 0,
+        "warmup": 20,
+        "all": {
+          "featurization": {
+            "samples": 3200,
+            "totalSeconds": 1.9167132999999998,
+            "medianMs": 0.38,
+            "p95Ms": 1.3238,
+            "p99Ms": 1.7517,
+            "maxMs": 3.1838,
+            "percentileMethod": "nearest-rank",
+            "budgetMs": 5,
+            "atOrAboveBudgetCount": 0,
+            "p99BelowBudget": true
+          },
+          "forward": {
+            "samples": 3200,
+            "totalSeconds": 1.0482572000000001,
+            "medianMs": 0.2918,
+            "p95Ms": 0.5362,
+            "p99Ms": 0.6875,
+            "maxMs": 0.9374,
+            "percentileMethod": "nearest-rank",
+            "budgetMs": 5,
+            "atOrAboveBudgetCount": 0,
+            "p99BelowBudget": true
+          },
+          "featureAndForward": {
+            "samples": 3200,
+            "totalSeconds": 2.9649704999999997,
+            "medianMs": 0.6856,
+            "p95Ms": 1.849,
+            "p99Ms": 2.3366,
+            "maxMs": 3.5742,
+            "percentileMethod": "nearest-rank",
+            "budgetMs": 5,
+            "atOrAboveBudgetCount": 0,
+            "p99BelowBudget": true
+          },
+          "diagnosticDecision": {
+            "samples": 3200,
+            "totalSeconds": 0.7182498,
+            "medianMs": 0.17645,
+            "p95Ms": 0.4758,
+            "p99Ms": 0.6571,
+            "maxMs": 3.4266,
+            "percentileMethod": "nearest-rank",
+            "budgetMs": 50,
+            "atOrAboveBudgetCount": 0,
+            "p99BelowBudget": true
+          },
+          "environmentStep": {
+            "samples": 3200,
+            "totalSeconds": 9.268657900000001,
+            "medianMs": 1.97595,
+            "p95Ms": 6.3882,
+            "p99Ms": 10.7331,
+            "maxMs": 54.3401,
+            "percentileMethod": "nearest-rank",
+            "budgetMs": 50,
+            "atOrAboveBudgetCount": 1,
+            "p99BelowBudget": true
+          },
+          "completeCycle": {
+            "samples": 3200,
+            "totalSeconds": 13.0380067,
+            "medianMs": 2.89605,
+            "p95Ms": 8.651,
+            "p99Ms": 12.7828,
+            "maxMs": 55.0186,
+            "percentileMethod": "nearest-rank",
+            "budgetMs": 50,
+            "atOrAboveBudgetCount": 2,
+            "p99BelowBudget": true
+          }
+        },
+        "post90": {
+          "featurization": {
+            "samples": 1400,
+            "totalSeconds": 1.3187949,
+            "medianMs": 0.9672499999999999,
+            "p95Ms": 1.5372,
+            "p99Ms": 1.9557,
+            "maxMs": 3.1838,
+            "percentileMethod": "nearest-rank",
+            "budgetMs": 5,
+            "atOrAboveBudgetCount": 0,
+            "p99BelowBudget": true
+          },
+          "forward": {
+            "samples": 1400,
+            "totalSeconds": 0.5756312,
+            "medianMs": 0.3954,
+            "p95Ms": 0.5981,
+            "p99Ms": 0.7318,
+            "maxMs": 0.9374,
+            "percentileMethod": "nearest-rank",
+            "budgetMs": 5,
+            "atOrAboveBudgetCount": 0,
+            "p99BelowBudget": true
+          },
+          "featureAndForward": {
+            "samples": 1400,
+            "totalSeconds": 1.8944261,
+            "medianMs": 1.3677000000000001,
+            "p95Ms": 2.1087,
+            "p99Ms": 2.5225,
+            "maxMs": 3.5742,
+            "percentileMethod": "nearest-rank",
+            "budgetMs": 5,
+            "atOrAboveBudgetCount": 0,
+            "p99BelowBudget": true
+          },
+          "diagnosticDecision": {
+            "samples": 1400,
+            "totalSeconds": 0.4363282,
+            "medianMs": 0.29235,
+            "p95Ms": 0.5703,
+            "p99Ms": 0.7183,
+            "maxMs": 0.9179,
+            "percentileMethod": "nearest-rank",
+            "budgetMs": 50,
+            "atOrAboveBudgetCount": 0,
+            "p99BelowBudget": true
+          },
+          "environmentStep": {
+            "samples": 1400,
+            "totalSeconds": 6.1368473,
+            "medianMs": 4.314,
+            "p95Ms": 8.0213,
+            "p99Ms": 12.652,
+            "maxMs": 23.4727,
+            "percentileMethod": "nearest-rank",
+            "budgetMs": 50,
+            "atOrAboveBudgetCount": 0,
+            "p99BelowBudget": true
+          },
+          "completeCycle": {
+            "samples": 1400,
+            "totalSeconds": 8.5125983,
+            "medianMs": 6.1701999999999995,
+            "p95Ms": 10.167,
+            "p99Ms": 14.9411,
+            "maxMs": 25.2942,
+            "percentileMethod": "nearest-rank",
+            "budgetMs": 50,
+            "atOrAboveBudgetCount": 0,
+            "p99BelowBudget": true
+          }
+        },
+        "firstOverruns": {
+          "completeCycle": [
+            1,
+            4
+          ],
+          "featureAndForward": [],
+          "forward": []
+        }
+      },
+      {
+        "width": 128,
+        "parameterCount": 155288,
+        "jointSteps": 3200,
+        "entitySlots": {
+          "min": 22,
+          "max": 102,
+          "median": 26.0
+        },
+        "visibleUnitsPerActor": {
+          "min": 21,
+          "max": 101,
+          "totalRows": 1279170
+        },
+        "responseSha256": "28121dc5ff2b2be15ebc6d447b6b59a944c85f52414964b8c0775dad1ff06bfc",
+        "actionLogVerified": true,
+        "neuralActionsDispatched": 0,
+        "warmup": 20,
+        "all": {
+          "featurization": {
+            "samples": 3200,
+            "totalSeconds": 1.8710447,
+            "medianMs": 0.37445,
+            "p95Ms": 1.3417,
+            "p99Ms": 1.752,
+            "maxMs": 2.6004,
+            "percentileMethod": "nearest-rank",
+            "budgetMs": 5,
+            "atOrAboveBudgetCount": 0,
+            "p99BelowBudget": true
+          },
+          "forward": {
+            "samples": 3200,
+            "totalSeconds": 1.9308182,
+            "medianMs": 0.52,
+            "p95Ms": 1.0437,
+            "p99Ms": 1.2489,
+            "maxMs": 2.0139,
+            "percentileMethod": "nearest-rank",
+            "budgetMs": 5,
+            "atOrAboveBudgetCount": 0,
+            "p99BelowBudget": true
+          },
+          "featureAndForward": {
+            "samples": 3200,
+            "totalSeconds": 3.8018629,
+            "medianMs": 0.9019,
+            "p95Ms": 2.3518,
+            "p99Ms": 2.9123,
+            "maxMs": 4.2188,
+            "percentileMethod": "nearest-rank",
+            "budgetMs": 5,
+            "atOrAboveBudgetCount": 0,
+            "p99BelowBudget": true
+          },
+          "diagnosticDecision": {
+            "samples": 3200,
+            "totalSeconds": 0.7350516,
+            "medianMs": 0.17830000000000001,
+            "p95Ms": 0.4717,
+            "p99Ms": 0.6193,
+            "maxMs": 6.4252,
+            "percentileMethod": "nearest-rank",
+            "budgetMs": 50,
+            "atOrAboveBudgetCount": 0,
+            "p99BelowBudget": true
+          },
+          "environmentStep": {
+            "samples": 3200,
+            "totalSeconds": 9.3220145,
+            "medianMs": 1.91675,
+            "p95Ms": 6.7211,
+            "p99Ms": 11.1244,
+            "maxMs": 71.0371,
+            "percentileMethod": "nearest-rank",
+            "budgetMs": 50,
+            "atOrAboveBudgetCount": 2,
+            "p99BelowBudget": true
+          },
+          "completeCycle": {
+            "samples": 3200,
+            "totalSeconds": 13.9455349,
+            "medianMs": 3.0397,
+            "p95Ms": 9.4751,
+            "p99Ms": 13.2024,
+            "maxMs": 71.7637,
+            "percentileMethod": "nearest-rank",
+            "budgetMs": 50,
+            "atOrAboveBudgetCount": 2,
+            "p99BelowBudget": true
+          }
+        },
+        "post90": {
+          "featurization": {
+            "samples": 1400,
+            "totalSeconds": 1.2893445,
+            "medianMs": 0.91055,
+            "p95Ms": 1.5392,
+            "p99Ms": 1.9399,
+            "maxMs": 2.6004,
+            "percentileMethod": "nearest-rank",
+            "budgetMs": 5,
+            "atOrAboveBudgetCount": 0,
+            "p99BelowBudget": true
+          },
+          "forward": {
+            "samples": 1400,
+            "totalSeconds": 1.0904126,
+            "medianMs": 0.7363,
+            "p95Ms": 1.1291,
+            "p99Ms": 1.4242,
+            "maxMs": 2.0139,
+            "percentileMethod": "nearest-rank",
+            "budgetMs": 5,
+            "atOrAboveBudgetCount": 0,
+            "p99BelowBudget": true
+          },
+          "featureAndForward": {
+            "samples": 1400,
+            "totalSeconds": 2.3797571,
+            "medianMs": 1.6699,
+            "p95Ms": 2.6099,
+            "p99Ms": 3.2902,
+            "maxMs": 4.2188,
+            "percentileMethod": "nearest-rank",
+            "budgetMs": 5,
+            "atOrAboveBudgetCount": 0,
+            "p99BelowBudget": true
+          },
+          "diagnosticDecision": {
+            "samples": 1400,
+            "totalSeconds": 0.449779,
+            "medianMs": 0.30805,
+            "p95Ms": 0.5387,
+            "p99Ms": 0.6973,
+            "maxMs": 1.0944,
+            "percentileMethod": "nearest-rank",
+            "budgetMs": 50,
+            "atOrAboveBudgetCount": 0,
+            "p99BelowBudget": true
+          },
+          "environmentStep": {
+            "samples": 1400,
+            "totalSeconds": 6.1309302,
+            "medianMs": 4.14225,
+            "p95Ms": 8.1736,
+            "p99Ms": 13.919,
+            "maxMs": 29.6761,
+            "percentileMethod": "nearest-rank",
+            "budgetMs": 50,
+            "atOrAboveBudgetCount": 0,
+            "p99BelowBudget": true
+          },
+          "completeCycle": {
+            "samples": 1400,
+            "totalSeconds": 9.006268899999998,
+            "medianMs": 6.2766,
+            "p95Ms": 11.0845,
+            "p99Ms": 16.057,
+            "maxMs": 32.2845,
+            "percentileMethod": "nearest-rank",
+            "budgetMs": 50,
+            "atOrAboveBudgetCount": 0,
+            "p99BelowBudget": true
+          }
+        },
+        "firstOverruns": {
+          "completeCycle": [
+            1,
+            4
+          ],
+          "featureAndForward": [],
+          "forward": []
+        }
+      },
+      {
+        "width": 256,
+        "parameterCount": 572696,
+        "jointSteps": 3200,
+        "entitySlots": {
+          "min": 22,
+          "max": 102,
+          "median": 26.0
+        },
+        "visibleUnitsPerActor": {
+          "min": 21,
+          "max": 101,
+          "totalRows": 1279170
+        },
+        "responseSha256": "28121dc5ff2b2be15ebc6d447b6b59a944c85f52414964b8c0775dad1ff06bfc",
+        "actionLogVerified": true,
+        "neuralActionsDispatched": 0,
+        "warmup": 20,
+        "all": {
+          "featurization": {
+            "samples": 3200,
+            "totalSeconds": 2.0112669,
+            "medianMs": 0.41974999999999996,
+            "p95Ms": 1.5131,
+            "p99Ms": 2.1314,
+            "maxMs": 3.1479,
+            "percentileMethod": "nearest-rank",
+            "budgetMs": 5,
+            "atOrAboveBudgetCount": 0,
+            "p99BelowBudget": true
+          },
+          "forward": {
+            "samples": 3200,
+            "totalSeconds": 5.3310652,
+            "medianMs": 1.34625,
+            "p95Ms": 2.9683,
+            "p99Ms": 3.6424,
+            "maxMs": 5.802,
+            "percentileMethod": "nearest-rank",
+            "budgetMs": 5,
+            "atOrAboveBudgetCount": 7,
+            "p99BelowBudget": true
+          },
+          "featureAndForward": {
+            "samples": 3200,
+            "totalSeconds": 7.342332099999999,
+            "medianMs": 1.7599,
+            "p95Ms": 4.4146,
+            "p99Ms": 5.5679,
+            "maxMs": 8.5191,
+            "percentileMethod": "nearest-rank",
+            "budgetMs": 5,
+            "atOrAboveBudgetCount": 76,
+            "p99BelowBudget": false
+          },
+          "diagnosticDecision": {
+            "samples": 3200,
+            "totalSeconds": 0.8284113,
+            "medianMs": 0.1936,
+            "p95Ms": 0.5636,
+            "p99Ms": 0.7757,
+            "maxMs": 3.5681,
+            "percentileMethod": "nearest-rank",
+            "budgetMs": 50,
+            "atOrAboveBudgetCount": 0,
+            "p99BelowBudget": true
+          },
+          "environmentStep": {
+            "samples": 3200,
+            "totalSeconds": 9.3956082,
+            "medianMs": 1.99105,
+            "p95Ms": 7.0205,
+            "p99Ms": 11.4897,
+            "maxMs": 51.5547,
+            "percentileMethod": "nearest-rank",
+            "budgetMs": 50,
+            "atOrAboveBudgetCount": 1,
+            "p99BelowBudget": true
+          },
+          "completeCycle": {
+            "samples": 3200,
+            "totalSeconds": 17.6547048,
+            "medianMs": 4.0558,
+            "p95Ms": 11.9158,
+            "p99Ms": 16.2626,
+            "maxMs": 53.046,
+            "percentileMethod": "nearest-rank",
+            "budgetMs": 50,
+            "atOrAboveBudgetCount": 2,
+            "p99BelowBudget": true
+          }
+        },
+        "post90": {
+          "featurization": {
+            "samples": 1400,
+            "totalSeconds": 1.3759002,
+            "medianMs": 0.96145,
+            "p95Ms": 1.8851,
+            "p99Ms": 2.2863,
+            "maxMs": 3.1479,
+            "percentileMethod": "nearest-rank",
+            "budgetMs": 5,
+            "atOrAboveBudgetCount": 0,
+            "p99BelowBudget": true
+          },
+          "forward": {
+            "samples": 1400,
+            "totalSeconds": 3.1504508,
+            "medianMs": 2.2637,
+            "p95Ms": 3.2283,
+            "p99Ms": 4.2553,
+            "maxMs": 5.802,
+            "percentileMethod": "nearest-rank",
+            "budgetMs": 5,
+            "atOrAboveBudgetCount": 7,
+            "p99BelowBudget": true
+          },
+          "featureAndForward": {
+            "samples": 1400,
+            "totalSeconds": 4.526351,
+            "medianMs": 3.23475,
+            "p95Ms": 5.0314,
+            "p99Ms": 6.6298,
+            "maxMs": 8.5191,
+            "percentileMethod": "nearest-rank",
+            "budgetMs": 5,
+            "atOrAboveBudgetCount": 73,
+            "p99BelowBudget": false
+          },
+          "diagnosticDecision": {
+            "samples": 1400,
+            "totalSeconds": 0.5167536,
+            "medianMs": 0.35335,
+            "p95Ms": 0.6786,
+            "p99Ms": 0.8509,
+            "maxMs": 1.3765,
+            "percentileMethod": "nearest-rank",
+            "budgetMs": 50,
+            "atOrAboveBudgetCount": 0,
+            "p99BelowBudget": true
+          },
+          "environmentStep": {
+            "samples": 1400,
+            "totalSeconds": 6.264149000000001,
+            "medianMs": 4.3248999999999995,
+            "p95Ms": 8.2529,
+            "p99Ms": 13.5225,
+            "maxMs": 25.9861,
+            "percentileMethod": "nearest-rank",
+            "budgetMs": 50,
+            "atOrAboveBudgetCount": 0,
+            "p99BelowBudget": true
+          },
+          "completeCycle": {
+            "samples": 1400,
+            "totalSeconds": 11.3528664,
+            "medianMs": 8.14375,
+            "p95Ms": 13.5761,
+            "p99Ms": 17.6765,
+            "maxMs": 30.8369,
+            "percentileMethod": "nearest-rank",
+            "budgetMs": 50,
+            "atOrAboveBudgetCount": 0,
+            "p99BelowBudget": true
+          }
+        },
+        "firstOverruns": {
+          "completeCycle": [
+            1,
+            4
+          ],
+          "featureAndForward": [
+            960,
+            996,
+            1027,
+            1978,
+            2024,
+            2029,
+            2039,
+            2344,
+            2588,
+            2600,
+            2605,
+            2607,
+            2613,
+            2618,
+            2626,
+            2639
+          ],
+          "forward": [
+            2605,
+            2607,
+            2709,
+            2773,
+            2777,
+            2779,
+            2785
+          ]
+        }
+      }
+    ],
+    "tenMinutes": {
+      "width": 128,
+      "parameterCount": 155288,
+      "jointSteps": 12000,
+      "entitySlots": {
+        "min": 22,
+        "max": 106,
+        "median": 78.0
+      },
+      "visibleUnitsPerActor": {
+        "min": 21,
+        "max": 105,
+        "totalRows": 8035545
+      },
+      "responseSha256": "c0d2e189c715175313a1a508d89cdc7909889488350e6cd854291befbc31ed05",
+      "actionLogVerified": true,
+      "neuralActionsDispatched": 0,
+      "warmup": 20,
+      "all": {
+        "featurization": {
+          "samples": 12000,
+          "totalSeconds": 12.0237963,
+          "medianMs": 1.0093,
+          "p95Ms": 1.755,
+          "p99Ms": 2.2313,
+          "maxMs": 3.4182,
+          "percentileMethod": "nearest-rank",
+          "budgetMs": 5,
+          "atOrAboveBudgetCount": 0,
+          "p99BelowBudget": true
+        },
+        "forward": {
+          "samples": 12000,
+          "totalSeconds": 9.5482958,
+          "medianMs": 0.77855,
+          "p95Ms": 1.1601,
+          "p99Ms": 1.4559,
+          "maxMs": 3.6486,
+          "percentileMethod": "nearest-rank",
+          "budgetMs": 5,
+          "atOrAboveBudgetCount": 0,
+          "p99BelowBudget": true
+        },
+        "featureAndForward": {
+          "samples": 12000,
+          "totalSeconds": 21.572092100000003,
+          "medianMs": 1.80205,
+          "p95Ms": 2.832,
+          "p99Ms": 3.5616,
+          "maxMs": 5.9308,
+          "percentileMethod": "nearest-rank",
+          "budgetMs": 5,
+          "atOrAboveBudgetCount": 3,
+          "p99BelowBudget": true
+        },
+        "diagnosticDecision": {
+          "samples": 12000,
+          "totalSeconds": 3.5103383,
+          "medianMs": 0.2714,
+          "p95Ms": 0.5233,
+          "p99Ms": 0.7054,
+          "maxMs": 3.9582,
+          "percentileMethod": "nearest-rank",
+          "budgetMs": 50,
+          "atOrAboveBudgetCount": 0,
+          "p99BelowBudget": true
+        },
+        "environmentStep": {
+          "samples": 12000,
+          "totalSeconds": 59.4011347,
+          "medianMs": 4.6456,
+          "p95Ms": 8.6059,
+          "p99Ms": 19.1919,
+          "maxMs": 66.5605,
+          "percentileMethod": "nearest-rank",
+          "budgetMs": 50,
+          "atOrAboveBudgetCount": 7,
+          "p99BelowBudget": true
+        },
+        "completeCycle": {
+          "samples": 12000,
+          "totalSeconds": 84.8684083,
+          "medianMs": 6.88595,
+          "p95Ms": 11.6366,
+          "p99Ms": 21.9656,
+          "maxMs": 67.7922,
+          "percentileMethod": "nearest-rank",
+          "budgetMs": 50,
+          "atOrAboveBudgetCount": 11,
+          "p99BelowBudget": true
+        }
+      },
+      "post90": {
+        "featurization": {
+          "samples": 10200,
+          "totalSeconds": 11.3693132,
+          "medianMs": 1.0582,
+          "p95Ms": 1.8142,
+          "p99Ms": 2.2737,
+          "maxMs": 3.4182,
+          "percentileMethod": "nearest-rank",
+          "budgetMs": 5,
+          "atOrAboveBudgetCount": 0,
+          "p99BelowBudget": true
+        },
+        "forward": {
+          "samples": 10200,
+          "totalSeconds": 8.647567800000001,
+          "medianMs": 0.80485,
+          "p95Ms": 1.1836,
+          "p99Ms": 1.4881,
+          "maxMs": 3.6486,
+          "percentileMethod": "nearest-rank",
+          "budgetMs": 5,
+          "atOrAboveBudgetCount": 0,
+          "p99BelowBudget": true
+        },
+        "featureAndForward": {
+          "samples": 10200,
+          "totalSeconds": 20.016881,
+          "medianMs": 1.88495,
+          "p95Ms": 2.9173,
+          "p99Ms": 3.6212,
+          "maxMs": 5.9308,
+          "percentileMethod": "nearest-rank",
+          "budgetMs": 5,
+          "atOrAboveBudgetCount": 3,
+          "p99BelowBudget": true
+        },
+        "diagnosticDecision": {
+          "samples": 10200,
+          "totalSeconds": 3.193833,
+          "medianMs": 0.29115,
+          "p95Ms": 0.5372,
+          "p99Ms": 0.7148,
+          "maxMs": 1.2838,
+          "percentileMethod": "nearest-rank",
+          "budgetMs": 50,
+          "atOrAboveBudgetCount": 0,
+          "p99BelowBudget": true
+        },
+        "environmentStep": {
+          "samples": 10200,
+          "totalSeconds": 56.0337209,
+          "medianMs": 4.90915,
+          "p95Ms": 9.0245,
+          "p99Ms": 21.8842,
+          "maxMs": 57.8974,
+          "percentileMethod": "nearest-rank",
+          "budgetMs": 50,
+          "atOrAboveBudgetCount": 5,
+          "p99BelowBudget": true
+        },
+        "completeCycle": {
+          "samples": 10200,
+          "totalSeconds": 79.5807133,
+          "medianMs": 7.228999999999999,
+          "p95Ms": 12.037,
+          "p99Ms": 24.0522,
+          "maxMs": 61.3652,
+          "percentileMethod": "nearest-rank",
+          "budgetMs": 50,
+          "atOrAboveBudgetCount": 9,
+          "p99BelowBudget": true
+        }
+      },
+      "firstOverruns": {
+        "completeCycle": [
+          1,
+          4,
+          9601,
+          10369,
+          10436,
+          10502,
+          10635,
+          11485,
+          11618,
+          11884,
+          11951
+        ],
+        "featureAndForward": [
+          6782,
+          7569,
+          10870
+        ],
+        "forward": []
+      }
+    },
+    "tenMinutesStreaming": {
+      "width": 128,
+      "parameterCount": 155288,
+      "jointSteps": 12000,
+      "entitySlots": {
+        "min": 22,
+        "max": 106,
+        "median": 78.0
+      },
+      "visibleUnitsPerActor": {
+        "min": 21,
+        "max": 105,
+        "totalRows": 8035545
+      },
+      "responseSha256": "c0d2e189c715175313a1a508d89cdc7909889488350e6cd854291befbc31ed05",
+      "actionLogVerified": true,
+      "neuralActionsDispatched": 0,
+      "warmup": 20,
+      "all": {
+        "featurization": {
+          "samples": 12000,
+          "totalSeconds": 12.028159299999999,
+          "medianMs": 1.0048499999999998,
+          "p95Ms": 1.7919,
+          "p99Ms": 2.2793,
+          "maxMs": 9.9206,
+          "percentileMethod": "nearest-rank",
+          "budgetMs": 5,
+          "atOrAboveBudgetCount": 1,
+          "p99BelowBudget": true
+        },
+        "forward": {
+          "samples": 12000,
+          "totalSeconds": 9.5954224,
+          "medianMs": 0.7845,
+          "p95Ms": 1.1804,
+          "p99Ms": 1.4784,
+          "maxMs": 2.8559,
+          "percentileMethod": "nearest-rank",
+          "budgetMs": 5,
+          "atOrAboveBudgetCount": 0,
+          "p99BelowBudget": true
+        },
+        "featureAndForward": {
+          "samples": 12000,
+          "totalSeconds": 21.6235817,
+          "medianMs": 1.8030499999999998,
+          "p95Ms": 2.8831,
+          "p99Ms": 3.6459,
+          "maxMs": 11.8746,
+          "percentileMethod": "nearest-rank",
+          "budgetMs": 5,
+          "atOrAboveBudgetCount": 5,
+          "p99BelowBudget": true
+        },
+        "diagnosticDecision": {
+          "samples": 12000,
+          "totalSeconds": 3.5103428,
+          "medianMs": 0.2691,
+          "p95Ms": 0.5406,
+          "p99Ms": 0.7085,
+          "maxMs": 4.1185,
+          "percentileMethod": "nearest-rank",
+          "budgetMs": 50,
+          "atOrAboveBudgetCount": 0,
+          "p99BelowBudget": true
+        },
+        "environmentStep": {
+          "samples": 12000,
+          "totalSeconds": 57.455278400000005,
+          "medianMs": 4.6132,
+          "p95Ms": 8.6878,
+          "p99Ms": 13.3157,
+          "maxMs": 69.3559,
+          "percentileMethod": "nearest-rank",
+          "budgetMs": 50,
+          "atOrAboveBudgetCount": 3,
+          "p99BelowBudget": true
+        },
+        "completeCycle": {
+          "samples": 12000,
+          "totalSeconds": 83.3050485,
+          "medianMs": 6.84785,
+          "p95Ms": 11.763,
+          "p99Ms": 15.9925,
+          "maxMs": 70.1888,
+          "percentileMethod": "nearest-rank",
+          "budgetMs": 50,
+          "atOrAboveBudgetCount": 4,
+          "p99BelowBudget": true
+        }
+      },
+      "post90": {
+        "featurization": {
+          "samples": 10200,
+          "totalSeconds": 11.4080626,
+          "medianMs": 1.0555,
+          "p95Ms": 1.8545,
+          "p99Ms": 2.3181,
+          "maxMs": 9.9206,
+          "percentileMethod": "nearest-rank",
+          "budgetMs": 5,
+          "atOrAboveBudgetCount": 1,
+          "p99BelowBudget": true
+        },
+        "forward": {
+          "samples": 10200,
+          "totalSeconds": 8.6956562,
+          "medianMs": 0.81325,
+          "p95Ms": 1.2084,
+          "p99Ms": 1.5028,
+          "maxMs": 2.8559,
+          "percentileMethod": "nearest-rank",
+          "budgetMs": 5,
+          "atOrAboveBudgetCount": 0,
+          "p99BelowBudget": true
+        },
+        "featureAndForward": {
+          "samples": 10200,
+          "totalSeconds": 20.1037188,
+          "medianMs": 1.88565,
+          "p95Ms": 2.9674,
+          "p99Ms": 3.7282,
+          "maxMs": 11.8746,
+          "percentileMethod": "nearest-rank",
+          "budgetMs": 5,
+          "atOrAboveBudgetCount": 5,
+          "p99BelowBudget": true
+        },
+        "diagnosticDecision": {
+          "samples": 10200,
+          "totalSeconds": 3.2091030000000003,
+          "medianMs": 0.2887,
+          "p95Ms": 0.5596,
+          "p99Ms": 0.7146,
+          "maxMs": 4.1185,
+          "percentileMethod": "nearest-rank",
+          "budgetMs": 50,
+          "atOrAboveBudgetCount": 0,
+          "p99BelowBudget": true
+        },
+        "environmentStep": {
+          "samples": 10200,
+          "totalSeconds": 54.0419731,
+          "medianMs": 4.87735,
+          "p95Ms": 9.0983,
+          "p99Ms": 13.5404,
+          "maxMs": 53.8016,
+          "percentileMethod": "nearest-rank",
+          "budgetMs": 50,
+          "atOrAboveBudgetCount": 2,
+          "p99BelowBudget": true
+        },
+        "completeCycle": {
+          "samples": 10200,
+          "totalSeconds": 77.9821042,
+          "medianMs": 7.2161,
+          "p95Ms": 12.1517,
+          "p99Ms": 16.2308,
+          "maxMs": 55.2687,
+          "percentileMethod": "nearest-rank",
+          "budgetMs": 50,
+          "atOrAboveBudgetCount": 2,
+          "p99BelowBudget": true
+        }
+      },
+      "firstOverruns": {
+        "completeCycle": [
+          1,
+          4,
+          8480,
+          9601
+        ],
+        "featureAndForward": [
+          3232,
+          3234,
+          3303,
+          6220,
+          10890
+        ],
+        "forward": []
+      },
+      "actionLogSha256": "a5fc3c9ebceb6e036b82f7d3be0e7f4c1445d53a589b2d55abfd4772404ab3c2"
+    }
+  },
+  "checks": {
+    "engine": 234,
+    "python": 64,
+    "validationHarness": 6,
+    "microAndEffects": 81,
+    "validation": {
+      "same_seed_same_prefix_observations_and_actions": true,
+      "reset_uses_new_process": true,
+      "all_15_champions_on_both_teams": true,
+      "one_and_two_workers_same_workload": true,
+      "all_finite_episodes_passed": true,
+      "two_workers_owned_separate_python_processes": true
+    },
+    "validationEpisodes": 6,
+    "replayPrefixes": 2,
+    "previousRuntime600s": {
+      "jointSteps": 12000,
+      "seed": 420,
+      "responseSha256": "c0d2e189c715175313a1a508d89cdc7909889488350e6cd854291befbc31ed05",
+      "warnings": 923
+    }
+  }
+}

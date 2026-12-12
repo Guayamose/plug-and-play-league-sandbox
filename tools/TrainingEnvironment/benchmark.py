@@ -2,6 +2,7 @@
 import argparse
 import hashlib
 import json
+import math
 from pathlib import Path
 import statistics
 import tempfile
@@ -16,12 +17,30 @@ def record(digest, value):
     digest.update(b"\n")
 
 
+def step_latency_summary(steps, prefix="step"):
+    """Summarize env.step wall seconds using nearest-rank percentiles.
+
+    No interpolation: P95/P99 are observed call durations. Empty samples have
+    no percentile or maximum; their count of calls at least 50 ms is zero.
+    """
+    ordered = sorted(steps)
+    def percentile(fraction):
+        return ordered[math.ceil(len(ordered) * fraction) - 1] * 1000 if ordered else None
+    return {
+        prefix + "P95Ms": percentile(.95),
+        prefix + "P99Ms": percentile(.99),
+        prefix + "MaxMs": ordered[-1] * 1000 if ordered else None,
+        prefix + "AtLeast50MsCount": sum(value >= .05 for value in ordered),
+    }
+
+
 def measure(args, rotation, variant):
     mode = args.baseline_mode if variant == "baseline" else args.candidate_mode
     runtime = getattr(args, variant)
     blue, purple = COMPOSITIONS[rotation]
     seed = 420 + rotation
     steps = []
+    decisions = []
     orders = [] if mode == "actions" else None
     digest = None if getattr(args, "no_hash", False) else hashlib.sha256()
     hashing = 0.0
@@ -38,7 +57,9 @@ def measure(args, rotation, variant):
                 record(digest, response)
                 hashing += time.perf_counter() - initialized
             for _ in range(args.seconds * 20 // args.ticks):
+                before_decision = time.perf_counter()
                 actions = [policy.next_action(o) for o in response["observations"]]
+                decisions.append(time.perf_counter() - before_decision)
                 if orders is not None:
                     orders.append(dict(op="step", actions=actions, ticks=args.ticks))
                 before = time.perf_counter()
@@ -69,11 +90,15 @@ def measure(args, rotation, variant):
                     responseSha256=digest.hexdigest() if digest is not None else None,
                     jointSteps=len(steps), simulatedSeconds=len(steps) * args.ticks / 20,
                     playSeconds=played, hashingSeconds=hashing,
+                    diagnosticDecisionSeconds=sum(decisions),
+                    post90DiagnosticDecisionSeconds=sum(decisions[cut:]),
                     warnings=response["status"]["errorStats"]["warnings"],
                     startupSeconds=initialized - start, lifecycleSeconds=elapsed,
                     stepSeconds=sum(steps), simulatedSpeed=args.seconds / sum(steps),
                     stepMedianMs=statistics.median(steps)*1000,
                     post90StepSeconds=sum(steps[cut:]),
+                    **step_latency_summary(steps),
+                    **step_latency_summary(steps[cut:], "post90Step"),
                     traceBytes=sum(path.stat().st_size for path in (trace, compact) if path.exists()),
                     allFilesBytes=sum(p.stat().st_size for p in env.run_directory.iterdir() if p.is_file()))
 

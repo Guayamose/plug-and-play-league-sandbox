@@ -23,7 +23,7 @@ import time
 
 from tools.IntegratedEnvironmentTests.driver import COMPOSITIONS, Policy
 from tools.TrainingEnvironment import LocalEnvironment
-from tools.TrainingEnvironment.benchmark import record
+from tools.TrainingEnvironment.benchmark import record, verify_action_log
 from tools.TrainingEnvironment.forward_benchmark import (
     BATCH_SIZE, ACTION_LOGITS, ReferencePolicy, configure_threads, shape_report)
 
@@ -150,7 +150,7 @@ def measure(args):
     memory = np.zeros((BATCH_SIZE, args.width), dtype=np.float32)
     samples = {name: [] for name in ("featurization", "forward", "featureAndForward",
                                      "diagnosticDecision", "environmentStep", "completeCycle")}
-    slot_counts, visible_counts, orders = [], [], []
+    slot_counts, visible_counts, orders = [], [], hashlib.sha256()
     digest, hashing_seconds = hashlib.sha256(), 0.0
     blue, purple = COMPOSITIONS[0]
     with tempfile.TemporaryDirectory(prefix="league-live-forward-") as root:
@@ -184,7 +184,7 @@ def measure(args):
                 samples["environmentStep"].append((step_done - diagnostic_done) / 1e6)
                 slot_counts.append(entities.shape[1])
                 visible_counts.append(counts)
-                orders.append(dict(op="step", actions=actions, ticks=1))
+                record(orders, dict(op="step", actions=actions, ticks=1))
                 if (logits.shape != (BATCH_SIZE, ACTION_LOGITS) or memory.shape != (BATCH_SIZE, args.width)
                         or logits.dtype != np.float32 or memory.dtype != np.float32
                         or not np.isfinite(logits).all() or not np.isfinite(memory).all()):
@@ -203,9 +203,7 @@ def measure(args):
         compact = env.run_directory / "actions.jsonl"
         if not compact.exists() or (env.run_directory / "commands-responses.jsonl").exists():
             raise RuntimeError("Unexpected action trace files")
-        with compact.open(encoding="utf-8") as stream:
-            if [json.loads(line) for line in stream] != orders:
-                raise RuntimeError("Action log differs from diagnostic commands")
+        verify_action_log(compact, orders)
         response_digest = digest.hexdigest()
         check_digest(response_digest, args.expect_response_sha256)
         cut = 90 * 20
@@ -214,7 +212,7 @@ def measure(args):
             decoder=args.decoder, mode="actions", batchSize=BATCH_SIZE, width=args.width,
             jointSteps=len(slot_counts), simulatedSeconds=len(slot_counts) / 20,
             engineSha256=env.manifest["engineSha256"], workerSha256=env.manifest["workerSha256"],
-            responseSha256=response_digest, actionLogVerified=True,
+            responseSha256=response_digest, actionLogVerified=True, actionLogSha256=orders.hexdigest(),
             parameterCount=sum(int(a.size) for a in [*neural.weights.values(), *neural.biases.values()]),
             warmup=args.warmup, startupSeconds=startup_seconds, hashingSeconds=hashing_seconds,
             recurrentState="Ten independent zero-initialized memory rows, carried across measured cycles; warmup uses separate memory",

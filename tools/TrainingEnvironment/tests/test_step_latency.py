@@ -1,10 +1,32 @@
 """Pure step latency summaries; no environment, worker or build is executed."""
+import hashlib
+import json
+from pathlib import Path
+import tempfile
 import unittest
 
-from tools.TrainingEnvironment.benchmark import step_latency_summary
+from tools.TrainingEnvironment.benchmark import record, step_latency_summary, verify_action_log
 
 
 class StepLatencyTests(unittest.TestCase):
+    def test_action_stream_checks_order_count_and_partial_tail(self):
+        digest = hashlib.sha256()
+        lines = []
+        for actor in (4, 1):
+            step = dict(op="step", actions=[dict(clientId=actor, type="noop")], ticks=1)
+            record(digest, step)
+            lines.append(json.dumps(step, separators=(",", ":")).encode() + b"\n")
+        with tempfile.TemporaryDirectory() as root:
+            path = Path(root) / "actions.jsonl"
+            exact = b"".join(lines)
+            for content in [exact, exact.replace(b"\n", b"\r\n")]:
+                path.write_bytes(content)
+                verify_action_log(path, digest)
+            for content in [exact[:-1], lines[0], exact + lines[1], b"".join(reversed(lines))]:
+                path.write_bytes(content)
+                with self.assertRaisesRegex(RuntimeError, "Action log differs"):
+                    verify_action_log(path, digest)
+
     def test_nearest_rank_percentiles_are_observed_durations_in_ms(self):
         steps = [value / 1000 for value in range(100, 0, -1)]
         original = list(steps)

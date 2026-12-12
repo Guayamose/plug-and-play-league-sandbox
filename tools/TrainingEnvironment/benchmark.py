@@ -17,6 +17,17 @@ def record(digest, value):
     digest.update(b"\n")
 
 
+def verify_action_log(path, expected):
+    """Verify every ordered step without keeping a second copy of the episode."""
+    actual = hashlib.sha256()
+    # Text mode normalizes CRLF to the LF used by record() on all platforms.
+    with path.open(encoding="utf-8") as stream:
+        for line in stream:
+            actual.update(line.encode("utf-8"))
+    if actual.digest() != expected.digest():
+        raise RuntimeError("Action log differs from submitted commands")
+
+
 def step_latency_summary(steps, prefix="step"):
     """Summarize env.step wall seconds using nearest-rank percentiles.
 
@@ -41,7 +52,7 @@ def measure(args, rotation, variant):
     seed = 420 + rotation
     steps = []
     decisions = []
-    orders = [] if mode == "actions" else None
+    orders = hashlib.sha256() if mode == "actions" else None
     digest = None if getattr(args, "no_hash", False) else hashlib.sha256()
     hashing = 0.0
     # Temporary directories are private to this benchmark. Never delete or
@@ -62,7 +73,7 @@ def measure(args, rotation, variant):
                 actions = [policy.next_action(o) for o in response["observations"]]
                 decisions.append(time.perf_counter() - before_decision)
                 if orders is not None:
-                    orders.append(dict(op="step", actions=actions, ticks=args.ticks))
+                    record(orders, dict(op="step", actions=actions, ticks=args.ticks))
                 before = time.perf_counter()
                 response = env.step(actions, ticks=args.ticks)
                 steps.append(time.perf_counter() - before)
@@ -81,14 +92,13 @@ def measure(args, rotation, variant):
         compact = env.run_directory / "actions.jsonl"
         if trace.exists() != (mode == "full") or compact.exists() != (mode == "actions"):
             raise RuntimeError("Unexpected trace files")
-        if mode == "actions":
-            with compact.open(encoding="utf-8") as stream:
-                if [json.loads(line) for line in stream] != orders:
-                    raise RuntimeError("Action log differs from submitted commands")
+        if orders is not None:
+            verify_action_log(compact, orders)
         cut = 90 * 20 // args.ticks
         return dict(variant=variant, mode=mode, decoder=decoder, rotation=rotation, seed=seed,
                     engineSha256=env.manifest["engineSha256"], workerSha256=env.manifest["workerSha256"],
                     responseSha256=digest.hexdigest() if digest is not None else None,
+                    actionLogSha256=orders.hexdigest() if orders is not None else None,
                     jointSteps=len(steps), simulatedSeconds=len(steps) * args.ticks / 20,
                     playSeconds=played, hashingSeconds=hashing,
                     diagnosticDecisionSeconds=sum(decisions),

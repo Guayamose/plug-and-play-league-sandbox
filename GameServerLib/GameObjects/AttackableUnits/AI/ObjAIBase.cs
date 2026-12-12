@@ -1199,9 +1199,9 @@ namespace LeagueSandbox.GameServer.GameObjects.AttackableUnits.AI
 
             var callsForHelp = GlobalData.CallForHelpVariables;
             // Snapshot recipients: callbacks may add or remove objects.
-            foreach (var u in _game.ObjectManager.GetObjects().Values.OfType<ObjAIBase>().ToArray())
+            foreach (var obj in _game.ObjectManager.SnapshotObjects())
             {
-                if (u == this || u.IsDead || u.Team != Team || u.AIScript == null
+                if (!(obj is ObjAIBase u) || u == this || u.IsDead || u.Team != Team || u.AIScript == null
                     || !u.AIScript.AIScriptMetaData.HandlesCallsForHelp) continue;
                 // Patch 4.20 lane minions react to attacks, not ordinary spell or DOT damage.
                 if (u is LaneMinion && damageData.DamageSource != DamageSource.DAMAGE_SOURCE_ATTACK) continue;
@@ -1362,7 +1362,7 @@ namespace LeagueSandbox.GameServer.GameObjects.AttackableUnits.AI
                             return;
                         }
 
-                        var objects = _game.ObjectManager.GetObjects();
+                        var objects = _game.ObjectManager.SnapshotObjects();
                         var distanceSqrToTarget = 25000f * 25000f;
                         AttackableUnit nextTarget = null;
                         // Previously `Math.Max(Stats.Range.Total, Stats.AcquisitionRange.Total)` which is incorrect
@@ -1370,7 +1370,7 @@ namespace LeagueSandbox.GameServer.GameObjects.AttackableUnits.AI
 
                         foreach (var it in objects)
                         {
-                            if (!(it.Value is AttackableUnit u) ||
+                            if (!(it is AttackableUnit u) ||
                                 u.IsDead ||
                                 u.Team == Team ||
                                 Vector2.DistanceSquared(Position, u.Position) > range * range ||

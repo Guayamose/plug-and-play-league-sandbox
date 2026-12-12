@@ -244,13 +244,18 @@ namespace LeagueSandbox.GameServer
         /// <returns>Dictionary of NetIDs and the GameObjects that they refer to.</returns>
         public Dictionary<uint, GameObject> GetObjects()
         {
-            var ret = new Dictionary<uint, GameObject>();
-            foreach (var obj in _objects)
-            {
-                ret.Add(obj.Key, obj.Value);
-            }
+            return new Dictionary<uint, GameObject>(_objects);
+        }
 
-            return ret;
+        /// <summary>
+        /// Captures the same object order as GetObjects().Values without copying keys
+        /// or rebuilding the hash table. Callbacks may change membership mid-loop.
+        /// </summary>
+        public GameObject[] SnapshotObjects()
+        {
+            var snapshot = new GameObject[_objects.Count];
+            _objects.Values.CopyTo(snapshot, 0);
+            return snapshot;
         }
 
         /// <summary>
@@ -288,12 +293,12 @@ namespace LeagueSandbox.GameServer
             if ((team == TeamId.TEAM_BLUE || team == TeamId.TEAM_PURPLE) && o.Team == team) return true;
             if (!_visionProviders.TryGetValue(team, out var providers)) return false;
             // Reject distant providers before type, stealth and terrain checks.
-            // Only ordinary unit targets follow this rule. Bound particles can
-            // inherit sight from another position and allies ignore distance.
-            bool unitTarget = o is AttackableUnit;
+            // Particles can inherit sight from another position or be team-
+            // visible regardless of distance. Allies also ignore distance.
+            bool distanceLimited = !(o is Particle);
             foreach (var provider in providers)
             {
-                if (unitTarget && provider.Team != o.Team &&
+                if (distanceLimited && provider.Team != o.Team &&
                     Vector2.DistanceSquared(provider.Position, o.Position) > provider.VisionRadius * provider.VisionRadius)
                     continue;
                 if (UnitHasVisionOn(provider, o)) return true;
@@ -407,13 +412,14 @@ namespace LeagueSandbox.GameServer
         /// <returns>Number of units attacking target.</returns>
         public int CountUnitsAttackingUnit(AttackableUnit target)
         {
-            return GetObjects().Count(x =>
-                x.Value is ObjAIBase aiBase &&
-                aiBase.Team == target.Team.GetEnemyTeam() &&
-                !aiBase.IsDead &&
-                aiBase.TargetUnit != null &&
-                aiBase.TargetUnit == target
-            );
+            int count = 0;
+            foreach (var obj in _objects.Values)
+            {
+                if (obj is ObjAIBase aiBase && aiBase.Team == target.Team.GetEnemyTeam()
+                    && !aiBase.IsDead && aiBase.TargetUnit != null && aiBase.TargetUnit == target)
+                    count++;
+            }
+            return count;
         }
 
         /// <summary>

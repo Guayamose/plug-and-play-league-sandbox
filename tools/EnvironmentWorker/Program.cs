@@ -246,7 +246,7 @@ sealed class Worker
     {
         if (telemetry == null) return;
         Telemetry(new { kind = "world_snapshot", privileged = true, phase, stepSequence, gameTimeMs = game.GameTime, episode = Status(),
-            units = game.ObjectManager.GetObjects().Values.OfType<AttackableUnit>().OrderBy(u => u.NetId).Select(u => new
+            units = game.ObjectManager.SnapshotObjects().OfType<AttackableUnit>().OrderBy(u => u.NetId).Select(u => new
             {
                 netId = u.NetId, team = (int)u.Team, model = u.Model, kind = u.GetType().Name, position = XY(u.Position),
                 health = u.Stats.CurrentHealth, maxHealth = u.Stats.HealthPoints.Total, mana = u.Stats.CurrentMana, maxMana = u.Stats.ManaPoints.Total,
@@ -270,7 +270,7 @@ sealed class Worker
 
         public ObservationFrame(Game game, object[] roster, bool indexed)
         {
-            var objects = game.ObjectManager.GetObjects().Values;
+            var objects = game.ObjectManager.SnapshotObjects();
             Units = objects.OfType<AttackableUnit>().OrderBy(u => u.NetId).ToArray();
             Missiles = objects.OfType<SpellMissile>().ToArray();
             Particles = objects.OfType<Particle>().ToArray();
@@ -397,7 +397,9 @@ sealed class Worker
         var p = a.Player;
         var c = p.Champion;
         bool handlerAccepted = false;
-        var before = Fingerprint(c);
+        // A no-op dispatches no game callback and no tick runs inside Apply.
+        // The two identical spell, inventory and path snapshots can be skipped.
+        var before = a.Kind == "noop" ? null : Fingerprint(c);
         switch (a.Kind)
         {
             case "noop": handlerAccepted = true; break;
@@ -409,7 +411,7 @@ sealed class Worker
             case "buy": handlerAccepted = game.RequestHandler.OnMessage(p.ClientId, new BuyItemRequest(a.Item)); break;
             case "sell": handlerAccepted = game.RequestHandler.OnMessage(p.ClientId, new SellItemRequest(a.Slot, true)); break;
         }
-        var changed = before != Fingerprint(c);
+        var changed = before != null && before != Fingerprint(c);
         // Movement and shop handlers can return true for a no-op. Report facts separately.
         return new { clientId = p.ClientId, type = a.Kind, dispatched = true, handlerAccepted, immediateStateChanged = changed,
             outcome = a.Kind == "noop" ? "noop" : changed ? "state_changed" : "no_immediate_change" };

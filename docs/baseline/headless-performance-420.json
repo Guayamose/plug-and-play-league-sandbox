@@ -1,0 +1,693 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-12",
+  "purpose": "Local CPU measurements of fixed headless 5v5 prefixes, without model inference or training.",
+  "host": {
+    "cpu": "Intel Core i7-12700K",
+    "ramGiB": 64,
+    "os": "Windows 11 x64",
+    "python": "3.15.2",
+    "dotnetSdk": "6.0.428",
+    "powerShell": "7.6.9"
+  },
+  "baseline": {
+    "revision": "85f19f9c1d99e15172a0a2a5e2b8916d8eeaf155",
+    "engineSha256": "abfb30a03abf365752bda410f796a48765b5c94f7869aa489061b9179dee7d1b",
+    "workerSha256": "0b24985230083b19c93c4b8c110b11b3120df5813ac6c1ff4b80cfa82b0b1c6a",
+    "catalogSha256": "486dafb18048d882d81d4a7c1231b1bd0e35b5def689716fc985e17d2d9daa95"
+  },
+  "optimized": {
+    "revision": "e5d2ef54550315546e00b7658faba8c9646397cc",
+    "engineSha256": "a86d9a06369b07c08861957c56eea26ee731e04cae7cfa53c70ecf699395773e",
+    "workerSha256": "f1a1462f8acdfdbe2565486b78d3da5b86e241da33c162a3d3c93c47a8839c48",
+    "catalogSha256": "14a637ca89a9f1cf78f82e2434248763d7463bc0ec8424256683267036a17b6a"
+  },
+  "content": {
+    "kind": "content-path-sha256-v1",
+    "fingerprintSha256": "ede06674083d8b4d2f62fae9977175a98b71a3050960ed02e1153d281a3ec101",
+    "fileCount": 6304
+  },
+  "workload": {
+    "tickMs": 50,
+    "ticksPerStep": 4,
+    "observers": 10,
+    "secondsPerEpisode": 160,
+    "rotations": [
+      "A vs B",
+      "C vs A",
+      "B vs C"
+    ],
+    "seeds": [
+      420,
+      421,
+      422
+    ],
+    "rosters": {
+      "A": [
+        "Garen",
+        "Amumu",
+        "Annie",
+        "Ashe",
+        "Leona"
+      ],
+      "B": [
+        "Malphite",
+        "Warwick",
+        "Brand",
+        "Ezreal",
+        "Janna"
+      ],
+      "C": [
+        "Darius",
+        "XinZhao",
+        "Veigar",
+        "Tristana",
+        "Blitzcrank"
+      ]
+    }
+  },
+  "serial": [
+    {
+      "codeRevision": "85f19f9c",
+      "label": "baseline",
+      "traceMode": "full",
+      "engineSha256": "abfb30a03abf365752bda410f796a48765b5c94f7869aa489061b9179dee7d1b",
+      "workerSha256": "0b24985230083b19c93c4b8c110b11b3120df5813ac6c1ff4b80cfa82b0b1c6a",
+      "stepSeconds": 117.41163069999857,
+      "stepSpeed": 4.088181018679999,
+      "post90StepSpeed": 2.6583251865477107,
+      "lifecycleSeconds": 137.85812020000003,
+      "lifecycleSpeed": 3.4818406003478923,
+      "traceBytes": 524821897,
+      "allFilesBytes": 525992023,
+      "episodes": [
+        {
+          "rotation": 0,
+          "seed": 420,
+          "jointSteps": 800,
+          "startupSeconds": 4.260434999999688,
+          "stepSeconds": 19.41413929999817,
+          "post90StepSeconds": 14.164155499998287,
+          "lifecycleSeconds": 26.311695899999904,
+          "traceBytes": 176117012,
+          "allFilesBytes": 176507040,
+          "warnings": 312,
+          "responseSha256": "3f94ea564fa2046f3d063f0354e437c56aee2226bf6e8bd65870e0c185e2e385"
+        },
+        {
+          "rotation": 1,
+          "seed": 421,
+          "jointSteps": 800,
+          "startupSeconds": 4.280476400000225,
+          "stepSeconds": 71.99529719999964,
+          "post90StepSeconds": 49.20550610000146,
+          "lifecycleSeconds": 78.51086870000017,
+          "traceBytes": 174982610,
+          "allFilesBytes": 175372617,
+          "warnings": 312,
+          "responseSha256": "3f104305640a99dc878208c93ebfb6d03c721e406abb0b74b4a3678d4a3d2995"
+        },
+        {
+          "rotation": 2,
+          "seed": 422,
+          "jointSteps": 800,
+          "startupSeconds": 4.539034500000071,
+          "stepSeconds": 26.00219420000076,
+          "post90StepSeconds": 15.627445699999498,
+          "lifecycleSeconds": 33.03555559999995,
+          "traceBytes": 173722275,
+          "allFilesBytes": 174112366,
+          "warnings": 312,
+          "responseSha256": "a01a9f09ad99e01b920466f64dc9ec2b7c4db594e611d9c42376e58ed58033a5"
+        }
+      ]
+    },
+    {
+      "codeRevision": "d1433c46",
+      "label": "fast",
+      "traceMode": "actions",
+      "engineSha256": "8036bc8c89c7d2fb2e93cdab10762be627f08a974669ad4c8bafea4460f10ae8",
+      "workerSha256": "27aea826b6cac5465b103f73e19206bc2d17b965a5e0d994444a1c3b987093d6",
+      "stepSeconds": 47.05928890000723,
+      "stepSpeed": 10.19989913192093,
+      "post90StepSpeed": 6.7427819073552655,
+      "lifecycleSeconds": 68.50267500000064,
+      "lifecycleSpeed": 7.007025638049836,
+      "traceBytes": 924713,
+      "allFilesBytes": 2094824,
+      "episodes": [
+        {
+          "rotation": 0,
+          "seed": 420,
+          "jointSteps": 800,
+          "startupSeconds": 4.335318099999768,
+          "stepSeconds": 11.338784200002465,
+          "post90StepSeconds": 7.726224600003661,
+          "lifecycleSeconds": 18.295406400000047,
+          "traceBytes": 310098,
+          "allFilesBytes": 700121,
+          "warnings": 312,
+          "responseSha256": "3f94ea564fa2046f3d063f0354e437c56aee2226bf6e8bd65870e0c185e2e385"
+        },
+        {
+          "rotation": 1,
+          "seed": 421,
+          "jointSteps": 800,
+          "startupSeconds": 5.222283300000072,
+          "stepSeconds": 22.350037900006555,
+          "post90StepSeconds": 14.94483999999784,
+          "lifecycleSeconds": 29.987774600000193,
+          "traceBytes": 306612,
+          "allFilesBytes": 696614,
+          "warnings": 312,
+          "responseSha256": "3f104305640a99dc878208c93ebfb6d03c721e406abb0b74b4a3678d4a3d2995"
+        },
+        {
+          "rotation": 2,
+          "seed": 422,
+          "jointSteps": 800,
+          "startupSeconds": 4.436537600000065,
+          "stepSeconds": 13.370466799998212,
+          "post90StepSeconds": 8.473350699998718,
+          "lifecycleSeconds": 20.219494000000395,
+          "traceBytes": 308003,
+          "allFilesBytes": 698089,
+          "warnings": 312,
+          "responseSha256": "a01a9f09ad99e01b920466f64dc9ec2b7c4db594e611d9c42376e58ed58033a5"
+        }
+      ]
+    },
+    {
+      "codeRevision": "096f53c9",
+      "label": "nav",
+      "traceMode": "actions",
+      "engineSha256": "0efdd02270bf8d109529925ce10888b9bc3f42f11b91b6d7be679b9b7a608004",
+      "workerSha256": "4d5adf9c42c2637f25aea42f1aefbecb27ec1accd366cc2fc52f8cae6b19f996",
+      "stepSeconds": 32.950671999989936,
+      "stepSpeed": 14.567229463488532,
+      "post90StepSpeed": 10.88619043613972,
+      "lifecycleSeconds": 52.11772799999926,
+      "lifecycleSpeed": 9.209917976470631,
+      "traceBytes": 924713,
+      "allFilesBytes": 2094821,
+      "episodes": [
+        {
+          "rotation": 0,
+          "seed": 420,
+          "jointSteps": 800,
+          "startupSeconds": 4.0077010999993945,
+          "stepSeconds": 9.294491300000118,
+          "post90StepSeconds": 5.804196699991735,
+          "lifecycleSeconds": 15.502919699999438,
+          "traceBytes": 310098,
+          "allFilesBytes": 700120,
+          "warnings": 312,
+          "responseSha256": "3f94ea564fa2046f3d063f0354e437c56aee2226bf6e8bd65870e0c185e2e385"
+        },
+        {
+          "rotation": 1,
+          "seed": 421,
+          "jointSteps": 800,
+          "startupSeconds": 4.195664400000169,
+          "stepSeconds": 12.347434399988742,
+          "post90StepSeconds": 6.9123253999950975,
+          "lifecycleSeconds": 18.890112500000214,
+          "traceBytes": 306612,
+          "allFilesBytes": 696613,
+          "warnings": 312,
+          "responseSha256": "3f104305640a99dc878208c93ebfb6d03c721e406abb0b74b4a3678d4a3d2995"
+        },
+        {
+          "rotation": 2,
+          "seed": 422,
+          "jointSteps": 800,
+          "startupSeconds": 4.337264299999333,
+          "stepSeconds": 11.308746300001076,
+          "post90StepSeconds": 6.573972699998194,
+          "lifecycleSeconds": 17.72469579999961,
+          "traceBytes": 308003,
+          "allFilesBytes": 698088,
+          "warnings": 312,
+          "responseSha256": "a01a9f09ad99e01b920466f64dc9ec2b7c4db594e611d9c42376e58ed58033a5"
+        }
+      ]
+    },
+    {
+      "codeRevision": "ed0c9f34",
+      "label": "indexed",
+      "traceMode": "actions",
+      "engineSha256": "0efdd02270bf8d109529925ce10888b9bc3f42f11b91b6d7be679b9b7a608004",
+      "workerSha256": "f3f60bc2012f9ec7199453065a2ec20c3d7e42bb491cfea836dd392b5d323f3a",
+      "stepSeconds": 28.689966800003276,
+      "stepSpeed": 16.730587502804124,
+      "post90StepSpeed": 12.97457665068506,
+      "lifecycleSeconds": 48.9192991000009,
+      "lifecycleSpeed": 9.812078440019825,
+      "traceBytes": 924713,
+      "allFilesBytes": 2094833,
+      "episodes": [
+        {
+          "rotation": 0,
+          "seed": 420,
+          "jointSteps": 800,
+          "startupSeconds": 4.2482066000002305,
+          "stepSeconds": 8.61578489999556,
+          "post90StepSeconds": 5.25073089999114,
+          "lifecycleSeconds": 15.240019300000313,
+          "traceBytes": 310098,
+          "allFilesBytes": 700124,
+          "warnings": 312,
+          "responseSha256": "3f94ea564fa2046f3d063f0354e437c56aee2226bf6e8bd65870e0c185e2e385"
+        },
+        {
+          "rotation": 1,
+          "seed": 421,
+          "jointSteps": 800,
+          "startupSeconds": 4.706674099999873,
+          "stepSeconds": 10.910720800003219,
+          "post90StepSeconds": 5.695311400004357,
+          "lifecycleSeconds": 18.02065330000005,
+          "traceBytes": 306612,
+          "allFilesBytes": 696617,
+          "warnings": 312,
+          "responseSha256": "3f104305640a99dc878208c93ebfb6d03c721e406abb0b74b4a3678d4a3d2995"
+        },
+        {
+          "rotation": 2,
+          "seed": 422,
+          "jointSteps": 800,
+          "startupSeconds": 4.4241885000001275,
+          "stepSeconds": 9.163461100004497,
+          "post90StepSeconds": 5.23945690000437,
+          "lifecycleSeconds": 15.658626500000537,
+          "traceBytes": 308003,
+          "allFilesBytes": 698092,
+          "warnings": 312,
+          "responseSha256": "a01a9f09ad99e01b920466f64dc9ec2b7c4db594e611d9c42376e58ed58033a5"
+        }
+      ]
+    },
+    {
+      "codeRevision": "ff44e4cb",
+      "label": "epoch",
+      "traceMode": "actions",
+      "engineSha256": "ceb499f59dd0e7891a145d591e6a6f32cb145ebd9e73e88c3325ca4502245c55",
+      "workerSha256": "02da27b284ad71c5731436e36ca1ad6bb84b9c479eceea23878637f2b59a0297",
+      "stepSeconds": 23.045611500015184,
+      "stepSpeed": 20.828260512839233,
+      "post90StepSpeed": 15.655802558556639,
+      "lifecycleSeconds": 42.901192000000265,
+      "lifecycleSpeed": 11.188500310201102,
+      "traceBytes": 924713,
+      "allFilesBytes": 2094827,
+      "episodes": [
+        {
+          "rotation": 0,
+          "seed": 420,
+          "jointSteps": 800,
+          "startupSeconds": 4.246290899999622,
+          "stepSeconds": 7.4251228999874,
+          "post90StepSeconds": 4.6838798999897335,
+          "lifecycleSeconds": 14.025128499999482,
+          "traceBytes": 310098,
+          "allFilesBytes": 700122,
+          "warnings": 312,
+          "responseSha256": "3f94ea564fa2046f3d063f0354e437c56aee2226bf6e8bd65870e0c185e2e385"
+        },
+        {
+          "rotation": 1,
+          "seed": 421,
+          "jointSteps": 800,
+          "startupSeconds": 4.467380199999752,
+          "stepSeconds": 7.52826860001278,
+          "post90StepSeconds": 4.048334800004341,
+          "lifecycleSeconds": 14.263223500000095,
+          "traceBytes": 306612,
+          "allFilesBytes": 696615,
+          "warnings": 312,
+          "responseSha256": "3f104305640a99dc878208c93ebfb6d03c721e406abb0b74b4a3678d4a3d2995"
+        },
+        {
+          "rotation": 2,
+          "seed": 422,
+          "jointSteps": 800,
+          "startupSeconds": 4.106702900000528,
+          "stepSeconds": 8.092220000015004,
+          "post90StepSeconds": 4.681342300009419,
+          "lifecycleSeconds": 14.612840000000688,
+          "traceBytes": 308003,
+          "allFilesBytes": 698090,
+          "warnings": 312,
+          "responseSha256": "a01a9f09ad99e01b920466f64dc9ec2b7c4db594e611d9c42376e58ed58033a5"
+        }
+      ]
+    },
+    {
+      "codeRevision": "1d01bbb1",
+      "label": "orders",
+      "traceMode": "actions",
+      "engineSha256": "05f35bb71811d843595f8c7c707dda63cc64fedb791e49bce1b8ee01111f4a6d",
+      "workerSha256": "204df3b2ed0538cc4eb6e8d37aebc69add4d09d28cc2a3fded463adceb98ab3a",
+      "stepSeconds": 18.794829500008746,
+      "stepSpeed": 25.53893878099701,
+      "post90StepSpeed": 18.186565111497924,
+      "lifecycleSeconds": 38.478235499999755,
+      "lifecycleSpeed": 12.474584495954941,
+      "traceBytes": 924713,
+      "allFilesBytes": 2094830,
+      "episodes": [
+        {
+          "rotation": 0,
+          "seed": 420,
+          "jointSteps": 800,
+          "startupSeconds": 4.248879600000691,
+          "stepSeconds": 5.8960904999939885,
+          "post90StepSeconds": 3.9544510999912745,
+          "lifecycleSeconds": 12.356489600000714,
+          "traceBytes": 310098,
+          "allFilesBytes": 700123,
+          "warnings": 312,
+          "responseSha256": "3f94ea564fa2046f3d063f0354e437c56aee2226bf6e8bd65870e0c185e2e385"
+        },
+        {
+          "rotation": 1,
+          "seed": 421,
+          "jointSteps": 800,
+          "startupSeconds": 4.55930779999926,
+          "stepSeconds": 6.465799400016294,
+          "post90StepSeconds": 3.660378200013838,
+          "lifecycleSeconds": 13.22589009999956,
+          "traceBytes": 306612,
+          "allFilesBytes": 696616,
+          "warnings": 312,
+          "responseSha256": "3f104305640a99dc878208c93ebfb6d03c721e406abb0b74b4a3678d4a3d2995"
+        },
+        {
+          "rotation": 2,
+          "seed": 422,
+          "jointSteps": 800,
+          "startupSeconds": 4.36906050000016,
+          "stepSeconds": 6.432939599998463,
+          "post90StepSeconds": 3.9321559999971214,
+          "lifecycleSeconds": 12.895855799999481,
+          "traceBytes": 308003,
+          "allFilesBytes": 698091,
+          "warnings": 312,
+          "responseSha256": "a01a9f09ad99e01b920466f64dc9ec2b7c4db594e611d9c42376e58ed58033a5"
+        }
+      ]
+    },
+    {
+      "codeRevision": "e5d2ef54",
+      "label": "sweep",
+      "traceMode": "actions",
+      "engineSha256": "a86d9a06369b07c08861957c56eea26ee731e04cae7cfa53c70ecf699395773e",
+      "workerSha256": "f1a1462f8acdfdbe2565486b78d3da5b86e241da33c162a3d3c93c47a8839c48",
+      "stepSeconds": 18.58355420000771,
+      "stepSpeed": 25.829289426228318,
+      "post90StepSpeed": 18.237400409674944,
+      "lifecycleSeconds": 37.8682175999993,
+      "lifecycleSpeed": 12.675537176590241,
+      "traceBytes": 924713,
+      "allFilesBytes": 2094827,
+      "episodes": [
+        {
+          "rotation": 0,
+          "seed": 420,
+          "jointSteps": 800,
+          "startupSeconds": 4.437489599999935,
+          "stepSeconds": 5.896004400015954,
+          "post90StepSeconds": 3.967134100000294,
+          "lifecycleSeconds": 12.604840199999671,
+          "traceBytes": 310098,
+          "allFilesBytes": 700122,
+          "warnings": 312,
+          "responseSha256": "3f94ea564fa2046f3d063f0354e437c56aee2226bf6e8bd65870e0c185e2e385"
+        },
+        {
+          "rotation": 1,
+          "seed": 421,
+          "jointSteps": 800,
+          "startupSeconds": 4.091286400000172,
+          "stepSeconds": 6.189803600002961,
+          "post90StepSeconds": 3.6049507000061567,
+          "lifecycleSeconds": 12.561492899999394,
+          "traceBytes": 306612,
+          "allFilesBytes": 696615,
+          "warnings": 312,
+          "responseSha256": "3f104305640a99dc878208c93ebfb6d03c721e406abb0b74b4a3678d4a3d2995"
+        },
+        {
+          "rotation": 2,
+          "seed": 422,
+          "jointSteps": 800,
+          "startupSeconds": 4.040814200000568,
+          "stepSeconds": 6.497746199988796,
+          "post90StepSeconds": 3.942714199997681,
+          "lifecycleSeconds": 12.701884500000233,
+          "traceBytes": 308003,
+          "allFilesBytes": 698090,
+          "warnings": 312,
+          "responseSha256": "a01a9f09ad99e01b920466f64dc9ec2b7c4db594e611d9c42376e58ed58033a5"
+        }
+      ]
+    },
+    {
+      "codeRevision": "e5d2ef54",
+      "label": "optimized-full",
+      "traceMode": "full",
+      "engineSha256": "a86d9a06369b07c08861957c56eea26ee731e04cae7cfa53c70ecf699395773e",
+      "workerSha256": "f1a1462f8acdfdbe2565486b78d3da5b86e241da33c162a3d3c93c47a8839c48",
+      "stepSeconds": 22.283322400000543,
+      "stepSpeed": 21.54077347101473,
+      "post90StepSpeed": 15.169388543786546,
+      "lifecycleSeconds": 41.53937560000031,
+      "lifecycleSpeed": 11.555301279010953,
+      "traceBytes": 524821963,
+      "allFilesBytes": 525992119,
+      "episodes": [
+        {
+          "rotation": 0,
+          "seed": 420,
+          "jointSteps": 800,
+          "startupSeconds": 4.1973265000005995,
+          "stepSeconds": 7.36065299999791,
+          "post90StepSeconds": 4.882357499992395,
+          "lifecycleSeconds": 13.94801490000009,
+          "traceBytes": 176117034,
+          "allFilesBytes": 176507072,
+          "warnings": 312,
+          "responseSha256": "3f94ea564fa2046f3d063f0354e437c56aee2226bf6e8bd65870e0c185e2e385"
+        },
+        {
+          "rotation": 1,
+          "seed": 421,
+          "jointSteps": 800,
+          "startupSeconds": 4.27764389999993,
+          "stepSeconds": 7.289662999999564,
+          "post90StepSeconds": 4.2863271999876815,
+          "lifecycleSeconds": 13.677321699999993,
+          "traceBytes": 174982632,
+          "allFilesBytes": 175372649,
+          "warnings": 312,
+          "responseSha256": "3f104305640a99dc878208c93ebfb6d03c721e406abb0b74b4a3678d4a3d2995"
+        },
+        {
+          "rotation": 2,
+          "seed": 422,
+          "jointSteps": 800,
+          "startupSeconds": 4.174559900000531,
+          "stepSeconds": 7.633006400003069,
+          "post90StepSeconds": 4.6749846999982765,
+          "lifecycleSeconds": 13.91403900000023,
+          "traceBytes": 173722297,
+          "allFilesBytes": 174112398,
+          "warnings": 312,
+          "responseSha256": "a01a9f09ad99e01b920466f64dc9ec2b7c4db594e611d9c42376e58ed58033a5"
+        }
+      ]
+    }
+  ],
+  "parallel": [
+    {
+      "workers": 1,
+      "completedEpisodes": 3,
+      "elapsedSeconds": 40.08864189999986,
+      "simulatedSeconds": 480.0,
+      "aggregateSpeed": 11.973466230094507,
+      "jointStepsPerSecond": 59.86733115047254,
+      "workloadHashes": [
+        {
+          "rotation": 0,
+          "seed": 420,
+          "responseSha256": "3f94ea564fa2046f3d063f0354e437c56aee2226bf6e8bd65870e0c185e2e385",
+          "repetitions": 1
+        },
+        {
+          "rotation": 1,
+          "seed": 421,
+          "responseSha256": "3f104305640a99dc878208c93ebfb6d03c721e406abb0b74b4a3678d4a3d2995",
+          "repetitions": 1
+        },
+        {
+          "rotation": 2,
+          "seed": 422,
+          "responseSha256": "a01a9f09ad99e01b920466f64dc9ec2b7c4db594e611d9c42376e58ed58033a5",
+          "repetitions": 1
+        }
+      ],
+      "workloadSetSha256": "cf95e253ae629d9c5383951636c24cfdaa2cdfbeec83007a33876b1e60750f74"
+    },
+    {
+      "workers": 6,
+      "completedEpisodes": 12,
+      "elapsedSeconds": 34.167112899999665,
+      "simulatedSeconds": 1920.0,
+      "aggregateSpeed": 56.19438802510056,
+      "jointStepsPerSecond": 280.9719401255028,
+      "workloadHashes": [
+        {
+          "rotation": 0,
+          "seed": 420,
+          "responseSha256": "3f94ea564fa2046f3d063f0354e437c56aee2226bf6e8bd65870e0c185e2e385",
+          "repetitions": 4
+        },
+        {
+          "rotation": 1,
+          "seed": 421,
+          "responseSha256": "3f104305640a99dc878208c93ebfb6d03c721e406abb0b74b4a3678d4a3d2995",
+          "repetitions": 4
+        },
+        {
+          "rotation": 2,
+          "seed": 422,
+          "responseSha256": "a01a9f09ad99e01b920466f64dc9ec2b7c4db594e611d9c42376e58ed58033a5",
+          "repetitions": 4
+        }
+      ],
+      "workloadSetSha256": "cf95e253ae629d9c5383951636c24cfdaa2cdfbeec83007a33876b1e60750f74"
+    },
+    {
+      "workers": 12,
+      "completedEpisodes": 12,
+      "elapsedSeconds": 25.328910900000665,
+      "simulatedSeconds": 1920.0,
+      "aggregateSpeed": 75.80270654274162,
+      "jointStepsPerSecond": 379.0135327137081,
+      "workloadHashes": [
+        {
+          "rotation": 0,
+          "seed": 420,
+          "responseSha256": "3f94ea564fa2046f3d063f0354e437c56aee2226bf6e8bd65870e0c185e2e385",
+          "repetitions": 4
+        },
+        {
+          "rotation": 1,
+          "seed": 421,
+          "responseSha256": "3f104305640a99dc878208c93ebfb6d03c721e406abb0b74b4a3678d4a3d2995",
+          "repetitions": 4
+        },
+        {
+          "rotation": 2,
+          "seed": 422,
+          "responseSha256": "a01a9f09ad99e01b920466f64dc9ec2b7c4db594e611d9c42376e58ed58033a5",
+          "repetitions": 4
+        }
+      ],
+      "workloadSetSha256": "cf95e253ae629d9c5383951636c24cfdaa2cdfbeec83007a33876b1e60750f74"
+    },
+    {
+      "workers": 15,
+      "completedEpisodes": 15,
+      "elapsedSeconds": 32.803064200000335,
+      "simulatedSeconds": 2400.0,
+      "aggregateSpeed": 73.16389668255368,
+      "jointStepsPerSecond": 365.8194834127684,
+      "workloadHashes": [
+        {
+          "rotation": 0,
+          "seed": 420,
+          "responseSha256": "3f94ea564fa2046f3d063f0354e437c56aee2226bf6e8bd65870e0c185e2e385",
+          "repetitions": 5
+        },
+        {
+          "rotation": 1,
+          "seed": 421,
+          "responseSha256": "3f104305640a99dc878208c93ebfb6d03c721e406abb0b74b4a3678d4a3d2995",
+          "repetitions": 5
+        },
+        {
+          "rotation": 2,
+          "seed": 422,
+          "responseSha256": "a01a9f09ad99e01b920466f64dc9ec2b7c4db594e611d9c42376e58ed58033a5",
+          "repetitions": 5
+        }
+      ],
+      "workloadSetSha256": "cf95e253ae629d9c5383951636c24cfdaa2cdfbeec83007a33876b1e60750f74"
+    }
+  ],
+  "checks": {
+    "engineTests": 230,
+    "pythonEnvironmentTests": 46,
+    "pythonValidationTests": 6,
+    "probes": {
+      "MicroObservationProbe": 30,
+      "VisibleEffectsProbe": 30,
+      "VisibleParticlesProbe": 21
+    },
+    "validation": {
+      "same_seed_same_prefix_observations_and_actions": true,
+      "reset_uses_new_process": true,
+      "all_15_champions_on_both_teams": true,
+      "one_and_two_workers_same_workload": true,
+      "all_finite_episodes_passed": true,
+      "two_workers_owned_separate_python_processes": true
+    },
+    "measuredEpisodes": 6,
+    "prefixEpisodes": 2,
+    "map11": {
+      "sweeps": 100000,
+      "paths": 500,
+      "clear": 50927,
+      "found": 333,
+      "sha256": "ef9ea864a5daa9bb5bf3e3812e389144400e9648804f703ed0f8daa65587ada7"
+    },
+    "longPrefix": {
+      "seed": 1420,
+      "ticksPerStep": 10,
+      "matchedCodeRevisions": [
+        "85f19f9c",
+        "d1433c46",
+        "ed0c9f34",
+        "e5d2ef54"
+      ],
+      "steps": 1200,
+      "status": {
+        "isInitialized": true,
+        "started": true,
+        "terminated": false,
+        "truncated": false,
+        "invalid": false,
+        "invalidReason": null,
+        "winner": null,
+        "gameTimeMs": 600000,
+        "errorStats": {
+          "errors": 0,
+          "warnings": 942,
+          "exceptions": 0,
+          "diagnosticLines": 942,
+          "suppressedLines": 842
+        }
+      },
+      "commands": {
+        "upgrade": 89,
+        "buy": 40,
+        "move": 699,
+        "noop": 7855,
+        "attack": 2805,
+        "cast": 512
+      },
+      "sha256": "21b1899f3610ae7c96b3a77908efd27692cf6c59a581398cdd4834448a2c4e79"
+    }
+  }
+}

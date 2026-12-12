@@ -96,6 +96,7 @@ The harness runs six episodes of 30 simulated seconds, compares a same-seed repl
 - [Checking out the validated Content bytes](docs/validated-checkout-420.md)
 - [Runtime build](tools/Release/README.md)
 - [Headless Python API](tools/TrainingEnvironment/README.md)
+- [Headless 5v5 performance, storage and replay checks](docs/HEADLESS_PERFORMANCE.md)
 - [Bounded validation and measurements](tools/TrainingValidation/README.md)
 
 The repository preserves the original project's [AGPL v3 license](LICENSE) and component notices and licenses. The optional native manual client is documented as an inspection tool. Riot's graphical client is not distributed in this repository.

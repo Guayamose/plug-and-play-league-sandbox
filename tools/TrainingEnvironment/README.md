@@ -140,6 +140,9 @@ digest comparison below covers a fixed request schedule.
 
 ### Comparing two builds
 
+See [headless 5v5 measurements](../../docs/HEADLESS_PERFORMANCE.md) for a
+reference workload digest, runtime identities and local CPU scaling results.
+
 Keep the original runtime. Build the candidate in a fresh directory using
 the same Content and SDK. From the repository root, with the .NET SDK and
 PowerShell on PATH, run the following commands.

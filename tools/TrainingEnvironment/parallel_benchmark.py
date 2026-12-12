@@ -24,10 +24,18 @@ def parse_args(argv=None):
     parser.add_argument("--ticks", type=int, choices=[1, 2, 4, 8], default=4)
     parser.add_argument("--no-hash", action="store_true",
                         help="Timing only: omit response hashing and determinism checks")
+    parser.add_argument("--expect-workload-sha256", type=str.lower,
+                        help="Fail if the simulated workloads differ from a previous workloadSetSha256")
     parser.add_argument("--workers", type=int, choices=range(1, 17), default=3)
     parser.add_argument("--episodes", type=int,
                         help="Total fixed-seed episodes, at least workers (default: max(3, workers))")
     args = parser.parse_args(argv)
+    if args.expect_workload_sha256 is not None:
+        expected = args.expect_workload_sha256
+        if args.no_hash:
+            parser.error("--expect-workload-sha256 requires response hashing")
+        if len(expected) != 64 or any(c not in "0123456789abcdef" for c in expected):
+            parser.error("--expect-workload-sha256 must have 64 hexadecimal digits")
     if args.seconds <= 0 or args.seconds * 20 % args.ticks:
         parser.error("Provide a positive integral number of steps")
     if args.episodes is None:
@@ -105,6 +113,10 @@ def summarize(args, rows, wall):
                                * args.ticks / 20 for row in rows)
         summary.update(post90StepWorkerSeconds=post90_seconds,
                        post90SimulatedSecondsPerStepWorkerSecond=post90_simulated / post90_seconds)
+    expected = args.expect_workload_sha256
+    if expected is not None and summary["workloadSetSha256"] != expected:
+        raise RuntimeError(f"Workload digest mismatch. Expected {expected}, "
+                           f"got {summary['workloadSetSha256']}. Check seeds, rotations, ticks and responses.")
     return summary
 
 

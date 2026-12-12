@@ -167,6 +167,10 @@ to measure performance under load. This does not create independent data.
 `aggregateSpeed` divides total simulated time by actual wall time including
 startup, controller, hashing and cleanup. `workloadSetSha256` ignores repeated
 copies of the same workload. The benchmark fails if their responses differ.
+Pass `--expect-workload-sha256` with a previous `workloadSetSha256` to check a
+new build against that run. Use the same tick interval, prefix length and
+set of rotations. A different number of repetitions is fine. A mismatch
+returns a nonzero exit code even if every repeat in the new run agrees.
 Use `--no-hash` for timing only after validating the exact run with hashes.
 This skips the extra Python response serialization used for verification.
 It does not change policy inputs or simulation. A timing-only run provides

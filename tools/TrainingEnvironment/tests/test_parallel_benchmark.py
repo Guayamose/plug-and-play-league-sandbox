@@ -87,6 +87,20 @@ class ParallelBenchmarkTests(unittest.TestCase):
         with self.assertRaisesRegex(RuntimeError, "rotation 0, seed 420"):
             benchmark.summarize(arguments(), [row(), row(responseSha256="different")], 10)
 
+    def test_reference_digest_checks_all_rotations_across_runs(self):
+        digest = benchmark.summarize(arguments(), [row(i) for i in range(3)], 10)["workloadSetSha256"]
+        args = arguments("--expect-workload-sha256", digest.upper())
+        benchmark.summarize(args, [row(i % 3) for i in range(6)], 20)
+        with self.assertRaisesRegex(RuntimeError, "Workload digest mismatch"):
+            benchmark.summarize(args, [row(0), row(1), row(2, responseSha256="changed")], 10)
+        with self.assertRaisesRegex(RuntimeError, "Workload digest mismatch"):
+            benchmark.summarize(args, [row(0), row(1)], 10)
+
+    def test_reference_digest_rejects_bad_input_and_timing_only(self):
+        for args in [("Z" * 64,), ("abc",), ("a" * 64, "--no-hash")]:
+            with self.subTest(args=args), contextlib.redirect_stderr(io.StringIO()), self.assertRaises(SystemExit):
+                arguments("--expect-workload-sha256", *args)
+
     def test_timing_only_skips_hash_checks_and_fingerprint(self):
         result = benchmark.summarize(arguments("--no-hash"),
                                      [row(responseSha256=None), row(responseSha256=None)], 10)

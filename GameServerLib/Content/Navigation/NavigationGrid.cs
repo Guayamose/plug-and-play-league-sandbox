@@ -9,6 +9,7 @@ using GameServerCore.Enums;
 using LeagueSandbox.GameServer.GameObjects;
 using System.Linq;
 using GameMaths;
+using System.Threading;
 
 namespace LeagueSandbox.GameServer.Content.Navigation
 {
@@ -45,7 +46,7 @@ namespace LeagueSandbox.GameServer.Content.Navigation
         /// Array of all cells contained in this Navigation Grid.
         /// </summary>
         public NavigationGridCell[] Cells { get; private set; }
-        private int[] _brushComponents;
+        private BrushCacheEntry _brushComponents;
         /// <summary>
         /// Array of region tags where each index represents a cell's index.
         /// </summary>
@@ -203,6 +204,72 @@ namespace LeagueSandbox.GameServer.Content.Navigation
             }
         }
 
+        // Direct-mapped, instance-local caches have fixed memory limits and no
+        // eviction locks. Entries are immutable and published atomically. Keys
+        // retain every float bit and endpoint order: neither cell quantization
+        // nor reversing a sweep preserves all of the existing corner rules.
+        private readonly CircleCacheEntry[] _circleCache = new CircleCacheEntry[32768];
+        private readonly PathCacheEntry[] _pathCache = new PathCacheEntry[128];
+
+        private readonly struct QueryKey : IEquatable<QueryKey>
+        {
+            private readonly int _fromX, _fromY, _toX, _toY, _radius;
+            public readonly int Hash;
+
+            public QueryKey(Vector2 from, Vector2 to, float radius)
+            {
+                _fromX = BitConverter.SingleToInt32Bits(from.X);
+                _fromY = BitConverter.SingleToInt32Bits(from.Y);
+                _toX = BitConverter.SingleToInt32Bits(to.X);
+                _toY = BitConverter.SingleToInt32Bits(to.Y);
+                _radius = BitConverter.SingleToInt32Bits(radius);
+                Hash = HashCode.Combine(_fromX, _fromY, _toX, _toY, _radius);
+            }
+
+            public bool Equals(QueryKey other) => _fromX == other._fromX && _fromY == other._fromY
+                && _toX == other._toX && _toY == other._toY && _radius == other._radius;
+        }
+
+        private sealed class CircleCacheEntry
+        {
+            public readonly QueryKey Key;
+            public readonly long TerrainVersion;
+            public readonly bool Result;
+
+            public CircleCacheEntry(QueryKey key, long terrainVersion, bool result)
+            {
+                Key = key;
+                TerrainVersion = terrainVersion;
+                Result = result;
+            }
+        }
+
+        private sealed class PathCacheEntry
+        {
+            public readonly QueryKey Key;
+            public readonly long TerrainVersion;
+            public readonly Vector2[] Result;
+
+            public PathCacheEntry(QueryKey key, long terrainVersion, Vector2[] result)
+            {
+                Key = key;
+                TerrainVersion = terrainVersion;
+                Result = result;
+            }
+        }
+
+        private sealed class BrushCacheEntry
+        {
+            public readonly long TerrainVersion;
+            public readonly int[] Components;
+
+            public BrushCacheEntry(long terrainVersion, int[] components)
+            {
+                TerrainVersion = terrainVersion;
+                Components = components;
+            }
+        }
+
         /// <summary>
         /// Finds a path of waypoints, which are aligned by the cells of the navgrid (A* method), that lead to a set destination.
         /// </summary>
@@ -211,6 +278,23 @@ namespace LeagueSandbox.GameServer.Content.Navigation
         /// <param name="distanceThreshold">Amount of distance away from terrain that the path should be.</param>
         /// <returns>List of points forming a path in order: from -> to</returns>
         public List<Vector2> GetPath(Vector2 from, Vector2 to, float distanceThreshold = 0)
+        {
+            var key = new QueryKey(from, to, distanceThreshold);
+            int slot = key.Hash & (_pathCache.Length - 1);
+            long version = NavigationGridCell.TerrainVersion;
+            var entry = Volatile.Read(ref _pathCache[slot]);
+            if (entry != null && entry.TerrainVersion == version && entry.Key.Equals(key))
+                return entry.Result == null ? null : new List<Vector2>(entry.Result);
+
+            var result = FindPath(from, to, distanceThreshold);
+            // Bound retained waypoint storage too; callers own the returned list.
+            if ((result == null || result.Count <= 256) && NavigationGridCell.TerrainVersion == version)
+                Volatile.Write(ref _pathCache[slot],
+                    new PathCacheEntry(key, version, result?.ToArray()));
+            return result;
+        }
+
+        private List<Vector2> FindPath(Vector2 from, Vector2 to, float distanceThreshold)
         {
             if(from == to)
             {
@@ -663,16 +747,19 @@ namespace LeagueSandbox.GameServer.Content.Navigation
         // blocking is still checked separately, including within the same brush.
         private bool ShareBrush(Vector2 first, Vector2 second)
         {
-            if (_brushComponents == null)
+            long version = NavigationGridCell.BrushVersion;
+            var cached = Volatile.Read(ref _brushComponents);
+            var components = cached != null && cached.TerrainVersion == version ? cached.Components : null;
+            if (components == null)
             {
-                _brushComponents = new int[Cells.Length];
+                components = new int[Cells.Length];
                 var width = (int)CellCountX;
                 var queue = new Queue<int>();
                 var component = 0;
                 for (var index = 0; index < Cells.Length; index++)
                 {
-                    if (_brushComponents[index] != 0 || !(Cells[index]?.HasFlag(NavigationGridCellFlags.HAS_GRASS) ?? false)) continue;
-                    _brushComponents[index] = ++component;
+                    if (components[index] != 0 || !(Cells[index]?.HasFlag(NavigationGridCellFlags.HAS_GRASS) ?? false)) continue;
+                    components[index] = ++component;
                     queue.Enqueue(index);
                     while (queue.Count > 0)
                     {
@@ -683,19 +770,21 @@ namespace LeagueSandbox.GameServer.Content.Navigation
                         {
                             if (nx < 0 || nx >= width || ny < 0 || ny >= CellCountY) return;
                             var neighbor = ny * width + nx;
-                            if (_brushComponents[neighbor] == 0 && (Cells[neighbor]?.HasFlag(NavigationGridCellFlags.HAS_GRASS) ?? false))
+                            if (components[neighbor] == 0 && (Cells[neighbor]?.HasFlag(NavigationGridCellFlags.HAS_GRASS) ?? false))
                             {
-                                _brushComponents[neighbor] = component;
+                                components[neighbor] = component;
                                 queue.Enqueue(neighbor);
                             }
                         }
                         Include(x - 1, y); Include(x + 1, y); Include(x, y - 1); Include(x, y + 1);
                     }
                 }
+                if (NavigationGridCell.BrushVersion == version)
+                    Volatile.Write(ref _brushComponents, new BrushCacheEntry(version, components));
             }
             var firstIndex = (int)first.Y * (int)CellCountX + (int)first.X;
             var secondIndex = (int)second.Y * (int)CellCountX + (int)second.X;
-            return _brushComponents[firstIndex] != 0 && _brushComponents[firstIndex] == _brushComponents[secondIndex];
+            return components[firstIndex] != 0 && components[firstIndex] == components[secondIndex];
         }
 
         // https://playtechs.blogspot.com/2007/03/raytracing-on-grid.html
@@ -803,7 +892,22 @@ namespace LeagueSandbox.GameServer.Content.Navigation
                 orig = TranslateToNavGrid(orig);
                 dest = TranslateToNavGrid(dest);
             }
-            
+
+            var key = new QueryKey(orig, dest, radius);
+            int slot = key.Hash & (_circleCache.Length - 1);
+            long version = NavigationGridCell.TerrainVersion;
+            var entry = Volatile.Read(ref _circleCache[slot]);
+            if (entry != null && entry.TerrainVersion == version && entry.Key.Equals(key))
+                return entry.Result;
+
+            bool result = CastCircleUncached(orig, dest, radius);
+            if (NavigationGridCell.TerrainVersion == version)
+                Volatile.Write(ref _circleCache[slot], new CircleCacheEntry(key, version, result));
+            return result;
+        }
+
+        private bool CastCircleUncached(Vector2 orig, Vector2 dest, float radius)
+        {
             float tradius = radius / CellSize;
             Vector2 p = (dest - orig).Normalized().Perpendicular() * tradius;
 

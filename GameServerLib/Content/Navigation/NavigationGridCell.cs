@@ -3,6 +3,7 @@ using LeagueSandbox.GameServer.GameObjects;
 using System.Collections.Generic;
 using System.IO;
 using System.Numerics;
+using System.Threading;
 
 namespace LeagueSandbox.GameServer.Content.Navigation
 {
@@ -14,7 +15,19 @@ namespace LeagueSandbox.GameServer.Content.Navigation
         /// <summary>
         /// Terrain flags for this cell.
         /// </summary>
-        public NavigationGridCellFlags Flags { get; private set; }
+        private int _flags;
+        public NavigationGridCellFlags Flags
+        {
+            get => (NavigationGridCellFlags)Volatile.Read(ref _flags);
+            private set => _flags = (int)value;
+        }
+
+        // A numeric epoch retains no grids or cells. It also invalidates queries
+        // when a cell is shared between grids through the public Cells array.
+        private static long _terrainVersion;
+        private static long _brushVersion;
+        internal static long TerrainVersion => Volatile.Read(ref _terrainVersion);
+        internal static long BrushVersion => Volatile.Read(ref _brushVersion);
         /// <summary>
         /// Index of this cell.
         /// </summary>
@@ -123,7 +136,20 @@ namespace LeagueSandbox.GameServer.Content.Navigation
         /// <param name="flags">Flags to set.</param>
         public void SetFlags(NavigationGridCellFlags flags)
         {
-            this.Flags |= flags;
+            int previous;
+            int updated;
+            do
+            {
+                previous = Volatile.Read(ref _flags);
+                updated = previous | (int)flags;
+                if (previous == updated) return;
+            }
+            while (Interlocked.CompareExchange(ref _flags, updated, previous) != previous);
+            int changed = previous ^ updated;
+            if ((changed & (int)(NavigationGridCellFlags.NOT_PASSABLE | NavigationGridCellFlags.SEE_THROUGH)) != 0)
+                Interlocked.Increment(ref _terrainVersion);
+            if ((changed & (int)NavigationGridCellFlags.HAS_GRASS) != 0)
+                Interlocked.Increment(ref _brushVersion);
         }
 
         /// <summary>

@@ -15,7 +15,8 @@ using log4net.Repository.Hierarchy;
 
 CultureInfo.DefaultThreadCurrentCulture = CultureInfo.InvariantCulture;
 CultureInfo.DefaultThreadCurrentUICulture = CultureInfo.InvariantCulture;
-var protocol = Console.Out;
+// Large actor batches otherwise go through many small console writes.
+using var protocol = new StreamWriter(Console.OpenStandardOutput(), new System.Text.UTF8Encoding(false), 65536);
 Console.SetOut(Console.Error); // Includes scripts and third-party console logging.
 return new Worker(protocol).Run(args);
 
@@ -386,7 +387,15 @@ sealed class Worker
     static int Int(JsonElement value) { Require(value.TryGetInt32(out var n), "Expected integer."); return n; }
     static string Text(JsonElement request, string key) { var v = request.GetProperty(key); Require(v.ValueKind == JsonValueKind.String, $"{key} must be string."); return v.GetString()!; }
     static void Require(bool test, string message) { if (!test) throw new ArgumentException(message); }
-    void Emit(object response) { var line = JsonSerializer.Serialize(response, json); output.WriteLine(line); output.Flush(); Trace(new { kind = "response", response }); }
+    void Emit(object response)
+    {
+        var line = JsonSerializer.Serialize(response, json);
+        output.WriteLine(line);
+        output.Flush();
+        // Keep the existing trace schema while serializing each response once.
+        if (trace != null)
+            trace.WriteLine("{\"kind\":\"response\",\"response\":" + line + "}");
+    }
     void Trace(object record) { trace?.WriteLine(JsonSerializer.Serialize(record, json)); }
     static Dictionary<string, string> ParseOptions(string[] args)
     {

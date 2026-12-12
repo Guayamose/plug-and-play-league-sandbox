@@ -19,13 +19,16 @@ def main():
     parser.add_argument("--episode-max-ms", type=int, default=DEFAULT_EPISODE_MAX_MS)
     parser.add_argument("--steps", type=int, default=10)
     parser.add_argument("--ticks", type=int, default=1)
+    parser.add_argument("--trace-mode", choices=["full", "actions", "none"], default="full")
+    parser.add_argument("--observer-ids", nargs="+", type=int, choices=range(10))
     args = parser.parse_args()
     if args.steps < 0:
         parser.error("--steps must be nonnegative")
     if not 1 <= args.ticks <= 200:
         parser.error("--ticks must be in 1..200")
     with LocalEnvironment(runtime_dir=args.runtime_dir, dotnet=args.dotnet, pwsh=args.pwsh,
-                          run_root=args.run_root, episode_max_ms=args.episode_max_ms) as env:
+                          run_root=args.run_root, episode_max_ms=args.episode_max_ms,
+                          trace_mode=args.trace_mode, observer_ids=args.observer_ids) as env:
         response = env.reset(seed=args.seed)
         pid = env.pid
         count = 0
@@ -37,6 +40,7 @@ def main():
             if response["type"] == "error":
                 break
         summary = dict(pid=pid, runDirectory=str(env.run_directory), steps=count,
+                       traceMode=env.trace_mode, observerIds=env.observer_ids,
                        actorViews=len(response.get("observations", [])), status=response["status"],
                        episodeMaxMs=env.episode_max_ms, contentValidated=env.ready.get("contentValidated"),
                        runtimeIdentityVerified=env.ready["itemCatalog"]["runtimeIdentityVerified"])

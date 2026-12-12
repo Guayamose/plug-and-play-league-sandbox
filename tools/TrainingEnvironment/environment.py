@@ -1,4 +1,5 @@
 """Thin API over EnvironmentWorker's JSONL protocol; one process per reset."""
+from collections.abc import Sequence
 import hashlib
 import importlib.util
 import json
@@ -67,18 +68,37 @@ def _content_identity(value):
 
 
 class LocalEnvironment:
-    """Ten independent actor views, native actions and separate terminal flags.
+    """Selected independent actor views, native actions and separate terminal flags.
 
     Runtime/catalog hashes are checked before each launch. reset() reaps the
     previous owned process, writes a new legal 5v5 profile in a unique directory,
     launches a new worker, validates its ready metadata and sends init + start.
     No process is spawned by construction. Methods are synchronous, single-owner
     and not thread-safe. See README.md for action and response contracts.
+
+    trace_mode="full" preserves the worker's command/response trace. "actions"
+    records only ordered step inputs in buffered actions.jsonl; replay them after
+    reset() with the launch.json seed/rosters/profile. Rejected worker requests
+    are included. "none" keeps episode metadata and logs without step tracing.
+    Action traces are flushed when the episode closes or fails.
+    observer_ids selects a nonempty ordered subset of actor views (default all
+    ten); the episode still contains the complete legal 5v5 roster.
     """
 
     def __init__(self, *, runtime_dir, dotnet=None, pwsh=None, run_root=None,
                  repository_path=None, episode_max_ms=DEFAULT_EPISODE_MAX_MS,
-                 timeout=45, port=None):
+                 timeout=45, port=None, trace_mode="full", observer_ids=None):
+        if trace_mode not in ("full", "actions", "none"):
+            raise ValueError("trace_mode must be 'full', 'actions' or 'none'")
+        self.trace_mode = trace_mode
+        self._action_trace = None
+        if observer_ids is not None and not isinstance(observer_ids, Sequence):
+            raise ValueError("observer_ids must be a nonempty ordered sequence of unique integers in 0..9")
+        observers = list(CLIENT_IDS if observer_ids is None else observer_ids)
+        if (not observers or any(type(value) is not int or not 0 <= value <= 9 for value in observers)
+                or len(set(observers)) != len(observers)):
+            raise ValueError("observer_ids must be a nonempty ordered sequence of unique integers in 0..9")
+        self.observer_ids = observers
         self.episode_max_ms = _finite_number(episode_max_ms, "episode_max_ms", 50, 7200000)
         if self.episode_max_ms % 50:
             raise ValueError("episode_max_ms must be an integer number of 50ms ticks")
@@ -228,13 +248,23 @@ class LocalEnvironment:
         launch = dict(schemaVersion=1, seed=seed, port=port, fixedStepMs=50,
                       episodeMaxMs=self.episode_max_ms, runtimeDir=str(self.runtime_dir),
                       runtimeManifest=self.manifest, profileSha256=_sha256(config))
+        trace_path = self.run_directory / "commands-responses.jsonl" if self.trace_mode == "full" else None
+        actions_path = self.run_directory / "actions.jsonl" if self.trace_mode == "actions" else None
+        log_path = self.run_directory / "worker.stderr.log"
+        launch.update(traceMode=self.trace_mode, observerIds=self.observer_ids,
+                      tracePath=str(trace_path) if trace_path is not None else None,
+                      actionsPath=str(actions_path) if actions_path is not None else None,
+                      workerLogPath=str(log_path),
+                      profileStdoutPath=str(self.run_directory / "profile.stdout.log"),
+                      profileStderrPath=str(self.run_directory / "profile.stderr.log"))
         (self.run_directory / "launch.json").write_text(json.dumps(launch, indent=2), encoding="utf-8")
         try:
+            if actions_path is not None:
+                self._action_trace = actions_path.open("w", encoding="utf-8", buffering=65536)
             self._worker = WorkerClient(
                 self.dotnet, self.worker_path, config, seed=seed, port=port,
                 fixed_step_ms=50, episode_max_ms=self.episode_max_ms, timeout=self.timeout,
-                log_path=self.run_directory / "worker.stderr.log",
-                trace_path=self.run_directory / "commands-responses.jsonl", item_catalog=pinned_catalog)
+                log_path=log_path, trace_path=trace_path, item_catalog=pinned_catalog)
             self.ready = self._worker.ready
             self._validate_ready(blue + purple)
             initialized = self._request("init")
@@ -273,7 +303,14 @@ class LocalEnvironment:
         if self._worker is None:
             raise RuntimeError("No live episode; call reset() first")
         try:
-            response = self._worker.request(operation, clientIds=CLIENT_IDS, **fields)
+            if operation == "step" and self._action_trace is not None:
+                # Write before dispatch so worker rejections and transport errors
+                # retain the attempted input. Line order is the replay order;
+                # observations/responses are deliberately never serialized here.
+                self._action_trace.write(json.dumps(
+                    dict(op=operation, actions=fields["actions"], ticks=fields["ticks"]),
+                    allow_nan=False, separators=(",", ":")) + "\n")
+            response = self._worker.request(operation, clientIds=self.observer_ids, **fields)
             status = response["status"]
             for flag in ("terminated", "truncated", "invalid"):
                 if type(status.get(flag)) is not bool:
@@ -281,8 +318,8 @@ class LocalEnvironment:
                 response[flag] = status[flag]
             if response.get("type") != "error" and not response["invalid"]:
                 views = response.get("observations", [])
-                if [view.get("clientId") for view in views] != CLIENT_IDS:
-                    raise RuntimeError("Worker failed to return all ten independent actor views")
+                if [view.get("clientId") for view in views] != self.observer_ids:
+                    raise RuntimeError("Worker failed to return the requested ordered independent actor views")
             return response
         except BaseException:
             self._dispose(graceful=False)
@@ -301,24 +338,29 @@ class LocalEnvironment:
         return self._request("step", actions=actions, ticks=ticks)
 
     def observe(self):
-        """Read ten actor-specific views without advancing the simulation."""
+        """Read the selected actor-specific views without advancing the simulation."""
         return self._request("observe")
 
     def _dispose(self, *, graceful):
         worker, self._worker = self._worker, None
-        if worker is None:
-            return
         try:
-            if graceful:
-                worker.close()
+            if worker is None:
+                return
+            try:
+                if graceful:
+                    worker.close()
+            finally:
+                worker.kill()  # Kill/reap only the subprocess owned by this instance.
+                self.last_closed_pid = worker.process.pid
+                self.last_returncode = worker.process.returncode
+                for stream in (worker.process.stdin, worker.process.stdout):
+                    if stream is not None:
+                        stream.close()
+                worker.reader.join(timeout=1)
         finally:
-            worker.kill()  # Kill/reap only the subprocess owned by this instance.
-            self.last_closed_pid = worker.process.pid
-            self.last_returncode = worker.process.returncode
-            for stream in (worker.process.stdin, worker.process.stdout):
-                if stream is not None:
-                    stream.close()
-            worker.reader.join(timeout=1)
+            trace, self._action_trace = self._action_trace, None
+            if trace is not None:
+                trace.close()  # Flush buffered actions even when worker cleanup fails.
 
     def close(self):
         """Idempotently close/reap this instance's worker; retain episode files."""

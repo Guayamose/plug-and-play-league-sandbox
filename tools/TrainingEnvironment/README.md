@@ -35,7 +35,7 @@ acts on the child process owned by that environment. Keep the environment in a
 context manager or explicitly close it; methods are single-owner, not thread-safe.
 
 The constructor accepts keyword arguments `runtime_dir` (required), `dotnet`,
-`pwsh`, `run_root`, `repository_path`, `episode_max_ms`, `timeout` and `port`.
+`pwsh`, `run_root`, `repository_path`, `episode_max_ms`, `timeout`, `port`, `trace_mode` and `observer_ids`.
 Executable defaults use `shutil.which`; no machine-specific path is assumed.
 `repository_path` defaults to this API's checkout and determines the explicit
 `CONTENT_PATH`. An omitted port is selected from a free local UDP port; an
@@ -81,10 +81,17 @@ The worker validates the whole action batch and dispatches to real engine
 handlers. Item membership is restricted to the accepted 74-item catalog; the
 engine owns inventory, gold, level, spell and exclusive-group constraints.
 
-`observe`, `step` and `reset` request all ten client IDs independently. Their
-observations remain individual actor views; combining them into a policy input
-is the caller's choice. The API does not merge visibility or provide privileged
-world telemetry. `ready` retains the worker's original startup metadata:
+`observe`, `step` and `reset` request all ten client IDs by default.
+Set `observer_ids=[3]` for one view, `observer_ids=range(5)` for Blue or
+`observer_ids=range(5, 10)` for Purple. Any ordered, nonempty sequence of
+distinct integer IDs in 0..9 is allowed. The worker filters before serialization.
+The roster, team vision rules and ten-player action interface stay intact.
+A selected view does not automatically control any player. Actors without
+orders retain their previous commands. Request every view needed by the
+controllers you run, including opponents. Feed each player only their own
+view. The full response can include private information from both teams.
+
+`ready` retains the worker's original startup metadata:
 `mode="diagnostic"` and `contentValidated=false` are preserved labels, while
 `ready["itemCatalog"]["runtimeIdentityVerified"]` must be true. Catalog acceptance
 is a bounded delivery contract, not evidence that every game behavior is complete.
@@ -108,7 +115,52 @@ reaped child is recorded as `last_closed_pid` and `last_returncode` (normally 0)
 `run_directory` identifies the retained episode inputs and logs:
 `effective-gameinfo.json`, its `.selection.json`, `item-catalog.json`, `launch.json`,
 `profile-input.json`, `create-profile.ps1`, `profile.stdout.log`,
-`profile.stderr.log`, `worker.stderr.log`, and `commands-responses.jsonl`.
+`profile.stderr.log` and `worker.stderr.log`.
+
+### Storage and replay
+
+| Trace mode | Step file | Typical use |
+| --- | --- | --- |
+| `full` (default) | `commands-responses.jsonl` | Full diagnostic requests and responses including every selected view |
+| `actions` | `actions.jsonl` | Compact ordered step inputs, including attempts the worker rejected |
+| `none` | No step file | In-memory collection with a separate bounded rollout buffer |
+
+All modes retain launch metadata, the generated profile, content and runtime
+references, the pinned item catalog and diagnostic logs. The modes do not
+change simulation ticks. The actions file is buffered. Close gracefully to
+flush it. A hard interruption can lose the tail or leave an attempted step
+whose outcome is unknown. This file is a replay input, not a learning dataset.
+Never infer a reward, rejection or terminal result from an order alone.
+
+For a replay, use matching runtime hashes, roster, seed and episode limit from
+the saved episode. After reset, send each row's `actions` and `ticks` in order
+and inspect the actual response. Standalone `observe` calls are omitted. They
+do not change the world but can shift response sequence IDs. The full response
+digest comparison below covers a fixed request schedule.
+
+### Comparing two builds
+
+Keep the original runtime. Build the candidate in a fresh directory using
+the same Content and SDK. From the repository root, with the .NET SDK and
+PowerShell on PATH, run the following commands.
+
+```powershell
+./tools/Release/Build-TrainingRuntime.ps1 -OutputDirectory artifacts/training-runtime-fast
+python -m tools.TrainingEnvironment.benchmark --baseline artifacts/training-runtime --candidate artifacts/training-runtime-fast
+python -m tools.TrainingEnvironment.parallel_benchmark --runtime-dir artifacts/training-runtime-fast --workers 3
+```
+
+The paired benchmark runs three rosters with ten views, scripted decisions
+every four 50 ms ticks and fixed 160 s prefixes. It hashes reset and every
+step response, verifies the compact action log, and fails on unexpected
+stops or divergent responses. Set `--baseline-mode actions --candidate-mode
+actions` to isolate the runtime from logging. `stepSeconds` excludes the
+controller, hashing and startup. `lifecycleSeconds` includes those costs.
+The parallel test runs the same three matches in independent processes.
+It reports total simulated time divided by wall time including startup,
+hashing and cleanup. Select `--workers 1` for the sequential reference.
+Both benchmarks use temporary episode directories and print results to stdout.
+Neither benchmark performs inference or model training.
 
 Headless example (no GUI):
 

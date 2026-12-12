@@ -287,8 +287,17 @@ namespace LeagueSandbox.GameServer
             if (!(o is AttackableUnit) && !o.IsAffectedByFoW) return true;
             if ((team == TeamId.TEAM_BLUE || team == TeamId.TEAM_PURPLE) && o.Team == team) return true;
             if (!_visionProviders.TryGetValue(team, out var providers)) return false;
+            // Reject distant providers before type, stealth and terrain checks.
+            // Only ordinary unit targets follow this rule. Bound particles can
+            // inherit sight from another position and allies ignore distance.
+            bool unitTarget = o is AttackableUnit;
             foreach (var provider in providers)
+            {
+                if (unitTarget && provider.Team != o.Team &&
+                    Vector2.DistanceSquared(provider.Position, o.Position) > provider.VisionRadius * provider.VisionRadius)
+                    continue;
                 if (UnitHasVisionOn(provider, o)) return true;
+            }
             return false;
         }
 

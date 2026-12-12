@@ -65,7 +65,7 @@ namespace LeagueSandbox.GameServer.GameObjects.StatsNS
 
         protected void UpdateFloat(float value, int primary, int secondary)
         {
-            DoUpdate(BitConverter.ToUInt32(BitConverter.GetBytes(value), 0), primary, secondary, true);
+            DoUpdate(BitConverter.SingleToUInt32Bits(value), primary, secondary, true);
         }
 
         public void MarkAsUnchanged()

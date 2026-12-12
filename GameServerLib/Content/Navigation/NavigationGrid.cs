@@ -172,6 +172,37 @@ namespace LeagueSandbox.GameServer.Content.Navigation
             }
         }
 
+        // A cell enters the closed set exactly once, on discovery. Keep its
+        // parent instead of copying the entire route on every queue insertion.
+        // Scratch contains only integers and floats. No game objects survive a
+        // reset, and simultaneous queries on different threads never share it.
+        [ThreadStatic] private static PathScratch _scratch;
+
+        private sealed class PathScratch
+        {
+            public readonly PriorityQueue<(int Cell, float Cost), float> Queue = new(1024);
+            public readonly int[] Seen;
+            public readonly int[] Parent;
+            private int _stamp;
+
+            public PathScratch(int size)
+            {
+                Seen = new int[size];
+                Parent = new int[size];
+            }
+
+            public int Begin()
+            {
+                Queue.Clear();
+                if (_stamp == int.MaxValue)
+                {
+                    Array.Clear(Seen);
+                    _stamp = 0;
+                }
+                return ++_stamp;
+            }
+        }
+
         /// <summary>
         /// Finds a path of waypoints, which are aligned by the cells of the navgrid (A* method), that lead to a set destination.
         /// </summary>
@@ -202,98 +233,51 @@ namespace LeagueSandbox.GameServer.Content.Navigation
                 return new List<Vector2>(2){ from, to };
             }
 
-            // A size large enough not to relocate the array while playing Summoner's Rift
-            var priorityQueue = new PriorityQueue<(List<NavigationGridCell>, float), float>(1024);
-            
-            var start = new List<NavigationGridCell>(1);
-            start.Add(cellFrom);
-            priorityQueue.Enqueue((start, 0), Vector2.Distance(fromNav, toNav));
+            if (_scratch == null || _scratch.Seen.Length < Cells.Length)
+                _scratch = new PathScratch(Cells.Length);
+            var search = _scratch;
+            int stamp = search.Begin();
+            search.Seen[cellFrom.ID] = stamp;
+            search.Queue.Enqueue((cellFrom.ID, 0), Vector2.Distance(fromNav, toNav));
 
-            var closedList = new HashSet<int>();
-            closedList.Add(cellFrom.ID);
-
-            List<NavigationGridCell> path = null;
-
-            // while there are still paths to explore
             while (true)
             {
-                if (!priorityQueue.TryDequeue(out var element, out _))
-                {
-                    // no solution
+                if (!search.Queue.TryDequeue(out var current, out _))
                     return null;
-                }
-
-                float currentCost = element.Item2;
-                path = element.Item1;
-
-                NavigationGridCell cell = path[path.Count - 1];
-
-                // found the min solution and return it (path)
-                if (cell.ID == cellTo.ID)
-                {
+                if (current.Cell == cellTo.ID)
                     break;
-                }
 
-                foreach (NavigationGridCell neighborCell in GetCellNeighbors(cell))
+                var cell = Cells[current.Cell];
+                var origin = current.Cell == cellFrom.ID ? fromNav : cell.GetCenter();
+                // Preserve the original y-major visitation and priority tie order.
+                for (int dy = -1; dy <= 1; dy++)
+                for (int dx = -1; dx <= 1; dx++)
                 {
-                    // if the neighbor is in the closed list - skip
-                    if (closedList.Contains(neighborCell.ID))
-                    {
+                    var next = GetCell((short)(cell.Locator.X + dx), (short)(cell.Locator.Y + dy));
+                    if (next == null || search.Seen[next.ID] == stamp)
                         continue;
-                    }
 
-                    Vector2 neighborCellCoord = toNav;
-                    // The target point is always walkable,
-                    // we made sure of this at the beginning of the function
-                    if(neighborCell.ID != cellTo.ID)
+                    // The old algorithm also closes blocked neighbors immediately.
+                    search.Seen[next.ID] = stamp;
+                    var destination = toNav;
+                    if (next.ID != cellTo.ID)
                     {
-                        neighborCellCoord = neighborCell.GetCenter();
-                        
-                        Vector2 cellCoord = fromNav;
-                        if(cell.ID != cellFrom.ID)
-                        {
-                            cellCoord = cell.GetCenter();
-                        }
-
-                        // close cell if not walkable or circle LOS check fails (start cell skipped as it always fails)
-                        if
-                        (
-                            CastCircle(cellCoord, neighborCellCoord, distanceThreshold, false)
-                        )
-                        {
-                            closedList.Add(neighborCell.ID);
+                        destination = next.GetCenter();
+                        if (CastCircle(origin, destination, distanceThreshold, false))
                             continue;
-                        }
                     }
-
-                    // calculate the new path and cost +heuristic and add to the priority queue
-                    var npath = new List<NavigationGridCell>(path.Count + 1);
-                    foreach(var pathCell in path)
-                    {
-                        npath.Add(pathCell);
-                    }
-                    npath.Add(neighborCell);
-
-                    // add 1 for every cell used
-                    float cost = currentCost + 1
-                        + neighborCell.ArrivalCost
-                        + neighborCell.AdditionalCost;
-                    
-                    priorityQueue.Enqueue(
-                        (npath, cost), cost
-                        + neighborCell.Heuristic
-                        + Vector2.Distance(neighborCellCoord, toNav)
-                    );
-
-                    closedList.Add(neighborCell.ID);
+                    search.Parent[next.ID] = current.Cell;
+                    float cost = current.Cost + 1 + next.ArrivalCost + next.AdditionalCost;
+                    search.Queue.Enqueue((next.ID, cost),
+                        cost + next.Heuristic + Vector2.Distance(destination, toNav));
                 }
             }
 
-            // shouldn't happen usually
-            if (path == null)
-            {
-                return null;
-            }
+            var path = new List<NavigationGridCell>();
+            for (int id = cellTo.ID; id != cellFrom.ID; id = search.Parent[id])
+                path.Add(Cells[id]);
+            path.Add(cellFrom);
+            path.Reverse();
 
             SmoothPath(path, distanceThreshold);
 
@@ -400,30 +384,6 @@ namespace LeagueSandbox.GameServer.Content.Navigation
                 return null;
             }
             return Cells[index];
-        }
-
-        /// <summary>
-        /// Gets a list of all cells within 8 cardinal directions of the given cell.
-        /// </summary>
-        /// <param name="cell">Cell to start the check at.</param>
-        /// <returns>List of neighboring cells.</returns>
-        private List<NavigationGridCell> GetCellNeighbors(NavigationGridCell cell)
-        {
-            List<NavigationGridCell> neighbors = new List<NavigationGridCell>(9);
-            for (short dirY = -1; dirY <= 1; dirY++)
-            {
-                for (short dirX = -1; dirX <= 1; dirX++)
-                {
-                    short nx = (short)(cell.Locator.X + dirX);
-                    short ny = (short)(cell.Locator.Y + dirY);
-                    NavigationGridCell neighborCell = GetCell(nx, ny);
-                    if (neighborCell != null)
-                    {
-                        neighbors.Add(neighborCell);
-                    }
-                }
-            }
-            return neighbors;
         }
 
         /// <summary>
@@ -814,6 +774,28 @@ namespace LeagueSandbox.GameServer.Content.Navigation
             }
         }
 
+        private bool OpenSweepBounds(Vector2 a, Vector2 b, float radius, Vector2 offset)
+        {
+            float rx = Math.Max(radius, Math.Abs(offset.X));
+            float ry = Math.Max(radius, Math.Abs(offset.Y));
+            // The final exact-corner iteration of GetAllCellsInLine also
+            // visits the next two side cells, even past the ray endpoint.
+            float left = MathF.Floor(Math.Min(a.X, b.X) - rx) - 1;
+            float top = MathF.Floor(Math.Min(a.Y, b.Y) - ry) - 1;
+            float right = MathF.Floor(Math.Max(a.X, b.X) + rx) + 1;
+            float bottom = MathF.Floor(Math.Max(a.Y, b.Y) + ry) + 1;
+            if (!(left >= 0 && top >= 0 && right < CellCountX && bottom < CellCountY &&
+                  right < short.MaxValue && bottom < short.MaxValue))
+                return false;
+            for (int y = (int)top; y <= (int)bottom; y++)
+            {
+                int row = y * (int)CellCountX;
+                for (int x = (int)left; x <= (int)right; x++)
+                    if (!IsWalkable(Cells[row + x])) return false;
+            }
+            return true;
+        }
+
         public bool CastCircle(Vector2 orig, Vector2 dest, float radius, bool translate = true)
         {
             if(translate)
@@ -824,6 +806,14 @@ namespace LeagueSandbox.GameServer.Content.Navigation
             
             float tradius = radius / CellSize;
             Vector2 p = (dest - orig).Normalized().Perpendicular() * tradius;
+
+            // A short sweep over entirely open terrain cannot hit a wall.
+            // Test a conservative box against current flags, including both
+            // actual offset rays. Fall back at boundaries or near obstacles.
+            if (tradius >= 0 && tradius <= 2 && Math.Abs(dest.X - orig.X) <= 1 &&
+                Math.Abs(dest.Y - orig.Y) <= 1 &&
+                OpenSweepBounds(orig, dest, tradius, p))
+                return false;
 
             var cells = GetAllCellsInRange(orig, radius, false)
             .Concat(GetAllCellsInRange(dest, radius, false))

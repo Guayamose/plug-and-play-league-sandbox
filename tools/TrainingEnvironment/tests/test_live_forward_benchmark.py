@@ -45,7 +45,7 @@ class LiveForwardBenchmarkTests(unittest.TestCase):
         self.assertEqual(counts, [133] + [0] * 9)
         self.assertEqual([len(values) for values in rows], [134] + [1] * 9)
         self.assertEqual(rows[0][-1][0], 132 / 15000)
-        self.assertTrue(all(len(row) == 32 for actor in rows for row in actor))
+        self.assertTrue(all(len(row) == 16 for actor in rows for row in actor))
         self.assertTrue(all(len(actor) == 32 for actor in actors))
         self.assertEqual(observations, before)
         self.assertEqual(len(benchmark.ENTITY_FEATURES), 32)

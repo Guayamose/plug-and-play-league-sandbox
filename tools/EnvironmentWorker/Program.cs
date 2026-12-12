@@ -76,6 +76,10 @@ sealed class Worker
             Require(game.Map != null && game.ObjectManager != null && game.PlayerManager != null, "Engine initialization incomplete.");
             players = game.PlayerManager!.GetPlayers();
             Require(players.Count > 0, "Engine created no players.");
+            // ValidateRuntime has already verified the full Content fingerprint
+            // for revision 2. Unpinned and interactive runs keep live lookups.
+            if (itemCatalog is { Revision: >= 2 })
+                game.Config.ContentManager.CacheVerifiedSpellLookups();
             // These actors are actively controlled through JSONL. Leaving the
             // network constructor's disconnected default grants fountain AFK
             // defenses that persist after moving away. No network peer is faked.

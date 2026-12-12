@@ -152,6 +152,7 @@ class Policy:
         self.recalling = collections.defaultdict(float)
         self.last_cast = collections.defaultdict(lambda:-1e9)
         self.cost_cache = {}
+        self.recipes = {}
         self.cast_cursor = collections.defaultdict(int)
         self.camp_cursor = collections.defaultdict(int)
         self.last_order = {}
@@ -170,17 +171,28 @@ class Policy:
                 return dict(clientId=actor,type="noop")
         if result["type"]!="noop":self.last_order[actor]=result
         return result
+    def recipe(self, item):
+        # A diagnostic episode uses one pinned Content snapshot. Cache only
+        # static recipe data. Owned components must be consumed afresh on
+        # every request, including repeated ingredients in nested recipes.
+        if item not in self.recipes:
+            path = REPO / f"Content/LeagueSandbox-Default/Items/{item}/{item}.json"
+            data = json.loads(path.read_text(encoding="utf-8-sig"))["Values"]["Data"]
+            parts = (int(data.get(f"RecipeItem{i}", 0)) for i in range(1, 5))
+            self.recipes[item] = int(data.get("Price", 0)), tuple(part for part in parts if part > 0)
+        return self.recipes[item]
+
     def cost(self,item):
         if item not in self.cost_cache:
-            data=json.loads((REPO / f"Content/LeagueSandbox-Default/Items/{item}/{item}.json").read_text(encoding="utf-8-sig"))["Values"]["Data"]
-            self.cost_cache[item]=int(data.get("Price",0))+sum(self.cost(int(data.get(f"RecipeItem{i}",0))) for i in range(1,5) if int(data.get(f"RecipeItem{i}",0))>0)
+            price, components = self.recipe(item)
+            self.cost_cache[item] = price + sum(self.cost(part) for part in components)
         return self.cost_cache[item]
     def purchase_cost(self,item,inventory):
         available=collections.Counter({i["itemId"]:i.get("count",1) for i in inventory})
         def remaining(id,root=False):
             if not root and available[id]>0:available[id]-=1;return 0
-            data=json.loads((REPO/f"Content/LeagueSandbox-Default/Items/{id}/{id}.json").read_text(encoding="utf-8-sig"))["Values"]["Data"]
-            return int(data.get("Price",0))+sum(remaining(int(data.get(f"RecipeItem{i}",0))) for i in range(1,5) if int(data.get(f"RecipeItem{i}",0))>0)
+            price, components = self.recipe(id)
+            return price + sum(remaining(part) for part in components)
         return remaining(item,True)
     def action(self,obs):
         actor=obs["clientId"]; me=obs["self"]; t=obs["gameTimeMs"]; p=self.roster[actor]; champ=p["champion"]; team=p["team"]

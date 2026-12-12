@@ -62,14 +62,12 @@ def parse_args(argv=None):
 
 def common_features(unit):
     """Only fields public on visible units; deliberately ignore other state."""
-    values = [unit["position"]["x"] / 15000, unit["position"]["y"] / 15000,
-              unit["direction"]["x"], unit["direction"]["y"], unit["direction"]["z"],
-              unit["health"] / 10000, unit["maxHealth"] / 10000,
-              unit["mana"] / 10000, unit["maxMana"] / 10000,
-              unit["level"] / 18, float(unit["dead"])]
-    if not all(math.isfinite(value) for value in values):
-        raise ValueError("Public feature fields must be finite")
-    return values
+    position, direction = unit["position"], unit["direction"]
+    return [position["x"] / 15000, position["y"] / 15000,
+            direction["x"], direction["y"], direction["z"],
+            unit["health"] / 10000, unit["maxHealth"] / 10000,
+            unit["mana"] / 10000, unit["maxMana"] / 10000,
+            unit["level"] / 18, float(unit["dead"])]
 
 
 def feature_rows(observations):
@@ -85,16 +83,16 @@ def feature_rows(observations):
     for view in observations:
         own = common_features(view["self"])
         actors.append(own + [view["gameTimeMs"] / 600000, view["clientId"] / 9] + [0.0] * 19)
-        rows = [own + [0.0] * 21]
+        # Materialize only the 16 populated channels. The output tensor is
+        # already zero-initialized, including all unused channels and padding.
+        rows = [own + [0.0] * 5]
         counts.append(len(view["visibleUnits"]))
         for unit in view["visibleUnits"]:
             shields = unit["shields"]
             extra = [unit["team"] / 200, float(unit["targetableToObserver"]),
                      shields["universal"] / 10000, shields["physical"] / 10000,
                      shields["magical"] / 10000]
-            if not all(math.isfinite(value) for value in extra):
-                raise ValueError("Public entity feature fields must be finite")
-            rows.append(common_features(unit) + extra + [0.0] * 16)
+            rows.append(common_features(unit) + extra)
         entities.append(rows)
     return entities, actors, counts
 
@@ -105,9 +103,11 @@ def featurize(np, observations):
     entities = np.zeros((BATCH_SIZE, slots, 32), dtype=np.float32)
     visible = np.zeros((BATCH_SIZE, slots), dtype=np.bool_)
     for actor, values in enumerate(rows):
-        entities[actor, :len(values), :] = values
+        entities[actor, :len(values), :16] = values
         visible[actor, :len(values)] = True
     actors = np.asarray(actor_values, dtype=np.float32)
+    if not np.isfinite(entities).all() or not np.isfinite(actors).all():
+        raise ValueError("Public feature fields must be finite after float32 conversion")
     return entities, visible, actors, counts
 
 

@@ -18,6 +18,18 @@ namespace LeagueSandbox.GameServer.Content
         private readonly List<Package> _loadedPackages;
         private readonly List<string> _dataPackageNames;
 
+        // Opt in only for a worker with verified, fixed Content. A successful
+        // lookup can otherwise probe missing files in higher priority packages
+        // on every spell creation, even though its actual data is cached.
+        private Dictionary<string, SpellData> _resolvedSpells;
+        private Package[] _resolutionOrder;
+
+        public void CacheVerifiedSpellLookups()
+        {
+            _resolvedSpells = new Dictionary<string, SpellData>();
+            _resolutionOrder = _loadedPackages.ToArray();
+        }
+
         public string ContentPath { get; }
         public string PackageName { get; }
         public string PackagePath { get; }
@@ -115,6 +127,7 @@ namespace LeagueSandbox.GameServer.Content
 
         public bool LoadScripts()
         {
+            _resolvedSpells?.Clear();
             return _game.ScriptEngine.ExecuteRegistryTransaction(() =>
             {
                 bool packageLoadingResults = true;
@@ -178,12 +191,19 @@ namespace LeagueSandbox.GameServer.Content
 
         public SpellData GetSpellData(string spellName)
         {
+            if (_resolvedSpells != null)
+            {
+                if (!_loadedPackages.SequenceEqual(_resolutionOrder))
+                    CacheVerifiedSpellLookups();
+                if (_resolvedSpells.TryGetValue(spellName, out var cached)) return cached;
+            }
             foreach (var dataPackage in _loadedPackages)
             {
                 SpellData toReturnSpellData = dataPackage.GetSpellData(spellName);
 
                 if (toReturnSpellData != null)
                 {
+                    if (_resolvedSpells != null) _resolvedSpells[spellName] = toReturnSpellData;
                     return toReturnSpellData;
                 }
             }

@@ -375,6 +375,9 @@ namespace LeagueSandbox.GameServer.Content.Navigation
             var search = _scratch;
             int stamp = search.Begin();
             var edges = EdgesFor(distanceThreshold);
+            int width = (int)CellCountX;
+            int height = (int)CellCountY;
+            bool dense = width > 0 && height > 0 && (long)width * height == Cells.Length;
             search.Seen[cellFrom.ID] = stamp;
             search.Queue.Enqueue((cellFrom.ID, 0), Vector2.Distance(fromNav, toNav));
 
@@ -387,11 +390,18 @@ namespace LeagueSandbox.GameServer.Content.Navigation
 
                 var cell = Cells[current.Cell];
                 var origin = current.Cell == cellFrom.ID ? fromNav : cell.GetCenter();
+                int x = cell.Locator.X, y = cell.Locator.Y;
+                // Use the locator, not the cell ID, to match GetCell even on
+                // grids whose serialized locators differ from their indexes.
+                bool interior = dense && x > 0 && y > 0 && x < short.MaxValue && y < short.MaxValue
+                    && x + 1 < width && y + 1 < height;
+                int center = y * width + x;
                 // Preserve the original y-major visitation and priority tie order.
                 for (int dy = -1; dy <= 1; dy++)
                 for (int dx = -1; dx <= 1; dx++)
                 {
-                    var next = GetCell((short)(cell.Locator.X + dx), (short)(cell.Locator.Y + dy));
+                    var next = interior ? Cells[center + dy * width + dx]
+                                        : GetCell((short)(x + dx), (short)(y + dy));
                     if (next == null || search.Seen[next.ID] == stamp)
                         continue;
 
@@ -978,47 +988,52 @@ namespace LeagueSandbox.GameServer.Content.Navigation
                 OpenSweepBounds(orig, dest, tradius, p))
                 return false;
 
-            var cells = GetAllCellsInRange(orig, radius, false)
-            .Concat(GetAllCellsInRange(dest, radius, false))
-            .Concat(GetAllCellsInLine(orig + p, dest + p))
-            .Concat(GetAllCellsInLine(orig - p, dest - p));
-
             int minY = (int)(Math.Min(orig.Y, dest.Y) - tradius) - 1;
             int maxY = (int)(Math.Max(orig.Y, dest.Y) + tradius) + 1;
 
             int countY = maxY - minY + 1;
-            var xRanges = new short[countY, 3];
-            foreach(var cell in cells)
+            // Preserve the exact traversal and early exits. Most sweeps span a
+            // handful of rows. Cap stack use for arbitrary endpoints and radii.
+            Span<SweepRow> rows = (uint)countY <= 128 ? stackalloc SweepRow[countY] : new SweepRow[countY];
+            rows.Clear();
+            if (CollectSweep(GetAllCellsInRange(orig, radius, false), minY, rows) ||
+                CollectSweep(GetAllCellsInRange(dest, radius, false), minY, rows) ||
+                CollectSweep(GetAllCellsInLine(orig + p, dest + p), minY, rows) ||
+                CollectSweep(GetAllCellsInLine(orig - p, dest - p), minY, rows))
+                return true;
+
+            for (int y = 0; y < rows.Length; y++)
             {
-                if(!IsWalkable(cell))
+                for (int x = rows[y].Min + 1; x < rows[y].Max; x++)
+                    if (!IsWalkable(GetCell((short)x, (short)(minY + y)))) return true;
+            }
+            return false;
+        }
+
+        private struct SweepRow
+        {
+            public short Min, Max;
+            public bool Seen;
+        }
+
+        private bool CollectSweep(IEnumerable<NavigationGridCell> cells, int minY, Span<SweepRow> rows)
+        {
+            foreach (var cell in cells)
+            {
+                if (!IsWalkable(cell)) return true;
+                ref var row = ref rows[cell.Locator.Y - minY];
+                short x = cell.Locator.X;
+                if (!row.Seen)
                 {
-                    return true;
-                }
-                int y = cell.Locator.Y - minY;
-                if(xRanges[y, 2] == 0)
-                {
-                    xRanges[y, 0] = cell.Locator.X;
-                    xRanges[y, 1] = cell.Locator.X;
-                    xRanges[y, 2] = 1;
+                    row.Min = row.Max = x;
+                    row.Seen = true;
                 }
                 else
                 {
-                    xRanges[y, 0] = Math.Min(xRanges[y, 0], cell.Locator.X);
-                    xRanges[y, 1] = Math.Max(xRanges[y, 1], cell.Locator.X);
+                    row.Min = Math.Min(row.Min, x);
+                    row.Max = Math.Max(row.Max, x);
                 }
             }
-
-            for(int y = 0; y < countY; y++)
-            {
-                for(int x = xRanges[y, 0] + 1; x < xRanges[y, 1]; x++)
-                {
-                    if(!IsWalkable(GetCell((short)x, (short)(minY + y))))
-                    {
-                        return true;
-                    }
-                }
-            }
-            
             return false;
         }
 

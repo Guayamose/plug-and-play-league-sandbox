@@ -1,6 +1,7 @@
 using System;
 using System.IO;
 using System.Numerics;
+using System.Security.Cryptography;
 using System.Threading.Tasks;
 using GameServerCore.Enums;
 using LeagueSandbox.GameServer.Content.Navigation;
@@ -19,6 +20,49 @@ namespace LeagueSandbox.GameServerTests.Tests
                 if (File.Exists(file)) return new NavigationGrid(file);
             }
             throw new FileNotFoundException("Map 11 navigation fixture not found.");
+        }
+
+        [TestMethod]
+        public void Map11SweepsAndWaypointsMatchReferenceBits()
+        {
+            // Recorded against the pre-optimization 85f19f9c build on .NET 6.
+            // Hash collision decisions, null paths, lengths and both floats of
+            // every waypoint. This also pins the original priority tie order.
+            var grid = LoadMap();
+            int width = (int)grid.CellCountX, height = (int)grid.CellCountY;
+            var random = new Random(420);
+            float[] radii = { 0, 0.1f, 20, 25, 30, 35, 40, 45, 50, 65, 80, 100, 110 };
+            using var buffer = new MemoryStream();
+            using var writer = new BinaryWriter(buffer);
+            for (int i = 0; i < 100000; i++)
+            {
+                var a = new Vector2(random.Next(1, width - 1) + 0.5f, random.Next(1, height - 1) + 0.5f);
+                var b = a + new Vector2(random.Next(-1, 2), random.Next(-1, 2));
+                if (i % 2 == 0) b = a + Vector2.One;
+                if (i % 3 == 0)
+                    a += new Vector2((float)random.NextDouble() - 0.5f, (float)random.NextDouble() - 0.5f);
+                if (a == b) b.X += 1;
+                float radius = i % 4 == 0 ? 0 : radii[random.Next(radii.Length)];
+                writer.Write(grid.CastCircle(a, b, radius, false));
+            }
+            for (int i = 0; i < 500; i++)
+            {
+                var a = new Vector2(random.Next(600, 14000), random.Next(600, 14000));
+                var b = a + new Vector2(random.Next(-450, 451), random.Next(-450, 451));
+                if (i % 50 == 0) b = new Vector2(random.Next(600, 14000), random.Next(600, 14000));
+                if (i % 99 == 0) b = a;
+                var path = grid.GetPath(a, b, radii[random.Next(10)]);
+                writer.Write(path?.Count ?? -1);
+                if (path == null) continue;
+                foreach (var point in path)
+                {
+                    writer.Write(point.X);
+                    writer.Write(point.Y);
+                }
+            }
+            writer.Flush();
+            Assert.AreEqual("EF9EA864A5DAA9BB5BF3E3812E389144400E9648804F703ED0F8DAA65587ADA7",
+                Convert.ToHexString(SHA256.HashData(buffer.ToArray())));
         }
 
         [TestMethod]

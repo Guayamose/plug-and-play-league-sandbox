@@ -48,6 +48,23 @@ Before `ready`, the worker requires `Game.IsInitialized`. An initialization fail
 
 The singular response field remains `observation`; selecting a batch uses `observations` instead. Successful steps include `stepSequence` and `ticksAdvanced`. Omitted actors receive no new order.
 
+### Optional indexed transport for batches
+
+A worker advertising `capabilities.indexedUnitsV1` accepts
+`"unitEncoding":"index-v1"` alongside `clientIds`. For that response only, each
+view's `visibleUnits` is an ordered list of zero-based indices into the sibling
+top-level `unitTableV1`. No table persists across steps. A unit occupies
+multiple rows if observer team, targetability or redacted cast differs.
+The worker checks visibility for each player before assigning indices.
+Projectiles, particles and self state remain per-observer projections.
+
+The Python wrapper negotiates this only for multiple observers with compact
+or disabled traces. It expands the table before returning and copies nested
+mutable fields. The public Python dictionary layout stays unchanged. Never
+pass the raw batch or table to a single player. Future observer-dependent
+unit fields must join the row key and nested fields need independent copies.
+The original transport remains available by omitting `unitEncoding`.
+
 Invalid requests return `type="error", code="invalid_request"`; the episode and simulated time remain unchanged, and valid requests can continue. Engine exceptions return `engine_exception` and invalidate the episode; only observe/close should follow. Unknown operations (including `reset`), invalid clients, duplicate actor actions, nonfinite/out-of-range coordinates, slots and item IDs are rejected before dispatch.
 
 ## Actions

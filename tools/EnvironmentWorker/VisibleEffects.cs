@@ -8,8 +8,8 @@ using LeagueSandbox.GameServer.GameObjects.SpellNS.Missile;
 // cast internals, or the position/state of an unseen caster or target.
 internal static class VisibleEffects
 {
-    public static VisibleProjectile[] Snapshot(Game game, Champion observer) =>
-        game.ObjectManager.GetObjects().Values.OfType<SpellMissile>()
+    public static VisibleProjectile[] Snapshot(Game game, Champion observer, IEnumerable<SpellMissile>? snapshot = null) =>
+        (snapshot ?? game.ObjectManager.GetObjects().Values.OfType<SpellMissile>())
             // The engine also sets IsServerOnly when MissileEffect names a
             // client visual. Project that explicit visual, but never a pure
             // server-only hitbox. Per-observer vision remains mandatory.
@@ -36,8 +36,8 @@ internal static class VisibleEffects
 
     // Particles already have a public, per-player visibility contract. Sectors
     // are server hitboxes and deliberately have no observation projection.
-    public static VisibleParticle[] ParticleSnapshot(Game game, Champion observer) =>
-        game.ObjectManager.GetObjects().Values.OfType<Particle>()
+    public static VisibleParticle[] ParticleSnapshot(Game game, Champion observer, IEnumerable<Particle>? snapshot = null) =>
+        (snapshot ?? game.ObjectManager.GetObjects().Values.OfType<Particle>())
             .Where(p => !p.IsToRemove() && game.ObjectManager.PlayerHasVisionOn(observer, p))
             .OrderBy(p => p.NetId)
             .Select(p =>

@@ -8,6 +8,8 @@ using LeagueSandbox.GameServer;
 using LeagueSandbox.GameServer.GameObjects.AttackableUnits;
 using LeagueSandbox.GameServer.GameObjects.AttackableUnits.AI;
 using LeagueSandbox.GameServer.Logging;
+using LeagueSandbox.GameServer.GameObjects;
+using LeagueSandbox.GameServer.GameObjects.SpellNS.Missile;
 using log4net;
 using log4net.Appender;
 using log4net.Core;
@@ -95,7 +97,7 @@ sealed class Worker
             Telemetry(new { kind = "metadata", privileged = true, schema = 1, mode = "diagnostic", contentValidated = false, seed, fixedStepMs = fixedStep, episodeMaxMs = episodeMax, itemCatalog = itemCatalog?.Metadata });
             RecordWorld("initialized");
             Emit(new { type = "ready", protocol = 1, mode = "diagnostic", contentValidated = false, seed, fixedStepMs = fixedStep,
-                episodeMaxMs = episodeMax, itemCatalog = itemCatalog?.Metadata, capabilities = new { batchObservations = true, visibleProjectiles = true,
+                episodeMaxMs = episodeMax, itemCatalog = itemCatalog?.Metadata, capabilities = new { batchObservations = true, indexedUnitsV1 = true, visibleProjectiles = true,
                     visibleParticles = true, visibleUnitState = true, combatCues = true, publicBuffs = true,
                     rawTelemetryFileEnabled = telemetry != null }, roster = Roster(), status = Status() });
             while (true)
@@ -209,9 +211,13 @@ sealed class Worker
     object Status() => new { isInitialized = game?.IsInitialized ?? false, started, terminated, truncated, invalid, invalidReason, winner = game?.WinningTeam.HasValue == true ? (int?)game.WinningTeam.Value : null, gameTimeMs = game?.GameTime ?? 0,
         errorStats = new { errors = errors.Errors, warnings = errors.Warnings, exceptions, diagnosticLines = errors.Lines, suppressedLines = errors.Suppressed } };
     object[] Roster() => players.Select(p => (object)new { clientId = p.ClientId, playerId = p.PlayerId, team = (int)p.Team, champion = p.Champion.Model, netId = p.Champion.NetId }).ToArray();
-    (bool Batch, List<ClientInfo> Players) Observers(JsonElement request)
+    (bool Batch, List<ClientInfo> Players, bool Indexed) Observers(JsonElement request)
     {
-        if (!request.TryGetProperty("clientIds", out var ids)) return (false, new() { Client(request) });
+        bool indexed = request.TryGetProperty("unitEncoding", out var encoding);
+        if (indexed)
+            Require(encoding.ValueKind == JsonValueKind.String && encoding.GetString() == "index-v1" &&
+                request.TryGetProperty("clientIds", out _), "unitEncoding requires index-v1 with clientIds.");
+        if (!request.TryGetProperty("clientIds", out var ids)) return (false, new() { Client(request) }, false);
         Require(!request.TryGetProperty("clientId", out _), "Use clientId or clientIds, not both.");
         Require(ids.ValueKind == JsonValueKind.Array && ids.GetArrayLength() >= 1 && ids.GetArrayLength() <= players.Count, "clientIds must contain 1..playerCount IDs.");
         var selected = new List<ClientInfo>(); var seen = new HashSet<int>();
@@ -220,13 +226,18 @@ sealed class Worker
             var actor = Int(id); Require(actor >= 0 && actor < players.Count && seen.Add(actor), "Invalid or duplicate observer clientId.");
             selected.Add(players[actor]);
         }
-        return (true, selected);
+        return (true, selected, indexed);
     }
-    void EmitObservation(object? id, string type, (bool Batch, List<ClientInfo> Players) observers, Dictionary<string, object?>? extra = null)
+    void EmitObservation(object? id, string type, (bool Batch, List<ClientInfo> Players, bool Indexed) observers, Dictionary<string, object?>? extra = null)
     {
         var response = extra ?? new Dictionary<string, object?>();
         response["id"] = id; response["type"] = type; response["status"] = Status();
-        if (observers.Batch) response["observations"] = observers.Players.Select(Observe).ToArray();
+        if (observers.Batch)
+        {
+            var frame = new ObservationFrame(game, Roster(), observers.Indexed);
+            response["observations"] = observers.Players.Select(p => ProjectView(p, frame)).ToArray();
+            if (observers.Indexed) response["unitTableV1"] = frame.Table;
+        }
         else response["observation"] = Observe(observers.Players[0]);
         Emit(response);
     }
@@ -246,18 +257,60 @@ sealed class Worker
                     .Select(s => new { slot = s.Key, name = s.Value.SpellName, rank = s.Value.CastInfo.SpellLevel, cooldownSeconds = s.Value.CurrentCooldown, state = s.Value.State.ToString() }).ToArray()
             }).ToArray() });
     }
-    object Observe(ClientInfo p)
+    // One read-only snapshot per response. No ordering, visibility or cast
+    // target decisions survive the current call or cross an observer boundary.
+    sealed class ObservationFrame
+    {
+        public readonly AttackableUnit[] Units;
+        public readonly SpellMissile[] Missiles;
+        public readonly Particle[] Particles;
+        public readonly object[] Roster;
+        public readonly List<object>? Table;
+        readonly Dictionary<(uint, TeamId, bool, PublicCastCue?), int>? indexes;
+
+        public ObservationFrame(Game game, object[] roster, bool indexed)
+        {
+            var objects = game.ObjectManager.GetObjects().Values;
+            Units = objects.OfType<AttackableUnit>().OrderBy(u => u.NetId).ToArray();
+            Missiles = objects.OfType<SpellMissile>().ToArray();
+            Particles = objects.OfType<Particle>().ToArray();
+            Roster = roster;
+            if (indexed)
+            {
+                Table = new(Units.Length);
+                indexes = new(Units.Length);
+            }
+        }
+
+        public object Unit(Game game, ClientInfo p, AttackableUnit u)
+        {
+            // Callers filter visibility first. Of the fields below, only the
+            // targetability flag and redacted cast depend on the observer.
+            bool targetable = u.Status.HasFlag(StatusFlags.Targetable) && u.GetIsTargetableToTeam(p.Team);
+            var cast = CombatObservation.VisibleCast(game, p.Champion, u);
+            var key = (u.NetId, p.Team, targetable, cast);
+            if (indexes != null && indexes.TryGetValue(key, out int known)) return known;
+            var row = new { netId = u.NetId, team = (int)u.Team, model = u.Model, kind = u.GetType().Name, position = XY(u.Position),
+                direction = new { x = u.Direction.X, y = u.Direction.Y, z = u.Direction.Z }, status = u.Status.ToString(),
+                targetableToObserver = targetable, buffs = CombatObservation.Buffs(u), cast,
+                shields = new { universal = u.GetShieldAmount(ShieldType.Universal), physical = u.GetShieldAmount(ShieldType.Physical), magical = u.GetShieldAmount(ShieldType.Magical) }, health = u.Stats.CurrentHealth,
+                maxHealth = u.Stats.HealthPoints.Total, mana = u.Stats.CurrentMana, maxMana = u.Stats.ManaPoints.Total, level = u.Stats.Level, dead = u.IsDead };
+            if (Table == null) return row;
+            int index = Table.Count;
+            Table.Add(row);
+            indexes!.Add(key, index);
+            return index;
+        }
+    }
+
+    object Observe(ClientInfo p) => ProjectView(p, new ObservationFrame(game, Roster(), false));
+
+    object ProjectView(ClientInfo p, ObservationFrame frame)
     {
         var c = p.Champion;
-        var visible = game.ObjectManager.GetObjects().Values.OfType<AttackableUnit>()
-            .Where(u => game.ObjectManager.PlayerHasVisionOn(p.Champion, u)).OrderBy(u => u.NetId)
-            .Select(u => new { netId = u.NetId, team = (int)u.Team, model = u.Model, kind = u.GetType().Name, position = XY(u.Position),
-                direction = new { x = u.Direction.X, y = u.Direction.Y, z = u.Direction.Z }, status = u.Status.ToString(),
-                targetableToObserver = u.Status.HasFlag(StatusFlags.Targetable) && u.GetIsTargetableToTeam(p.Team),
-                buffs = CombatObservation.Buffs(u), cast = CombatObservation.VisibleCast(game, p.Champion, u),
-                shields = new { universal = u.GetShieldAmount(ShieldType.Universal), physical = u.GetShieldAmount(ShieldType.Physical), magical = u.GetShieldAmount(ShieldType.Magical) }, health = u.Stats.CurrentHealth,
-                maxHealth = u.Stats.HealthPoints.Total, mana = u.Stats.CurrentMana, maxMana = u.Stats.ManaPoints.Total, level = u.Stats.Level, dead = u.IsDead }).ToArray();
-        return new { clientId = p.ClientId, gameTimeMs = game.GameTime, roster = Roster(),
+        var visible = frame.Units.Where(u => game.ObjectManager.PlayerHasVisionOn(c, u))
+            .Select(u => frame.Unit(game, p, u)).ToArray();
+        return new { clientId = p.ClientId, gameTimeMs = game.GameTime, roster = frame.Roster,
             self = new { netId = c.NetId, position = XY(c.Position), direction = new { x = c.Direction.X, y = c.Direction.Y, z = c.Direction.Z }, health = c.Stats.CurrentHealth, maxHealth = c.Stats.HealthPoints.Total,
                 mana = c.Stats.CurrentMana, maxMana = c.Stats.ManaPoints.Total, gold = c.Stats.Gold, experience = c.Stats.Experience, level = c.Stats.Level, skillPoints = c.SkillPoints, dead = c.IsDead,
                 counters = Counters(c), status = c.Status.ToString(), moveOrder = c.MoveOrder.ToString(),
@@ -271,7 +324,7 @@ sealed class Worker
                 spells = c.Spells.Where(s => s.Key >= 0 && s.Key <= 13 && s.Value != null).OrderBy(s => s.Key).Select(s => new { slot = s.Key, name = s.Value.SpellName,
                     level = s.Value.CastInfo.SpellLevel, cooldownSeconds = s.Value.CurrentCooldown, state = s.Value.State.ToString(), toggle = s.Value.Toggle,
                     ammo = s.Value.CurrentAmmo, ammoCooldownSeconds = s.Value.CurrentAmmoCooldown }).ToArray() }, visibleUnits = visible,
-            visibleProjectiles = VisibleEffects.Snapshot(game, p.Champion), visibleParticles = VisibleEffects.ParticleSnapshot(game, p.Champion) };
+            visibleProjectiles = VisibleEffects.Snapshot(game, p.Champion, frame.Missiles), visibleParticles = VisibleEffects.ParticleSnapshot(game, p.Champion, frame.Particles) };
     }
 
     static object Counters(Champion c) => new { kills = c.ChampStats.Kills, deaths = c.ChampStats.Deaths, assists = c.ChampStats.Assists,

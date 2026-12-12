@@ -67,6 +67,30 @@ def _content_identity(value):
     return {key: value[key] for key in ("kind", "fingerprintSha256", "fileCount")}
 
 
+def _expand_units(response):
+    """Rebuild independent mutable actor views from a response-local unit table."""
+    table = response.pop("unitTableV1", None)
+    if not isinstance(table, list):
+        raise RuntimeError("Missing indexed unit table")
+    for view in response["observations"]:
+        rows = []
+        for index in view["visibleUnits"]:
+            if type(index) is not int or not 0 <= index < len(table):
+                raise RuntimeError("Invalid visible unit index")
+            # The worker has already applied each player's sight and cast
+            # redaction. Avoid passing table indices or shared mutable state to
+            # a controller. These are all nested fields in unit schema v1.
+            row = table[index].copy()
+            row["position"] = row["position"].copy()
+            row["direction"] = row["direction"].copy()
+            row["shields"] = row["shields"].copy()
+            row["buffs"] = [buff.copy() for buff in row["buffs"]]
+            if row["cast"] is not None:
+                row["cast"] = row["cast"].copy()
+            rows.append(row)
+        view["visibleUnits"] = rows
+
+
 class LocalEnvironment:
     """Selected independent actor views, native actions and separate terminal flags.
 
@@ -310,7 +334,15 @@ class LocalEnvironment:
                 self._action_trace.write(json.dumps(
                     dict(op=operation, actions=fields["actions"], ticks=fields["ticks"]),
                     allow_nan=False, separators=(",", ":")) + "\n")
+            # Retain the original diagnostic wire format for full traces, old
+            # workers and single observers. No cross-frame state is required.
+            indexed = (self.trace_mode != "full" and len(self.observer_ids) > 1
+                       and self.ready.get("capabilities", {}).get("indexedUnitsV1") is True)
+            if indexed:
+                fields["unitEncoding"] = "index-v1"
             response = self._worker.request(operation, clientIds=self.observer_ids, **fields)
+            if indexed and "observations" in response:
+                _expand_units(response)
             status = response["status"]
             for flag in ("terminated", "truncated", "invalid"):
                 if type(status.get(flag)) is not bool:

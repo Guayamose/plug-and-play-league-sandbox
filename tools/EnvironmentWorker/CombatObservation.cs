@@ -22,10 +22,10 @@ internal static class CombatObservation
     // expose its currently active animation phase, never the full spell book.
     public static PublicCastCue? VisibleCast(Game game, Champion observer, AttackableUnit unit)
     {
-        if (unit is not ObjAIBase ai || !game.ObjectManager.PlayerHasVisionOn(observer, unit)) return null;
+        if (unit is not ObjAIBase ai) return null;
         var spell = ai.GetCastSpell();
         if (!Active(spell)) spell = Active(ai.AutoAttackSpell) ? ai.AutoAttackSpell : ai.ChannelSpell;
-        if (!Active(spell)) return null;
+        if (!Active(spell) || !game.ObjectManager.PlayerHasVisionOn(observer, unit)) return null;
         return new PublicCastCue(spell!.SpellName, spell.CastInfo.IsAutoAttack, spell.State.ToString(),
             WindupRemaining(spell), spell.State == SpellState.STATE_CHANNELING ? Math.Max(0, spell.CurrentChannelDuration) : 0,
             KnownTarget(game, observer, spell.CastInfo.Targets?.FirstOrDefault()?.Unit));

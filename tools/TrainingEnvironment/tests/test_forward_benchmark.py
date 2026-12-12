@@ -11,7 +11,14 @@ class ForwardBenchmarkTests(unittest.TestCase):
     def test_reference_defaults_and_invalid_arguments(self):
         args = benchmark.parse_args([])
         self.assertEqual((args.entities, args.seed, args.blas_threads), (96, 420, 1))
-        for extra in [("--entities", "63"), ("--entities", "129"),
+        self.assertEqual(args.width, 64)
+        for width in (64, 128, 256):
+            shapes = benchmark.shape_report(96, width)
+            self.assertEqual(shapes["entityEmbedding"], [10, 96, width])
+            self.assertEqual(shapes["recurrentInput"], [10, 32 + width])
+            self.assertEqual(shapes["nextMemory"], [10, width])
+            self.assertEqual(shapes["logits"], [10, 24])
+        for extra in [("--width", "65"), ("--entities", "63"), ("--entities", "129"),
                       ("--warmup", "-1"), ("--repetitions", "0"),
                       ("--seed", "-1"), ("--blas-threads", "0")]:
             with self.subTest(extra=extra), contextlib.redirect_stderr(io.StringIO()):

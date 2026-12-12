@@ -27,7 +27,8 @@ class LiveForwardBenchmarkTests(unittest.TestCase):
         self.assertEqual(benchmark.parse_args(["--runtime-dir", "unused",
                          "--expect-response-sha256", expected]).expect_response_sha256,
                          expected.lower())
-        for extra in [("--seconds", "0"), ("--warmup", "-1"),
+        self.assertEqual(args.width, 64)
+        for extra in [("--width", "32"), ("--seconds", "0"), ("--warmup", "-1"),
                       ("--blas-threads", "0"), ("--expect-response-sha256", "bad")]:
             with self.subTest(extra=extra), contextlib.redirect_stderr(io.StringIO()):
                 with self.assertRaises(SystemExit):

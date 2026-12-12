@@ -24,8 +24,7 @@ import time
 BATCH_SIZE = 10
 ENTITY_FEATURES = 32
 ACTOR_FEATURES = 32
-EMBEDDING = 64
-MEMORY = 64
+DEFAULT_WIDTH = 64
 ACTION_LOGITS = 24
 BUDGET_MS = 5.0
 THREAD_VARIABLES = ("OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS", "OMP_NUM_THREADS",
@@ -36,6 +35,8 @@ THREAD_VARIABLES = ("OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS", "OMP_NUM_THREADS"
 def parse_args(argv=None):
     parser = argparse.ArgumentParser(description=__doc__,
                                      formatter_class=argparse.RawDescriptionHelpFormatter)
+    parser.add_argument("--width", type=int, choices=[64, 128, 256], default=64,
+                        help="Shared embedding and recurrent state width (default: 64)")
     parser.add_argument("--entities", type=int, default=96,
                         help="Synthetic entity slots per actor, from 64 to 128 (default: 96)")
     parser.add_argument("--warmup", type=int, default=100,
@@ -83,16 +84,16 @@ def summarize_latency(samples_ms):
                 p99BelowBudget=p99 < BUDGET_MS)
 
 
-def shape_report(entities):
+def shape_report(entities, width=DEFAULT_WIDTH):
     return dict(entityFeatures=[BATCH_SIZE, entities, ENTITY_FEATURES],
                 visibleEntityMask=[BATCH_SIZE, entities],
                 actorFeatures=[BATCH_SIZE, ACTOR_FEATURES],
-                entityEmbedding=[BATCH_SIZE, entities, EMBEDDING],
+                entityEmbedding=[BATCH_SIZE, entities, width],
                 attentionWeights=[BATCH_SIZE, entities],
-                pooledEntities=[BATCH_SIZE, EMBEDDING],
-                recurrentInput=[BATCH_SIZE, ACTOR_FEATURES + EMBEDDING],
-                previousMemory=[BATCH_SIZE, MEMORY],
-                nextMemory=[BATCH_SIZE, MEMORY], logits=[BATCH_SIZE, ACTION_LOGITS])
+                pooledEntities=[BATCH_SIZE, width],
+                recurrentInput=[BATCH_SIZE, ACTOR_FEATURES + width],
+                previousMemory=[BATCH_SIZE, width],
+                nextMemory=[BATCH_SIZE, width], logits=[BATCH_SIZE, ACTION_LOGITS])
 
 
 class ReferencePolicy:
@@ -103,7 +104,8 @@ class ReferencePolicy:
     The GRU uses n=tanh(xWn + (r*h)Un), h'=(1-z)*n+z*h.
     """
 
-    def __init__(self, np, rng):
+    def __init__(self, np, rng, width=DEFAULT_WIDTH):
+        self.width = width
         self.np = np
 
         def weight(inputs, outputs):
@@ -111,36 +113,37 @@ class ReferencePolicy:
                     * np.float32(1 / math.sqrt(inputs)))
 
         self.weights = dict(
-            entity1=weight(ENTITY_FEATURES, EMBEDDING),
-            entity2=weight(EMBEDDING, EMBEDDING),
-            queryActor=weight(ACTOR_FEATURES, EMBEDDING),
-            queryMemory=weight(MEMORY, EMBEDDING),
-            gruInput=weight(ACTOR_FEATURES + EMBEDDING, 3 * MEMORY),
-            gruGatesMemory=weight(MEMORY, 2 * MEMORY),
-            gruCandidateMemory=weight(MEMORY, MEMORY),
-            head=weight(MEMORY, ACTION_LOGITS))
-        self.biases = dict(entity1=np.zeros(EMBEDDING, dtype=np.float32),
-                           entity2=np.zeros(EMBEDDING, dtype=np.float32),
-                           gru=np.zeros(3 * MEMORY, dtype=np.float32),
+            entity1=weight(ENTITY_FEATURES, width),
+            entity2=weight(width, width),
+            queryActor=weight(ACTOR_FEATURES, width),
+            queryMemory=weight(width, width),
+            gruInput=weight(ACTOR_FEATURES + width, 3 * width),
+            gruGatesMemory=weight(width, 2 * width),
+            gruCandidateMemory=weight(width, width),
+            head=weight(width, ACTION_LOGITS))
+        self.biases = dict(entity1=np.zeros(width, dtype=np.float32),
+                           entity2=np.zeros(width, dtype=np.float32),
+                           gru=np.zeros(3 * width, dtype=np.float32),
                            head=np.zeros(ACTION_LOGITS, dtype=np.float32))
 
     def forward(self, entities, visible, actors, memory):
+        width = self.width
         np, w, b = self.np, self.weights, self.biases
         encoded = np.maximum(entities @ w["entity1"] + b["entity1"], np.float32(0))
         encoded = np.maximum(encoded @ w["entity2"] + b["entity2"], np.float32(0))
         query = actors @ w["queryActor"] + memory @ w["queryMemory"]
-        scores = np.sum(encoded * query[:, None, :], axis=2) * np.float32(1 / math.sqrt(EMBEDDING))
+        scores = np.sum(encoded * query[:, None, :], axis=2) * np.float32(1 / math.sqrt(width))
         scores = np.where(visible, scores, np.float32(-np.inf))
         attention = np.exp(scores - scores.max(axis=1, keepdims=True))
         attention /= attention.sum(axis=1, keepdims=True)
         pooled = np.sum(encoded * attention[:, :, None], axis=1)
         recurrent_input = np.concatenate((actors, pooled), axis=1)
         projected = recurrent_input @ w["gruInput"] + b["gru"]
-        gate_values = projected[:, :2 * MEMORY] + memory @ w["gruGatesMemory"]
+        gate_values = projected[:, :2 * width] + memory @ w["gruGatesMemory"]
         # Clipping keeps the sigmoid numerically stable in float32.
         gates = np.float32(1) / (np.float32(1) + np.exp(-np.clip(gate_values, -30, 30)))
-        update, reset = gates[:, :MEMORY], gates[:, MEMORY:]
-        candidate = np.tanh(projected[:, 2 * MEMORY:] + (reset * memory) @ w["gruCandidateMemory"])
+        update, reset = gates[:, :width], gates[:, width:]
+        candidate = np.tanh(projected[:, 2 * width:] + (reset * memory) @ w["gruCandidateMemory"])
         next_memory = (np.float32(1) - update) * candidate + update * memory
         logits = next_memory @ w["head"] + b["head"]
         return logits, next_memory
@@ -153,10 +156,10 @@ def measure(args):
     except ImportError as exc:
         raise RuntimeError("This optional probe requires NumPy in the selected Python environment.") from exc
     rng = np.random.default_rng(args.seed)
-    policy = ReferencePolicy(np, rng)
+    policy = ReferencePolicy(np, rng, args.width)
     entities = rng.standard_normal((BATCH_SIZE, args.entities, ENTITY_FEATURES), dtype=np.float32)
     actors = rng.standard_normal((BATCH_SIZE, ACTOR_FEATURES), dtype=np.float32)
-    initial_memory = rng.standard_normal((BATCH_SIZE, MEMORY), dtype=np.float32)
+    initial_memory = rng.standard_normal((BATCH_SIZE, args.width), dtype=np.float32)
     visible = rng.random((BATCH_SIZE, args.entities), dtype=np.float32) >= np.float32(.2)
     visible[:, 0] = True  # Every synthetic actor has at least one visible entity.
     memory = initial_memory.copy()
@@ -170,7 +173,7 @@ def measure(args):
         logits, memory = policy.forward(entities, visible, actors, memory)
         elapsed = time.perf_counter_ns() - start
         samples_ms.append(elapsed / 1_000_000)
-    if (logits.shape != (BATCH_SIZE, ACTION_LOGITS) or memory.shape != (BATCH_SIZE, MEMORY)
+    if (logits.shape != (BATCH_SIZE, ACTION_LOGITS) or memory.shape != (BATCH_SIZE, args.width)
             or logits.dtype != np.float32 or memory.dtype != np.float32
             or not np.isfinite(logits).all() or not np.isfinite(memory).all()):
         raise RuntimeError("Reference forward pass produced invalid outputs")
@@ -179,12 +182,13 @@ def measure(args):
         probe="untrained-synthetic-reference-forward", device="CPU", dtype="float32",
         batchSize=BATCH_SIZE, entitySlotsPerActor=args.entities, seed=args.seed,
         warmup=args.warmup, repetitions=args.repetitions,
-        model="shared 32->64->64 entity MLP; actor+memory query attention; GRU64; 24 logits",
+        width=args.width,
+        model=f"Shared 32->{args.width}->{args.width} entity MLP, actor and memory attention, GRU{args.width}, 24 logits",
         syntheticVisibility="Independent 80% visible mask per actor; slot 0 always visible",
         recurrentState="Independent per actor, carried between measured forwards; reset after warmup",
         measuredScope="One complete ten-actor forward call, including NumPy allocations; no preprocessing/environment/actions",
         interpretation="Illustrative cost only; untrained reference, not a complete model or quality claim",
-        shapes=shape_report(args.entities),
+        shapes=shape_report(args.entities, args.width),
         parameterShapes={**{name: list(value.shape) for name, value in policy.weights.items()},
                          **{name + "Bias": list(value.shape) for name, value in policy.biases.items()}},
         parameterCount=sum(int(value.size) for value in parameter_arrays),

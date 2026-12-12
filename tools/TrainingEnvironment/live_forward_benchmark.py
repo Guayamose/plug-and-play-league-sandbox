@@ -2,7 +2,7 @@
 
 The diagnostic Policy exclusively supplies environment actions. Neural logits
 are checked and discarded, never dispatched. This measures a small illustrative
-public numeric encoder plus the 44,888-parameter reference network, not a
+public numeric encoder plus the untrained reference network, not a
 training encoder or a complete playing model. No real client is used.
 
 Example (NumPy must be available in the selected Python environment):
@@ -25,7 +25,7 @@ from tools.IntegratedEnvironmentTests.driver import COMPOSITIONS, Policy
 from tools.TrainingEnvironment import LocalEnvironment
 from tools.TrainingEnvironment.benchmark import record
 from tools.TrainingEnvironment.forward_benchmark import (
-    BATCH_SIZE, MEMORY, ReferencePolicy, configure_threads, shape_report)
+    BATCH_SIZE, ACTION_LOGITS, ReferencePolicy, configure_threads, shape_report)
 
 
 COMMON_FEATURES = ["position.x/15000", "position.y/15000", "direction.x",
@@ -44,6 +44,8 @@ def parse_args(argv=None):
     parser.add_argument("--pwsh")
     parser.add_argument("--dotnet")
     parser.add_argument("--decoder", choices=["stdlib", "msgspec"], default="stdlib")
+    parser.add_argument("--width", type=int, choices=[64, 128, 256], default=64,
+                        help="Shared embedding and recurrent state width (default: 64)")
     parser.add_argument("--seconds", type=int, default=160,
                         help="Simulated seconds, fixed 50 ms steps (default: 160)")
     parser.add_argument("--warmup", type=int, default=20,
@@ -144,8 +146,8 @@ def measure(args):
     except ImportError as exc:
         raise RuntimeError("This optional probe requires NumPy in the selected Python environment.") from exc
     rng = np.random.default_rng(420)
-    neural = ReferencePolicy(np, rng)
-    memory = np.zeros((BATCH_SIZE, MEMORY), dtype=np.float32)
+    neural = ReferencePolicy(np, rng, args.width)
+    memory = np.zeros((BATCH_SIZE, args.width), dtype=np.float32)
     samples = {name: [] for name in ("featurization", "forward", "featureAndForward",
                                      "diagnosticDecision", "environmentStep", "completeCycle")}
     slot_counts, visible_counts, orders = [], [], []
@@ -183,7 +185,7 @@ def measure(args):
                 slot_counts.append(entities.shape[1])
                 visible_counts.append(counts)
                 orders.append(dict(op="step", actions=actions, ticks=1))
-                if (logits.shape != (10, 24) or memory.shape != (10, 64)
+                if (logits.shape != (BATCH_SIZE, ACTION_LOGITS) or memory.shape != (BATCH_SIZE, args.width)
                         or logits.dtype != np.float32 or memory.dtype != np.float32
                         or not np.isfinite(logits).all() or not np.isfinite(memory).all()):
                     raise RuntimeError("Invalid neural probe outputs")
@@ -209,7 +211,7 @@ def measure(args):
         cut = 90 * 20
         return dict(
             probe="live-untrained-reference-forward", seed=420, rotation=0, ticks=1,
-            decoder=args.decoder, mode="actions", batchSize=10,
+            decoder=args.decoder, mode="actions", batchSize=BATCH_SIZE, width=args.width,
             jointSteps=len(slot_counts), simulatedSeconds=len(slot_counts) / 20,
             engineSha256=env.manifest["engineSha256"], workerSha256=env.manifest["workerSha256"],
             responseSha256=response_digest, actionLogVerified=True,
@@ -224,12 +226,14 @@ def measure(args):
             visibleUnitsPerActor=dict(min=min(min(row) for row in visible_counts),
                                       max=max(max(row) for row in visible_counts),
                                       totalRows=sum(sum(row) for row in visible_counts)),
-            maxBatchShapes=shape_report(max(slot_counts)),
+            maxBatchShapes=shape_report(max(slot_counts), args.width),
             features=dict(entityChannels=ENTITY_FEATURES, actorChannels=ACTOR_FEATURES,
                           ownEntityChannels=COMMON_FEATURES + ["zero"] * 21, dtype="float32"),
             requestedBlasThreads=args.blas_threads, threadEnvironment=thread_environment,
             threadControl="Environment requests before NumPy import; actual BLAS thread count not independently verified",
             runtime=dict(python=platform.python_version(), numpy=np.__version__, platform=platform.platform()),
+            firstOverruns={name: [i + 1 for i, ms in enumerate(samples[name]) if ms >= limit][:16]
+                           for name, limit in (("completeCycle", 50), ("featureAndForward", 5), ("forward", 5))},
             all=summarize_samples(samples),
             post90Start="Cycles whose input observation starts at or after simulated second 90",
             post90=summarize_samples({name: values[cut:] for name, values in samples.items()}))
